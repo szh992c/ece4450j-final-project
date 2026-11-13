@@ -44,10 +44,10 @@ conda activate ece4450j
 **Windows / Linux，NVIDIA GPU（CUDA 13.0 构建）：**
 
 ```powershell
-python -m pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cu130
+python -m pip install torch==2.13.0+cu130 torchvision==0.28.0+cu130 --index-url https://download.pytorch.org/whl/cu130
 ```
 
-本机现有环境为 `torch 2.13.0+cu130`，GPU 为 NVIDIA GeForce RTX 5070 Ti Laptop GPU，驱动版本为 621.24。此信息用于说明本机环境；其他机器应根据驱动与设备选择适用构建。
+命令显式指定 `+cu130`，避免已有同版本 CPU 包时被 pip 判为已满足。本机现有环境为 `torch 2.13.0+cu130`、`torchvision 0.28.0+cu130`，GPU 为 NVIDIA GeForce RTX 5070 Ti Laptop GPU，驱动版本为 621.24。此信息用于说明本机环境；其他机器应根据驱动与设备选择适用构建。
 
 **Windows / Linux，仅 CPU：**
 
@@ -100,6 +100,44 @@ python -m pip freeze > requirements-lock.txt
 
 `requirements.txt` 是项目直接依赖基线；环境快照用于记录具体实验环境，不能视为跨操作系统通用的安装清单。
 
+## 分类器训练与试跑
+
+在项目根目录激活环境后，运行小规模试跑：
+
+```powershell
+conda activate ece4450j
+python -m src.train_classifier --smoke --download --device cuda --batch-size 64
+```
+
+`--smoke` 使用固定划分中的 256 张训练图片、128 张验证图片，运行 1 个 epoch；只用于检查流程。`--download` 在本地没有数据时下载 CIFAR-10。CPU 设备将 `--device cuda` 改为 `--device cpu`。
+
+正式训练入口如下，默认训练参数为起始配置，应在最终测试前依据训练和 Validation 结果确定：
+
+```powershell
+python -m src.train_classifier --download --device cuda --epochs 200 --batch-size 128
+```
+
+划分为 Classifier Train 40,000、Reliability Train 6,000、Validation 4,000，固定种子默认为 `42`。索引清单保存于 `data/splits/cifar10-seed42.json`；程序检查已有清单与当前数据和种子是否一致，拒绝静默覆盖。训练与验证均从官方训练集读取，不评估官方测试集。
+
+每次运行创建一个新的 `outputs/smoke-时间戳/` 或 `outputs/train-时间戳/` 目录，保存：
+
+- `config.json`：种子、训练参数、数据划分路径、依赖版本与设备。
+- `history.json`：逐 epoch 的训练和验证 loss、accuracy、耗时。
+- `best.pt`：按验证准确率选择的最佳模型权重及对应配置。
+- `summary.json`：最佳 epoch、验证指标及 checkpoint 重载验证结果。
+
+程序结束前重建最佳模型，确认重载后的验证指标一致。`--output-dir` 可指定新目录；已有输出目录会被拒绝，避免覆盖实验。
+
+当前 checkpoint 用于保存最佳分类器，不提供中断训练续跑功能。固定缩放将像素映射到 `[-1, 1]`；训练使用随机裁剪和水平翻转，验证不使用随机增强。Windows 默认 `--workers 0`，可按设备情况调整。
+
+运行基础测试：
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+本机首次真实数据试跑记录见 [试跑报告](docs/smoke-test.md)。数据、模型和运行输出保存在本地，已通过 `.gitignore` 排除；代码与文档纳入版本管理。
+
 ## 开发进度
 
-当前已完成项目计划与依赖配置。下一步实现 CIFAR-10 固定划分、ResNet-18 训练与验证、checkpoint 保存，再进行小规模试跑。训练和评估命令将在对应代码实现后补充。
+已完成 CIFAR-10 固定分层划分、ResNet-18 训练与验证、最佳模型保存与重载检查，并通过一次真实数据 GPU 试跑。下一步进行分类器正式训练，之后提取可靠性特征并训练 RM。

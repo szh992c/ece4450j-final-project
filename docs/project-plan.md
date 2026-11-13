@@ -312,7 +312,7 @@ Demo 展示预测类别、可靠性分数、接受／人工检查状态。低于
 
 ## 13. 依据与参考资料
 
-以下为两轮审计核查的原始论文、数据集发布说明及官方文档。具体的划分比例、样本权重对照、共享 scaler、默认 `C`、分箱数及 Demo coverage 是本项目的设计选择，不是这些来源规定的通用标准。项目尚未锁定运行依赖版本；实施时需固定版本并验证对应 API。
+以下为两轮审计核查的原始论文、数据集发布说明及官方文档。具体的划分比例、样本权重对照、共享 scaler、默认 `C`、分箱数及 Demo coverage 是本项目的设计选择，不是这些来源规定的通用标准。项目直接依赖版本已记录于 [requirements.txt](../requirements.txt)，安装与环境检查见 [README](../README.md)；正式实验前另存完整环境快照，并在实施时验证对应 API。
 
 1. Hendrycks & Gimpel. [A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks](https://arxiv.org/abs/1610.02136).
 2. Guo et al. [On Calibration of Modern Neural Networks，§2](https://proceedings.mlr.press/v70/guo17a/guo17a.pdf).

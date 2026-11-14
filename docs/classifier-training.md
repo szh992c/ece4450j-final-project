@@ -63,3 +63,9 @@ Test-Path outputs/train-20261114-154340-749171/summary.json
 ```
 
 训练结束后读取 `summary.json` 并检查全部 200 轮历史，再冻结最佳模型，进入可靠性特征提取。当前训练入口不支持中断续训；系统重启或进程被终止后，已保存的 `best.pt` 仍保留。
+
+## 完成与后续验证
+
+2026-11-14 19:06 训练正常结束：200 轮历史完整，退出码为 0，防睡眠辅助进程已释放。最佳 checkpoint 为第 194 轮，Validation 准确率 95.50%、loss 0.1678639627；`summary.json` 记录 `checkpoint_reload_verified=true`。
+
+同日 19:49 固定该权重完成 MSP、Margin、DOCTOR-α 和 Entropy 的 Validation 评估，再次复现 95.50% 准确率，并确认参数、BatchNorm 缓冲区、权重文件和划分文件均未改变。完整结果见 [Validation 基线报告](validation-baselines.md)。

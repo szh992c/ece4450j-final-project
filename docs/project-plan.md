@@ -4,7 +4,7 @@
 
 - 更新日期：2026-11-14
 - 状态：两轮审计后经批准整理，作为项目实施与实验设计依据。
-- 当前阶段：训练管线与 GPU 试跑已完成，正式分类器训练已启动并通过前 3 轮检查；见[启动记录](classifier-training.md)。可靠性实验与最终测试尚未开展。
+- 当前阶段：ResNet-18 已完成 200 轮训练与最佳模型重载验证；四种分数已完成干净 [Validation 初测](validation-baselines.md)，6,000 条 Reliability Train 特征、正确性标签及[实验轨迹](reliability-train-data.md)已保存。标准化器／RM 拟合及最终测试尚未开展。
 
 ## 1. 项目目标与研究问题
 

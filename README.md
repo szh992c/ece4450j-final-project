@@ -138,6 +138,18 @@ python -m unittest discover -s tests -v
 
 本机首次真实数据试跑记录见 [试跑报告](docs/smoke-test.md)。数据、模型和运行输出保存在本地，已通过 `.gitignore` 排除；代码与文档纳入版本管理。
 
+## Validation 可靠性基线
+
+固定训练好的 checkpoint，在 4,000 张 Validation 图片上评估 MSP、Logit Margin、DOCTOR-α（T=1、无输入扰动）与 Entropy：
+
+```powershell
+python -m src.evaluate_baselines --checkpoint outputs/train-20261114-154340-749171/best.pt --device cuda
+```
+
+程序只读取原训练集的 Validation 子集，不加载最终测试集。输出包含完整 logits 缓存、逐图片分数、错误检测 AUROC、AURC、Risk-Coverage CSV／PNG／SVG；默认新建时间戳目录并拒绝覆盖。使用 `--cache <predictions.npz>` 可以不重新推理而复算结果；回放会检查完整 4,000 张数据、原图 ID、来源验证指标及数组摘要。无完整性摘要的旧缓存需通过 `--checkpoint` 重新生成，原文件保留。
+
+首次结果与完整规则见 [Validation 基线报告](docs/validation-baselines.md)：共享分类器准确率 95.50%，Margin 的 AUROC 为 0.930876、AURC 为 0.005704，在本次验证集的四种方法中最好。
+
 ## 开发进度
 
-已完成 CIFAR-10 固定分层划分、ResNet-18 训练与验证、最佳模型保存与重载检查，并通过真实数据 GPU 试跑。2026-11-14 已启动 200 个 epoch 的正式分类器训练，前 3 轮检查通过，按用户要求在后台继续；配置、早期指标和进度查看方式见[正式训练启动记录](docs/classifier-training.md)。最终完成情况以该运行的 `summary.json` 为准，之后冻结分类器、提取可靠性特征并训练 RM。
+已完成 CIFAR-10 固定分层划分、ResNet-18 的 200 轮正式训练及最佳模型重载验证。训练于 2026-11-14 19:06 正常结束，最佳 checkpoint 为第 194 轮，Validation 准确率 95.50%；见[分类器训练记录](docs/classifier-training.md)。同日已完成四种无需训练的 Validation 可靠性基线与缓存复算，并准备好 6,000 条 Reliability Train 原始四特征及正确性标签（5,704 正确、296 错误），保留完整[实验轨迹和逐图片记录](docs/reliability-train-data.md)。尚未拟合标准化器、训练 RM 或开展最终测试；下一步补齐 Validation 的 Feature Norm 并训练 RM-Clean。

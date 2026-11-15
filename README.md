@@ -152,4 +152,50 @@ python -m src.evaluate_baselines --checkpoint outputs/train-20261114-154340-7491
 
 ## 开发进度
 
-已完成 CIFAR-10 固定分层划分、ResNet-18 的 200 轮正式训练及最佳模型重载验证。训练于 2026-11-14 19:06 正常结束，最佳 checkpoint 为第 194 轮，Validation 准确率 95.50%；见[分类器训练记录](docs/classifier-training.md)。同日已完成四种无需训练的 Validation 可靠性基线与缓存复算，并准备好 6,000 条 Reliability Train 原始四特征及正确性标签（5,704 正确、296 错误），保留完整[实验轨迹和逐图片记录](docs/reliability-train-data.md)。尚未拟合标准化器、训练 RM 或开展最终测试；下一步补齐 Validation 的 Feature Norm 并训练 RM-Clean。
+已完成 CIFAR-10 固定分层划分、ResNet-18 的 200 轮训练及重载验证，最佳 checkpoint 为第 194 轮，Validation 准确率 95.50%。已保存 6,000 条 Reliability Train 原始四特征及正确性标签（5,704 正确、296 错误）和[完整轨迹](docs/reliability-train-data.md)。
+
+已完成 [RM-Clean MVP 与三特征消融](docs/rm-clean-mvp.md)，并核验了 [RM-Augmented 开发训练](docs/rm-augmented-development.md)。根据现有训练／Validation 数据完成 [瓶颈诊断](docs/reliability-bottlenecks.md)：增强模型的 Feature Norm 在干净域拖累排序，去 Norm 后 AUROC 从 0.928554 恢复至 0.932436；现有特征排序高度冗余，增加同分布训练量主要降低波动。主模型、阈值、分组指标、学习曲线和配对区间均已保存。
+
+现已完成 [两个最终实验与 Demo](docs/final-experiments.md)：10,000 张干净测试、12 个完整受扰条件、三张核心图和六类案例均已保存。RM-Clean 干净 AUROC 为 0.924725；四特征增强的受扰宏平均差值 −0.000361，区间包含 0。独立测试支持 Norm 迁移瓶颈，主模型未替换。CIFAR-10-C 保留官方来源与分段摘要；整包 MD5 未验证。
+
+50 项测试、独立指标／缓存审计与双轴复核通过。[课程材料与提交说明](docs/course/README.md)已整理，包含 Proposal、Baseline Checkpoint、8 页 Final Report、AI-use Statement 和 20 页可编辑课件；本地提交包与复现包已提供。团队署名、课程格式／展示时长和 AI 使用要求仍待补充。
+
+复现 MVP：
+
+```powershell
+python -m src.train_reliability --train-cache outputs/reliability-train-20261114-204959-216744/features.npz --validation-cache outputs/validation-baselines-20261114-202251-733905/predictions.npz --checkpoint outputs/train-20261114-154340-749171/best.pt --device cuda --bootstrap 10000
+```
+
+复现现有数据的瓶颈诊断：
+
+```powershell
+python -m scripts.diagnose_reliability --clean-run outputs/rm-clean-mvp-20261114-212830-479925 --augmented-run outputs/rm-augmented-20261114-230651-475966 --train-cache outputs/reliability-train-20261114-204959-216744/features.npz --bootstrap 2000 --subset-repeats 10
+```
+
+下载正式受扰条件：`python scripts/download_cifar10c.py`；如需下载完整归档并验证发布 MD5，使用 `--full-archive`。
+
+## 正式评估、图表与 Demo
+
+已有冻结协议保存在 `outputs/final-protocol-v1.json`。复现推理会创建新结果目录，模型／源码／阈值摘要必须与协议一致：
+
+```powershell
+python -m src.evaluate_final --protocol outputs/final-protocol-v1.json --device cuda
+python -m src.analyze_final --run outputs/final-experiments-20261114-235920-226123
+```
+
+打开桌面 Demo，或只输出一张无标签图片的类别、可靠性与接受决定：
+
+```powershell
+python -m src.demo --gui --image outputs/final-analysis-20261115-002450-037160/case-2-clean-id779.png --device cuda
+python -m src.demo --image outputs/final-analysis-20261115-002450-037160/case-2-clean-id779.png --device cuda
+```
+
+目前支持 32×32 图片，默认 RM-Clean，界面也可切换 RM-Augmented 和 MSP；低于各自固定阈值时显示“不确定，需要人工检查”。已验证范围为 CIFAR-10 十类及本项目的受扰条件。协议首次生成、完整结果表、图表与验证入口见 [最终实验报告](docs/final-experiments.md)。
+
+## 课程提交与解压复现
+
+- [课程材料包](outputs/course-materials/course-materials.zip)：PDF、PPTX、来源稿和图片。
+- [完整复现包](outputs/course-materials/reproduction-package.zip)：另含代码、模型、冻结协议和完整最终预测记录。
+- [课程材料索引、运行命令与待补信息](docs/course/README.md)。
+
+解压完整复现包并安装项目依赖后，从解压根目录运行 `python -m scripts.replay_submission`，无需下载图片即可重算全部 13 条件、8 种方法的指标并生成核心图表。运行 Demo 前用 `python -m scripts.relocate_protocol` 生成本地路径的协议副本，再通过 `--protocol outputs/final-protocol-local.json` 传入；原协议和资产摘要保留不变。

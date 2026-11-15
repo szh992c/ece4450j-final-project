@@ -92,4 +92,4 @@ X = records['features']   # 原始四特征，尚未标准化
 y = records['correct']    # 5704 个 1、296 个 0
 ```
 
-本次只完成数据准备。下一阶段需要补齐 Validation 的 Feature Norm，随后仅用上述 6,000 条记录拟合标准化器和 RM-Clean，再在 Validation 上与已有基线比较。
+该次运行只完成数据准备。后续已补齐 Validation 的 Feature Norm，并仅用上述 6,000 条记录拟合标准化器、RM-Clean 与三特征消融，见 [MVP 结果](rm-clean-mvp.md)。原始数据准备产物保持不变。

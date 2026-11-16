@@ -44,8 +44,8 @@ ConfidNet 的原分类器可以始终冻结。完整流程先训练置信度网�
 
 | 本地文件 | 对应原始论文 | 用途 |
 | --- | --- | --- |
-| [1910.04851v2.pdf](../1910.04851v2.pdf) | [Addressing Failure Prediction by Learning Model Confidence](https://arxiv.org/abs/1910.04851) | ConfidNet，可选学习型基线 |
-| [2211.15259v2.pdf](../2211.15259v2.pdf) | [A Call to Reflect on Evaluation Practices for Failure Detection in Image Classification](https://arxiv.org/abs/2211.15259) | 失败检测评估方法依据；其摘要报告的基准结果也说明应认真保留简单 softmax response 对照 |
-| [1903.12261v1.pdf](../1903.12261v1.pdf) | [Benchmarking Neural Network Robustness to Common Corruptions and Perturbations](https://arxiv.org/abs/1903.12261) | 干扰基准来源，不是可靠性模型训练算法 |
+| [1910.04851v2.pdf](../references/1910.04851v2.pdf) | [Addressing Failure Prediction by Learning Model Confidence](https://arxiv.org/abs/1910.04851) | ConfidNet，可选学习型基线 |
+| [2211.15259v2.pdf](../references/2211.15259v2.pdf) | [A Call to Reflect on Evaluation Practices for Failure Detection in Image Classification](https://arxiv.org/abs/2211.15259) | 失败检测评估方法依据；其摘要报告的基准结果也说明应认真保留简单 softmax response 对照 |
+| [1903.12261v1.pdf](../references/1903.12261v1.pdf) | [Benchmarking Neural Network Robustness to Common Corruptions and Perturbations](https://arxiv.org/abs/1903.12261) | 干扰基准来源，不是可靠性模型训练算法 |
 
 本次仅核查原始论文与项目协议并提出建议；暂无本项目的基线指标或新增方法性能结论。

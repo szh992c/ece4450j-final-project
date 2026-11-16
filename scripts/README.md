@@ -1,0 +1,33 @@
+# 脚本导航
+
+命令从项目根目录运行。模型、数据与每轮采用的路径见[实验索引](../docs/experiments/README.md)，完整说明见[运行指南](../docs/guides/running.md)。
+
+| 任务 | 运行入口 | 核查／配套入口 |
+| --- | --- | --- |
+| CIFAR-10-C 获取 | [download_cifar10c.py](download_cifar10c.py) | 支持指定切片或完整归档 |
+| 原基线审计 | [audit_validation_baselines.py](audit_validation_baselines.py) | 使用修正后的完整缓存 |
+| 前期瓶颈诊断 | [diagnose_reliability.py](diagnose_reliability.py) | 原 RM／增强 RM 的缓存分析 |
+| 第一轮 | [run_geometry_round1.py](run_geometry_round1.py) | [audit_geometry_round1.py](audit_geometry_round1.py) |
+| 第二轮 | [run_reliability_round2.py](run_reliability_round2.py) | [audit_reliability_round2.py](audit_reliability_round2.py) |
+| 第三轮 | [run_reliability_round3.py](run_reliability_round3.py) | [audit_reliability_round3.py](audit_reliability_round3.py) |
+| 第四轮 | [run_reliability_round4.py](run_reliability_round4.py) | [辅助训练](train_auxiliary_round4.py)、[审计](audit_reliability_round4.py)、[图表](analyze_reliability_round4.py) |
+| 第五轮 | [run_confidence_heads.py](run_confidence_heads.py) | [审计](audit_confidence_heads.py)、[图表](analyze_confidence_heads.py) |
+| 第六轮 ConfidNet | [原实现核验](verify_confidnet_original.py)、[训练](train_confidnet.py)、[比较](evaluate_confidnet.py) | [审计](audit_confidnet.py)、[图表](analyze_confidnet.py) |
+| RM 改进空间诊断 | [diagnose_rm_improvements.py](diagnose_rm_improvements.py) | 固定数据描述、两种特征探针、训练内五折 CV 和开发集互补性分析 |
+| 可靠性方法推理成本 | [benchmark_reliability_cost.py](benchmark_reliability_cost.py) | [audit_reliability_cost.py](audit_reliability_cost.py)；已有模型完整路径、固定阈值、三轮计时，无重训 |
+| 早期 RM 成本补测 | [benchmark_rm_variants_cost.py](benchmark_rm_variants_cost.py) | 同入口 `--audit-run`；八方法同轮计时与统计回放，原始成本脚本保持不变 |
+| CIFAR-10.2 下载回退 | [fetch_cifar102.py](fetch_cifar102.py) | 仅在 finish 冻结后获取固定 Git blob |
+| 课程材料生成 | [数据](build_course_data.py)、[PDF](build_course_pdfs.py)、[PPTX](build_course_presentation.mjs) | [材料审计](audit_course_materials.py) |
+| 课程打包／解压回放 | [build_submission.py](build_submission.py)、[replay_submission.py](replay_submission.py) | [路径迁移](relocate_protocol.py) |
+
+第三轮先 `development` 再 `external`；第四轮先 `nonlinear`，按已保存门控决定是否运行辅助训练，再 `finish`，最后 `external`。第四轮审计只接收完成的 finish／external 目录。
+
+第五轮先 `development` 再 `followup`。followup 使用此前已评估的数据，不是新的独立测试；训练种子和 epoch 在 development 内固定，完整命令见[第五轮报告](../docs/experiments/round5-results.md)。
+
+第七轮：run_early_exit_round7.py 分阶段执行；audit_early_exit_round7.py 独立审计；evaluate_early_exit_round7_history.py 只做冻结后的历史比较；analyze_early_exit_round7.py 生成报告与图表。详见[运行命令](../docs/experiments/round7-method-adaptation.md)。
+
+第八轮：[run_early_exit_round8.py](run_early_exit_round8.py)按`prepare → profile → develop → measure`执行（后续阶段传`--source`）；正式计时自动启用两个新进程各五块并按门槛停止。[diagnose_early_exit_round8.py](diagnose_early_exit_round8.py)保存固定路由质量及校准，[audit_early_exit_round8.py](audit_early_exit_round8.py)独立回放，[analyze_early_exit_round8.py](analyze_early_exit_round8.py)在审计完成后生成报告与图表。各入口均以`python -m scripts.模块名`执行；见[结果与范围](../docs/experiments/round8-results.md)。
+
+第八轮补充：[confirm_early_exit_metrics.py](confirm_early_exit_metrics.py)复评冻结产物及 RM-Clean，`--full-replay` 回放全部原始 bootstrap；[audit_early_exit_metrics.py](audit_early_exit_metrics.py)用独立公式核验并补充配对区间。两者均要求新输出目录；见[完整指标与机制](../docs/experiments/round8-metric-confirmation.md)。
+
+第九轮：[run_early_error_round9.py](run_early_error_round9.py)执行固定Fit五折与Policy有限表，实际在Policy未通过时停止；[audit_early_error_round9.py](audit_early_error_round9.py)独立重算来源、标签、LR与策略；[analyze_early_error_round9.py](analyze_early_error_round9.py)从冻结产物生成完整基线、逐图模拟决定与图表。入口使用`python -m scripts.模块名`，审计／分析必须指定新`--output`目录；见[结果与复现](../docs/experiments/round9-results.md)。

@@ -82,7 +82,7 @@ Margin 的 AUROC 提高约 **0.452 个百分点**，不是分类准确率提高 
 python scripts/audit_validation_baselines.py --run-dir outputs/validation-baselines-20261114-202251-733905 --repeats 10000 --seed 20261114
 ```
 
-复核脚本：[audit_validation_baselines.py](../../scripts/audit_validation_baselines.py)。当前命令指向修复后重新生成的完整缓存；当前统计产物：[audit.json](../../outputs/baseline-audit-20261114-202433-921169/audit.json)、[差异表](../../outputs/baseline-audit-20261114-202433-921169/comparisons.csv)、`bootstrap-draws.npz`。首次审查的统计产物仍保留于 `outputs/baseline-audit-20261114-200444-035629/`；两次统计值和抽样结果一致。
+复核脚本：[audit_validation_baselines.py](../../scripts/audit_validation_baselines.py)。当前命令指向修复后重新生成的完整缓存；当前统计产物：[audit.json](../../outputs/baseline-audit-20261114-202433-921169/audit.json)、[差异表](../../outputs/baseline-audit-20261114-202433-921169/comparisons.csv)、`bootstrap-draws.npz`。首次审查的统计产物仍保留于 `outputs/_archive/superseded/baseline-audit-20261114-200444-035629/`；两次统计值和抽样结果一致。
 
 ## 修复完成与验证
 

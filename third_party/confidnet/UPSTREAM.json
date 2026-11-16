@@ -1,0 +1,71 @@
+{
+  "repository": "https://github.com/valeoai/ConfidNet",
+  "commit": "57d4a056adab1eb75f4a54c73422e60751ea3709",
+  "files": {
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/LICENSE",
+      "git_blob_sha1": "5ab0201de947738ee6df65231217f162dac9622a",
+      "sha256": "ad602117494492000777ec4e949ba42bbdfce9cb1398b82bab786b7151f0b3d0"
+    },
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/README.md",
+      "git_blob_sha1": "aeeecda667ecead98316a90c4189383efd916d39",
+      "sha256": "b7cce94da8bb045d437c72b527f95015cd319e696be869dfeab08d98ad24eb2c"
+    },
+    "confidnet/models/model.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/models/model.py",
+      "git_blob_sha1": "834946ec597f648c04966f4019efca59419aa74a",
+      "sha256": "71ee55a80f556188b47838351bb03c53414c1bf7fdcfa5bbf0e8f42b8dd4da0c"
+    },
+    "confidnet/models/vgg16.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/models/vgg16.py",
+      "git_blob_sha1": "4af984c8e6623f15b26b509653fabdedaf8f2b3b",
+      "sha256": "ba19bb468b10ef1d94d46e0a1a8532b3b06cee6f90c51d9a97ada7b93cc94a6b"
+    },
+    "confidnet/models/vgg16_selfconfid_classic.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/models/vgg16_selfconfid_classic.py",
+      "git_blob_sha1": "8ef91313494cd3d76ee8fdffdd1c8c2cd9c2f648",
+      "sha256": "422399c1a9091a9001d74b0b7032439cfe70151754bf54214f229ceb607b2dbd"
+    },
+    "confidnet/models/vgg16_selfconfid_cloning.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/models/vgg16_selfconfid_cloning.py",
+      "git_blob_sha1": "43d763ab6bb25e8a640a96a440d0f9e1d3ab97e9",
+      "sha256": "eb4d9d74ce6540f3e66a98da6e86f52854af42ec5403b0bfca97c74ca2885f1c"
+    },
+    "confidnet/utils/losses.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/utils/losses.py",
+      "git_blob_sha1": "93664c0ccd05991daa5a75d4951d91c390e4f34b",
+      "sha256": "407717dd5da4b24a7d857efe2477fd72bb97b71992497f3f96b54a0127124b4b"
+    },
+    "confidnet/utils/metrics.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/utils/metrics.py",
+      "git_blob_sha1": "96093dd2552ca554b091d9258d53e10770bf3c27",
+      "sha256": "df886b545f5f7dc57a29fbd735b51cd5ad90c8317ab5b572854ea4f4dd104252"
+    },
+    "confidnet/learners/selfconfid_learner.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/learners/selfconfid_learner.py",
+      "git_blob_sha1": "84f78965c5a1464dba5e70946b5b2c2c36ae2af5",
+      "sha256": "ee35decbf89078e38af6426c69316761ea017ab828892e62ba4cd1b24ade1a94"
+    },
+    "confidnet/learners/learner.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/learners/learner.py",
+      "git_blob_sha1": "dadd99da2ab71a5209db9ba607c94d189857068a",
+      "sha256": "6a40216c10e6fbf7db8c4b66c5803eb435fdab1a40a70d77b1fb8ae3121540b2"
+    },
+    "confidnet/loaders/loader.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/loaders/loader.py",
+      "git_blob_sha1": "1c2e93b8c4720408303fc37f202fa46b4a4ef25f",
+      "sha256": "198d82eff3535dd35be7362964b8ce1c0136d0ed8879f698a169f29c0a7946ba"
+    },
+    "confidnet/confs/selfconfid-classif.yaml": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/confs/selfconfid-classif.yaml",
+      "git_blob_sha1": "5558d504d99154a499bae8fd5a6be266719b453e",
+      "sha256": "f8993f3a85eaa639aa367578e3242ea9c547a71894c112c0feeaa39094bcc4f7"
+    },
+    "confidnet/utils/misc.py": {
+      "url": "https://raw.githubusercontent.com/valeoai/ConfidNet/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/utils/misc.py",
+      "git_blob_sha1": "7257b68ff11605e9f82dc1ce219688466d63d6b8",
+      "sha256": "18e47ae6517e86820618860ed36a20e88631e8d756026d175cf7d3d0c6b80945"
+    }
+  }
+}

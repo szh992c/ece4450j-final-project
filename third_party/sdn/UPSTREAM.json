@@ -1,0 +1,21 @@
+{
+  "commit": "a55644624c9dc064d1372f6a486055edd94c9def",
+  "files": {
+    "aux_funcs.py": {
+      "url": "https://raw.githubusercontent.com/yigitcankaya/Shallow-Deep-Networks/a55644624c9dc064d1372f6a486055edd94c9def/aux_funcs.py",
+      "sha256": "97cbabfed9952f67f5eedde51aca066282f8fa5bb92199de177443e2a4d58625"
+    },
+    "model_funcs.py": {
+      "url": "https://raw.githubusercontent.com/yigitcankaya/Shallow-Deep-Networks/a55644624c9dc064d1372f6a486055edd94c9def/model_funcs.py",
+      "sha256": "47086ea2b82c209bb0105f0b29c88bda27c760f95bec1e8a0cf2904f3dbb7b1a"
+    },
+    "architectures/SDNs/ResNet_SDN.py": {
+      "url": "https://raw.githubusercontent.com/yigitcankaya/Shallow-Deep-Networks/a55644624c9dc064d1372f6a486055edd94c9def/architectures/SDNs/ResNet_SDN.py",
+      "sha256": "1b133262fd8ae93c71d405aa025a9a4401461be1c2d6475d4fbe3069ca814f25"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/yigitcankaya/Shallow-Deep-Networks/a55644624c9dc064d1372f6a486055edd94c9def/LICENSE",
+      "sha256": "ff88cd04d9c3d141115d733ef17ed1b368d0ca10e0b58e15891c2385d1877b5d"
+    }
+  }
+}

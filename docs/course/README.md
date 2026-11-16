@@ -67,6 +67,8 @@ PDF 排版工具与实验环境分离，额外依赖为 `reportlab==5.1.0`、`py
 
 打包脚本首次运行不加参数，创建 `outputs/course-materials/reproduction/`；检查副本后运行 `--archive-stage` 刷新来源并创建 ZIP。已有 ZIP 会被拒绝覆盖。修改报告正文或课程信息后，需要重新生成对应 PDF／PPTX 再重新打包，不能只更新 Markdown。
 
+2026-11-16 目录整理已核对复现 ZIP 的全部 221 个文件与解包副本逐字节摘要一致，随后清理重复的 `reproduction/`。解包检查独有的缓存回放与本地协议保存在 [outputs/_archive/course-package-check/](../../outputs/_archive/course-package-check/)；两个 ZIP 和现有成品保持原字节。需要查看原提交快照时，从 `reproduction-package.zip` 解压到新目录；归档验证记录中的本地协议仍引用原解包路径，重做 Demo 时应重新运行路径迁移命令。
+
 ## 提交前补充
 
 在 [课程元数据](course-metadata.json) 和相应成品中补齐团队信息，按课程实际要求核对页数、展示时长、文件命名和 AI-use Statement。技术材料与本地打包已经完成不代表课程平台上传或团队人工确认已经完成。

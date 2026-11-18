@@ -176,7 +176,7 @@ function rc(s, conditions) {
   text(s, '冻结 ResNet-18 上的受控比较与失败分析', 67, 326, 1100, 62, 33, GRAY);
   text(s, 'ECE4450J  2026-11-15', 67, 490, 1000, 48, 28);
   text(s, '技术稿，团队署名待确认', 67, 551, 1000, 42, 25, GRAY);
-  s.speakerNotes.text = `研究对象是正确性估计和选择性拒答。课程署名、展示时长及格式要求尚待确认。\n${provenance}`;
+  s.speakerNotes.text = `研究对象是正确性估计和选择性拒答。课程PDF规定7分钟主讲＋3分钟问答，当前20页技术稿尚需重排并计时排练。真实署名、贡献证据与最新Canvas安排待补。\n${provenance}`;
 }
 // 2. Concrete motivation, using the true dataset label rather than interpreting a tiny image.
 {
@@ -345,9 +345,9 @@ function rc(s, conditions) {
 }
 // 20. Visible references and AI disclosure, with exact URLs in notes.
 {
-  const s = slide('附录：来源与 AI 用途', '参考：Hendrycks & Gimpel https://arxiv.org/abs/1610.02136；Guo et al. https://proceedings.mlr.press/v70/guo17a.html；Ovadia et al. https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html；CIFAR-10-C https://zenodo.org/records/2535967；Geifman & El-Yaniv https://arxiv.org/abs/1705.08500。AI 实际用途与责任详见 docs/course/ai-use-statement.md，课程政策待核对。', true);
+  const s = slide('附录：来源与 AI 用途', '参考：Hendrycks & Gimpel https://arxiv.org/abs/1610.02136；Guo et al. https://proceedings.mlr.press/v70/guo17a.html；Ovadia et al. https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html；CIFAR-10-C https://zenodo.org/records/2535967；Geifman & El-Yaniv https://arxiv.org/abs/1705.08500。AI实际用途与责任详见docs/course/ai-use-statement.md；课程PDF允许AI并要求工具、协助部分及团队核验披露，最新Canvas补充安排尚未核验。', true);
   text(s, 'Hendrycks & Gimpel，MSP 错误检测基线，2017\nGuo et al.，现代神经网络校准，2017\nOvadia et al.，分布偏移下的不确定性，2019\nGeifman & El-Yaniv，选择性分类，2017\nCIFAR-10-C，官方数据发布，Zenodo 2535967', 65, 155, 1137, 264, 29);
-  text(s, 'Codex 协助方案、代码、实验核验和材料整理。\n数值来自保存的实验记录，AI 用途详见独立声明。\n团队署名与课程 AI 政策仍待确认。', 65, 487, 1140, 128, 27, GRAY);
+  text(s, 'Codex 协助方案、代码、实验核验和材料整理。\n数值来自保存的实验记录，AI 用途详见独立声明。\n课程允许AI并要求披露；真实署名与贡献证据待补。', 65, 487, 1140, 128, 27, GRAY);
 }
 
 const revision = new Date().toISOString().replace(/[-:.]/g, '');
@@ -358,7 +358,7 @@ await fs.writeFile(path.join(build, 'deck-content.json'), JSON.stringify({
   source_sha256: sha256(await fs.readFile(dataPath)), chartPrecision, slides: records,
 }, null, 2));
 const notes = records.map(r => `## ${r.number}. ${r.title}${r.appendix ? '（备选）' : ''}\n\n${r.text.slice(1).join('\n\n')}\n\n讲稿：${r.notes || '介绍研究对象和项目背景。'}\n`).join('\n');
-await fs.writeFile(path.resolve('docs/course/presentation.md'), `# Presentation 讲稿与来源\n\n18 页主讲，2 页备选。展示时长与课程格式待确认。\n\n${notes}\n所有页的原始数据与论文链接保留在 PPTX 讲者备注中。\n`, 'utf8');
+await fs.writeFile(path.resolve('docs/course/presentation.md'), `# Presentation 讲稿与来源\n\n现有技术稿18页主讲、2页备选。课程PDF规定7分钟主讲＋3分钟问答，尚需重排并计时排练；真实署名、贡献证据与最新Canvas安排待补。\n\n${notes}\n所有页的原始数据与论文链接保留在 PPTX 讲者备注中。\n`, 'utf8');
 
 // Preview before finalization as well, so a native renderer failure is observable.
 for (const [index, s] of deck.slides.items.entries()) {

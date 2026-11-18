@@ -1,0 +1,13 @@
+category,true_class,condition,severity,original_image_id,predicted_label,predicted_class,correct,msp,rm_clean,rm_accept
+high_confidence_wrong,dog,clean,0,12,5,dog,True,0.9941198832379329,0.9370170994362499,True
+high_confidence_wrong,dog,gaussian_noise-1,1,12,5,dog,True,0.7013723248395219,0.43562884261907264,False
+high_confidence_wrong,dog,gaussian_noise-3,3,12,6,frog,False,0.9974517138918634,0.9813099395632936,True
+high_confidence_wrong,dog,gaussian_noise-5,5,12,6,frog,False,0.9991720398558559,0.993334689905747,True
+wrong_rejected,cat,clean,0,0,3,cat,True,0.9998372813304929,0.9982035360585575,True
+wrong_rejected,cat,gaussian_noise-1,1,0,3,cat,True,0.5003137435738969,0.33905881404676586,False
+wrong_rejected,cat,gaussian_noise-3,3,0,6,frog,False,0.4874618062977012,0.368016130612975,False
+wrong_rejected,cat,gaussian_noise-5,5,0,2,bird,False,0.7496965428540228,0.46336191633762935,False
+correct_rejected,automobile,clean,0,6,1,automobile,True,0.998176689024881,0.986047474704963,True
+correct_rejected,automobile,gaussian_noise-1,1,6,1,automobile,True,0.9981619290244153,0.9835546184564938,True
+correct_rejected,automobile,gaussian_noise-3,3,6,1,automobile,True,0.7187784760074772,0.4574338753729742,False
+correct_rejected,automobile,gaussian_noise-5,5,6,1,automobile,True,0.702891079702357,0.45062182445627785,False

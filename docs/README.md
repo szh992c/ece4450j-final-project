@@ -2,17 +2,23 @@
 
 先看[当前进度](project-status.md)，需要找模型／缓存时看[实验索引](experiments/README.md)。[返回项目首页](../README.md)
 
+课程B3当前交付：[三模型Ensemble质量／成本](experiments/b3-ensemble-results.md)、[一页英文Proposal与七分钟成品](course/README.md)、[EDA与受扰案例](course/eda-and-corruption-cases.md)。团队为Duo Lin（524370910195）和Ziheng Shao（524370910255），实际贡献、人工核验排练与平台提交待补。[GitHub上传说明](guides/github.md)区分仓库文件与本地复现产物。历史[课程要求核查](course/b3-requirements-and-progress.md)保留当时状态，最新进度以课程入口为准。
+
 最新完成：[第八轮结果](experiments/round8-results.md)，包含公平成本、固定路由和过拟合证据；完整成本门槛未通过，按[执行计划](experiments/round8-cost-first-plan.md)停止扩展。
 
 最新完成：[第九轮提前识错结果](experiments/round9-results.md)，D1五折筛查通过，但Policy早拒未达到预定质量门槛；按计划停止，未进入Check或性能优化。[第九轮计划](experiments/round9-early-error-plan.md)。
+
+2026-11-17 新增[剪枝与拒答质量研究](research/pruning-and-selective-quality.md)：比较 SkipNet／BlockDrop、ZTW／BYOT、SelectiveNet 与 DepGraph，区分计算优化、出口训练和同预算拒答质量。仅完成原文／作者代码核查，尚未训练新候选。
 
 | 目录／入口 | 用途 |
 | --- | --- |
 | [project-status.md](project-status.md) | 当前做到哪一步、模型别名、数据使用状态与待办 |
 | [guides/environment.md](guides/environment.md) | Conda、CUDA／CPU、依赖与环境检查 |
 | [guides/running.md](guides/running.md) | 从原 README 整理出的训练、回放、Demo 和复现命令 |
+| [guides/github.md](guides/github.md) | GitHub文件范围、`.gitignore`／`.gitkeep`与提交步骤 |
+| [guides/folders.md](guides/folders.md) | 当前文件夹用途、归档位置和恢复方法 |
 | [experiments/](experiments/README.md) | 各阶段采用的运行目录、完整清单与机器可读登记表 |
-| [experiments/cleanup-20261116.md](experiments/cleanup-20261116.md) | 本次归档／删除范围、完整性核验与恢复方式 |
+| [experiments/cleanup-20261118-evening.md](experiments/cleanup-20261118-evening.md) | 最新归档／删除范围、完整性核验与恢复方式 |
 | [research/](research/confidence-heads-and-related-work.md) | 文献核查与尚未实施的方法建议 |
 | [references/](references/README.md) | 本地论文 PDF |
 | [course/](course/README.md) | 课程材料来源、成品和提交事项 |

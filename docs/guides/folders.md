@@ -1,0 +1,31 @@
+# 文件夹怎么用
+
+2026-11-18整理后，从[项目首页](../../README.md)或[当前课程材料](../course/README.md)进入。英文Proposal及当前成品都放在固定入口；历史实验按原时间戳保存，路径映射由[运行登记表](../experiments/runs.json)维护。
+
+| 位置 | 内容 | 什么时候看 |
+| --- | --- | --- |
+| `docs/course/` | 当前可编辑Markdown、两人元数据、贡献模板 | 修改Proposal、报告、AI声明或讲稿 |
+| `docs/course/deliverables/` | 当前一页英文Proposal、其余PDF和PPTX | 查看成品、准备课程上传 |
+| `docs/course/assets/`、`data/` | 少量展示图、结果表及来源清单 | 在GitHub阅读报告与核对数字 |
+| `docs/experiments/`、`research/` | 实验计划、结果、失败分析与文献 | 了解实验依据和结论边界 |
+| `src/`、`scripts/`、`tests/` | 模型实现、运行及验证工具 | 训练、评估、回放、生成材料 |
+| `third_party/` | 引用的作者源码与许可证 | 核对复用范围 |
+| 根目录`data/` | 已解压CIFAR、受扰数组、外部数据与固定划分 | 本地训练或图片评估 |
+| `outputs/时间戳目录/` | 正式模型、预测、bootstrap、日志和审计 | 复算结果或追溯实验 |
+| `outputs/course-delivery-20261117/` | 当前本地成品、构建、35张验证预览与测试日志 | 检查生成和交付证据 |
+| `outputs/_archive/` | 被替代构建、旧包、失败轨迹、旧工具与整理记录 | 查询历史版本或恢复旧路径 |
+| `.venv/` | PDF工具环境 | 生成PDF，保留本地 |
+
+根目录的`data/`是完整本地数据；`docs/course/data/`只保存小型结果表和检查摘要。它们用途不同。团队是两人，Deep Ensemble中的“三成员”指三个训练模型。
+
+## 归档位置
+
+本次旧课程构建、预览及历史核验记录进入`outputs/_archive/course-builds/20261118-evening/`。中文／未署名的两个旧ZIP保留于`outputs/_archive/course-packages/20261118-1632/`；旧材料工具进入`outputs/_archive/tools/course-tools-20261118/`，依赖锁文件和二进制仍在。当前英文成品在`docs/course/deliverables/`及本地交付目录，尚未重新打包ZIP。
+
+正式实验目录保留原路径，因为协议、源码和审计引用这些路径。失败记录与负结果完整保留。需要恢复归档内容时，先看[本次整理记录](../experiments/cleanup-20261118-evening.md)，再按`runs.json`的`relocations`复制回旧路径；已有目标先核对摘要。
+
+## 删除范围
+
+本次只删除与保留文件大小、SHA-256相同的重复预览／课件／旧PDF、Python字节码缓存，以及已逐文件核对8个解压成员的CIFAR下载压缩包。已解压数据、固定划分、模型和冻结预测保留。
+
+GitHub上传范围见[说明](github.md)。代码、当前文档和少量成品随仓库保存，完整数据、权重、ZIP和归档留在本地。

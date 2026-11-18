@@ -1,12 +1,43 @@
 {
   "course": "ECE4450J",
-  "project_title": "基于冻结分类器的图像分类可靠性估计与拒答",
+  "project_title": "图像干扰下的分类可靠性：学习型评分与三模型对照",
   "language": "zh-CN",
-  "members": [],
+  "proposal_language": "en",
+  "members": [
+    {"name": "Duo Lin", "student_id": "524370910195"},
+    {"name": "Ziheng Shao", "student_id": "524370910255"}
+  ],
+  "team_size": 2,
+  "member_details_source": "用户于2026-11-18提供；实际贡献与人工核验另行记录。",
   "instructor": null,
   "report_page_limit": null,
   "presentation_slide_limit": null,
-  "presentation_minutes": null,
-  "course_ai_policy": null,
-  "status": "Technical content is being prepared; authorship and course-specific constraints await user input."
+  "presentation_minutes": 7,
+  "course_ai_policy": "课程PDF允许生成式AI辅助构思、代码、调试、阅读与编辑；须披露工具、协助部分和团队核验方式，全员理解完整流程并记录实质贡献。最新Canvas补充安排尚未核验。",
+  "track": "B3",
+  "requirements_source": "IntroML-FinalProject.pdf",
+  "requirements_verified_at": "2026-11-17",
+  "requirements_sha256": "265c1e37f4896cbd1fd6aecea370e2088666f34ac79fe91bba68e894640856e6",
+  "team_size_min": 2,
+  "team_size_max": 3,
+  "proposal_approximate_pages": 1,
+  "presentation_qa_minutes": 3,
+  "presentation_slot_minutes": 10,
+  "deadlines": {
+    "registration": "2026-11-10",
+    "proposal": "2026-11-17",
+    "baseline_checkpoint": "2026-12-01",
+    "presentation_options": ["2026-12-15", "2026-12-17"],
+    "final_report": "2026-12-20",
+    "subject_to_canvas_announcements": true
+  },
+  "grade_weights": {
+    "proposal": 10,
+    "final_report": 40,
+    "presentation": 35,
+    "individual_contribution_and_qa": 15
+  },
+  "individual_contribution_record_required": true,
+  "submission_status": "未知；尚未核验课程平台提交记录。",
+  "status": "三模型ensemble历史测试扩展与严格审计已完成；两位团队成员为Duo Lin和Ziheng Shao，姓名／学号由用户提供。当前英文Proposal及署名材料位于docs/course，成品由outputs/course-delivery-20261117收录；实际贡献证据、人工核验与排练待补，平台提交未知。旧技术快照保留于outputs/course-materials。"
 }

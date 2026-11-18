@@ -2,7 +2,13 @@
 
 [当前进度](../project-status.md) · [完整目录清单](inventory.md) · [机器可读登记表](runs.json) · [运行指南](../guides/running.md)
 
+最新目录整理：[2026-11-18晚间记录](cleanup-20261118-evening.md)。归档1,029个旧课程构建／工具／包文件，删除136个核对一致的副本或缓存，释放175.82 MiB；2,673个保护文件摘要一致。当前一页英文Proposal、两人署名成品和35张检查预览留在course-delivery，旧中文包已归档。[文件夹说明](../guides/folders.md)列用途与恢复方法。较早1.505 GiB清理见[此前记录](cleanup-20261118.md)，实际个人贡献仍待补。
+
+最新课程扩展：[B3三成员Ensemble结果](b3-ensemble-results.md)，seed43／44各200轮、13个历史条件、各方法自己的错误标签及配对区间；质量收益伴随三次前向成本。严格审计、一页Proposal／七分钟成品和两套解包回放见[课程交付](../course/README.md)，[新整理记录](cleanup-20261117.md)。B3采用版本、被替代评估、失败审计及交付检查已补入[完整清单](inventory.md)和[runs.json](runs.json)。
+
 最新完成：[第九轮提前识错与拒答结果](round9-results.md)。D1 五折筛查通过，Policy 2%／5%／8%早拒都未达到 0.20 pp M 改善门槛，按[计划](round9-early-error-plan.md)停止；Check／历史确认／性能未执行。[运行产物](../../outputs/early-error-round9-20261116-170600/summary.json)、[独立审计](../../outputs/early-error-round9-audit-20261116-174900/summary.json)、[分析](../../outputs/early-error-round9-analysis-20261116-174900/summary.json)。
+
+后续研究：[剪枝与拒答质量](../research/pruning-and-selective-quality.md)，核查动态跳块、跨出口复用、自蒸馏、选择性风险与通道剪枝。建议先分别检验增量信号与训练目标；没有新增实验运行或登记为合格候选。
 
 最新补充：[第八轮完整指标复核与 early-stop 机制](round8-metric-confirmation.md)。固定阈值下 E-A 历史干净／受扰覆盖为 74.50%／56.82%；同 90% 接受预算没有证实超越正式 RM-Clean。全部原始计时与质量 bootstrap 重新回放，并新增独立指标公式核验。
 
@@ -28,7 +34,7 @@
 | 正式冻结协议 | [final-protocol-v1.json](../../outputs/final-protocol-v1.json) |
 | 13 万条正式预测 | [final-experiments](../../outputs/final-experiments-20261114-235920-226123/) |
 | 正式图表与六类案例 | [final-analysis](../../outputs/final-analysis-20261115-002450-037160/) |
-| 课程材料及两个 ZIP | [course-materials](../../outputs/course-materials/)、[提交说明](../course/README.md) |
+| 当前B3课程材料及两个ZIP | [course-delivery-20261117](../../outputs/course-delivery-20261117/)、[提交说明](../course/README.md)；[旧course-materials](../../outputs/course-materials/)保留历史版本 |
 
 ## 六轮探索
 
@@ -61,6 +67,6 @@
 
 ## 归档与维护
 
-归档分为 [superseded](../../outputs/_archive/superseded/)（被替代版本）、[smoke](../../outputs/_archive/smoke/)（试跑）、[failed](../../outputs/_archive/failed/)（失败／未完成）、[course-package-check](../../outputs/_archive/course-package-check/)（复现包独有验证记录）和既有 [chart-previews](../../outputs/_archive/chart-previews/)（课件缓存）。移动映射与逐文件 SHA-256 在 [runs.json](runs.json) 的 `relocations` 中；历史实验文件保持原字节，删除范围限于已核验的重复副本与可再生成缓存。
+归档包括 `superseded/`（被替代版本）、`smoke/`（试跑）、`failed/`（失败／未完成）、`course-package-check/`（复现包独有验证记录）、`course-builds/`（旧课程构建）、`course-packages/`（旧ZIP）、`tools/`（旧工具）和`chart-previews/`（课件缓存），均在本地`outputs/_archive/`。移动映射与逐文件SHA-256在[runs.json](runs.json)的`relocations`中；历史实验文件保持原字节，删除范围限于已核验的重复副本、下载副本与可再生成缓存。
 
-本索引更新于 2026-11-16；它是人工登记，不是自动发现服务。后续实验完成后，应更新本页、`runs.json` 和进度总览。历史产物内部仍记录原路径；需要回放被移动的旧版本时，按[整理记录](cleanup-20261116.md)恢复依赖，不改写冻结配置或 manifest。
+本索引更新于 2026-11-18；它是人工登记，不是自动发现服务。后续实验完成后，应更新本页、`runs.json` 和进度总览。历史产物内部仍记录原路径；需要回放被移动的旧版本时，按[整理记录](cleanup-20261116.md)恢复依赖，不改写冻结配置或 manifest。

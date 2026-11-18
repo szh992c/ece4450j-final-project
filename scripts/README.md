@@ -31,3 +31,5 @@
 第八轮补充：[confirm_early_exit_metrics.py](confirm_early_exit_metrics.py)复评冻结产物及 RM-Clean，`--full-replay` 回放全部原始 bootstrap；[audit_early_exit_metrics.py](audit_early_exit_metrics.py)用独立公式核验并补充配对区间。两者均要求新输出目录；见[完整指标与机制](../docs/experiments/round8-metric-confirmation.md)。
 
 第九轮：[run_early_error_round9.py](run_early_error_round9.py)执行固定Fit五折与Policy有限表，实际在Policy未通过时停止；[audit_early_error_round9.py](audit_early_error_round9.py)独立重算来源、标签、LR与策略；[analyze_early_error_round9.py](analyze_early_error_round9.py)从冻结产物生成完整基线、逐图模拟决定与图表。入口使用`python -m scripts.模块名`，审计／分析必须指定新`--output`目录；见[结果与复现](../docs/experiments/round9-results.md)。
+
+B3课程扩展：[train_ensemble_member.py](train_ensemble_member.py)独立训练seed43／44；[evaluate_b3_ensemble.py](evaluate_b3_ensemble.py)固定历史对照；[audit_b3_ensemble.py](audit_b3_ensemble.py)复算并绑定来源；[report_b3_ensemble.py](report_b3_ensemble.py)生成报告／图；[build_b3_analysis.py](build_b3_analysis.py)生成训练EDA与描述案例；[build_b3_presentation.mjs](build_b3_presentation.mjs)生成8＋2课件；[build_b3_submission.py](build_b3_submission.py)新包与逐文件核验；[replay_b3_ensemble.py](replay_b3_ensemble.py)无数据／GPU缓存回放。完整图片评估／重推审计仍限原工作区路径，缓存回放可在解包根运行。[当前交付](../docs/course/README.md)

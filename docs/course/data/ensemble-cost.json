@@ -1,0 +1,59 @@
+{
+  "scope": "resident normalized CPU inputs to CPU scores; no decoding, queue or human intervention",
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "batch": {
+    "1": {
+      "MSP": {
+        "calls": 120,
+        "mean_ms": 2.7509208336899365,
+        "p95_ms": 4.057765009929426,
+        "images_per_second": 363.51464126237835
+      },
+      "RM-Clean": {
+        "calls": 120,
+        "mean_ms": 3.2118441667989828,
+        "p95_ms": 4.1129249962978065,
+        "images_per_second": 311.3476084353834
+      },
+      "Ensemble-MSP": {
+        "calls": 120,
+        "mean_ms": 7.957476663674849,
+        "p95_ms": 10.209279973059893,
+        "images_per_second": 125.66797771018396
+      }
+    },
+    "128": {
+      "MSP": {
+        "calls": 60,
+        "mean_ms": 11.637718334289579,
+        "p95_ms": 12.262089987052605,
+        "images_per_second": 10998.719536187651
+      },
+      "RM-Clean": {
+        "calls": 60,
+        "mean_ms": 12.790381667825084,
+        "p95_ms": 13.580190020729788,
+        "images_per_second": 10007.519972761338
+      },
+      "Ensemble-MSP": {
+        "calls": 60,
+        "mean_ms": 33.897851664611764,
+        "p95_ms": 35.0445200165268,
+        "images_per_second": 3776.050508051157
+      }
+    }
+  },
+  "synchronized_calls": 540,
+  "classifier_parameters_per_member": [
+    11173962,
+    11173962,
+    11173962
+  ],
+  "ensemble_classifier_parameters": 33521886,
+  "forward_calls_per_input": {
+    "MSP": 1,
+    "RM-Clean": 1,
+    "Ensemble-MSP": 3
+  },
+  "additional_training_seconds": 9000.734136100626
+}

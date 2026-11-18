@@ -1,8 +1,37 @@
 # 实验产物完整清单
 
-更新日期：2026-11-16，含第九轮提前识错、独立审计与失败记录，共 105 项登记。**报告采用表示复现来源，不表示该方法性能最好。**
+更新日期：2026-11-18，新增B3当前／历史／失败及课程交付记录，共 123 项登记；原105项记录保留。**报告采用表示复现来源，不表示该方法性能最好。**
+
+晚间归档更新：当前一页英文Proposal及两人署名成品见[课程入口](../course/README.md)；旧工具移至`outputs/_archive/tools/course-tools-20261118/`，中文／未署名包移至`outputs/_archive/course-packages/20261118-1632/`。下表中历史执行路径按当时解释，现存位置及98项恢复映射见[runs.json](runs.json)；本次新增24项映射，文件完整性见[整理记录](cleanup-20261118-evening.md)。
 
 [实验索引](README.md) · [机器可读登记表](runs.json) · [当前进度](../project-status.md)
+
+## 2026-11-18 B3与课程交付登记
+
+本次补登记18项；各项采用状态与完成证据独立记录。正式ZIP的实际完成状态见包摘要和解包核验，候选执行记录保留。
+
+| 目录／入口 | 阶段 | 使用状态 | 完成记录 | 产物／执行核验 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| [b3-member-43-20261117](../../outputs/b3-ensemble-20261117-161741/member-43/summary.json) | B3 Ensemble | 报告采用 | 已完成 | 5项manifest摘要核验通过 | seed43、固定split42；Validation选择epoch179，未做断电恢复演练。 |
+| [b3-member-44-20261117](../../outputs/b3-ensemble-20261117-161741/member-44/summary.json) | B3 Ensemble | 报告采用 | 已完成 | 5项manifest摘要核验通过 | seed44、固定split42；Validation选择epoch182，未做断电恢复演练。 |
+| [b3-ensemble-evaluation-v3-20261117](../../outputs/b3-ensemble-20261117-161741/evaluation-v3/summary.json) | B3 Ensemble | 报告采用 | 已完成 | 63项manifest摘要核验通过 | 13条件、每方法自己的类别／错误标签、保存2,000次bootstrap；不是新独立确认。 |
+| [b3-ensemble-audit-verified-v2-20261117](../../outputs/b3-ensemble-20261117-161741/audit-verified-v2/audit.json) | B3 Ensemble | 报告采用 | 已完成 | 2项manifest及评估摘要绑定核验通过 | 历史审计686字段、45组显式bootstrap、540计时行和1,152个成员预测；续接未重跑图片推理。 |
+| [b3-analysis-v3-20261117](../../outputs/b3-analysis-20261117-v3/summary.json) | B3 EDA与案例 | 报告采用 | 已完成 | 20项manifest摘要核验通过 | 案例解释固定原预测；交付审计核对像素、标签和分数。 |
+| [course-delivery-20261117](../../outputs/course-delivery-20261117/review/delivery-audit.json) | B3课程交付 | 报告采用 | 成品完成，团队信息待补 | 31项交付来源、162测试日志和35张渲染证据核对通过 | 2026-11-18同步当前审计；旧审计保留，真实成员、排练和平台提交未核验。 |
+| [b3-package-replay-candidate-20261118](../../outputs/course-delivery-20261117/review/package-replay-candidate-20261118.json) | B3课程交付 | 验证保留 | 已完成 | 103／538文件大小及SHA-256、两套CSV逐字节一致 | 两套各13条件／130,000条记录；不加载图片、不重拟合、不重跑bootstrap。 |
+| [b3-final-packages-20261118](../../outputs/course-delivery-20261117/packages/package-summary.json) | B3课程交付 | 交付采用 | 完成状态见关联记录 | 逐文件大小／SHA-256与ZIP摘要见package-summary | 原始CIFAR数据与环境不打包；含三成员权重和两套预测。 |
+| [b3-package-replay-final-20261118](../../outputs/course-delivery-20261117/review/package-replay-audit.json) | B3课程交付 | 交付验证 | 完成状态见关联记录 | 逐文件及CSV一致性见解包核验 | 针对正式ZIP再次独立执行，记录实际命令、工作目录、日志及摘要。 |
+| [b3-ensemble-evaluation-v2-20261117](../../outputs/_archive/superseded/b3-ensemble-evaluation-20261117-v2/summary.json) | B3 Ensemble | 历史归档 | 已完成，严格重推失败后替换 | 63项manifest核验通过；不表示数值等价通过 | 对应audit-final失败；当前采用evaluation-v3。 |
+| [b3-ensemble-audit-verified-20261117](../../outputs/_archive/superseded/b3-ensemble-audit-20261117-unbound/audit.json) | B3 Ensemble | 历史归档 | 已完成，被v2审计替代 | 2项manifest核验通过 | 未绑定评估manifest／summary，不作为当前报告或打包来源。 |
+| [b3-ensemble-audit-final-20261117](../../outputs/_archive/failed/b3-ensemble-audit-20261117-layout/trajectory.jsonl) | B3 Ensemble | 失败归档 | 失败，未形成完成manifest | failed trajectory核对 | 重推logit不一致；保留失败数值和上下文。 |
+| [b3-ensemble-evaluation-v1-20261117](../../outputs/_archive/superseded/b3-ensemble-evaluation-20261117-v1/summary.json) | B3 Ensemble | 历史归档 | 已完成，数值等价检查失败后替换 | 63项manifest摘要核验通过 | 归档位置已核对；GPU归一化与原正式CPU路径不同。 |
+| [b3-analysis-20261117](../../outputs/_archive/superseded/b3-analysis-20261117/summary.json) | B3 EDA与案例 | 历史归档 | 已完成，后续v3替代 | 20项manifest摘要核验通过 | 归档内容保留；当前课程采用b3-analysis-20261117-v3。 |
+| [b3-analysis-20261117-v2](../../outputs/_archive/superseded/b3-analysis-20261117-v2/summary.json) | B3 EDA与案例 | 历史归档 | 已完成，后续v3替代 | 20项manifest摘要核验通过 | 归档内容保留；当前课程采用b3-analysis-20261117-v3。 |
+| [b3-ensemble-audit-20261117-first](../../outputs/_archive/failed/b3-ensemble-audit-20261117-first/trajectory.jsonl) | B3 Ensemble | 失败归档 | 失败，未形成完成manifest | failed trajectory核对 | AssertionError数值和重推上下文保留，不描述为通过。 |
+| [b3-ensemble-audit-20261117-preprocessing](../../outputs/_archive/failed/b3-ensemble-audit-20261117-preprocessing/trajectory.jsonl) | B3 Ensemble | 失败归档 | 失败，未形成完成manifest | failed trajectory核对 | AssertionError数值和重推上下文保留，不描述为通过。 |
+| [b3-slides-20261117-runtime-config](../../outputs/_archive/failed/b3-slides-20261117-runtime-config/content.json) | B3课程交付 | 失败归档 | 构建失败，后续独立构建替代 | 候选PPTX、inspect与content文件保留 | 未形成完成manifest，当前采用deliverables/presentation-final.pptx。 |
+
+## 历史登记（2026-11-16及以前）
 
 | 目录／入口 | 阶段 | 使用状态 | 完成记录 | 本次产物校验 | 说明 |
 | --- | --- | --- | --- | --- | --- |
@@ -142,3 +171,17 @@
 | 目录／入口 | 用途 | 状态 |
 | --- | --- | --- |
 | [course-package-check](../../outputs/_archive/course-package-check/submission-replay-verified/summary.json) | 原复现包解包检查的15个独有文件 | 验证归档；未重打包 |
+
+
+## 2026-11-18 课程构建与重复解包整理
+
+当前成品和两个正式ZIP路径保留；30项移动共326个文件归档，1,437个已核对的ZIP副本／缓存文件删除，按逻辑大小释放1.505 GiB。实验登记仍为123项，3个B3历史／失败入口更新为归档路径；30项移动及逐文件摘要追加到runs.json的relocations，原有记录保留。
+
+| 内容 | 当前位置 |
+| --- | --- |
+| 当前课程文件入口 | [course-delivery-20261117](../../outputs/course-delivery-20261117/README.md) |
+| 旧构建、预览和候选ZIP | [course-builds/20261118](../../outputs/_archive/course-builds/20261118/) |
+| 候选／正式独有回放产物 | [candidate](../../outputs/_archive/course-package-check/20261118-candidate/)、[final](../../outputs/_archive/course-package-check/20261118-final/) |
+| 本次逐文件计划与验证 | [plan](../../outputs/_archive/maintenance/cleanup-20261118/plan.json)、[verification](../../outputs/_archive/maintenance/cleanup-20261118/verification.json) |
+
+[Proposal一页核对、清理范围及恢复说明](cleanup-20261118.md)。历史审计内cwd不改写；需要原执行目录时从保留ZIP恢复重复文件，并将独有回放文件按映射复制回去。

@@ -1,0 +1,54 @@
+{
+  "schema": "course-repository-deliverables-v1",
+  "files": [
+    {
+      "file": "ai-use-statement.pdf",
+      "source": "outputs/course-delivery-20261117/deliverables/ai-use-statement.pdf",
+      "sha256": "2476f348549fc9cc0ccd670e5b70d82a40c1da73091d27c35f2901af69333578",
+      "bytes": 103782
+    },
+    {
+      "file": "baseline-checkpoint.pdf",
+      "source": "outputs/course-delivery-20261117/deliverables/baseline-checkpoint.pdf",
+      "sha256": "b8addf0357746aea871d685f62e8b995b6152b2ec2460bf8f02acd8a48792229",
+      "bytes": 88559
+    },
+    {
+      "file": "eda-and-corruption-cases.pdf",
+      "source": "outputs/course-delivery-20261117/deliverables/eda-and-corruption-cases.pdf",
+      "sha256": "5a2b4b882a2c0e02cb64db5b84faabab6186ccb2fae2c07facc50f7b5619fb0b",
+      "bytes": 739014
+    },
+    {
+      "file": "final-report.pdf",
+      "source": "outputs/course-delivery-20261117/deliverables/final-report.pdf",
+      "sha256": "461d35e82fea3eb8f77de1143ac22157e524fff75a923dcc55699b60898b004d",
+      "bytes": 2015022
+    },
+    {
+      "file": "individual-contributions.pdf",
+      "source": "outputs/course-delivery-20261117/deliverables/individual-contributions.pdf",
+      "sha256": "26c7f1be5d72d8e8239c8fa357547aa000f4d82de971658c8a1cb29aa0ab94b7",
+      "bytes": 79083
+    },
+    {
+      "file": "presentation.pdf",
+      "source": "outputs/course-delivery-20261117/deliverables/presentation.pdf",
+      "sha256": "cb5050e382bf9935824462c617ff2dedb42cef516e61adfacbe249ddc34da74b",
+      "bytes": 119924
+    },
+    {
+      "file": "proposal.pdf",
+      "source": "outputs/course-delivery-20261117/deliverables/proposal.pdf",
+      "sha256": "792b1dc6715384df11eec2e0cf2443bf56c3971b34a1f1183fc8878a880b5375",
+      "bytes": 94265
+    },
+    {
+      "file": "presentation-final.pptx",
+      "source": "outputs/course-delivery-20261117/deliverables/presentation-final.pptx",
+      "sha256": "28904a3a12f850405befbf088f0c82fb4d0c618551d0b208a6a21a42c29407de",
+      "bytes": 69545
+    }
+  ],
+  "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118"
+}

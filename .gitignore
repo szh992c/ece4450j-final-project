@@ -20,12 +20,27 @@ Desktop.ini
 /build/
 /dist/
 /coverage/
+/tmp/
 *.log
 
 # Python and local experiment artifacts
 __pycache__/
 *.py[cod]
 .venv/
-/data/
-/outputs/
+/data/*
+!/data/.gitkeep
+/outputs/*
+!/outputs/.gitkeep
+!/outputs/README.md
 /.chart-data-*/
+
+# Local history and large experiment artifacts
+/docs/course/_archive/
+/IntroML-FinalProject.pdf
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.npy
+*.npz
+*.zip

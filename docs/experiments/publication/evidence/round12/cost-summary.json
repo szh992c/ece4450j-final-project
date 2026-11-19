@@ -1,0 +1,135 @@
+{
+  "measured": true,
+  "pass": true,
+  "pools": {
+    "dev": {
+      "RM-Clean": {
+        "1": {
+          "calls": 20480,
+          "mean_ms": 4.186878081054688,
+          "p95_ms": 6.45454,
+          "throughput_images_per_second": 238.84144239234612,
+          "peak_allocated_mib": 201.32470703125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 70.66796875
+        },
+        "128": {
+          "calls": 400,
+          "mean_ms": 23.480831749999997,
+          "p95_ms": 25.171879999999998,
+          "throughput_images_per_second": 5451.254936912532,
+          "peak_allocated_mib": 482.65673828125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 352.0
+        }
+      },
+      "R0": {
+        "1": {
+          "calls": 20480,
+          "mean_ms": 4.297970478515625,
+          "p95_ms": 6.580805,
+          "throughput_images_per_second": 232.66795456104822,
+          "peak_allocated_mib": 201.32470703125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 70.66796875
+        },
+        "128": {
+          "calls": 400,
+          "mean_ms": 23.51779375,
+          "p95_ms": 25.152145,
+          "throughput_images_per_second": 5442.687411951642,
+          "peak_allocated_mib": 482.65673828125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 352.0
+        }
+      },
+      "candidate": {
+        "1": {
+          "calls": 20480,
+          "mean_ms": 7.3266125390625,
+          "p95_ms": 10.931729999999998,
+          "throughput_images_per_second": 136.4887244505437,
+          "peak_allocated_mib": 201.32470703125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 70.66796875
+        },
+        "128": {
+          "calls": 400,
+          "mean_ms": 43.845155,
+          "p95_ms": 46.079249999999995,
+          "throughput_images_per_second": 2919.3647507917353,
+          "peak_allocated_mib": 482.65673828125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 352.0
+        }
+      }
+    },
+    "historical": {
+      "RM-Clean": {
+        "1": {
+          "calls": 20480,
+          "mean_ms": 4.222403627929688,
+          "p95_ms": 6.495805,
+          "throughput_images_per_second": 236.83192989541743,
+          "peak_allocated_mib": 201.32470703125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 70.66796875
+        },
+        "128": {
+          "calls": 400,
+          "mean_ms": 23.38168625,
+          "p95_ms": 25.132835,
+          "throughput_images_per_second": 5474.369924880845,
+          "peak_allocated_mib": 482.65673828125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 352.0
+        }
+      },
+      "R0": {
+        "1": {
+          "calls": 20480,
+          "mean_ms": 4.335355190429688,
+          "p95_ms": 6.626474999999999,
+          "throughput_images_per_second": 230.66160812094557,
+          "peak_allocated_mib": 201.32470703125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 70.66796875
+        },
+        "128": {
+          "calls": 400,
+          "mean_ms": 23.55390375,
+          "p95_ms": 25.36005,
+          "throughput_images_per_second": 5434.343341069312,
+          "peak_allocated_mib": 482.65673828125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 352.0
+        }
+      },
+      "candidate": {
+        "1": {
+          "calls": 20480,
+          "mean_ms": 7.396615117187499,
+          "p95_ms": 11.082024999999996,
+          "throughput_images_per_second": 135.19697647594262,
+          "peak_allocated_mib": 201.32470703125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 70.66796875
+        },
+        "128": {
+          "calls": 400,
+          "mean_ms": 43.888005250000006,
+          "p95_ms": 46.19079,
+          "throughput_images_per_second": 2916.514415974738,
+          "peak_allocated_mib": 482.65673828125,
+          "shared_resident_mib": 130.65673828125,
+          "incremental_peak_mib": 352.0
+        }
+      }
+    }
+  },
+  "processes_per_pool": 2,
+  "blocks_per_process": 5,
+  "images_per_pool": 1024,
+  "performance_gate": null,
+  "paired_calls": 125280
+}

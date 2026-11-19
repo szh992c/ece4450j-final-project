@@ -1,8 +1,14 @@
 # 运行与复现指南
 
-第五轮完整表示头的 `development → followup`、审计和图表命令见[第五轮报告](../experiments/round5-results.md#7-产物与复现)。其中 followup 是已见数据后续比较。
+第十二轮冻结候选确认已完成，见[指标／成本与复核](../experiments/round12/results.md)。原运行目录不可覆盖；新审计使用`python -m scripts.audit_independent_confirmation_round12 selection|quality|cost --run outputs/experiments/round12/runs/independent-confirmation-20261119 --output outputs/experiments/round12/audits/YOUR_NEW_AUDIT`，只复算保存产物，不重新训练或计时，已封存运行不追加审计指针。原第十一轮失败目录保持原字节，Demo和课程提交包未自动升级。
 
-第六轮 ConfidNet 的 `verify_confidnet_original → train_confidnet → evaluate_confidnet`、独立审计与图表命令见[第六轮报告](../experiments/round6-results.md#5-验证产物与复现)。默认完成 500＋20 轮训练；`--smoke` 仅检查流程，不能作为正式比较输入。
+第十一轮已结束于CINIC输入模式失败，独立质量未确认，原Demo继续使用RM-Clean；[结果](../experiments/round11/results.md)记录未执行范围。新的分阶段CLI为`python -m scripts.run_independent_model_round11 prepare|fit|policy|check|confirm|benchmark --output NEW_RUN`，默认输出进入`outputs/experiments/round11/runs/`新时间戳目录，完成／失败目录不可继续或覆盖。本轮禁止重开确认追求过线。
+
+目录移动后的旧命令可通过兼容链接使用，当前实体见[分组索引](../experiments/README.md)。原协议保留，另存的本地重绑定协议核验全部逻辑摘要与当前明确源码修订，支持同根另存／跨根再次重绑定。
+
+第五轮完整表示头的 `development → followup`、审计和图表命令见[第五轮报告](../experiments/round05/results.md#7-产物与复现)。其中 followup 是已见数据后续比较。
+
+第六轮 ConfidNet 的 `verify_confidnet_original → train_confidnet → evaluate_confidnet`、独立审计与图表命令见[第六轮报告](../experiments/round06/results.md#5-验证产物与复现)。默认完成 500＋20 轮训练；`--smoke` 仅检查流程，不能作为正式比较输入。
 
 所有命令均从项目根目录运行。
 
@@ -46,7 +52,7 @@ python -m src.train_classifier --download --device cuda --epochs 200 --batch-siz
 python -m unittest discover -s tests -v
 ```
 
-本机首次真实数据试跑记录见 [试跑报告](../smoke-test.md)。数据、模型和运行输出保存在本地，已通过 `.gitignore` 排除；代码与文档纳入版本管理。
+本机首次真实数据试跑记录见 [试跑报告](../experiments/baseline/smoke-test.md)。数据、模型和运行输出保存在本地，已通过 `.gitignore` 排除；代码与文档纳入版本管理。
 
 ## Validation 可靠性基线
 
@@ -58,7 +64,7 @@ python -m src.evaluate_baselines --checkpoint outputs/train-20261114-154340-7491
 
 程序只读取原训练集的 Validation 子集，不加载最终测试集。输出包含完整 logits 缓存、逐图片分数、错误检测 AUROC、AURC、Risk-Coverage CSV／PNG／SVG；默认新建时间戳目录并拒绝覆盖。使用 `--cache <predictions.npz>` 可以不重新推理而复算结果；回放会检查完整 4,000 张数据、原图 ID、来源验证指标及数组摘要。无完整性摘要的旧缓存需通过 `--checkpoint` 重新生成，原文件保留。
 
-首次结果与完整规则见 [Validation 基线报告](../validation-baselines.md)：共享分类器准确率 95.50%，Margin 的 AUROC 为 0.930876、AURC 为 0.005704，在本次验证集的四种方法中最好。
+首次结果与完整规则见 [Validation 基线报告](../experiments/baseline/results.md)：共享分类器准确率 95.50%，Margin 的 AUROC 为 0.930876、AURC 为 0.005704，在本次验证集的四种方法中最好。
 
 ## MVP 与瓶颈诊断
 
@@ -92,7 +98,7 @@ python -m src.demo --gui --image outputs/final-analysis-20261115-002450-037160/c
 python -m src.demo --image outputs/final-analysis-20261115-002450-037160/case-2-clean-id779.png --device cuda
 ```
 
-目前支持 32×32 图片，默认 RM-Clean，界面也可切换 RM-Augmented 和 MSP；低于各自固定阈值时显示“不确定，需要人工检查”。已验证范围为 CIFAR-10 十类及本项目的受扰条件。协议首次生成、完整结果表、图表与验证入口见 [最终实验报告](../final-experiments.md)。
+目前支持 32×32 图片，默认 RM-Clean，界面也可切换 RM-Augmented 和 MSP；低于各自固定阈值时显示“不确定，需要人工检查”。已验证范围为 CIFAR-10 十类及本项目的受扰条件。协议首次生成、完整结果表、图表与验证入口见 [最终实验报告](../experiments/main/results.md)。
 
 ## 课程提交与解压复现
 
@@ -104,24 +110,24 @@ python -m src.demo --image outputs/final-analysis-20261115-002450-037160/case-2-
 
 ## 原型与 kNN 第一轮探索
 
-已完成[第一轮方案](../geometry-round1-plan.md)和[结果报告](../geometry-round1-results.md)。固定分类器、干净 RM 训练集与 k=20 后，加入原型距离差使干净／模拟增强验证 AUROC 从 0.932260／0.891771 提升至 0.937685／0.893221；配对 95% 区间高于 0。kNN 一致率高度集中在满分，融合几乎没有收益。90% 保留率下的风险差值区间仍包含 0。本轮属于开发集探索，既有冻结主实验和提交包保持原样。
+已完成[第一轮方案](../experiments/round01/plan.md)和[结果报告](../experiments/round01/results.md)。固定分类器、干净 RM 训练集与 k=20 后，加入原型距离差使干净／模拟增强验证 AUROC 从 0.932260／0.891771 提升至 0.937685／0.893221；配对 95% 区间高于 0。kNN 一致率高度集中在满分，融合几乎没有收益。90% 保留率下的风险差值区间仍包含 0。本轮属于开发集探索，既有冻结主实验和提交包保持原样。
 
 运行 `python -m scripts.run_geometry_round1 --device cuda --bootstrap 2000` 复现实验；运行 `python -m scripts.audit_geometry_round1 --run outputs/geometry-round1-20261115-123353-109561` 回放现有结果。55 项测试、完整 bootstrap 回放及独立指标／邻居抽查通过。
 
 ## 连续距离与稳定性四组实验
 
-已完成[第二轮固定方案](../reliability-round2-plan.md)和[结果报告](../reliability-round2-results.md)：仅重新拟合四个 LR，ResNet-18 保持冻结。C 组（原型 RM + 稳定性）在模拟增强验证上的 AUROC 从 A 组的 0.893221 提升至 0.902884；90% 保留率下接受错误从 407 降至 374，风险差值的 95% 区间低于 0。D 组（同时加距离）的干净 AUROC 最高，为 0.943985，但增强表现略低于 C；高置信错误的漏检仍未解决。本轮仍是开发集探索。
+已完成[第二轮固定方案](../experiments/round02/plan.md)和[结果报告](../experiments/round02/results.md)：仅重新拟合四个 LR，ResNet-18 保持冻结。C 组（原型 RM + 稳定性）在模拟增强验证上的 AUROC 从 A 组的 0.893221 提升至 0.902884；90% 保留率下接受错误从 407 降至 374，风险差值的 95% 区间低于 0。D 组（同时加距离）的干净 AUROC 最高，为 0.943985，但增强表现略低于 C；高置信错误的漏检仍未解决。本轮仍是开发集探索。
 
 运行 `python -m scripts.run_reliability_round2 --device cuda --bootstrap 2000` 复现实验；运行 `python -m scripts.audit_reliability_round2 --run outputs/reliability-round2-20261115-135444-151748 --device cuda` 独立核验。60 项测试、完整 bootstrap 回放和 1,920 次精确重推理通过，原主模型与提交包保持原样。
 
 ## 增强训练、阈值迁移与独立验证
 
-已按[第三轮固定方案](../reliability-round3-plan.md)完成[全部三步及结果报告](../reliability-round3-results.md)：C-Augmented 在既有增强验证上少接受 7 个错误，但排序增益区间包含 0，且干净排序变差。冻结模型／阈值后首次评估 CIFAR-10.1 v6 的 2,000 张新原图，增强训练未带来稳定额外收益；外部干净 AUROC 为 C-Clean 0.896651、C-Augmented 0.895921、D-Clean 0.898782。
+已按[第三轮固定方案](../experiments/round03/plan.md)完成[全部三步及结果报告](../experiments/round03/results.md)：C-Augmented 在既有增强验证上少接受 7 个错误，但排序增益区间包含 0，且干净排序变差。冻结模型／阈值后首次评估 CIFAR-10.1 v6 的 2,000 张新原图，增强训练未带来稳定额外收益；外部干净 AUROC 为 C-Clean 0.896651、C-Augmented 0.895921、D-Clean 0.898782。
 
 干净 Validation 的 90% 覆盖阈值迁移后，C-Clean 在外部干净／增强域实际覆盖率降至 79.05%／62.60%，接受风险为 3.1626%／8.6262%。高置信错误仍大量漏检，暂保留 C-Clean／D-Clean 候选。66 项测试、四域各 2,000 次 bootstrap 回放、1,920 次重推理及来源／重复检查通过；正式主模型、Demo 和课程包未替换。复现时先运行 `python -m scripts.run_reliability_round3 --stage development --device cuda`，再用生成目录作为 `--development-run` 执行 `--stage external`，完整命令与审计入口见报告。
 
 ## 非线性融合与独立辅助模型
 
-已完成[第四轮方案](../reliability-round4-plan.md)及[结果报告](../reliability-round4-results.md)：先诊断高置信漏检，再做嵌套分组 CV 的六特征 LR／浅层 HGB 比较；未通过主要风险指标的稳定改善门控后，独立训练 120 轮 CIFAR ResNet-20，并比较辅助分歧特征。模型／阈值冻结后首次评估 CIFAR-10.2 的 2,000 张新原图，未发现与已见 62,000 张图片的精确重复。
+已完成[第四轮方案](../experiments/round04/plan.md)及[结果报告](../experiments/round04/results.md)：先诊断高置信漏检，再做嵌套分组 CV 的六特征 LR／浅层 HGB 比较；未通过主要风险指标的稳定改善门控后，独立训练 120 轮 CIFAR ResNet-20，并比较辅助分歧特征。模型／阈值冻结后首次评估 CIFAR-10.2 的 2,000 张新原图，未发现与已见 62,000 张图片的精确重复。
 
 外部干净／受扰域在 90% 保留率下，C-LR 接受错误为 222／440，C-HGB 为 223／443，Aux-LR 为 222／447；未确认主要指标的额外改善。Aux-LR 干净 AUROC 从 C-LR 的 0.851677 提升至 0.856834，配对区间支持小幅排序收益，但高置信漏检仍然明显。71 项测试、CV 外层重拟合、完整 bootstrap 回放、1,792 次抽查重推理和完整外部纳入审计通过。详细基线、区间、图表及复现命令见报告，正式主模型和 Demo 未替换。

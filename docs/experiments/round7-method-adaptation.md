@@ -8,7 +8,7 @@
 ## 作者实现与项目适配
 
 作者固定提交为 `a55644624c9dc064d1372f6a486055edd94c9def`，文件与许可证见
-[第三方说明](../../third_party/sdn/README.md)。两个出口分别使用 16×16×128 和
+[第三方说明](../../../third_party/sdn/README.md)。两个出口分别使用 16×16×128 和
 8×8×256 特征，最大／平均池化到 4×4，接十分类线性层；混合系数直接学习，
 未加 sigmoid 或截断。头参数分别为 20,491／40,971。
 
@@ -84,4 +84,4 @@ python -m scripts.audit_early_exit_round7 --source outputs/early-exit-round7-che
 CIFAR-10.1、CIFAR-10.2 test 及文件内部精确去重。全部剩余样本一次性确认，
 不重新训练或校准。正式 Demo 的升级需另有明确操作，本轮默认入口保留。
 
-[批准计划](round7-low-cost-plan.md) · [相关研究](../research/early-exit-and-low-cost-rm.md)
+[批准计划](plan.md) · [相关研究](../../research/early-exit-and-low-cost-rm.md)

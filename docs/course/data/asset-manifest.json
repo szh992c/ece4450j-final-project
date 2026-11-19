@@ -125,8 +125,8 @@
     {
       "source": "outputs/course-delivery-20261117/review/delivery-audit.json",
       "file": "docs/course/data/delivery-audit.json",
-      "sha256": "f2ccec92d03c6b56a4e3c19d51ca45a5eaa9a7128ebe14e01e969ad63591a5f0",
-      "bytes": 6245,
+      "sha256": "cd02d922e4cdcbab4642602c958fea62c41c78f27527dd13a12012801b0dbe6e",
+      "bytes": 6354,
       "kind": "current-delivery-audit"
     },
     {

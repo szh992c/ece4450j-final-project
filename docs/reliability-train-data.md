@@ -57,12 +57,12 @@ Feature Norm 范围为 **3.190558–7.760862**，标准差 **0.445828**，没有
 
 运行目录：`outputs/reliability-train-20261114-204959-216744/`。数据产物按项目约定仅在本地保存，Git 忽略 `outputs/`；本文保留主要事实与入口。
 
-- [trajectory.jsonl](../outputs/reliability-train-20261114-204959-216744/trajectory.jsonl)：55 条带时间戳、序号与计数的真实执行事件。
-- [samples.csv](../outputs/reliability-train-20261114-204959-216744/samples.csv)：6,000 行，含原图 ID、划分、无增强声明、真实／预测类别、0/1 标签、四特征与 checkpoint 标识。
-- [features.npz](../outputs/reliability-train-20261114-204959-216744/features.npz)：ID、真实／预测类别、正确性标签、`6000×10` logits、`6000×512` 原始池化向量及 `6000×4` 特征矩阵；约 10.1 MB，禁用 pickle。
-- [config.json](../outputs/reliability-train-20261114-204959-216744/config.json)：源文件及模型／划分摘要、设备、版本、种子、预处理与特征定义。
-- [manifest.json](../outputs/reliability-train-20261114-204959-216744/manifest.json)：配置、缓存、CSV 与轨迹文件的 SHA-256 清单。
-- [summary.json](../outputs/reliability-train-20261114-204959-216744/summary.json)：完成标记、计数、各类错误数、特征统计及示例。
+- [trajectory.jsonl](../../../outputs/experiments/baseline/runs/reliability-train-20261114-204959-216744/trajectory.jsonl)：55 条带时间戳、序号与计数的真实执行事件。
+- [samples.csv](../../../outputs/experiments/baseline/runs/reliability-train-20261114-204959-216744/samples.csv)：6,000 行，含原图 ID、划分、无增强声明、真实／预测类别、0/1 标签、四特征与 checkpoint 标识。
+- [features.npz](../../../outputs/experiments/baseline/runs/reliability-train-20261114-204959-216744/features.npz)：ID、真实／预测类别、正确性标签、`6000×10` logits、`6000×512` 原始池化向量及 `6000×4` 特征矩阵；约 10.1 MB，禁用 pickle。
+- [config.json](../../../outputs/experiments/baseline/runs/reliability-train-20261114-204959-216744/config.json)：源文件及模型／划分摘要、设备、版本、种子、预处理与特征定义。
+- [manifest.json](../../../outputs/experiments/baseline/runs/reliability-train-20261114-204959-216744/manifest.json)：配置、缓存、CSV 与轨迹文件的 SHA-256 清单。
+- [summary.json](../../../outputs/experiments/baseline/runs/reliability-train-20261114-204959-216744/summary.json)：完成标记、计数、各类错误数、特征统计及示例。
 
 ## 验证与复现
 

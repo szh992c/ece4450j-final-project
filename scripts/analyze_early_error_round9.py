@@ -11,6 +11,7 @@ import numpy as np
 
 from src.early_error import budget_acceptance
 from src.evaluate_baselines import file_sha256, write_csv, write_json
+from src.asset_paths import bound_digest, resolve_asset
 from src.experiment_utils import Trajectory, finalize, verify_run
 from scripts.run_early_error_round9 import VIEWS, arrays, final_cutoff, pair_metrics, policy_point
 from src.final_protocol import load_protocol
@@ -19,9 +20,14 @@ from src.final_protocol import load_protocol
 def original_protocol(run, protocol_path=None):
     path = (Path(__file__).resolve().parents[1]/'outputs/final-protocol-v1.json'
             if protocol_path is None else Path(protocol_path).resolve())
-    expected = json.loads((run/'config.json').read_text())['input_sha256'][str(path.resolve())]
-    if file_sha256(path) != expected:
-        raise ValueError('Original-threshold protocol changed since the frozen run.')
+    workspace = Path(__file__).absolute().parents[1]
+    if protocol_path is not None and not path.is_relative_to(workspace):
+        workspace = Path(run).absolute().parent
+    try:
+        expected = bound_digest(json.loads((run/'config.json').read_text())['input_sha256'], path, root=workspace)
+        path = resolve_asset(path, expected, root=workspace)
+    except ValueError as error:
+        raise ValueError('Original-threshold protocol changed since the frozen run.') from error
     return path, load_protocol(path)
 
 

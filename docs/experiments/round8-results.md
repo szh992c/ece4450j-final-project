@@ -2,7 +2,7 @@
 
 **第八轮有界执行与独立审计已完成。** 未达到完整的成本继续门槛，按计划结束本机提前退出加速路线。
 
-[执行计划](round8-cost-first-plan.md) · [完整产物](../../outputs/early-exit-round8-20261116-111742-084042/summary.json)
+[执行计划](plan.md) · [完整产物](../../../outputs/experiments/round08/runs/early-exit-round8-20261116-111742-084042/summary.json)
 
 新增[完整指标复核与 early-stop 说明](round8-metric-confirmation.md)：补齐正式 RM-Clean 对照、固定阈值覆盖／接管、错误检出、校准、可达风险曲线及配对成本分解；原产物保持冻结，没有新增独立测试。
 
@@ -41,7 +41,7 @@
 
 单图每块覆盖整个固定抽样池，因此计时重复不会改变该池退出率；完整开发池是Fit＋Policy，历史池为已用10,000张。两路由的早退集合相同。不同运行的绝对毫秒数不作加速归因，收益只与同轮优化基线比较。
 
-![公平延迟](../../outputs/early-exit-round8-20261116-111742-084042/analysis/latency.png)
+![公平延迟](../../../outputs/experiments/round08/runs/early-exit-round8-20261116-111742-084042/analysis/latency.png)
 
 ## 2. 成本定位与实现限制
 
@@ -95,7 +95,7 @@ Fit／Policy／Check的全部指标、固定阈值覆盖／漏错／接管及各
 
 上述分解顺序会影响归属，是固定数组上的事后诊断，不能解释为模块因果实验。
 
-![历史风险](../../outputs/early-exit-round8-20261116-111742-084042/analysis/historical-risk.png)
+![历史风险](../../../outputs/experiments/round08/runs/early-exit-round8-20261116-111742-084042/analysis/historical-risk.png)
 
 ## 4. 过拟合与置信度证据
 

@@ -4,7 +4,7 @@
 
 范围：复用第八轮冻结预测与计时，补评正式 Demo 的 RM-Clean；没有新训练、阈值搜索或 GPU 重推理，没有新增独立测试。第八轮原目录保持冻结，补充产物单独保存。
 
-[原结果](round8-results.md) · [补充指标](../../outputs/early-exit-metric-confirmation-20261116-v2/summary.json) · [独立复算](../../outputs/early-exit-metric-audit-20261116-final/summary.json)
+[原结果](results.md) · [补充指标](../../../outputs/experiments/round08/runs/early-exit-metric-confirmation-20261116-v2/summary.json) · [独立复算](../../../outputs/experiments/round08/audits/early-exit-metric-audit-20261116-final/summary.json)
 
 ## 1. 核验依据与统计口径
 
@@ -64,7 +64,7 @@ E-A 相对 RM-Clean 每千图少漏 5.2／17.3 个错误，同时多接管 39.5�
 | 受扰 | F-A | 55.02 | 77.38 | 64.31 |
 | 受扰 | E-A seed42 | 52.25 | 81.21 | 63.59 |
 
-E-A 的 F1 95% 区间：干净 [49.32,52.96]%，受扰 [62.30,64.81]%；其固定阈值覆盖区间为 [73.60,75.36]%／[55.84,57.85]%。拒答中仍有 59.45%／47.75% 图实际分类正确。[quality-metrics.json](../../outputs/early-exit-metric-confirmation-20261116-v2/quality-metrics.json) 保存全部方法、三 seed、Fit／Policy／Check 和原类别分层的点指标；本次新增 [paired-bootstrap.json](../../outputs/early-exit-metric-audit-20261116-final/paired-bootstrap.json) 区间仅覆盖历史集 F-A、RM-Clean、E-A seed42。每个新增区间均有完整 2,000 次有效抽样；点指标未定义或零有效抽样时输出 null；部分未定义时区间仅基于有限抽样，并报告有效／未定义次数。
+E-A 的 F1 95% 区间：干净 [49.32,52.96]%，受扰 [62.30,64.81]%；其固定阈值覆盖区间为 [73.60,75.36]%／[55.84,57.85]%。拒答中仍有 59.45%／47.75% 图实际分类正确。[quality-metrics.json](../../../outputs/experiments/round08/runs/early-exit-metric-confirmation-20261116-v2/quality-metrics.json) 保存全部方法、三 seed、Fit／Policy／Check 和原类别分层的点指标；本次新增 [paired-bootstrap.json](../../../outputs/experiments/round08/audits/early-exit-metric-audit-20261116-final/paired-bootstrap.json) 区间仅覆盖历史集 F-A、RM-Clean、E-A seed42。每个新增区间均有完整 2,000 次有效抽样；点指标未定义或零有效抽样时输出 null；部分未定义时区间仅基于有限抽样，并报告有效／未定义次数。
 
 分层例子：E-A 干净域 truck 类接受 831 张，其中约 15.16% 错误，远高于整体 6.17%；受扰 automobile 类接受 518 张，风险约 17.37%。这些是诊断点估计，未作多重比较校正，不能据此对类别继续调阈值。
 
@@ -168,4 +168,4 @@ E-A 阈值在 1,500 张 Policy 干净图上一次性校准：其中 1,264 张早
 & 'D:\Users\ld\anaconda3\envs\ece4450j\python.exe' -m scripts.audit_early_exit_metrics --confirmation outputs\YOUR_NEW_CONFIRMATION --output outputs\YOUR_NEW_AUDIT
 ```
 
-输出必须使用新目录；脚本不会覆盖冻结产物。首次补充运行因 Trajectory 的参数误用失败，部分 RM 复评缓存保留在 [失败归档](../../outputs/_archive/failed/early-exit-metric-confirmation-20261116/)，未纳入正式统计；修正后在新目录完成全量回放。审查前的 [early-exit-metric-confirmation-20261116-full](../../outputs/early-exit-metric-confirmation-20261116-full/summary.json) 与 [early-exit-metric-audit-20261116](../../outputs/_archive/superseded/early-exit-metric-audit-20261116/summary.json) 也保留，随后修复同分曲线、不可达预算及 bootstrap 零分母边界，在最终目录重新执行。原第八轮 CSV 与 GPU 预处理等价失败目录继续保留。109 项测试和依赖检查通过；最终 code-review 结论见[补充评审记录](../reviews/early-exit-metrics-review.md)。
+输出必须使用新目录；脚本不会覆盖冻结产物。首次补充运行因 Trajectory 的参数误用失败，部分 RM 复评缓存保留在 [失败归档](../../../outputs/experiments/round08/history/early-exit-metric-confirmation-20261116)，未纳入正式统计；修正后在新目录完成全量回放。审查前的 [early-exit-metric-confirmation-20261116-full](../../../outputs/experiments/round08/history/early-exit-metric-confirmation-20261116-full/summary.json) 与 [early-exit-metric-audit-20261116](../../../outputs/experiments/round08/history/early-exit-metric-audit-20261116/summary.json) 也保留，随后修复同分曲线、不可达预算及 bootstrap 零分母边界，在最终目录重新执行。原第八轮 CSV 与 GPU 预处理等价失败目录继续保留。109 项测试和依赖检查通过；最终 code-review 结论见[补充评审记录](early-exit-metrics-review.md)。

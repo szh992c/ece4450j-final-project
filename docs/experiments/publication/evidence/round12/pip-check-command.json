@@ -1,0 +1,16 @@
+{
+    "argv":  [
+                 "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+                 "-X",
+                 "utf8",
+                 "-m",
+                 "pip",
+                 "check"
+             ],
+    "cwd":  "D:\\ece4450j-final-project",
+    "started_at":  "2026-11-19T19:17:45.3335658+08:00",
+    "ended_at":  "2026-11-19T19:17:46.0202483+08:00",
+    "exit_code":  0,
+    "log":  "pip-check.log",
+    "log_sha256":  "6326999b2d47daff6338070efad9139a62dd802f33019eab621859ade33fc907"
+}

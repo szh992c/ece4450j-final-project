@@ -4,7 +4,7 @@
 
 Check 的三个 seed 均通过点估计门槛，但区间不足以支持非劣。10,000 张未用 CIFAR-10.2 train 原图确认中，主 seed 的 M 比原 A-LR 增加 **0.178 个百分点**，超过 0.10 个百分点上限；另外两个 seed 同样未通过。主 seed 平均延迟仍缩短约 **16.2%**，因此结论是实际加速存在，但同接管预算下的质量未确认满足要求。
 
-[批准计划](round7-low-cost-plan.md) · [方法适配与命令](round7-method-adaptation.md)
+[批准计划](plan.md) · [方法适配与命令](round7-method-adaptation.md)
 
 ## 1. 主验收与统计证据
 
@@ -86,9 +86,9 @@ Check 的三个 seed 均通过点估计门槛，但区间不足以支持非劣�
 
 三轮交错测量；每轮 batch1 测 200／预热 30，batch128 测 20／预热 5。输入为驻留 CPU 图像，包含预处理、传输、出口、门控、存活压缩、末层评分及顺序恢复，GPU 同步。主干 float32／评分 float64，TF32 关闭；不计文件读取与人工接管。峰值显存包括测量时共同驻留的模型，不是精简部署的最低显存。不同轮次的时延只与同轮基线比较。
 
-![单图时延](../../outputs/early-exit-round7-analysis-20261116-011308-505067/latency.png)
+![单图时延](../../../outputs/experiments/round07/analysis/early-exit-round7-analysis-20261116-011308-505067/latency.png)
 
-![配对风险差值](../../outputs/early-exit-round7-analysis-20261116-011308-505067/risk-differences.png)
+![配对风险差值](../../../outputs/experiments/round07/analysis/early-exit-round7-analysis-20261116-011308-505067/risk-differences.png)
 
 ## 5. 有界选择与头诊断
 
@@ -154,9 +154,9 @@ Fit 3,000／Policy 1,500／Check 1,500 按真实类别×原主干正确性分层
 
 模型、scaler、门控、冻结策略、逐图类别／接受／出口、诊断、原始计时和bootstrap均在以下独立目录：
 
-- [development](../../outputs/early-exit-round7-development-20261116-005608-600403/summary.json)
-- [check](../../outputs/early-exit-round7-check-20261116-005945-510211/summary.json)
-- [confirmation](../../outputs/early-exit-round7-confirmation-20261116-010057-111908/summary.json)
-- [history](../../outputs/early-exit-round7-history-20261116-010301-826597/summary.json)
+- [development](../../../outputs/experiments/round07/runs/early-exit-round7-development-20261116-005608-600403/summary.json)
+- [check](../../../outputs/experiments/round07/runs/early-exit-round7-check-20261116-005945-510211/summary.json)
+- [confirmation](../../../outputs/experiments/round07/runs/early-exit-round7-confirmation-20261116-010057-111908/summary.json)
+- [history](../../../outputs/experiments/round07/runs/early-exit-round7-history-20261116-010301-826597/summary.json)
 
 **停止决定：本轮未确认同时满足质量和成本条件。保留原单次主干基线和正式 Demo；不增加出口／门控复杂度，不用已打开的确认样本继续调参。**

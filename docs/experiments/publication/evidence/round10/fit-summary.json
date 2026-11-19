@@ -1,0 +1,33 @@
+{
+  "screens": {
+    "B1": {
+      "pass": false,
+      "M_delta": 0.00037037037037037366,
+      "clean_delta": 0.0011111111111111107,
+      "improved_folds": 1,
+      "fold_M_delta": [
+        6.938893903907228e-18,
+        0.0,
+        0.0018518518518518476,
+        -0.0018518518518518406,
+        0.0018518518518518545
+      ],
+      "reason": "fixed_development_screen"
+    },
+    "B2": {
+      "pass": false,
+      "reason": "failed_inner_selection_or_missing_fold"
+    },
+    "B3": {
+      "pass": false,
+      "reason": "failed_inner_selection_or_missing_fold"
+    }
+  },
+  "selected_epochs": {
+    "B2": null,
+    "B3": null
+  },
+  "continue_policy": false,
+  "folds": 5,
+  "independent_confirmation": false
+}

@@ -1,0 +1,22 @@
+{
+  "run_manifest_verified": true,
+  "audited_run": {
+    "path": "D:\\ece4450j-final-project\\outputs\\b3-ensemble-20261117-161741\\evaluation-v3",
+    "manifest_sha256": "2194b873675fd42d64876cb231e957361271b9166bbb0cc2d519039036f0970c",
+    "summary_sha256": "5ee092ef402940ac2f92e181da060667fbdc6260f7d4f86f846d29f951907a83"
+  },
+  "audit_source_sha256": {
+    "D:\\ece4450j-final-project\\scripts\\audit_b3_ensemble.py": "ccee67d4267e746e4c852b595149e01bd1ec492ccf87ff753a980743d36e968d"
+  },
+  "metrics_independently_checked": 686,
+  "maximum_metric_error": 2.220446049250313e-16,
+  "member_probability_and_label_checks": true,
+  "validation_quantile_threshold_checked": true,
+  "bootstrap_materialized_samples_checked": 45,
+  "all_saved_comparison_intervals_recomputed": true,
+  "all_timing_rows_recomputed": 540,
+  "two_complete_training_histories_and_selection_checked": true,
+  "reinferred_predictions": 1152,
+  "maximum_reinference_logit_error": 0.0,
+  "not_new_test_confirmation": true
+}

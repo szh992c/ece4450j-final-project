@@ -14,5 +14,7 @@
 | [delivery-audit.json](delivery-audit.json) | 本次英文与署名更新后的材料检查摘要，完整日志保留本地 |
 | [analysis-audit.json](analysis-audit.json) | 已完成EDA及案例来源检查的记录副本 |
 | [demo-cpu-audit.json](demo-cpu-audit.json) | 原CPU Demo检查，保留严格概率一致性未通过的历史结果 |
+| [results-explained.json](results-explained.json) | 本次从保存预测独立复算的结果、保留比例曲线及原配对区间 |
+| [results-explained-manifest.json](results-explained-manifest.json) | 两张新解释图与复算数据的来源摘要 |
 
 三模型对照使用此前已查看的测试数据，不构成新的独立确认。仓库没有完整冻结缓存，独立回放保存结果需另取得复现包。JSON中的本机路径保留原记录含义，不能直接作为其他机器上的可用路径。

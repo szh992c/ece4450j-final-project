@@ -13,6 +13,7 @@ import numpy as np
 import torch
 
 from .augmentation import AUGMENTATION_SETTINGS
+from .asset_paths import AssetResolver
 from .evaluate_baselines import file_sha256
 from .experiment_utils import freeze_thresholds, score_records, verify_run
 from .final_data import CONDITIONS
@@ -81,25 +82,43 @@ def verify_assets(protocol):
         raise ValueError('The protocol is missing required frozen assets or settings.')
     run = Path(protocol['model_run'])
     checkpoint = Path(protocol['checkpoint'])
-    required_inputs = {str(path.resolve()) for path in
-                       [checkpoint, checkpoint.parent/'source-hashes.json', Path(protocol['train_cache']),
-                        Path(protocol['split_manifest']), run/'models.joblib', run/'models.json', run/'manifest.json',
-                        run/'thresholds.json', run/'validation_clean'/'records.npz']}
-    required_sources = {str(Path(__file__).with_name(name).resolve()) for name in SOURCE_NAMES}
-    required_sources.add(str((Path(__file__).resolve().parent.parent/'requirements.txt').resolve()))
-    if (not required_inputs.issubset(protocol['input_sha256'])
-            or not required_sources.issubset(protocol['source_sha256'])
-            or protocol['input_sha256'][str(checkpoint.resolve())] != protocol['checkpoint_sha256']):
+    resolver = AssetResolver(protocol.get('relocation', {}).get('new_root', Path(__file__).absolute().parent.parent))
+    logical_bindings = protocol.get('relocation', {})
+    inputs = logical_bindings.get('logical_input_sha256', protocol['input_sha256'])
+    sources = logical_bindings.get('logical_source_sha256', protocol['source_sha256'])
+    required_inputs = [checkpoint, checkpoint.parent/'source-hashes.json', Path(protocol['train_cache']),
+                       Path(protocol['split_manifest']), run/'models.joblib', run/'models.json', run/'manifest.json',
+                       run/'thresholds.json', run/'validation_clean'/'records.npz']
+    required_sources = [resolver.root / 'src' / name for name in SOURCE_NAMES]
+    required_sources.append(resolver.root / 'requirements.txt')
+    try:
+        for path in required_inputs:
+            resolver.expected(inputs, path)
+        for path in required_sources:
+            resolver.expected(sources, path)
+        checkpoint_bound = resolver.expected(inputs, checkpoint)
+    except ValueError as error:
+        raise ValueError('The classifier, model files or required sources are not bound to frozen hashes.') from error
+    if checkpoint_bound != protocol['checkpoint_sha256']:
         raise ValueError('The classifier, model files or required sources are not bound to frozen hashes.')
     if (protocol['fit_settings'] != FIT_SETTINGS or protocol['augmentation'] != AUGMENTATION_SETTINGS
             or tuple(protocol['feature_names']) != FEATURE_NAMES):
         raise ValueError('The frozen feature or training settings changed.')
     for group in ('input_sha256', 'source_sha256'):
         for path, expected in protocol[group].items():
-            if file_sha256(Path(path)) != expected:
-                raise ValueError(f'Frozen input or source changed: {path}')
+            resolver.resolve(path, expected, source_snapshot=group == 'source_sha256')
+        old = inputs if group == 'input_sha256' else sources
+        for path, expected in old.items():
+            original = resolver.resolve(path, expected, source_snapshot=group == 'source_sha256')
+            matched = [(name, checksum) for name, checksum in protocol[group].items()
+                       if checksum == expected and resolver.resolve(name, checksum, source_snapshot=group == 'source_sha256').samefile(original)]
+            if len(matched) != 1:
+                raise ValueError('A rebound path/digest does not match its original logical binding.')
+        if len(protocol[group]) != len(old):
+            raise ValueError('Path rebinding added or removed historical asset bindings.')
     if protocol['thresholds'] != json.loads((run/'thresholds.json').read_text(encoding='utf-8')):
         raise ValueError('Inline thresholds differ from the frozen clean Validation cutoffs.')
+    resolver.verify_execution(sources)
 
 
 def freeze(args):

@@ -44,7 +44,7 @@ python -u -m src.train_classifier --device cuda --epochs 200 --batch-size 128 --
 
 ## 输出与完成判断
 
-本地输出目录：[本次运行](../outputs/train-20261114-154340-749171/)。数据和输出目录均被 Git 忽略。
+本地输出目录：[本次运行](../../../outputs/experiments/baseline/runs/train-20261114-154340-749171)。数据和输出目录均被 Git 忽略。
 
 - `config.json`、`history.json`、`best.pt`：配置、逐轮训练／验证指标及当前最佳权重。
 - `requirements-lock.txt`、`source-hashes.json`、`process.json`：完整依赖快照、源码及划分哈希、启动参数与日志路径。启动时仓库 HEAD 为 `f124b11a5fe48444bba4fee20c15b8a2600943a4`。
@@ -68,4 +68,4 @@ Test-Path outputs/train-20261114-154340-749171/summary.json
 
 2026-11-14 19:06 训练正常结束：200 轮历史完整，退出码为 0，防睡眠辅助进程已释放。最佳 checkpoint 为第 194 轮，Validation 准确率 95.50%、loss 0.1678639627；`summary.json` 记录 `checkpoint_reload_verified=true`。
 
-同日 19:49 固定该权重完成 MSP、Margin、DOCTOR-α 和 Entropy 的 Validation 评估，再次复现 95.50% 准确率，并确认参数、BatchNorm 缓冲区、权重文件和划分文件均未改变。完整结果见 [Validation 基线报告](validation-baselines.md)。
+同日 19:49 固定该权重完成 MSP、Margin、DOCTOR-α 和 Entropy 的 Validation 评估，再次复现 95.50% 准确率，并确认参数、BatchNorm 缓冲区、权重文件和划分文件均未改变。完整结果见 [Validation 基线报告](results.md)。

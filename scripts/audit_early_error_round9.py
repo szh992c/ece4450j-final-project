@@ -17,6 +17,7 @@ from sklearn.model_selection import StratifiedKFold
 from threadpoolctl import threadpool_limits
 
 from src.evaluate_baselines import file_sha256, write_json
+from src.asset_paths import logical_path, resolve_asset
 from src.experiment_utils import Trajectory, finalize
 
 
@@ -464,7 +465,7 @@ def verify_sources(run, config):
         if revision['model_or_data_revised']:
             raise AssertionError('This bounded continuation cannot revise fitted models or data.')
         for item in revision['files']:
-            path = Path(item['path']).resolve()
+            path = Path(item['path']).absolute()
             snapshot = (run / item['snapshot']).resolve()
             if (item['path'] not in hashes or not snapshot.is_relative_to(run.resolve())
                     or not snapshot.is_file() or file_sha256(snapshot) != item['sha256']):
@@ -475,16 +476,16 @@ def verify_sources(run, config):
     checked = 0
     current_source_differences = []
     for name, expected in hashes.items():
-        path = Path(name).resolve()
+        path = Path(name).absolute()
         current_expected = revised[name]['sha256'] if name in revised else expected
         if path.is_relative_to(ROOT) and path.suffix in ('.py', '.md'):
-            snapshot = run / 'source' / path.relative_to(ROOT)
+            snapshot = run / 'source' / logical_path(path)
             if not snapshot.is_file() or file_sha256(snapshot) != expected:
                 raise AssertionError(f'Run source snapshot differs: {name}')
             if not path.is_file() or file_sha256(path) != current_expected:
                 current_source_differences.append(name)
-        elif not path.is_file() or file_sha256(path) != current_expected:
-            raise AssertionError(f'Frozen data/model asset changed: {name}')
+        else:
+            resolve_asset(name, current_expected)
         checked += 1
     return {'source_files_checked': checked, 'explicit_execution_source_revisions': len(revisions),
             'original_fit_source_snapshots_preserved': True, 'model_or_data_revised': False,

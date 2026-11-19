@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-11-17T16:29:36.781626+08:00",
+  "reason": "Source drafts before one-page proposal, ensemble and seven-minute delivery update; not evidence of team submission",
+  "files": [
+    {
+      "source": "docs\\course\\proposal.md",
+      "archived": "docs\\course\\_archive\\20261117-before-delivery\\proposal.md",
+      "bytes": 5096,
+      "sha256": "fea96e11058d7d02114260119cd6f8e1d4a028bf84c6143f23cc9adb866e9265"
+    },
+    {
+      "source": "docs\\course\\presentation.md",
+      "archived": "docs\\course\\_archive\\20261117-before-delivery\\presentation.md",
+      "bytes": 10256,
+      "sha256": "2941613d4891d818522e44c51d08753fb5afdd90f069650afbdee1eb27bd1089"
+    },
+    {
+      "source": "docs\\course\\final-report.md",
+      "archived": "docs\\course\\_archive\\20261117-before-delivery\\final-report.md",
+      "bytes": 15477,
+      "sha256": "b55c6f006aaed84d29c674f716a024a075cf40b2b50be429421da3f480e2f951"
+    },
+    {
+      "source": "docs\\course\\baseline-checkpoint.md",
+      "archived": "docs\\course\\_archive\\20261117-before-delivery\\baseline-checkpoint.md",
+      "bytes": 3195,
+      "sha256": "d1ffe022565af20655918dfa82a3f7c3d717099034e9edfa4908df718102ad60"
+    },
+    {
+      "source": "docs\\course\\ai-use-statement.md",
+      "archived": "docs\\course\\_archive\\20261117-before-delivery\\ai-use-statement.md",
+      "bytes": 2695,
+      "sha256": "88cadae044044aead01d0ca0442f53f0dc80efdd551613f76850f279953bae1b"
+    },
+    {
+      "source": "docs\\course\\README.md",
+      "archived": "docs\\course\\_archive\\20261117-before-delivery\\README.md",
+      "bytes": 7813,
+      "sha256": "11b00d26a2c0f6311ef35ff0c7fc06778fc466c565ee94c33db4af42fc61f862"
+    },
+    {
+      "source": "docs\\course\\course-metadata.json",
+      "archived": "docs\\course\\_archive\\20261117-before-delivery\\course-metadata.json",
+      "bytes": 1607,
+      "sha256": "10658dcf0c64f1f5020239ad3bff0c8ccc1ebd343b989171e15c16b4b3b37be8"
+    }
+  ]
+}

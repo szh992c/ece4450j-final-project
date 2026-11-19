@@ -1,0 +1,19 @@
+# Python 3.11. Install the desired PyTorch build first; see README.md.
+# Direct dependencies are pinned; this is not a full transitive lock file.
+
+# Classifier, image loading, and corruption augmentation
+torch==2.13.0
+torchvision==0.28.0
+Pillow==13.0.0
+
+# Reliability models, metrics, and numerical analysis
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Experiment tables, plots, configuration, and progress
+pandas==2.3.3
+matplotlib==3.11.2
+PyYAML==6.0.3
+tqdm==4.67.1

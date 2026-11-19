@@ -2,7 +2,7 @@
 
 2026-11-17。这是用户批准的B3直接方法对照。三个成员和验证规则在本次扩展测试前固定，但CIFAR-10／CIFAR-10-C测试此前已经使用，故本轮是历史固定测试扩展，不是新的独立确认；不据本轮测试调参。
 
-[执行方案](b3-ensemble-plan.md) · [课程材料](../course/README.md)
+[执行方案](plan.md) · [课程材料](../../course/README.md)
 
 ## 训练、概率与标签
 
@@ -59,11 +59,11 @@ Ensemble先逐成员softmax，再等权平均类别概率，取平均概率argma
 
 Ensemble在本轮固定比较中提高分类准确率、AUROC并降低risk@90；它的受扰ECE仍高于两个监督RM，说明较好的分类／排序不等于最好的概率校准。三个单成员受扰宏平均准确率均低于ensemble，新增成员各自没有全面胜过seed42，不能用一个幸运单模型解释全部收益，也不能把一个组合推广成所有seed都有效。
 
-![逐severity质量](../../outputs/course-delivery-20261117/ensemble-figures-v2/severity.png)
+![逐severity质量](../../../outputs/course-delivery-20261117/ensemble-figures-v2/severity.png)
 
 图1. 全部12受扰条件；RM不改变原分类器准确率，因此Accuracy中三个单模型评分曲线重合。
 
-![Ensemble风险覆盖](../../outputs/course-delivery-20261117/ensemble-figures-v2/risk-coverage.png)
+![Ensemble风险覆盖](../../../outputs/course-delivery-20261117/ensemble-figures-v2/risk-coverage.png)
 
 图2. Clean与Noise3的完整10,000点RC曲线，方点为Validation冻结阈值。
 
@@ -83,7 +83,7 @@ RTX5070Ti Laptop；驻留已归一化CPU输入到CPU分数，包含传输／聚�
 
 最终独立审计检查686个指标字段、全部保存的比较区间和540行计时，抽取45组bootstrap按显式重采样复算，并重推理1152个成员预测；最大logit差0。独立校验概率平均、每方法标签、Validation阈值、完整训练历史和最早最佳轮选择。
 
-审计保存被审计评估的manifest与summary摘要，报告入口要求两个摘要同时匹配，防止混用不同版本。来源：[evaluation-v3 summary](../../outputs/b3-ensemble-20261117-161741/evaluation-v3/summary.json)、[独立审计](../../outputs/b3-ensemble-20261117-161741/audit-verified-v2/audit.json)。自动测试和依赖检查记录见课程交付说明。
+审计保存被审计评估的manifest与summary摘要，报告入口要求两个摘要同时匹配，防止混用不同版本。来源：[evaluation-v3 summary](../../../outputs/experiments/b3-ensemble/runs/b3-ensemble-20261117-161741/evaluation-v3/summary.json)、[独立审计](../../../outputs/experiments/b3-ensemble/runs/b3-ensemble-20261117-161741/audit-verified-v2/audit.json)。自动测试和依赖检查记录见课程交付说明。
 
 ## 复现
 

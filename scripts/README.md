@@ -2,6 +2,14 @@
 
 命令从项目根目录运行。模型、数据与每轮采用的路径见[实验索引](../docs/experiments/README.md)，完整说明见[运行指南](../docs/guides/running.md)。
 
+GitHub发布：[prepare_github_publication.py](prepare_github_publication.py)从已审计产物逐字节复制小型指标／审计和图表，另存只重绑定链接的展示报告；拒绝覆盖已有发布副本，不重训或重评候选。[公开阅读入口](../docs/experiments/publication/README.md)
+
+第十二轮：[冻结候选运行CLI](run_independent_confirmation_round12.py)按prepare→select→confirm→benchmark→finish推进，来源与质量分别经[独立审计](audit_independent_confirmation_round12.py)后进入下一阶段；计时完成还须成本审计才能finish声称已测成本。[源码工程修订登记](record_confirmation_sources_round12.py)保留原摘要及递归依赖；[案例图表](analyze_independent_confirmation_round12.py)、[结果报告](report_independent_confirmation_round12.py)及[最终交付核验](verify_independent_confirmation_round12.py)另用新目录。没有Fit／Policy／Check重跑或LR拟合。[结果与复现](../docs/experiments/round12/results.md)
+
+第十一轮固定CLI：[run_independent_model_round11.py](run_independent_model_round11.py)按prepare→fit→policy→check→confirm→benchmark推进，完成／失败阶段拒绝覆盖；[独立审计](audit_independent_model_round11.py)、[来源失败核验](audit_cinic_source_failure.py)和[案例图表](analyze_independent_model_round11.py)使用独立新目录。此次CINIC输入失败后没有重开确认。
+
+目录工具：[清单及核验](organize_experiments.py)、[PowerShell实体迁移](migrate_experiments.ps1)、[兼容回放](verify_experiment_compatibility.py)、[当前执行源码登记](record_execution_sources.py)。旧摘要与当前兼容修订分开记录。
+
 | 任务 | 运行入口 | 核查／配套入口 |
 | --- | --- | --- |
 | CIFAR-10-C 获取 | [download_cifar10c.py](download_cifar10c.py) | 支持指定切片或完整归档 |
@@ -22,14 +30,16 @@
 
 第三轮先 `development` 再 `external`；第四轮先 `nonlinear`，按已保存门控决定是否运行辅助训练，再 `finish`，最后 `external`。第四轮审计只接收完成的 finish／external 目录。
 
-第五轮先 `development` 再 `followup`。followup 使用此前已评估的数据，不是新的独立测试；训练种子和 epoch 在 development 内固定，完整命令见[第五轮报告](../docs/experiments/round5-results.md)。
+第五轮先 `development` 再 `followup`。followup 使用此前已评估的数据，不是新的独立测试；训练种子和 epoch 在 development 内固定，完整命令见[第五轮报告](../docs/experiments/round05/results.md)。
 
-第七轮：run_early_exit_round7.py 分阶段执行；audit_early_exit_round7.py 独立审计；evaluate_early_exit_round7_history.py 只做冻结后的历史比较；analyze_early_exit_round7.py 生成报告与图表。详见[运行命令](../docs/experiments/round7-method-adaptation.md)。
+第七轮：run_early_exit_round7.py 分阶段执行；audit_early_exit_round7.py 独立审计；evaluate_early_exit_round7_history.py 只做冻结后的历史比较；analyze_early_exit_round7.py 生成报告与图表。详见[运行命令](../docs/experiments/round07/round7-method-adaptation.md)。
 
-第八轮：[run_early_exit_round8.py](run_early_exit_round8.py)按`prepare → profile → develop → measure`执行（后续阶段传`--source`）；正式计时自动启用两个新进程各五块并按门槛停止。[diagnose_early_exit_round8.py](diagnose_early_exit_round8.py)保存固定路由质量及校准，[audit_early_exit_round8.py](audit_early_exit_round8.py)独立回放，[analyze_early_exit_round8.py](analyze_early_exit_round8.py)在审计完成后生成报告与图表。各入口均以`python -m scripts.模块名`执行；见[结果与范围](../docs/experiments/round8-results.md)。
+第八轮：[run_early_exit_round8.py](run_early_exit_round8.py)按`prepare → profile → develop → measure`执行（后续阶段传`--source`）；正式计时自动启用两个新进程各五块并按门槛停止。[diagnose_early_exit_round8.py](diagnose_early_exit_round8.py)保存固定路由质量及校准，[audit_early_exit_round8.py](audit_early_exit_round8.py)独立回放，[analyze_early_exit_round8.py](analyze_early_exit_round8.py)在审计完成后生成报告与图表。各入口均以`python -m scripts.模块名`执行；见[结果与范围](../docs/experiments/round08/results.md)。
 
-第八轮补充：[confirm_early_exit_metrics.py](confirm_early_exit_metrics.py)复评冻结产物及 RM-Clean，`--full-replay` 回放全部原始 bootstrap；[audit_early_exit_metrics.py](audit_early_exit_metrics.py)用独立公式核验并补充配对区间。两者均要求新输出目录；见[完整指标与机制](../docs/experiments/round8-metric-confirmation.md)。
+第八轮补充：[confirm_early_exit_metrics.py](confirm_early_exit_metrics.py)复评冻结产物及 RM-Clean，`--full-replay` 回放全部原始 bootstrap；[audit_early_exit_metrics.py](audit_early_exit_metrics.py)用独立公式核验并补充配对区间。两者均要求新输出目录；见[完整指标与机制](../docs/experiments/round08/round8-metric-confirmation.md)。
 
-第九轮：[run_early_error_round9.py](run_early_error_round9.py)执行固定Fit五折与Policy有限表，实际在Policy未通过时停止；[audit_early_error_round9.py](audit_early_error_round9.py)独立重算来源、标签、LR与策略；[analyze_early_error_round9.py](analyze_early_error_round9.py)从冻结产物生成完整基线、逐图模拟决定与图表。入口使用`python -m scripts.模块名`，审计／分析必须指定新`--output`目录；见[结果与复现](../docs/experiments/round9-results.md)。
+第九轮：[run_early_error_round9.py](run_early_error_round9.py)执行固定Fit五折与Policy有限表，实际在Policy未通过时停止；[audit_early_error_round9.py](audit_early_error_round9.py)独立重算来源、标签、LR与策略；[analyze_early_error_round9.py](analyze_early_error_round9.py)从冻结产物生成完整基线、逐图模拟决定与图表。入口使用`python -m scripts.模块名`，审计／分析必须指定新`--output`目录；见[结果与复现](../docs/experiments/round09/results.md)。
 
 B3课程扩展：[train_ensemble_member.py](train_ensemble_member.py)独立训练seed43／44；[evaluate_b3_ensemble.py](evaluate_b3_ensemble.py)固定历史对照；[audit_b3_ensemble.py](audit_b3_ensemble.py)复算并绑定来源；[report_b3_ensemble.py](report_b3_ensemble.py)生成报告／图；[build_b3_analysis.py](build_b3_analysis.py)生成训练EDA与描述案例；[build_b3_presentation.mjs](build_b3_presentation.mjs)生成8＋2课件；[build_b3_submission.py](build_b3_submission.py)新包与逐文件核验；[replay_b3_ensemble.py](replay_b3_ensemble.py)无数据／GPU缓存回放。完整图片评估／重推审计仍限原工作区路径，缓存回放可在解包根运行。[当前交付](../docs/course/README.md)
+
+第十轮：[run_cross_layer_round10.py](run_cross_layer_round10.py)以`run/prepare/fit/policy/check/confirm`执行固定有限流程；[audit_cross_layer_round10.py](audit_cross_layer_round10.py)独立重算特征、划分、模型和门槛；[analyze_cross_layer_round10.py](analyze_cross_layer_round10.py)生成核验图表；[confirm_cross_layer_round10.py](confirm_cross_layer_round10.py)与[benchmark_cross_layer_round10.py](benchmark_cross_layer_round10.py)只在质量过线后运行。各入口用`python -m scripts.模块`；本次停于Fit，后两阶段没有实测结果。[报告与复现](../docs/experiments/round10/results.md)。

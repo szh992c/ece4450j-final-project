@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "measured_calls_recomputed": 125280,
+  "statistics_fields_recomputed": 84,
+  "maximum_statistic_difference": 0.0,
+  "timing_membership_and_order_verified": true,
+  "fixed_final_predictions_agree": true,
+  "timing_repeated": false,
+  "worker_commands_and_registered_sources_verified": true,
+  "independent_processes_verified": 4,
+  "run_benchmark_receipt_sha256": "bf9a07f0944694159323acbe2d737cd7c5c992c55efd4d8cbf5da58aff723e75",
+  "auditor_sha256": "bf3af576eccde6de827519d69b0db1b67e0fa8d8806fe16bc70f823386149d55"
+}

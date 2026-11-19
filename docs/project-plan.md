@@ -4,7 +4,7 @@
 
 - 更新日期：2026-11-15
 - 状态：两轮审计后经批准整理，作为项目实施与实验设计依据。
-- 当前阶段：分类器、基线、两个 RM 与 NoNorm 消融、瓶颈诊断、协议冻结及 [两个最终实验](final-experiments.md) 已完成；三张核心图、六类案例、命令行／桌面 Demo 和独立核验已保存。[课程材料与本地提交包](course/README.md)已整理，含 Proposal、Baseline Checkpoint、Presentation、Final Report 和 AI-use Statement；支持解压后无图片缓存回放。团队署名、课程格式／展示时长、AI 使用要求及实际提交仍待团队确认。
+- 当前阶段：分类器、基线、两个 RM 与 NoNorm 消融、瓶颈诊断、协议冻结及 [两个最终实验](results.md) 已完成；三张核心图、六类案例、命令行／桌面 Demo 和独立核验已保存。[课程材料与本地提交包](../../course/README.md)已整理，含 Proposal、Baseline Checkpoint、Presentation、Final Report 和 AI-use Statement；支持解压后无图片缓存回放。团队署名、课程格式／展示时长、AI 使用要求及实际提交仍待团队确认。
 
 ## 1. 项目目标与研究问题
 
@@ -140,9 +140,9 @@ Feature Norm 从未经 L2 归一化的隐藏层特征计算，避免范数被预
 
 2026-11-14 经用户确认加入 `RM-NoNorm` 消融：删除 Feature Norm，使用同一 StandardScaler 转换后的前三列，其余数据、权重与正则设置保持一致；主 RM-Clean 仍采用四特征。MVP 已固定 `max_iter=2000`、`tol=1e-8`，没有按 Validation 指标搜索超参数。
 
-后续已完成同样删除 Norm 的 `RM-Augmented-NoNorm` 开发消融，并按用户要求分析小幅收益的瓶颈。干净 Validation 上四特征增强的排序劣化在去 Norm 后恢复；保留四特征为主对照，两个三特征模型单列分析，详见 [诊断报告](reliability-bottlenecks.md)。这些开发发现不改变 RQ1／RQ2 的原定主指标或受扰测试条件。
+后续已完成同样删除 Norm 的 `RM-Augmented-NoNorm` 开发消融，并按用户要求分析小幅收益的瓶颈。干净 Validation 上四特征增强的排序劣化在去 Norm 后恢复；保留四特征为主对照，两个三特征模型单列分析，详见 [诊断报告](../diagnostics/reliability-bottlenecks.md)。这些开发发现不改变 RQ1／RQ2 的原定主指标或受扰测试条件。
 
-2026-11-15 完成独立测试：四特征增强的受扰 AUROC 宏平均差值 −0.000361，区间包含 0，干净排序和受扰 AURC 退化；去 Norm 消融支持此前的迁移瓶颈。完整结果、解释范围及固定 Demo 阈值见 [最终实验报告](final-experiments.md)，没有更换主模型或追加调参。
+2026-11-15 完成独立测试：四特征增强的受扰 AUROC 宏平均差值 −0.000361，区间包含 0，干净排序和受扰 AURC 退化；去 Norm 消融支持此前的迁移瓶颈。完整结果、解释范围及固定 Demo 阈值见 [最终实验报告](results.md)，没有更换主模型或追加调参。
 
 ### 6.2 公平对照
 
@@ -318,7 +318,7 @@ Demo 展示预测类别、可靠性分数、接受／人工检查状态。低于
 
 ## 13. 依据与参考资料
 
-以下为两轮审计核查的原始论文、数据集发布说明及官方文档。具体的划分比例、样本权重对照、共享 scaler、默认 `C`、分箱数及 Demo coverage 是本项目的设计选择，不是这些来源规定的通用标准。项目直接依赖版本已记录于 [requirements.txt](../requirements.txt)，安装与环境检查见 [README](../README.md)；正式实验前另存完整环境快照，并在实施时验证对应 API。
+以下为两轮审计核查的原始论文、数据集发布说明及官方文档。具体的划分比例、样本权重对照、共享 scaler、默认 `C`、分箱数及 Demo coverage 是本项目的设计选择，不是这些来源规定的通用标准。项目直接依赖版本已记录于 [requirements.txt](../../../requirements.txt)，安装与环境检查见 [README](../../../README.md)；正式实验前另存完整环境快照，并在实施时验证对应 API。
 
 1. Hendrycks & Gimpel. [A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks](https://arxiv.org/abs/1610.02136).
 2. Guo et al. [On Calibration of Modern Neural Networks，§2](https://proceedings.mlr.press/v70/guo17a/guo17a.pdf).

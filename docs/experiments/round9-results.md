@@ -1,8 +1,8 @@
 # 第九轮结果：早期摘要有小幅信号，提前拒答未达到策略门槛
 
-2026-11-16。按[第九轮计划](round9-early-error-plan.md)完成 Fit 五折筛查与全部 Policy 策略比较，**在 Policy 阶段停止**。摘要 LR（D1）相对 layer3 MSP 的五折 M 改善 0.333333 pp，但 2%／5%／8% 提前拒答均未达到相对完整 RM-Clean 改善至少 0.20 pp 的预定门槛。本轮没有合格候选进入 Check、历史质量确认或性能优化。
+2026-11-16。按[第九轮计划](plan.md)完成 Fit 五折筛查与全部 Policy 策略比较，**在 Policy 阶段停止**。摘要 LR（D1）相对 layer3 MSP 的五折 M 改善 0.333333 pp，但 2%／5%／8% 提前拒答均未达到相对完整 RM-Clean 改善至少 0.20 pp 的预定门槛。本轮没有合格候选进入 Check、历史质量确认或性能优化。
 
-[运行产物](../../outputs/early-error-round9-20261116-170600/summary.json) · [独立审计](../../outputs/early-error-round9-audit-20261116-174900/summary.json) · [分析与逐图决定](../../outputs/early-error-round9-analysis-20261116-174900/summary.json) · [评审与限制](../reviews/early-error-round9-review.md)
+[运行产物](../../../outputs/experiments/round09/runs/early-error-round9-20261116-170600/summary.json) · [独立审计](../../../outputs/experiments/round09/audits/early-error-round9-audit-20261116-174900/summary.json) · [分析与逐图决定](../../../outputs/experiments/round09/analysis/early-error-round9-analysis-20261116-174900/summary.json) · [评审与限制](review.md)
 
 ## 1. 实际执行范围
 
@@ -50,7 +50,7 @@ AUROC、Brier、ECE15、高置信子组与训练指标全部保存在逐折 `met
 
 同一 Policy 的完整低成本参照：A-LR 接受错误 18／152，M=6.296296%；MSP 为 17／152，M=6.259259%；Margin 为 18／155，M=6.407407%。D1 单独按早期分数排序时 M=6.962963%，仍差于这些完整路径。所有参照来自本轮同一原图／视图，不能与第八轮历史 10,000 原图的数字混作前后变化。
 
-![五折风险与 Policy 停止门槛](../../outputs/early-error-round9-analysis-20261116-174900/quality-and-policy.png)
+![五折风险与 Policy 停止门槛](../../../outputs/experiments/round09/analysis/early-error-round9-analysis-20261116-174900/quality-and-policy.png)
 
 ## 4. 为什么提前识错没有带来足够拒答收益
 
@@ -58,7 +58,7 @@ AUROC、Brier、ECE15、高置信子组与训练指标全部保存在逐折 `met
 
 8% 策略在受扰域新早拒 31 个原 RM 漏错，同时误拒 29 个原 RM 接受的正确图片；补回集合又包含 35 个错误，最终净增加 4 个接受错误。提高早拒份额并不自动提高总体拒答质量。
 
-这些是固定样本、固定策略的事后集合分解，不是因果证明，也不用于继续调参。[完整分解](../../outputs/early-error-round9-analysis-20261116-174900/rejection-decomposition.json)保留四种份额和两个视图；[12,000 条逐图模拟决定](../../outputs/early-error-round9-analysis-20261116-174900/policy-decisions.csv)同时保留末层反事实标签、实际策略字段和离线接受集合。这里的决定由独立完整诊断模拟；没有伪称已逐图运行条件部署。
+这些是固定样本、固定策略的事后集合分解，不是因果证明，也不用于继续调参。[完整分解](../../../outputs/experiments/round09/analysis/early-error-round9-analysis-20261116-174900/rejection-decomposition.json)保留四种份额和两个视图；[12,000 条逐图模拟决定](../../../outputs/experiments/round09/analysis/early-error-round9-analysis-20261116-174900/policy-decisions.csv)同时保留末层反事实标签、实际策略字段和离线接受集合。这里的决定由独立完整诊断模拟；没有伪称已逐图运行条件部署。
 
 固定阈值与 risk@90 不同。例如 2% 策略的自动覆盖为干净 90.00%、受扰 73.4667%，固定阈值接受错误为 18／43；关闭早拒的同轮 RM-Clean 受扰覆盖 73.5333%、接受错误也是 43。不能用固定阈值较低的受扰漏错数宣称 90% 预算下同样降低到了 43 个。
 
@@ -68,13 +68,13 @@ AUROC、Brier、ECE15、高置信子组与训练指标全部保存在逐折 `met
 
 失败与修正保留：
 
-- [early-error-round9-20261116-165600](../../outputs/_archive/failed/early-error-round9-20261116-165600/trajectory.jsonl) 首次按 Fit 子集重新组成 CUDA 批次，logits 最大差约 3e-5，一致性检查失败，未拟合模型。恢复旧容器后数值差异归零。
-- [early-error-round9-20261116-165900](../../outputs/_archive/failed/early-error-round9-20261116-165900/trajectory.jsonl) 暴露 Fit ID 乱序与受扰 float32 像素单位处理错误，未拟合模型。修正还原顺序与原归一化运算，并加入回归测试。该目录轨迹没有终止失败事件，按未完成记录归档，不补写历史事件。
+- [early-error-round9-20261116-165600](../../../outputs/experiments/round09/history/early-error-round9-20261116-165600/trajectory.jsonl) 首次按 Fit 子集重新组成 CUDA 批次，logits 最大差约 3e-5，一致性检查失败，未拟合模型。恢复旧容器后数值差异归零。
+- [early-error-round9-20261116-165900](../../../outputs/experiments/round09/history/early-error-round9-20261116-165900/trajectory.jsonl) 暴露 Fit ID 乱序与受扰 float32 像素单位处理错误，未拟合模型。修正还原顺序与原归一化运算，并加入回归测试。该目录轨迹没有终止失败事件，按未完成记录归档，不补写历史事件。
 - 阶段 A 的 trajectory 序号曾随新进程重置。原始事件保存在 `trajectory-before-normalization.jsonl`，按原墙钟时间重建全局序号／耗时，字段明确标为修正；独立审计核对原记录与修正记录，不删除原轨迹。后续入口直接恢复连续序号。
 - 后续阶段新增编排代码有独立源码版本与 SHA-256，最初源码快照保留。当前代码的防重跑与边界修复不改变已拟合模型或统计；审计明确区分冻结执行源码与当前源码。
 - 首次两轴审查子任务遇到服务限制，随后独立两轴审查完成。发现并修复D2分析误用D1、核心源码续接保护、原阈值协议来源绑定；审查复核关闭全部发现，现有D1统计未受影响。最初分析／审计目录保留，最终报告采用174900版本。
 
-测试覆盖早拒保护、同分预算、像素单位／顺序、训练内 scaler、MLP RNG／选轮、空批／全拒／部分拒、真实后缀跳过与缺失最终字段。最终完整测试／依赖检查结果见[评审记录](../reviews/early-error-round9-review.md)。CUDA Graph、真实单图／批量性能、实际候选全量 eager 等价性及新独立数据没有执行；不能从代码行为测试推导加速或部署质量已通过。
+测试覆盖早拒保护、同分预算、像素单位／顺序、训练内 scaler、MLP RNG／选轮、空批／全拒／部分拒、真实后缀跳过与缺失最终字段。最终完整测试／依赖检查结果见[评审记录](review.md)。CUDA Graph、真实单图／批量性能、实际候选全量 eager 等价性及新独立数据没有执行；不能从代码行为测试推导加速或部署质量已通过。
 
 实现已完成实际执行所需的LR A／B流程及审计／分析，另提供MLP训练／内层选轮helper与eager分支接口。D3完整外层／三seed、Check／历史及性能／Graph编排未接入；本轮条件阻止进入这些阶段，因此不能称全路线实现／验证完成。
 

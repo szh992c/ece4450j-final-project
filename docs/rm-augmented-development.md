@@ -16,7 +16,7 @@ Gaussian Noise、Gaussian Blur、Brightness 的范围分别为 sigma 0.02–0.06
 | RM-NoNorm | 0.932260 | 0.891771 | 0.005646 | 0.034522 |
 | RM-Augmented-NoNorm | 0.932436 | 0.892405 | 0.005639 | 0.034428 |
 
-四特征增强的干净 AUROC 下降 0.003633，模拟增强 AUROC 只增加 0.000267；后者 95% 配对区间 [−0.001317, +0.001851] 包含 0。去 Norm 后恢复干净排序，详细的特征、分组、阈值和训练量分析见 [瓶颈诊断](reliability-bottlenecks.md)。这仍是开发结果；RQ2 要依据冻结后 12 个 CIFAR-10-C 条件的宏平均差值回答。
+四特征增强的干净 AUROC 下降 0.003633，模拟增强 AUROC 只增加 0.000267；后者 95% 配对区间 [−0.001317, +0.001851] 包含 0。去 Norm 后恢复干净排序，详细的特征、分组、阈值和训练量分析见 [瓶颈诊断](../diagnostics/reliability-bottlenecks.md)。这仍是开发结果；RQ2 要依据冻结后 12 个 CIFAR-10-C 条件的宏平均差值回答。
 
 产物包括 `models.joblib`、可独立重建的 `models.json`、逐图增强参数与像素摘要、原始 logits／512 维池化向量／四特征、两个 Validation 条件的逐图分数与 RC CSV、开发阈值、配对区间及 84 条执行事件。核验了 manifest、全部输入摘要、保存分数／指标的复算和 Validation 阈值，模型与数据划分未改变。
 

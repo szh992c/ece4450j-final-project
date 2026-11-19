@@ -1,0 +1,18 @@
+{
+  "selected": "R1",
+  "primary": "R1-43",
+  "replication": "R1-44",
+  "eligible": {
+    "R1": true,
+    "R2": true
+  },
+  "R2_gain_vs_R1_mean": 0.0012962962962962954,
+  "continue_check": true,
+  "full_Fit_refits": 4,
+  "families_from_fit": {
+    "R1": true,
+    "R2": true
+  },
+  "selection_source": "Policy_once",
+  "threshold_calibration": "clean_Policy_only"
+}

@@ -2,9 +2,9 @@
 
 日期：2026-11-15。本次为原始论文、补充材料与作者代码核查，未训练新模型、未改实验协议。问题是：已训练好的图像分类器，能否增加头来识别其分类错误，以及文献中这类方法的实际收益。
 
-后续状态：本文保留研究阶段建议；小型表示头见[第五轮实验](../experiments/round5-results.md)。作者源码／发布权重核验及带独立编码器微调的 ResNet-18 适配见[第六轮方案](../experiments/round6-plan.md)。
+后续状态：本文保留研究阶段建议；小型表示头见[第五轮实验](../experiments/round05/results.md)。作者源码／发布权重核验及带独立编码器微调的 ResNet-18 适配见[第六轮方案](../experiments/round06/plan.md)。
 
-**结论。** 可以。与当前任务最直接匹配的是 ConfidNet 一类后接置信度网络。当前 C-LR／C-HGB 本质上也在学习可靠性分数，但输入是六个摘要；完整 512 维隐藏表示上的头是尚未测试的不同输入方案。关键是输入信息、监督目标及哪些参数更新，不是层数本身。[本项目特征记录](../reliability-train-data.md)、[第四轮结果](../reliability-round4-results.md)
+**结论。** 可以。与当前任务最直接匹配的是 ConfidNet 一类后接置信度网络。当前 C-LR／C-HGB 本质上也在学习可靠性分数，但输入是六个摘要；完整 512 维隐藏表示上的头是尚未测试的不同输入方案。关键是输入信息、监督目标及哪些参数更新，不是层数本身。[本项目特征记录](../experiments/baseline/reliability-train-data.md)、[第四轮结果](../experiments/round04/results.md)
 
 ## 1. 如何接到现有分类器
 
@@ -39,7 +39,7 @@ ConfidNet（NeurIPS 2019）读取倒数第二层表示。原 VGG 实现的头为
 
 AUROC／AUPR 来自[正文 Table 1](https://arxiv.org/html/1910.04851v2#S3.SS2)；risk@90 来自[官方补充材料 ZIP](https://papers.nips.cc/paper_files/paper/2019/file/757f843a169cc678064d9530d12a1881-Supplemental.zip)中的 `Supplementary_Material_Addressing_Failure.pdf`，PDF 第 8 页 Table 6。风险绝对降低 0.20 个百分点，约 8% 相对降低。
 
-**2026-11-15 核验补注：** 上述数字是论文报告值。作者发布的 epoch162 clone 权重复算 AUROC／AUPR 接近原文（MSP AUROC=0.915351，与表值相差约 0.000051；ConfidNet AUROC 与两项 AUPR 四舍五入一致），但按本项目“保留最低错误分数的 9,000/10,000 张、同分随机期望”定义，MSP／ConfidNet 接受错误为 327／318，risk@90 为 **3.6333%／3.5333%**，未复现补充表中的 2.58%／2.38%。已逐页核实原表确实标注 coverage=0.90；差异原因尚未确认，不把原表风险当成本项目复现结果。记录见[发布模型核验](../../outputs/confidnet-original-audit-20261115-204041-758282/summary.json)、[第六轮完整报告](../experiments/round6-results.md)。
+**2026-11-15 核验补注：** 上述数字是论文报告值。作者发布的 epoch162 clone 权重复算 AUROC／AUPR 接近原文（MSP AUROC=0.915351，与表值相差约 0.000051；ConfidNet AUROC 与两项 AUPR 四舍五入一致），但按本项目“保留最低错误分数的 9,000/10,000 张、同分随机期望”定义，MSP／ConfidNet 接受错误为 327／318，risk@90 为 **3.6333%／3.5333%**，未复现补充表中的 2.58%／2.38%。已逐页核实原表确实标注 coverage=0.90；差异原因尚未确认，不把原表风险当成本项目复现结果。记录见[发布模型核验](../../outputs/experiments/round06/audits/confidnet-original-audit-20261115-204041-758282/summary.json)、[第六轮完整报告](../experiments/round06/results.md)。
 
 **冻结头与完整版必须分开。** 同一补充 PDF 第 5 页 Table 2：仅训练头的 AUPR-Error 为 **46.44%**，再微调独立编码器为 **49.94%**；不能把上表完整版 AUROC／risk@90 赋给头单独训练。原配置约为 45,000 train＋5,000 validation＋10,000 test，置信度训练默认复用分类器训练集，与我们的独立 6,000 张 RM 集不同。[原配置](https://github.com/valeoai/ConfidNet/blob/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/confs/selfconfid-classif.yaml)、[数据划分代码](https://github.com/valeoai/ConfidNet/blob/57d4a056adab1eb75f4a54c73422e60751ea3709/confidnet/loaders/loader.py#L84)
 
@@ -97,6 +97,6 @@ FD-Shifts（ICLR 2023）在统一失败检测协议中得到以下 CIFAR-10 结�
 
 我们已有缓存可支持先训练冻结特征头，原图只需一次主模型前向加小头；这与现在稳定性特征的五次主模型前向、或再增加辅助模型不同。计算节省是结构上的判断，尚无实测延迟。
 
-6,000 张干净 RM 样本仅有 296 个错误，512 维头存在过拟合风险，应控制容量与选参次数；在训练折内拟合预处理、按原图分组，先记录验证目标和比较规则。继续保留 MSP、Margin、Prototype-only，并同时比较 risk@90、AURC、AUROC；TCP 输出不直接按“正确概率”解释。此前测试集已使用，不能把反复开发后的同一批结果重新称为未见验证。[本项目训练数据](../reliability-train-data.md)、[最近的实验证据](../reliability-round4-results.md)
+6,000 张干净 RM 样本仅有 296 个错误，512 维头存在过拟合风险，应控制容量与选参次数；在训练折内拟合预处理、按原图分组，先记录验证目标和比较规则。继续保留 MSP、Margin、Prototype-only，并同时比较 risk@90、AURC、AUROC；TCP 输出不直接按“正确概率”解释。此前测试集已使用，不能把反复开发后的同一批结果重新称为未见验证。[本项目训练数据](../experiments/baseline/reliability-train-data.md)、[最近的实验证据](../experiments/round04/results.md)
 
 本文所有论文数字仅用于各论文内部比较，不是本项目复现值，也不能将不同分类器、错误率、数据划分、干扰种类和指标的数字拼成一张统一性能排行榜。

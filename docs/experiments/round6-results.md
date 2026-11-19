@@ -2,7 +2,7 @@
 
 2026-11-15。已完成作者源码／发布权重核验、ResNet-18 的 500 轮头训练＋20 轮独立编码器微调，以及六条件完整比较。**ConfidNet-R18 可作为带明确适配说明的学习型 baseline；本次单种子结果不支持替换 C-LR。** 部分受扰条件的排序改善，没有转化为稳定的 risk@90 改善，CIFAR-10.2 干净条件反而较差。
 
-[预先记录方案](round6-plan.md) · [当前进度](../project-status.md) · [作者源码快照](../../third_party/confidnet/README.md) · [完整 11 方法结果](../../outputs/confidnet-r18-evaluation-20261115-204509-932949/comparison.csv)
+[预先记录方案](plan.md) · [当前进度](../../project-status.md) · [作者源码快照](../../../third_party/confidnet/README.md) · [完整 11 方法结果](../../../outputs/experiments/round06/runs/confidnet-r18-evaluation-20261115-204509-932949/comparison.csv)
 
 ## 1. 原方法核验到了什么程度
 
@@ -13,7 +13,7 @@
 - 完整方法复制独立置信度编码器。原代码按名称识别 BN；项目按模块类型冻结全部 BN 运行统计，覆盖 ResNet 的 downsample BN，置信度分支 BN affine 可训练。两分支不共享参数存储。
 - 作者的发布 clone checkpoint 以 `weights_only=True`、`strict=True` 加载，包含预测与置信度分支。核验了 10,000 张官方 CIFAR-10 test 的完整原 VGG 前向、分支对应和指标实现。
 
-发布权重结果如下。模型准确率 92.19%，781 个错误。数值来自[最终 GPU 核验产物](../../outputs/confidnet-original-audit-20261115-204041-758282/summary.json)，使用作者归一化参数。
+发布权重结果如下。模型准确率 92.19%，781 个错误。数值来自[最终 GPU 核验产物](../../../outputs/experiments/round06/audits/confidnet-original-audit-20261115-204041-758282/summary.json)，使用作者归一化参数。
 
 | 指标 | MSP | ConfidNet | 与论文的关系 |
 | --- | ---: | ---: | --- |
@@ -63,9 +63,9 @@
 | CIFAR-10.2 干净 | 0.851677 | 0.804611 | 222 | 240 | 13.3333% |
 | CIFAR-10.2 受扰 | 0.821087 | 0.819583 | 440 | 440 | 24.4444% |
 
-ConfidNet 两种选优版本结果相同。完整比较包含 Constant、MSP、Margin、Entropy、DOCTOR、Prototype-only、C-LR、D-LR、C-HGB 和两个 ConfidNet 版本，共 11 项；见[完整表格](../../outputs/confidnet-r18-evaluation-20261115-204509-932949/comparison.csv)。表中 `Margin` 沿用项目定义的原始 logit 差。
+ConfidNet 两种选优版本结果相同。完整比较包含 Constant、MSP、Margin、Entropy、DOCTOR、Prototype-only、C-LR、D-LR、C-HGB 和两个 ConfidNet 版本，共 11 项；见[完整表格](../../../outputs/experiments/round06/runs/confidnet-r18-evaluation-20261115-204509-932949/comparison.csv)。表中 `Margin` 沿用项目定义的原始 logit 差。
 
-![六条件排序与接受风险](../../outputs/confidnet-r18-analysis-20261115-204711-132640/comparison.png)
+![六条件排序与接受风险](../../../outputs/experiments/round06/analysis/confidnet-r18-analysis-20261115-204711-132640/comparison.png)
 
 以 ConfidNet−C-LR 计算差值，按真实类别分层、原图配对 bootstrap 2,000 次，seed=20261119；干净／受扰域共享每个原图的采样计数。
 
@@ -88,11 +88,11 @@ ConfidNet 两种选优版本结果相同。完整比较包含 Constant、MSP、M
 
 | 产物 | 入口 |
 | --- | --- |
-| 原发布模型核验 | [summary.json](../../outputs/confidnet-original-audit-20261115-204041-758282/summary.json) |
-| 训练轨迹、最佳／末轮权重 | [训练目录](../../outputs/confidnet-r18-train-20261115-203353-588203/) |
-| 比较、逐图分数、阈值与区间 | [评估目录](../../outputs/confidnet-r18-evaluation-20261115-204509-932949/) |
-| 独立审计及增强后端差异 | [审计目录](../../outputs/confidnet-r18-audit-20261115-205111-007901/) |
-| PNG／SVG 图表 | [图表目录](../../outputs/confidnet-r18-analysis-20261115-204711-132640/) |
+| 原发布模型核验 | [summary.json](../../../outputs/experiments/round06/audits/confidnet-original-audit-20261115-204041-758282/summary.json) |
+| 训练轨迹、最佳／末轮权重 | [训练目录](../../../outputs/experiments/round06/runs/confidnet-r18-train-20261115-203353-588203) |
+| 比较、逐图分数、阈值与区间 | [评估目录](../../../outputs/experiments/round06/runs/confidnet-r18-evaluation-20261115-204509-932949) |
+| 独立审计及增强后端差异 | [审计目录](../../../outputs/experiments/round06/audits/confidnet-r18-audit-20261115-205111-007901) |
+| PNG／SVG 图表 | [图表目录](../../../outputs/experiments/round06/analysis/confidnet-r18-analysis-20261115-204711-132640) |
 
 ```powershell
 conda activate ece4450j

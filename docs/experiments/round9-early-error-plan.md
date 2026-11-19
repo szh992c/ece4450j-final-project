@@ -1,12 +1,12 @@
 # 第九轮计划：先验证提前识别最终错误，再衡量剪枝价值
 
-执行状态（2026-11-16）：已完成LR五折与Policy有限策略，D1相对MSP的M改善0.333333pp，Policy早拒最多改善0.148148pp，未达到0.20pp门槛，按计划停止在Policy；147项测试、独立复算与双轴审查修复复核通过。[结果与实际执行范围](round9-results.md)。Check／历史确认／性能与Graph未进入，D3完整编排未实现；下方保留执行前的计划约束。
+执行状态（2026-11-16）：已完成LR五折与Policy有限策略，D1相对MSP的M改善0.333333pp，Policy早拒最多改善0.148148pp，未达到0.20pp门槛，按计划停止在Policy；147项测试、独立复算与双轴审查修复复核通过。[结果与实际执行范围](results.md)。Check／历史确认／性能与Graph未进入，D3完整编排未实现；下方保留执行前的计划约束。
 
 2026-11-16。计划时状态：计划已整理，尚未执行。承接上一会话已选择的优先级：**先证明提前识错有效**。
 
 本轮用 layer3 的低成本特征预测“原末层分类是否错误”。高错误概率的图片直接拒答并跳过 layer4，其余图片继续原分类器与正式 RM-Clean。首先验证相同自动接受预算下是否减少漏错，再检验真实条件执行的成本；两项分别下结论。
 
-[当前进度](../project-status.md) · [完整指标与瓶颈](round8-metric-confirmation.md) · [第八轮结果](round8-results.md) · [结构成本依据](../research/early-exit-and-low-cost-rm.md)
+[当前进度](../../project-status.md) · [完整指标与瓶颈](../round08/round8-metric-confirmation.md) · [第八轮结果](../round08/results.md) · [结构成本依据](../../research/early-exit-and-low-cost-rm.md)
 
 ## 1. 为什么选择这个方向
 
@@ -61,7 +61,7 @@ flowchart TD
 | Check | 1,500 | 76／248 | 冻结后一次性质量检查，不再选模型／阈值 |
 | 已用历史集 | 10,000 | 1,488／2,776 | 冻结后的分布迁移诊断，不参与选择 |
 
-来源为[固定原图划分](../../outputs/early-exit-round7-development-20261116-005608-600403/split-ids.npz)、[干净诊断](../../outputs/early-exit-round8-20261116-111742-084042/quality/reliability-clean-diagnostic.npz)与[受扰诊断](../../outputs/early-exit-round8-20261116-111742-084042/quality/reliability-augmented-diagnostic.npz)。正式 RM-Clean 与原 A-LR 曾用全部 6,000 张可靠性原图拟合，包含 Policy／Check；它们在这两部分的指标不是未见样本表现。新检测器只在 Fit 拟合，报告须逐方法标注训练／校准来源，不把历史基线也称为 Check 留出模型。
+来源为[固定原图划分](../../../outputs/experiments/round07/runs/early-exit-round7-development-20261116-005608-600403/split-ids.npz)、[干净诊断](../../../outputs/experiments/round08/runs/early-exit-round8-20261116-111742-084042/quality/reliability-clean-diagnostic.npz)与[受扰诊断](../../../outputs/experiments/round08/runs/early-exit-round8-20261116-111742-084042/quality/reliability-augmented-diagnostic.npz)。正式 RM-Clean 与原 A-LR 曾用全部 6,000 张可靠性原图拟合，包含 Policy／Check；它们在这两部分的指标不是未见样本表现。新检测器只在 Fit 拟合，报告须逐方法标注训练／校准来源，不把历史基线也称为 Check 留出模型。
 
 每个视图的训练标签为 `y_error = (argmax(final_logits) != true_label)`，含义是**这个视图上的原末层分类错误**。不能使用中间头是否错误替代；不能把干净图标签复制给受扰图。真实类别和末层 logits／pooled 仅用于离线标签和评估，禁止作为在线检测器输入。
 

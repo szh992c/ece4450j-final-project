@@ -1,0 +1,38 @@
+{
+  "schema": "b3-explanation-artifacts-v1",
+  "recorded_at": "2026-11-18T22:06:00.176465+08:00",
+  "generator": "outputs/results-explained-20261118/build_explainer.py",
+  "generator_sha256": "abd690796ca45b79919a555e60ad40d729a6e63dc10cc7ab1e5311e2df4cf3b8",
+  "verification": {
+    "condition_method_rows_recomputed": 65,
+    "fields_recomputed": 585,
+    "maximum_absolute_metric_difference": 2.220446049250313e-16,
+    "timing_rows_recomputed": 540,
+    "member_probabilities_and_labels_recomputed": true,
+    "bootstrap_resampled": false,
+    "saved_paired_intervals_used": true
+  },
+  "original_paired_intervals_resampled": false,
+  "files": [
+    {
+      "file": "docs/course/assets/results-overview.png",
+      "bytes": 194501,
+      "sha256": "583ecdd964bc3d071450a50ad47345efc041b586ed09e424194e2571016f10cf"
+    },
+    {
+      "file": "docs/course/assets/results-severity.png",
+      "bytes": 128473,
+      "sha256": "92056406694530531f4639b5f2e7a40d2cdfaf1039241c8405f80f54d7b5e261"
+    },
+    {
+      "file": "docs/course/data/results-explained.json",
+      "bytes": 147253,
+      "sha256": "541c5d92c4075533ea1be6e86d1b6410ae35307e26f6f792651b06c463835024"
+    },
+    {
+      "file": "docs/course/results-explained.md",
+      "bytes": 8967,
+      "sha256": "1a1929f135b11398d752e48f468a2809043fcf4381570f848936b9ee3e18d83f"
+    }
+  ]
+}

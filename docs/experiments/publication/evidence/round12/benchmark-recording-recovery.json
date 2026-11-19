@@ -1,0 +1,30 @@
+{
+    "schema":  "round12-benchmark-recording-recovery-v1",
+    "recorded_at":  "2026-11-19T19:19:41.3925547+08:00",
+    "original_command":  [
+                             "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+                             "-X",
+                             "utf8",
+                             "-m",
+                             "scripts.run_independent_confirmation_round12",
+                             "benchmark",
+                             "--output",
+                             "D:\\ece4450j-final-project\\outputs\\experiments\\round12\\runs\\independent-confirmation-20261119"
+                         ],
+    "experiment_cli_exit_code":  0,
+    "outer_log_recording_failed":  true,
+    "outer_log_created":  false,
+    "original_empty_json_record_sha256":  "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "preserved_failed_record":  "outputs/experiments/round12/history/engineering-review-20261119/benchmark-command-recording-failed.json",
+    "reason":  "The benchmark runner emitted no stdout because worker logs were written separately. PowerShell Tee-Object did not create an empty log, so Get-FileHash/Null.ToLowerInvariant failed and the recording file contains null.",
+    "benchmark_stage_receipt_sha256":  "bf9a07f0944694159323acbe2d737cd7c5c992c55efd4d8cbf5da58aff723e75",
+    "cost_audit_sha256":  "0e6b6140dcce66d4efa2c22b77ca1f85d10a471b595ed0afdad6c2e9a38171d2",
+    "timing_repeated":  false,
+    "historical_stdout_fabricated":  false,
+    "worker_records":  [
+                           "dev-blocks0.command.json",
+                           "dev-blocks5.command.json",
+                           "historical-blocks0.command.json",
+                           "historical-blocks5.command.json"
+                       ]
+}

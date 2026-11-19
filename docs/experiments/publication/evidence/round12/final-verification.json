@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "created_at": "2026-11-19T19:53:05.106347+08:00",
+  "prior_delivery_verification_sha256": "46369d573fb3a240938b93f13836eb630aba41e08dc9544cfc6aa0a899c52ef2",
+  "final_test_command": {
+    "argv": [
+      "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    "cwd": "D:\\ece4450j-final-project",
+    "started_at": "2026-11-19T19:38:06.5701879+08:00",
+    "ended_at": "2026-11-19T19:38:25.5211396+08:00",
+    "exit_code": 0,
+    "log": "final-tests-v2.log",
+    "log_sha256": "0be128d865be711acc374a309039b0b59fef703694bcee28c356d53ff1cbd78b"
+  },
+  "current_source_snapshot_pairs": 170,
+  "final_local_links": 1377,
+  "visual_review_sha256": "9873e7358d29e470ba493072605509d602b661df6e9b4aa48006a81fff04381e",
+  "review_findings_sha256": "19283322964906a59d324a3a52491cf97ec1e7fa1451a238a2e325987b9e3d2f",
+  "changelog_sha256": "0ac10251c177671ae4ca762a5b7588747a05bc5cec73491217b811104a5233e8",
+  "document_files_sha256": {
+    "README.md": "62286c12f19f40be462f829167bdc538c6495d95e6d77c3af59f7c2a78fd5e6d",
+    "docs\\README.md": "0debaac816c340bb9c5bfc712aefc63a03ffa9c5a066c544ac04add3cd408015",
+    "docs\\project-status.md": "b9bb1773d03b851945830b2b3ad737476dd796ce4854c9f4f904bb0f84a8a42a",
+    "docs\\experiments\\README.md": "5f4c772a09ce46a1d28db54a20996885bd2248174f50a7b5a517191d4f7eb568",
+    "docs\\experiments\\inventory.md": "7a7c2085c4eaa3a6e6cafdc606b6bc40a25be9f3e509e6fc1fbb8cb25d698c91",
+    "docs\\experiments\\runs.json": "5d8dc38d45a2323ec2f1048e00f068ce1c944c02213782a4b9d3e05571b3ab05",
+    "scripts\\README.md": "e45fddf92616d6f3e3e5026a11692ea04c74133bef8b3e7338102863d9576561",
+    "src\\README.md": "e55889bc5c54dea861a736570dfada341108d37c156a6547d0a6f01140740246",
+    "docs\\guides\\running.md": "09ed9004fa7413e83f9cbbcbef6f877c9a8260b8bc5f1a0635195403774b6dbf",
+    "CHANGELOG.md": "0ac10251c177671ae4ca762a5b7588747a05bc5cec73491217b811104a5233e8",
+    "docs\\experiments\\round12\\plan.md": "50522f2c1ea0cc2a5c81783656d4fba17c8698988078bdc76b5b67f3c8489047",
+    "docs\\experiments\\round12\\README.md": "ca07089a411185632e738db9b431210db277066e9da1da29e4d51eeef6bd6753",
+    "docs\\experiments\\round12\\report-binding.json": "3023aa0c33e39241e7dc76659306a788f215851b01c8a7c44874c7e53725280d",
+    "docs\\experiments\\round12\\results.md": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37",
+    "docs\\experiments\\round12\\review-findings.json": "19283322964906a59d324a3a52491cf97ec1e7fa1451a238a2e325987b9e3d2f",
+    "docs\\experiments\\round12\\review.md": "f66a81c66eaf7c69bc3b22a89d444589ce33449ae3a5d721c634037ee33467e7"
+  },
+  "diff_check_exit_code": 0,
+  "historical_failure_or_scoring_overwrite": false,
+  "experiment_repeated": false
+}

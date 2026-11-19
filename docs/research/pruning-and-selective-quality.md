@@ -4,14 +4,14 @@
 
 本次是研究与建议：阅读原论文、作者代码并核对当前实现，没有安装新剪枝依赖、训练候选、修改模型或运行新的质量／性能实验。下文的适配设计不是已批准的第十轮计划，不改变第九轮停止决定。
 
-[当前进度](../project-status.md) · [第九轮结果](../experiments/round9-results.md) · [前次提前退出核查](early-exit-and-low-cost-rm.md)
+[当前进度](../project-status.md) · [第九轮结果](../experiments/round09/results.md) · [前次提前退出核查](early-exit-and-low-cost-rm.md)
 
 ## 1. 当前证据支持解决什么问题
 
-- 第九轮 D1 是 layer3 三个输出摘要上的 LR，目标为冻结最终分类器出错。其五折 M 比早期 MSP 低 0.333333 pp，但与末层 RM 组成策略后，最好的 Policy M 仅降低 0.148148 pp，未达到预定 0.20 pp 门槛。2% 策略在受扰域新拦下 8 个原 RM 接受的错误，为维持 90% 接受又补入 4 个错误，净收益为 4 个。来源：[结果与集合分解](../experiments/round9-results.md)。
-- 高置信子组定义为 **layer3 MSP≥0.975、最终分类仍错误**。Policy 干净／受扰分别有 16／27 个这种错误，所有非零 D1 早拒策略都未提前拦下它们。完整 RM 在全体 10% 离线拒答预算下还漏过其中 9／24 个；受扰子组只占其全部漏错的 24/153，不能归因全部受扰风险。来源：[完整基线与子组](../../outputs/early-error-round9-analysis-20261116-174900/baseline-comparisons.json)、[实际策略记录](../../outputs/early-error-round9-20261116-170600/stage-b/candidates.json)。
-- D2 将输入增为 259 维后，训练／留出 M 为 5.087963%／7.222222%，没有通过筛查。增加模型容量是否有效需要新验证；现有数据不支持直接断定更大 MLP 会解决盲区。来源：[五折结果](../experiments/round9-results.md)。
-- layer3 后仅剩约 24.17% 主干 MAC；在 90% 接受预算下，仅提前拒答即使门控免费，也最多减少约 2.42% 主干 MAC。这个约束不适用于大量图片提前返回类别或提前跳块，也不是端到端时延上限。来源：[结构核算](early-exit-and-low-cost-rm.md)、[第九轮预算](../experiments/round9-early-error-plan.md)。
+- 第九轮 D1 是 layer3 三个输出摘要上的 LR，目标为冻结最终分类器出错。其五折 M 比早期 MSP 低 0.333333 pp，但与末层 RM 组成策略后，最好的 Policy M 仅降低 0.148148 pp，未达到预定 0.20 pp 门槛。2% 策略在受扰域新拦下 8 个原 RM 接受的错误，为维持 90% 接受又补入 4 个错误，净收益为 4 个。来源：[结果与集合分解](../experiments/round09/results.md)。
+- 高置信子组定义为 **layer3 MSP≥0.975、最终分类仍错误**。Policy 干净／受扰分别有 16／27 个这种错误，所有非零 D1 早拒策略都未提前拦下它们。完整 RM 在全体 10% 离线拒答预算下还漏过其中 9／24 个；受扰子组只占其全部漏错的 24/153，不能归因全部受扰风险。来源：[完整基线与子组](../../outputs/experiments/round09/analysis/early-error-round9-analysis-20261116-174900/baseline-comparisons.json)、[实际策略记录](../../outputs/experiments/round09/runs/early-error-round9-20261116-170600/stage-b/candidates.json)。
+- D2 将输入增为 259 维后，训练／留出 M 为 5.087963%／7.222222%，没有通过筛查。增加模型容量是否有效需要新验证；现有数据不支持直接断定更大 MLP 会解决盲区。来源：[五折结果](../experiments/round09/results.md)。
+- layer3 后仅剩约 24.17% 主干 MAC；在 90% 接受预算下，仅提前拒答即使门控免费，也最多减少约 2.42% 主干 MAC。这个约束不适用于大量图片提前返回类别或提前跳块，也不是端到端时延上限。来源：[结构核算](early-exit-and-low-cost-rm.md)、[第九轮预算](../experiments/round09/plan.md)。
 
 据此，最直接的问题是：**哪些早期信号能增加对末层 RM 漏错的识别，以及训练目标能否把这些信号转化为同预算的净风险下降。** 改变阈值、改善概率校准和改变计算路径都不能单独保证这个结果。
 

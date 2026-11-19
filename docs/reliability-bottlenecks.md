@@ -72,7 +72,7 @@ RM-Clean 相对 Margin 的 AUROC 只增加 0.001312，AURC 下降约 0.000049；
 
 原干净训练只有 296 个错误，少样本会使 Norm 系数等量波动；例如 RM-Clean 在 1,500 子集的 Norm 系数 SD 为 0.1738，4,500 子集为 0.0548。更大子集提升稳定性，但当前范围没有显示“单纯补同分布图片就能获得大幅排序收益”。固定 `C` 的样本预算实验还同时改变了总权重与正则项的相对影响，因此它是固定训练流程的敏感性检查，不能独立估计纯样本量效应或外推到更多训练原图。
 
-![特征迁移、Validation 分组与训练量检查](../outputs/reliability-diagnostics-20261114-233500-612119/bottlenecks.png)
+![特征迁移、Validation 分组与训练量检查](../../../outputs/experiments/baseline/analysis/reliability-diagnostics-20261114-233500-612119/bottlenecks.png)
 
 ## 5. 后续实验决策
 
@@ -101,4 +101,4 @@ python -m scripts.diagnose_reliability --clean-run outputs/rm-clean-mvp-20261114
 
 区间只反映固定模型在当前 Validation 的原图采样不确定性；没有校正多重比较，也不覆盖分类器训练、checkpoint 选择和开发探索。Validation 已用于分类器选择。这些发现应在保留的独立测试上验证，不能替代最终结论。
 
-2026-11-15 已按原定主对照完成 [独立测试](final-experiments.md)：Norm 迁移瓶颈在干净测试及受扰宏平均上得到支持，但存在很小的三特征增强收益和干净退化，不能据此宣称增强普遍有效。本文保留原开发期数据和判断，最终结论以完整测试报告为准。
+2026-11-15 已按原定主对照完成 [独立测试](../main/results.md)：Norm 迁移瓶颈在干净测试及受扰宏平均上得到支持，但存在很小的三特征增强收益和干净退化，不能据此宣称增强普遍有效。本文保留原开发期数据和判断，最终结论以完整测试报告为准。

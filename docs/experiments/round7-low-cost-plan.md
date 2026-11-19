@@ -1,4 +1,4 @@
-执行状态（2026-11-16）：已完成实现、六头训练、Policy 选择、Check、10,000 张新增确认及独立审计；新增确认未通过，停止调参并保留正式 Demo。[结果报告](round7-results.md) · [方法适配](round7-method-adaptation.md) · [研究阶段方案存档](round7-low-cost-plan-research.md)
+执行状态（2026-11-16）：已完成实现、六头训练、Policy 选择、Check、10,000 张新增确认及独立审计；新增确认未通过，停止调参并保留正式 Demo。[结果报告](results.md) · [方法适配](round7-method-adaptation.md) · [研究阶段方案存档](round7-low-cost-plan-research.md)
 
 # 第七轮计划：单次推理的提前退出与轻量 RM
 

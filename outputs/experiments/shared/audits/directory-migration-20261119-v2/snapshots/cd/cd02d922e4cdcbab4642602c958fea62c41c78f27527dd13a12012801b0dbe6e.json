@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "pdfs": {
+    "proposal": {
+      "pages": 1,
+      "sha256": "792b1dc6715384df11eec2e0cf2443bf56c3971b34a1f1183fc8878a880b5375"
+    },
+    "baseline-checkpoint": {
+      "pages": 2,
+      "sha256": "b8addf0357746aea871d685f62e8b995b6152b2ec2460bf8f02acd8a48792229"
+    },
+    "final-report": {
+      "pages": 13,
+      "sha256": "461d35e82fea3eb8f77de1143ac22157e524fff75a923dcc55699b60898b004d"
+    },
+    "ai-use-statement": {
+      "pages": 1,
+      "sha256": "2476f348549fc9cc0ccd670e5b70d82a40c1da73091d27c35f2901af69333578"
+    },
+    "individual-contributions": {
+      "pages": 1,
+      "sha256": "26c7f1be5d72d8e8239c8fa357547aa000f4d82de971658c8a1cb29aa0ab94b7"
+    },
+    "eda-and-corruption-cases": {
+      "pages": 4,
+      "sha256": "5a2b4b882a2c0e02cb64db5b84faabab6186ccb2fae2c07facc50f7b5619fb0b"
+    },
+    "presentation": {
+      "pages": 3,
+      "sha256": "cb5050e382bf9935824462c617ff2dedb42cef516e61adfacbe249ddc34da74b"
+    }
+  },
+  "slides": 10,
+  "main_slides": 8,
+  "hidden_slides": [
+    9,
+    10
+  ],
+  "planned_seconds": 420,
+  "native_tables": 5,
+  "native_table_cells_verified": 71,
+  "native_charts": 1,
+  "native_chart_numbers_verified": 4,
+  "embedded_workbooks": 1,
+  "training_spearman_independently_recomputed": true,
+  "case_source_pixels_labels_scores_verified": 12,
+  "independent_ensemble_audit": {
+    "path": "D:\\ece4450j-final-project\\outputs\\b3-ensemble-20261117-161741\\evaluation-v3",
+    "manifest_sha256": "2194b873675fd42d64876cb231e957361271b9166bbb0cc2d519039036f0970c",
+    "summary_sha256": "5ee092ef402940ac2f92e181da060667fbdc6260f7d4f86f846d29f951907a83"
+  },
+  "full_unit_tests_passed": 162,
+  "pip_check_passed": true,
+  "pdf_and_slide_renderings_visually_reviewed": true,
+  "verification_evidence": "outputs/course-delivery-20261117/review/verification-english-team-20261118/verification.json",
+  "visual_review_evidence": "outputs/course-delivery-20261117/review/visual-review-github-final-20261118.json",
+  "native_powerpoint_checked": false,
+  "team_members_supplied": 2,
+  "team_identity_verified": false,
+  "platform_submission_verified": false,
+  "rendering_warnings": [
+    "Syntax Error: No display font for 'ArialUnicode'",
+    "Syntax Error: No display font for 'Symbol'"
+  ],
+  "source_sha256": {
+    "docs/course/ai-use-statement.md": "21dad151d42ae48015f5b0401632d9db26f3e8d7241201a1cce1279bce104ca8",
+    "docs/course/b3-requirements-and-progress.md": "89673b94aa7207283de1a491f9e87152dab95da938ba31b4bd3e98b62d4e12d8",
+    "docs/course/baseline-checkpoint.md": "c1988192888cc82e5f944676f16aaf4ba56f5ae514542c55f9df106ad3d52df8",
+    "docs/course/course-metadata.json": "b3d121351915e248f7aebc9f09ad1ab2e5a005c833a10267ef3a04661238acff",
+    "docs/course/eda-and-corruption-cases.md": "5e5db60b579ba80d598d3ca6c4e8aa6c37671fff09f0496ffb5c818f3230752a",
+    "docs/course/final-report.md": "12473f5bd73f26deacc0a40fb06942286490c92cf72eaaef299a8fbeac9b7583",
+    "docs/course/individual-contributions.md": "b909be27a1847883738a03a96eb6fff4faa2ba42517940e61805d16684b0eedf",
+    "docs/course/presentation.md": "8cacfba4325011bd034bd578ec3580595edc90ba437bbf7bc9b61051d8b268a3",
+    "docs/course/proposal.md": "ea69b2da5b95342e6c6dc41fd6719633b321629c9caf79ae2c1dca98e3098518",
+    "docs/course/README.md": "9f204d33f860812d0607a893c173461abcfbf2b7e084134385b5a59354c92aec",
+    "docs/course/results-explained.md": "1a1929f135b11398d752e48f468a2809043fcf4381570f848936b9ee3e18d83f",
+    "scripts/audit_b3_delivery.py": "ce40b3d863f0fb06ea3c5c48f95fbf362344d04e9ca5b59f30f937356389b777",
+    "scripts/build_course_pdfs.py": "0d40e1dfd890314deff3516c51bfe3444b8e7eabeb4c9ba0d9ac0b9765b56416",
+    "scripts/build_b3_presentation.mjs": "be889918c290bf01128c2621a01dd9b057c82ab832f17181179446ab9a2433ff",
+    "scripts/build_b3_submission.py": "8a373d99faea070b8034984fac2330caacecd87bbe4099a9d99d0828547eb4a9",
+    "scripts/replay_b3_ensemble.py": "e0a304c1b6309cc280d518d101373f91214a3cd299384769b0260da4e0f6888a",
+    "scripts/replay_submission.py": "db94b0c9bee44d57a768efddf5800185fc1e021d4a974a82999fe26e25abf595",
+    "scripts/render_course_presentation.mjs": "a57839ce815eea18dfc8fce47417d678dc0edf647cf892cb0255574ca0ab6fec",
+    "docs/experiments/cleanup-20261117.md": "b508179f3035e10961503084303ecd6905bdcdf84f83e327b3ba7cd21a979e88",
+    "outputs/course-delivery-20261117/review/verification-english-team-20261118/verification.json": "887fefe55858719e1b73926d492fb7aed63b73f6ea0b846538cfc7dac9827017",
+    "outputs/course-delivery-20261117/review/visual-review-github-final-20261118.json": "700fba6b4f93b44e07ab5aa5e476ba6f8f00af5ab93602079b8a029c29d82f6f",
+    "docs/experiments/b3-ensemble-results.md": "08a56193f2df95789da84a33f5da26467b2db4c1de31bf3967bff547ed949cdc",
+    "outputs/course-delivery-20261117/deliverables/ai-use-statement.pdf": "2476f348549fc9cc0ccd670e5b70d82a40c1da73091d27c35f2901af69333578",
+    "outputs/course-delivery-20261117/deliverables/baseline-checkpoint.pdf": "b8addf0357746aea871d685f62e8b995b6152b2ec2460bf8f02acd8a48792229",
+    "outputs/course-delivery-20261117/deliverables/eda-and-corruption-cases.pdf": "5a2b4b882a2c0e02cb64db5b84faabab6186ccb2fae2c07facc50f7b5619fb0b",
+    "outputs/course-delivery-20261117/deliverables/final-report.pdf": "461d35e82fea3eb8f77de1143ac22157e524fff75a923dcc55699b60898b004d",
+    "outputs/course-delivery-20261117/deliverables/individual-contributions.pdf": "26c7f1be5d72d8e8239c8fa357547aa000f4d82de971658c8a1cb29aa0ab94b7",
+    "outputs/course-delivery-20261117/deliverables/presentation.pdf": "cb5050e382bf9935824462c617ff2dedb42cef516e61adfacbe249ddc34da74b",
+    "outputs/course-delivery-20261117/deliverables/proposal.pdf": "792b1dc6715384df11eec2e0cf2443bf56c3971b34a1f1183fc8878a880b5375",
+    "outputs/course-delivery-20261117/deliverables/presentation-final.pptx": "28904a3a12f850405befbf088f0c82fb4d0c618551d0b208a6a21a42c29407de",
+    "outputs/course-delivery-20261117/review/verification-english-team-20261118/unittest.log": "c5f1cf6f15b1f44862c1cd9961ef742f0a566ad3130c37b72074e3b0602c100e",
+    "outputs/course-delivery-20261117/review/verification-english-team-20261118/pip-check.log": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+  }
+}

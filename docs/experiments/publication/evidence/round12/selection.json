@@ -1,0 +1,62 @@
+{
+  "archive_url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/e8e186cc-2688-48f1-aa5a-3fda1a43f8b6/content",
+  "archive_bytes": 687544992,
+  "archive_md5": "6ee4d0c996905fe93221de577967a372",
+  "archive_sha256": "31b095acf6d75e25a9e028bae82a07a0f94ff6b00671be2802d34ac4efa81a9e",
+  "cifar_origins_removed": 20000,
+  "augmentation_settings": {
+    "version": "light-moderate-v1",
+    "input_range": [
+      0,
+      1
+    ],
+    "clip_range": [
+      0,
+      1
+    ],
+    "choice": "uniform over three kinds; one variant per original image",
+    "gaussian_noise_sigma": [
+      0.02,
+      0.06
+    ],
+    "gaussian_blur_sigma": [
+      0.4,
+      0.9
+    ],
+    "gaussian_blur_kernel": 5,
+    "brightness_factor": [
+      0.7,
+      1.3
+    ],
+    "train_seed": 20261114,
+    "validation_seed": 20261115
+  },
+  "augmentation_seed": 20261155,
+  "per_class": {
+    "0": 6867,
+    "1": 6992,
+    "2": 6969,
+    "3": 6977,
+    "4": 6877,
+    "5": 6983,
+    "6": 6804,
+    "7": 6962,
+    "8": 6977,
+    "9": 6965
+  },
+  "initial_imagenet_candidates": 70000,
+  "old_pixels_checked": 74000,
+  "old_unique_pixel_hashes": 74000,
+  "retained_originals": 69373,
+  "retained_groups": 68303,
+  "excluded": 627,
+  "phash_distance": 4,
+  "cross_class_groups_removed": 9,
+  "model_scores_used_for_selection": false,
+  "native_modes": {
+    "RGB": 69890,
+    "L": 110
+  },
+  "no_labels_revised": true,
+  "candidate_predictions_used_for_selection": false
+}

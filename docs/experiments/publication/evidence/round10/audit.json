@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "source": "D:\\ece4450j-final-project\\outputs\\cross-layer-round10-20261119-003000",
+  "source_manifest_sha256": "fd7b835346ae6e4a3a3022ac247943a5dfac873d4e4513863e9837ee64b72c80",
+  "source_summary_sha256": "36689b9647698a0a375088e047a04d8503a3b06761a52f0419da999925b3e79d",
+  "results": {
+    "fit": {
+      "screens": {
+        "B1": {
+          "pass": false,
+          "M_delta": 0.00037037037037037366,
+          "clean_delta": 0.0011111111111111107,
+          "improved_folds": 1,
+          "fold_M_delta": [
+            6.938893903907228e-18,
+            0.0,
+            0.0018518518518518476,
+            -0.0018518518518518406,
+            0.0018518518518518545
+          ],
+          "reason": "fixed_development_screen"
+        },
+        "B2": {
+          "pass": false,
+          "reason": "failed_inner_selection_or_missing_fold"
+        },
+        "B3": {
+          "pass": false,
+          "reason": "failed_inner_selection_or_missing_fold"
+        }
+      },
+      "inner_epochs": {
+        "B2": [
+          20,
+          8,
+          27
+        ],
+        "B3": []
+      },
+      "folds_independently_checked": 5,
+      "raw_baseline_scores_verified": true
+    }
+  },
+  "fields": 145784,
+  "maximum_difference": 9.992007221626409e-16,
+  "LR_fits": 15,
+  "MLP_models": 18,
+  "bootstrap_draws": 0,
+  "baseline_score_values": 24000,
+  "classifier_inference_repeated": false,
+  "models_reloaded": true,
+  "training_repeated": false,
+  "all_source_hashes_verified": true,
+  "current_source_revisions": [
+    {
+      "path": "D:\\ece4450j-final-project\\scripts\\run_cross_layer_round10.py",
+      "executed_sha256": "dbefec4953286dea515d08dadda449440203ffd1d15bba4f47413f119c5cc79d",
+      "current_sha256": "219dc6674da1834151becd43570e1982234cef5fea603c53253fc4dce6324d2a",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\cross-layer-round10-20261119-003000\\source\\scripts\\run_cross_layer_round10.py",
+      "later_revision_not_used_in_this_run": true
+    },
+    {
+      "path": "D:\\ece4450j-final-project\\src\\cross_layer_reliability.py",
+      "executed_sha256": "d8898c79ab84131cbd04fa4e8b9f5457848300d4df345d6ba2b9028b2d924ebd",
+      "current_sha256": "8736e45ecea8fcea8b1cb970ea79f29d47c4730f9e6a85c433d83c040c31131b",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\cross-layer-round10-20261119-003000\\source\\src\\cross_layer_reliability.py",
+      "later_revision_not_used_in_this_run": true
+    },
+    {
+      "path": "D:\\ece4450j-final-project\\src\\cross_layer_runtime.py",
+      "executed_sha256": "70e9669d0ab291e0c2f8f232bb2de851535532111aec53881f28414be2c3891f",
+      "current_sha256": "7be53f39b3b200a7c64c054fce19c681b1a3cd5b9cc7ca6be328c7c79bef29a6",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\cross-layer-round10-20261119-003000\\source\\src\\cross_layer_runtime.py",
+      "later_revision_not_used_in_this_run": true
+    },
+    {
+      "path": "D:\\ece4450j-final-project\\scripts\\benchmark_cross_layer_round10.py",
+      "executed_sha256": "1e0cbe09e0737fa4c5f7adf26fe51bb8b0ad8ee86875f2467bd8e21a99c99e6e",
+      "current_sha256": "005b4b23ee34e58f71214cbbfa2ed62c17402900ca26aa906e9662c2779a957f",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\cross-layer-round10-20261119-003000\\source\\scripts\\benchmark_cross_layer_round10.py",
+      "later_revision_not_used_in_this_run": true
+    }
+  ],
+  "executed_source_snapshots_verified": true,
+  "original_binding_gaps": {
+    "src/models.py": "not separately snapshotted by executed prepare",
+    "timing_pools": "not bound by executed prepare; timing not performed"
+  },
+  "trajectory_sequence_verified": true,
+  "stop_gates_verified": true
+}

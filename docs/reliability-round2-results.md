@@ -1,6 +1,6 @@
 # 第二轮结果：稳定性特征改善模拟增强验证表现
 
-2026-11-15。已完成[预先固定的 A–D 四组实验](reliability-round2-plan.md)。C 组（原型模型加预测稳定性）在模拟增强验证上的收益最明确；D 组（同时加入连续距离与稳定性）的干净 AUROC 点估计最高。连续距离单独加入的 B 组存在干净改善、增强退化，不能将更多特征等同于更好效果。
+2026-11-15。已完成[预先固定的 A–D 四组实验](plan.md)。C 组（原型模型加预测稳定性）在模拟增强验证上的收益最明确；D 组（同时加入连续距离与稳定性）的干净 AUROC 点估计最高。连续距离单独加入的 B 组存在干净改善、增强退化，不能将更多特征等同于更好效果。
 
 **是否重新训练。** 本轮仅重新拟合四个 Logistic Regression 可靠性模型及其共享 StandardScaler。第 194 轮 ResNet-18 保持冻结，没有重训分类器。RM 仍只使用原来的 6,000 张干净训练图片、296 个错误标签，每图权重 1；四种变换用于生成输入特征，没有增加四倍训练样本或改变分类结果。
 
@@ -25,7 +25,7 @@
 | D：加两者 | **0.943985** | 0.901983 | 0.004681 | 0.032489 |
 | Prototype-only | 0.941606 | 0.891578 | **0.004001** | 0.033645 |
 
-Constant、MSP、Margin 也同时保留，完整八种方法见[指标 CSV](../outputs/reliability-round2-20261115-135444-151748/metrics.csv)。
+Constant、MSP、Margin 也同时保留，完整八种方法见[指标 CSV](../../../outputs/experiments/round02/runs/reliability-round2-20261115-135444-151748/metrics.csv)。
 
 **相对 A 的配对差值。** 真实类别内按原图抽样 2,000 次，所有方法和两域共享抽样，seed=20261115；括号内为 95% 分位数区间。
 
@@ -72,9 +72,9 @@ Prototype-only 仍是强对照：C、D 相对它的干净 AUROC 增益区间都�
 
 **产物与复现。**
 
-- [正式实验摘要](../outputs/reliability-round2-20261115-135444-151748/summary.json)、[模型参数](../outputs/reliability-round2-20261115-135444-151748/models.json)、[风险曲线](../outputs/reliability-round2-20261115-135444-151748/risk-coverage.png)。
-- [独立审计摘要](../outputs/reliability-round2-audit-20261115-135658-052839/summary.json)、[重建 bootstrap 计数](../outputs/reliability-round2-audit-20261115-135658-052839/reconstructed-bootstrap-counts.npz)。
-- [特征与模型实现](../src/round2_reliability.py)、[运行入口](../scripts/run_reliability_round2.py)、[审计入口](../scripts/audit_reliability_round2.py)。
+- [正式实验摘要](../../../outputs/experiments/round02/runs/reliability-round2-20261115-135444-151748/summary.json)、[模型参数](../../../outputs/experiments/round02/runs/reliability-round2-20261115-135444-151748/models.json)、[风险曲线](../../../outputs/experiments/round02/runs/reliability-round2-20261115-135444-151748/risk-coverage.png)。
+- [独立审计摘要](../../../outputs/experiments/round02/audits/reliability-round2-audit-20261115-135658-052839/summary.json)、[重建 bootstrap 计数](../../../outputs/experiments/round02/audits/reliability-round2-audit-20261115-135658-052839/reconstructed-bootstrap-counts.npz)。
+- [特征与模型实现](../../../src/round2_reliability.py)、[运行入口](../../../scripts/run_reliability_round2.py)、[审计入口](../../../scripts/audit_reliability_round2.py)。
 
 ```powershell
 conda activate ece4450j

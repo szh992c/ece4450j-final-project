@@ -1,6 +1,6 @@
 # 第八轮代码与实验协议复核
 
-2026-11-16，依据全局AGENTS.md的报告可靠性规则及[第八轮计划](../experiments/round8-cost-first-plan.md)，按code-review技能分别开展Standards／Spec两轴只读子agent审查。工作区包含大量历史未提交文件，审查范围仅限本轮新模块与入口；以文件SHA-256固定快照，不将历史HEAD差异当作本轮修改。没有提交Git版本。
+2026-11-16，依据全局AGENTS.md的报告可靠性规则及[第八轮计划](plan.md)，按code-review技能分别开展Standards／Spec两轴只读子agent审查。工作区包含大量历史未提交文件，审查范围仅限本轮新模块与入口；以文件SHA-256固定快照，不将历史HEAD差异当作本轮修改。没有提交Git版本。
 
 ## Standards
 
@@ -18,4 +18,4 @@
 
 profile的首次CSV字段不一致保留在失败记录中；审查前开发产物与初版GPU预处理的决定差异保留在pre-review。修正没有按标签调阈值、删除不利结果或增加第三版优化。全量GPU等价、99项测试、pip check、完整延迟／风险bootstrap、实际接受集合及校准复算通过；完整成本门槛失败是研究结果，不是审计失败。
 
-原始运行源码在[冻结快照](../../outputs/early-exit-round8-20261116-111742-084042/frozen/source/)，独立核验在[audit.json](../../outputs/early-exit-round8-20261116-111742-084042/audit.json)，结果见[第八轮报告](../experiments/round8-results.md)。图表已作视觉检查。
+原始运行源码在[冻结快照](../../../outputs/experiments/round08/runs/early-exit-round8-20261116-111742-084042/frozen/source)，独立核验在[audit.json](../../../outputs/experiments/round08/runs/early-exit-round8-20261116-111742-084042/audit.json)，结果见[第八轮报告](results.md)。图表已作视觉检查。

@@ -1,0 +1,19 @@
+{
+    "argv":  [
+                 "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+                 "-X",
+                 "utf8",
+                 "-m",
+                 "unittest",
+                 "discover",
+                 "-s",
+                 "tests",
+                 "-q"
+             ],
+    "cwd":  "D:\\ece4450j-final-project",
+    "started_at":  "2026-11-19T19:38:06.5701879+08:00",
+    "ended_at":  "2026-11-19T19:38:25.5211396+08:00",
+    "exit_code":  0,
+    "log":  "final-tests-v2.log",
+    "log_sha256":  "0be128d865be711acc374a309039b0b59fef703694bcee28c356d53ff1cbd78b"
+}

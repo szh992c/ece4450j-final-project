@@ -1,5 +1,11 @@
 # 本地实验输出
 
+GitHub仅保留入口，以及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。其余数据、模型、预测数组、日志、计时及ZIP按忽略规则留在本地。最新可直接阅读的报告和图表位于[公开结果目录](../docs/experiments/publication/README.md)，当前停止新增实验。
+
+2026-11-19实验已迁移到`experiments/<实验ID>/runs、audits、analysis、history`，按原阶段分组，时间戳名称与内部结构保持不变。[分组索引](../docs/experiments/README.md)及[迁移／兼容核验](../docs/experiments/shared/directory-migration.md)记录177实体／2,384文件逐字节一致。旧目录为junction，旧文件为hardlink，原逻辑摘要保留。课程成品／ZIP／数据／环境未迁移。
+
+第十一轮Fit／Policy／Check通过，独立确认因原生灰度输入失败停止；已封存原失败，无独立评分或计时。[结果](../docs/experiments/round11/results.md)。
+
 报告采用的实验及其依赖按原时间戳路径保留。查找模型、结果与当前采用版本请从[实验索引](../docs/experiments/README.md)进入；完整的123项目录登记见[产物清单](../docs/experiments/inventory.md)。
 
 - `course-delivery-20261117/`：当前一页Proposal、报告、课件、正式ZIP及审计；从[交付入口](course-delivery-20261117/README.md)进入。

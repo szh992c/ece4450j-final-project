@@ -1,0 +1,1268 @@
+{
+  "status": "diagnosed_confirmation_input_failure",
+  "archive_url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/e8e186cc-2688-48f1-aa5a-3fda1a43f8b6/content",
+  "archive_sha256": "31b095acf6d75e25a9e028bae82a07a0f94ff6b00671be2802d34ac4efa81a9e",
+  "archive_md5_verified": "6ee4d0c996905fe93221de577967a372",
+  "archive_bytes": 687544992,
+  "source_counts": {
+    "imagenet": 70000,
+    "cifar": 20000
+  },
+  "imagenet_modes": {
+    "RGB": 69890,
+    "L": 110
+  },
+  "imagenet_sizes": {
+    "(32, 32)": 70000
+  },
+  "imagenet_per_class": {
+    "0": 7000,
+    "1": 7000,
+    "2": 7000,
+    "3": 7000,
+    "4": 7000,
+    "5": 7000,
+    "6": 7000,
+    "7": 7000,
+    "8": 7000,
+    "9": 7000
+  },
+  "first_unsupported_in_archive_order": {
+    "member": "test/airplane/n04308273_4242.png",
+    "source_id": "n04308273_4242",
+    "label": 0,
+    "mode": "L",
+    "size": [
+      32,
+      32
+    ],
+    "archive_member_bytes": 1038
+  },
+  "unsupported_native_RGB_count": 110,
+  "unsupported": [
+    {
+      "member": "test/airplane/n04308273_4242.png",
+      "source_id": "n04308273_4242",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1038
+    },
+    {
+      "member": "test/airplane/n04222723_5675.png",
+      "source_id": "n04222723_5675",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 808
+    },
+    {
+      "member": "test/airplane/n04222723_6109.png",
+      "source_id": "n04222723_6109",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 910
+    },
+    {
+      "member": "test/airplane/n04222723_5011.png",
+      "source_id": "n04222723_5011",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 951
+    },
+    {
+      "member": "test/airplane/n03809312_4054.png",
+      "source_id": "n03809312_4054",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 769
+    },
+    {
+      "member": "test/airplane/n03809312_658.png",
+      "source_id": "n03809312_658",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1023
+    },
+    {
+      "member": "test/airplane/n04012084_1086.png",
+      "source_id": "n04012084_1086",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 925
+    },
+    {
+      "member": "test/airplane/n03798610_1118.png",
+      "source_id": "n03798610_1118",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 890
+    },
+    {
+      "member": "test/airplane/n03783873_3947.png",
+      "source_id": "n03783873_3947",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1031
+    },
+    {
+      "member": "test/airplane/n03783873_70.png",
+      "source_id": "n03783873_70",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 738
+    },
+    {
+      "member": "test/airplane/n03604311_2208.png",
+      "source_id": "n03604311_2208",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 783
+    },
+    {
+      "member": "test/airplane/n03596543_5480.png",
+      "source_id": "n03596543_5480",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 937
+    },
+    {
+      "member": "test/airplane/n03577672_5817.png",
+      "source_id": "n03577672_5817",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1025
+    },
+    {
+      "member": "test/airplane/n03577672_3144.png",
+      "source_id": "n03577672_3144",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 777
+    },
+    {
+      "member": "test/airplane/n03577672_3311.png",
+      "source_id": "n03577672_3311",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 670
+    },
+    {
+      "member": "test/airplane/n03577672_11124.png",
+      "source_id": "n03577672_11124",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 968
+    },
+    {
+      "member": "test/airplane/n03577672_16221.png",
+      "source_id": "n03577672_16221",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 844
+    },
+    {
+      "member": "test/airplane/n03577672_16444.png",
+      "source_id": "n03577672_16444",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 873
+    },
+    {
+      "member": "test/airplane/n03577672_16901.png",
+      "source_id": "n03577672_16901",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 778
+    },
+    {
+      "member": "test/airplane/n03373611_6314.png",
+      "source_id": "n03373611_6314",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 834
+    },
+    {
+      "member": "test/airplane/n03373611_6728.png",
+      "source_id": "n03373611_6728",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 851
+    },
+    {
+      "member": "test/airplane/n03373611_7625.png",
+      "source_id": "n03373611_7625",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 810
+    },
+    {
+      "member": "test/airplane/n03373611_9175.png",
+      "source_id": "n03373611_9175",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 877
+    },
+    {
+      "member": "test/airplane/n03373611_1493.png",
+      "source_id": "n03373611_1493",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 716
+    },
+    {
+      "member": "test/airplane/n03365231_5466.png",
+      "source_id": "n03365231_5466",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 819
+    },
+    {
+      "member": "test/airplane/n03365231_6078.png",
+      "source_id": "n03365231_6078",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 895
+    },
+    {
+      "member": "test/airplane/n03365231_6312.png",
+      "source_id": "n03365231_6312",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 899
+    },
+    {
+      "member": "test/airplane/n03365231_1007.png",
+      "source_id": "n03365231_1007",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 850
+    },
+    {
+      "member": "test/airplane/n03335030_3603.png",
+      "source_id": "n03335030_3603",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 941
+    },
+    {
+      "member": "test/airplane/n03335030_4425.png",
+      "source_id": "n03335030_4425",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 906
+    },
+    {
+      "member": "test/airplane/n03335030_14842.png",
+      "source_id": "n03335030_14842",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 823
+    },
+    {
+      "member": "test/airplane/n03215191_1952.png",
+      "source_id": "n03215191_1952",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 975
+    },
+    {
+      "member": "test/airplane/n03215191_4221.png",
+      "source_id": "n03215191_4221",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 849
+    },
+    {
+      "member": "test/airplane/n03215191_4702.png",
+      "source_id": "n03215191_4702",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 915
+    },
+    {
+      "member": "test/airplane/n03215191_479.png",
+      "source_id": "n03215191_479",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1031
+    },
+    {
+      "member": "test/airplane/n03215191_483.png",
+      "source_id": "n03215191_483",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 848
+    },
+    {
+      "member": "test/airplane/n03215191_510.png",
+      "source_id": "n03215191_510",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 948
+    },
+    {
+      "member": "test/airplane/n03215191_5409.png",
+      "source_id": "n03215191_5409",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 781
+    },
+    {
+      "member": "test/airplane/n03174079_2032.png",
+      "source_id": "n03174079_2032",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 931
+    },
+    {
+      "member": "test/airplane/n03174079_5759.png",
+      "source_id": "n03174079_5759",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 911
+    },
+    {
+      "member": "test/airplane/n03215191_1644.png",
+      "source_id": "n03215191_1644",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 783
+    },
+    {
+      "member": "test/airplane/n03215191_1717.png",
+      "source_id": "n03215191_1717",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 751
+    },
+    {
+      "member": "test/airplane/n02867715_4823.png",
+      "source_id": "n02867715_4823",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 873
+    },
+    {
+      "member": "test/airplane/n02867715_5603.png",
+      "source_id": "n02867715_5603",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 821
+    },
+    {
+      "member": "test/airplane/n02867715_647.png",
+      "source_id": "n02867715_647",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 719
+    },
+    {
+      "member": "test/airplane/n02867715_9017.png",
+      "source_id": "n02867715_9017",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 952
+    },
+    {
+      "member": "test/airplane/n02867715_9220.png",
+      "source_id": "n02867715_9220",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 835
+    },
+    {
+      "member": "test/airplane/n02867715_211.png",
+      "source_id": "n02867715_211",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 885
+    },
+    {
+      "member": "test/airplane/n02867715_11120.png",
+      "source_id": "n02867715_11120",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 780
+    },
+    {
+      "member": "test/airplane/n02842573_6650.png",
+      "source_id": "n02842573_6650",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1072
+    },
+    {
+      "member": "test/airplane/n02842573_3781.png",
+      "source_id": "n02842573_3781",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 903
+    },
+    {
+      "member": "test/airplane/n02842573_1737.png",
+      "source_id": "n02842573_1737",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 817
+    },
+    {
+      "member": "test/airplane/n02842573_21667.png",
+      "source_id": "n02842573_21667",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 838
+    },
+    {
+      "member": "test/airplane/n02842573_2202.png",
+      "source_id": "n02842573_2202",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 884
+    },
+    {
+      "member": "test/airplane/n02842573_2235.png",
+      "source_id": "n02842573_2235",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 920
+    },
+    {
+      "member": "test/airplane/n02704645_7868.png",
+      "source_id": "n02704645_7868",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 834
+    },
+    {
+      "member": "test/airplane/n02704645_7902.png",
+      "source_id": "n02704645_7902",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 906
+    },
+    {
+      "member": "test/airplane/n02704645_15533.png",
+      "source_id": "n02704645_15533",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 927
+    },
+    {
+      "member": "test/airplane/n02704645_1629.png",
+      "source_id": "n02704645_1629",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 909
+    },
+    {
+      "member": "test/airplane/n02704645_17772.png",
+      "source_id": "n02704645_17772",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 848
+    },
+    {
+      "member": "test/airplane/n02691156_7917.png",
+      "source_id": "n02691156_7917",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 993
+    },
+    {
+      "member": "test/airplane/n02704645_10132.png",
+      "source_id": "n02704645_10132",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 717
+    },
+    {
+      "member": "test/airplane/n02691156_5832.png",
+      "source_id": "n02691156_5832",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 810
+    },
+    {
+      "member": "test/airplane/n02690373_4377.png",
+      "source_id": "n02690373_4377",
+      "label": 0,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 608
+    },
+    {
+      "member": "test/automobile/n03777568_2451.png",
+      "source_id": "n03777568_2451",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 936
+    },
+    {
+      "member": "test/automobile/n03770085_1494.png",
+      "source_id": "n03770085_1494",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1026
+    },
+    {
+      "member": "test/automobile/n03670208_11548.png",
+      "source_id": "n03670208_11548",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 997
+    },
+    {
+      "member": "test/automobile/n03594945_8792.png",
+      "source_id": "n03594945_8792",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1151
+    },
+    {
+      "member": "test/automobile/n03543394_12956.png",
+      "source_id": "n03543394_12956",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 989
+    },
+    {
+      "member": "test/automobile/n02958343_57192.png",
+      "source_id": "n02958343_57192",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 534
+    },
+    {
+      "member": "test/automobile/n02958343_58107.png",
+      "source_id": "n02958343_58107",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 972
+    },
+    {
+      "member": "test/automobile/n02930766_803.png",
+      "source_id": "n02930766_803",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1192
+    },
+    {
+      "member": "test/automobile/n02814533_218.png",
+      "source_id": "n02814533_218",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 862
+    },
+    {
+      "member": "test/automobile/n02701002_3053.png",
+      "source_id": "n02701002_3053",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 842
+    },
+    {
+      "member": "test/automobile/n02701002_1361.png",
+      "source_id": "n02701002_1361",
+      "label": 1,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 911
+    },
+    {
+      "member": "test/bird/n01618922_1209.png",
+      "source_id": "n01618922_1209",
+      "label": 2,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 948
+    },
+    {
+      "member": "test/dog/n02120079_511.png",
+      "source_id": "n02120079_511",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 813
+    },
+    {
+      "member": "test/dog/n02114100_195.png",
+      "source_id": "n02114100_195",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 637
+    },
+    {
+      "member": "test/dog/n02112350_594.png",
+      "source_id": "n02112350_594",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 978
+    },
+    {
+      "member": "test/dog/n02112497_7263.png",
+      "source_id": "n02112497_7263",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 974
+    },
+    {
+      "member": "test/dog/n02110806_3238.png",
+      "source_id": "n02110806_3238",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 928
+    },
+    {
+      "member": "test/dog/n02109961_4414.png",
+      "source_id": "n02109961_4414",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1171
+    },
+    {
+      "member": "test/dog/n02109811_3483.png",
+      "source_id": "n02109811_3483",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 771
+    },
+    {
+      "member": "test/dog/n02092468_570.png",
+      "source_id": "n02092468_570",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 898
+    },
+    {
+      "member": "test/dog/n02085936_6745.png",
+      "source_id": "n02085936_6745",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 881
+    },
+    {
+      "member": "test/dog/n02085272_849.png",
+      "source_id": "n02085272_849",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 907
+    },
+    {
+      "member": "test/dog/n02083346_644.png",
+      "source_id": "n02083346_644",
+      "label": 5,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 869
+    },
+    {
+      "member": "test/frog/n01653223_635.png",
+      "source_id": "n01653223_635",
+      "label": 6,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1263
+    },
+    {
+      "member": "test/frog/n01647180_1638.png",
+      "source_id": "n01647180_1638",
+      "label": 6,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1070
+    },
+    {
+      "member": "test/frog/n01646292_6031.png",
+      "source_id": "n01646292_6031",
+      "label": 6,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1071
+    },
+    {
+      "member": "test/horse/n02386746_2190.png",
+      "source_id": "n02386746_2190",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1023
+    },
+    {
+      "member": "test/horse/n02386746_7629.png",
+      "source_id": "n02386746_7629",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1047
+    },
+    {
+      "member": "test/horse/n02386224_1030.png",
+      "source_id": "n02386224_1030",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 957
+    },
+    {
+      "member": "test/horse/n02386014_3285.png",
+      "source_id": "n02386014_3285",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 986
+    },
+    {
+      "member": "test/horse/n02382338_2269.png",
+      "source_id": "n02382338_2269",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 944
+    },
+    {
+      "member": "test/horse/n02382338_3296.png",
+      "source_id": "n02382338_3296",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 877
+    },
+    {
+      "member": "test/horse/n02382338_5714.png",
+      "source_id": "n02382338_5714",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 817
+    },
+    {
+      "member": "test/horse/n02379081_4462.png",
+      "source_id": "n02379081_4462",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1084
+    },
+    {
+      "member": "test/horse/n02379081_682.png",
+      "source_id": "n02379081_682",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 845
+    },
+    {
+      "member": "test/horse/n02378149_7278.png",
+      "source_id": "n02378149_7278",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 925
+    },
+    {
+      "member": "test/horse/n02378541_3668.png",
+      "source_id": "n02378541_3668",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 680
+    },
+    {
+      "member": "test/horse/n02377291_1688.png",
+      "source_id": "n02377291_1688",
+      "label": 7,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 763
+    },
+    {
+      "member": "test/ship/n03939178_1962.png",
+      "source_id": "n03939178_1962",
+      "label": 8,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 784
+    },
+    {
+      "member": "test/ship/n03703203_8028.png",
+      "source_id": "n03703203_8028",
+      "label": 8,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 867
+    },
+    {
+      "member": "test/ship/n03696445_116.png",
+      "source_id": "n03696445_116",
+      "label": 8,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 736
+    },
+    {
+      "member": "test/ship/n03105306_939.png",
+      "source_id": "n03105306_939",
+      "label": 8,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 944
+    },
+    {
+      "member": "test/ship/n03105306_5095.png",
+      "source_id": "n03105306_5095",
+      "label": 8,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 950
+    },
+    {
+      "member": "test/ship/n03061345_1203.png",
+      "source_id": "n03061345_1203",
+      "label": 8,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 853
+    },
+    {
+      "member": "test/ship/n02843029_8890.png",
+      "source_id": "n02843029_8890",
+      "label": 8,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 793
+    },
+    {
+      "member": "test/ship/n02843029_3593.png",
+      "source_id": "n02843029_3593",
+      "label": 8,
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "archive_member_bytes": 1052
+    }
+  ],
+  "partial_extracted_images": 841,
+  "partial_extracted_modes": {
+    "RGB": 840,
+    "L": 1
+  },
+  "original_failure_sha256": "871a8bc95b600ad7b6cf3f3644453ac74cd5d32fc81d80ebdb68bbe2bbc7f8c0",
+  "confirmation_predictions_computed": false,
+  "deduplication_executed": false,
+  "confirmation_bootstrap_executed": false,
+  "benchmark_executed": false,
+  "no_images_rewritten": true,
+  "no_candidate_reselection": true,
+  "interpretation": "Official origin and checksum passed; the frozen extractor rejects non-RGB native modes. This is an input-contract failure, not a measured statistical rejection of the candidate.",
+  "original_failure_access_flag_note": "Original runner wrote later_data_accessed=false unconditionally. Actual archive access occurred after passing Check; no scores or benchmark were computed. Original bytes retained, interpretation corrected here."
+}

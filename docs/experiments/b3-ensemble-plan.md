@@ -22,4 +22,4 @@
 5. 七分钟主讲计划8页，主讲时间总计420秒，附录保留必要细节；生成可编辑PPTX及逐页讲稿。实际人工排练与问答由团队完成，不能把计划时长写成已实测演讲时长。
 6. 新成品使用独立日期目录，旧成品保留历史快照。归档只移动核对后的旧稿、临时预览或被替代材料，不破坏现用模型／协议路径；记录移动前后SHA-256和导航。
 
-来源：[课程要求对齐](../course/b3-requirements-and-progress.md)、[现有训练配方](../../src/train_classifier.py)、[原冻结协议](../../outputs/final-protocol-v1.json)。
+来源：[课程要求对齐](../../course/b3-requirements-and-progress.md)、[现有训练配方](../../../src/train_classifier.py)、[原冻结协议](../../../outputs/experiments/main/runs/final-protocol-v1.json)。

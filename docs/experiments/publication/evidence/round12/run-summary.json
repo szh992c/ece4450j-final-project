@@ -1,0 +1,22 @@
+{
+  "kind": "independent-confirmation-round12-v1",
+  "status": "complete",
+  "stop_stage": "quality_confirmed_cost_reported",
+  "new_LR_fits": 0,
+  "classifier_training": false,
+  "demo_changed": false,
+  "course_package_changed": false,
+  "selection": {
+    "selected": "R1",
+    "primary": "R1-43",
+    "replication": "R1-44",
+    "continue_check": true
+  },
+  "independent_candidate_scoring_performed": true,
+  "quality_pass": true,
+  "benchmark_performed": true,
+  "manifest_sha256": "f33ee621cb3f67d6063db25d4b4ad8259d22eb36fb75bfa73057a32d29553f6d",
+  "trajectory_events": 15,
+  "seconds": 4521.785547200008,
+  "report": "docs/experiments/round12/results.md"
+}

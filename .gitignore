@@ -27,11 +27,28 @@ Desktop.ini
 __pycache__/
 *.py[cod]
 .venv/
+/.deja/
 /data/*
 !/data/.gitkeep
 /outputs/*
 !/outputs/.gitkeep
 !/outputs/README.md
+# Small frozen path metadata and source snapshots required by AssetResolver.
+# No datasets, fitted models, prediction arrays, run logs or ZIPs are allowed.
+!/outputs/experiments/
+/outputs/experiments/*
+!/outputs/experiments/shared/
+/outputs/experiments/shared/*
+!/outputs/experiments/shared/audits/
+/outputs/experiments/shared/audits/*
+!/outputs/experiments/shared/audits/directory-migration-20261119-v2/
+/outputs/experiments/shared/audits/directory-migration-20261119-v2/*
+!/outputs/experiments/shared/audits/directory-migration-20261119-v2/migration-plan.json
+!/outputs/experiments/shared/audits/directory-migration-20261119-v2/registry-before.json
+!/outputs/experiments/shared/audits/directory-migration-20261119-v2/snapshots/
+!/outputs/experiments/shared/audits/directory-migration-20261119-v2/snapshots/**
+!/outputs/experiments/shared/audits/entrypoint-sources-20261119/
+!/outputs/experiments/shared/audits/entrypoint-sources-20261119/**
 /.chart-data-*/
 
 # Local history and large experiment artifacts

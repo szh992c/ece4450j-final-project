@@ -57,6 +57,6 @@ conda run --no-capture-output -n ece4450j python -m src.train_classifier --smoke
 
 ## 后续
 
-依据 [项目计划](project-plan.md)，下一步在完整 40,000 张 Classifier Train 上正式训练，使用完整 4,000 张 Validation 选择 checkpoint，再进入可靠性特征提取阶段。
+依据 [项目计划](../main/plan.md)，下一步在完整 40,000 张 Classifier Train 上正式训练，使用完整 4,000 张 Validation 选择 checkpoint，再进入可靠性特征提取阶段。
 
 实现采用 [Torchvision CIFAR10 接口](https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.CIFAR10.html) 的训练集加载方式及 [PyTorch 模型权重保存／重载方式](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)。

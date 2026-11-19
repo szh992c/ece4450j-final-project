@@ -2,9 +2,9 @@
 
 2026-11-15。**现有 C版 RM 的收益偏小且依赖数据条件，五次主干推理带来了明显成本。当前证据不足以支持它是兼顾效果与效率的默认部署方案。** 本次只测已有权重的运行成本；效果数字引用第六轮历史结果，没有训练新模型、调整阈值或打开新确认集。
 
-[第七轮计划](round7-plan.md) · [原效果报告](round6-results.md) · [计时产物](../../outputs/rm-cost-benchmark-20261115-230804-236857/) · [独立核验](../../outputs/rm-cost-audit-20261115-230951-150259/)
+[第七轮计划](../round07/history/round7-plan.md) · [原效果报告](../round06/results.md) · [计时产物](../../../outputs/experiments/cost/runs/rm-cost-benchmark-20261115-230804-236857) · [独立核验](../../../outputs/experiments/cost/audits/rm-cost-audit-20261115-230951-150259)
 
-后续补充：[早期四特征／原型 RM 的成本与相近工作](../research/rm-cost-and-prior-art.md)。早期单次主干方案成本明显低于 C版；本报告的五次前向结论仅适用于 C版稳定性流程。
+后续补充：[早期四特征／原型 RM 的成本与相近工作](../../research/rm-cost-and-prior-art.md)。早期单次主干方案成本明显低于 C版；本报告的五次前向结论仅适用于 C版稳定性流程。
 
 ## 1. 同一设备的实际开销
 

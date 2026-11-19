@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "quality_pass": true,
+  "originals": 69373,
+  "groups": 68303,
+  "LR_models_checked": 3,
+  "maximum_LR_gradient_residual": 9.87475408296642e-07,
+  "maximum_feature_difference": 1.3322676295501878e-15,
+  "metric_fields": 585,
+  "maximum_metric_difference": 2.220446049250313e-16,
+  "bootstrap_draws_recomputed": 2000,
+  "paired_input_bytes_recomputed": true,
+  "LR_refits": 0,
+  "decomposition_sets_recomputed": 8,
+  "trajectory_and_frozen_anchors_verified": true,
+  "classifier_training": false,
+  "classifier_inference_repeated": false,
+  "run_confirm_receipt_sha256": "fd741dadc8923c65048c59c7aa606ebc3cdb730a50738d4266279223b6db95d1",
+  "auditor_sha256": "22bc0cecd4cbcd50d9a7127b105c2c377e3187c71bc26b0be32f28fe7e779338"
+}

@@ -13,3 +13,26 @@
 *.pth binary
 *.npy binary
 *.npz binary
+# Evidence mirrors must retain their original bytes and SHA-256 on checkout.
+docs/experiments/path-map.json -text whitespace=cr-at-eol
+docs/experiments/execution-sources.json -text whitespace=cr-at-eol
+docs/experiments/round10/results.md -text whitespace=cr-at-eol
+docs/experiments/round11/results.md -text whitespace=cr-at-eol
+docs/experiments/round12/results.md -text whitespace=cr-at-eol
+docs/experiments/publication/evidence/** -text whitespace=cr-at-eol
+docs/course/data/*.json -text whitespace=cr-at-eol
+docs/course/data/*.csv -text whitespace=cr-at-eol
+docs/course/course-metadata.json -text whitespace=cr-at-eol
+docs/course/deliverables/manifest.json -text whitespace=cr-at-eol
+docs/course/proposal.md -text whitespace=cr-at-eol
+docs/course/presentation.md -text whitespace=cr-at-eol
+docs/course/individual-contributions.md -text whitespace=cr-at-eol
+docs/course/ai-use-statement.md -text whitespace=cr-at-eol
+docs/course/baseline-checkpoint.md -text whitespace=cr-at-eol
+docs/course/eda-and-corruption-cases.md -text whitespace=cr-at-eol
+docs/course/final-report.md -text whitespace=cr-at-eol
+outputs/experiments/shared/audits/directory-migration-20261119-v2/migration-plan.json -text whitespace=cr-at-eol
+outputs/experiments/shared/audits/directory-migration-20261119-v2/registry-before.json -text whitespace=cr-at-eol
+# Immutable snapshots retain historical EOF layout as part of their digest.
+outputs/experiments/shared/audits/directory-migration-20261119-v2/snapshots/** -text whitespace=cr-at-eol,-blank-at-eof
+outputs/experiments/shared/audits/entrypoint-sources-20261119/** -text whitespace=cr-at-eol,-blank-at-eof

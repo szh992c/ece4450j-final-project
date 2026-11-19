@@ -29,6 +29,6 @@ D1 的五折收益为 −0.333333 pp；较好 Policy 策略为 −0.148148 pp。
 
 ## 独立计算与实际检查
 
-[独立审计](../../outputs/early-error-round9-audit-20261116-174900/summary.json)核验全部 53 项运行产物与 21 项来源，重算标签、特征、训练 scaler、11 个 LR 概率／梯度、五折全部指标和四个 Policy 策略。没有调用生产指标函数代替独立公式；bootstrap helper 用显式原图副本测试，本轮未启动确认 bootstrap。
+[独立审计](../../../outputs/experiments/round09/audits/early-error-round9-audit-20261116-174900/summary.json)核验全部 53 项运行产物与 21 项来源，重算标签、特征、训练 scaler、11 个 LR 概率／梯度、五折全部指标和四个 Policy 策略。没有调用生产指标函数代替独立公式；bootstrap helper 用显式原图副本测试，本轮未启动确认 bootstrap。
 
 最终完整项目 **147 项测试通过**，`pip check`通过。对5个新增生产／运行／分析Python模块的编译检查与`git diff --check`通过；没有项目配置的类型检查器／lint 工具。原有可靠性研究文档存在Git的LF／CRLF提示，与本轮修改无关。

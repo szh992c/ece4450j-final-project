@@ -18,11 +18,13 @@
 
 上述少量成品、[图表](assets/README.md)和[结果表](data/README.md)随代码收录GitHub。完整模型、预测、审计和ZIP保留本地`outputs/`；仓库内的图表与数据副本逐字节核对来源，见[资产清单](data/asset-manifest.json)与[GitHub说明](../guides/github.md)。Git克隆后可阅读当前材料，回放已保存结果还需取得复现包。
 
+先看[当前结果的通俗解释](results-explained.md)：用保留9,000张时的错误数解释方法差异，配有[结果总览](assets/results-overview.png)和[干扰强度图](assets/results-severity.png)。本次从65组保存预测独立复算585个字段及540条计时，展示数据见[results-explained.json](data/results-explained.json)。
+
 ## 实验结论与验证范围
 
 三成员seed42／43／44，固定原seed42数据划分，各200轮；新增两成员按Validation选到179／182轮。先平均softmax概率，再重算类别和错误标签。干净Accuracy由94.97%提高到95.67%；12受扰条件准确率宏平均由72.3792%提高到73.4475%，risk@90由MSP的23.8611%降至22.8222%。受扰ECE13.0374%仍高于两个监督RM；单图平均延迟约7.96 ms，原MSP约2.75 ms。成本来自同轮540次同步调用，没有时延置信区间。
 
-原RM对MSP有有限排序收益，相对Margin未确认干净AUROC差异；四特征增强的主指标宏平均差值−0.000361，95%区间跨0，保留负结果。Ensemble可改变分类，不能把收益全归于固定类别的评分器。原图只有10,000张，13条件记录共130,000条；历史测试此前已用，此次扩展不构成新的独立确认。[完整结果与区间](../experiments/b3-ensemble-results.md)
+原RM对MSP有有限排序收益，相对Margin未确认干净AUROC差异；四特征增强的主指标宏平均差值−0.000361，95%区间跨0，保留负结果。Ensemble可改变分类，不能把收益全归于固定类别的评分器。原图只有10,000张，13条件记录共130,000条；历史测试此前已用，此次扩展不构成新的独立确认。[完整结果与区间](../experiments/b3-ensemble/results.md)
 
 最终B3独立审计复算686个字段、全部保存比较区间与540行计时；显式复算45组bootstrap，重推1,152个成员预测，最大logit差0。审计绑定评估manifest和summary摘要，报告／课件入口拒绝混用其他版本。全部bootstrap保存，审计只显式重算部分抽样而非全2,000次独立重抽。两版预处理失败轨迹保留。[模型审计副本](data/ensemble-audit.json)
 
@@ -51,6 +53,6 @@ python -m scripts.replay_b3_ensemble --output outputs/ensemble-cache-replay
 
 实验用Conda`ece4450j`；PDF工具用本地`.venv/`及ReportLab／pypdf，课件用Presentations技能与`@oai/artifact-tool`。新入口：[报告与图](../../scripts/report_b3_ensemble.py)、[PDF](../../scripts/build_course_pdfs.py)、[七分钟课件](../../scripts/build_b3_presentation.mjs)、[B3打包](../../scripts/build_b3_submission.py)。新审计仅对应本版，旧`audit_course_materials.py`仍是20页技术快照检查。
 
-旧2026-11-15成品与两个ZIP保留于本地`outputs/course-materials/`，旧来源稿保留于`docs/course/_archive/20261117-before-delivery/`。它们与当前来源不同步，不作为新版本交付。旧来源摘要失配不通过改写历史manifest处理。[此前归档与恢复](../experiments/cleanup-20261117.md)
+旧2026-11-15成品与两个ZIP保留于本地`outputs/course-materials/`，旧来源稿保留于`docs/course/_archive/20261117-before-delivery/`。它们与当前来源不同步，不作为新版本交付。旧来源摘要失配不通过改写历史manifest处理。[此前归档与恢复](../experiments/shared/history/cleanup-20261117.md)
 
 两位成员的[姓名与学号](course-metadata.json)已填写。提交前补齐[实质贡献记录](individual-contributions.md)、人工核验、计时排练、Canvas最新要求和实际提交证据，并重生成被修改的材料。Proposal列的是建议分工，实际工作须依据产物和核验记录填写。当前技术文件和ZIP存在不表示课程平台上传完成。

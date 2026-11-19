@@ -1,6 +1,6 @@
 # 第五轮结果：完整表示上的线性／MLP／TCP 头对照
 
-2026-11-15。已完成[预定方案](round5-plan.md)中的三个完整表示头、三个训练种子、嵌套分组 epoch 选择及六个条件的后续比较。**当前设定下，三个新头都未改善相对 C-LR 的 risk@90，保留 C-LR 作为探索对照。** MLP 的主要风险均值优于完整表示的线性头，但没有超过现有六摘要方案；TCP 相对 BCE 的主要风险差值区间均包含 0。
+2026-11-15。已完成[预定方案](plan.md)中的三个完整表示头、三个训练种子、嵌套分组 epoch 选择及六个条件的后续比较。**当前设定下，三个新头都未改善相对 C-LR 的 risk@90，保留 C-LR 作为探索对照。** MLP 的主要风险均值优于完整表示的线性头，但没有超过现有六摘要方案；TCP 相对 BCE 的主要风险差值区间均包含 0。
 
 本轮 CIFAR-10.1／10.2 已在此前轮次使用，因此这里是已见数据上的后续比较，**不是新的独立测试**。它们未参与本轮 epoch、种子、结构或阈值选择；未下载新数据，也未更新原分类器、Demo 或课程提交包。
 
@@ -106,11 +106,11 @@ MLP 比线性头好，说明非线性在该完整表示输入上有价值；但�
 
 ## 7. 产物与复现
 
-- [开发摘要](../../outputs/reliability-round5-development-20261115-172552-446143/summary.json)、[CV 摘要](../../outputs/reliability-round5-development-20261115-172552-446143/cv-summary.json)、[最终选择](../../outputs/reliability-round5-development-20261115-172552-446143/final-selection.json)、[九个头](../../outputs/reliability-round5-development-20261115-172552-446143/heads.pt)、[冻结协议](../../outputs/reliability-round5-development-20261115-172552-446143/frozen-protocol.json)。
-- [已见数据后续比较](../../outputs/reliability-round5-followup-20261115-172901-913994/summary.json)、[所有模型指标](../../outputs/reliability-round5-followup-20261115-172901-913994/all-model-metrics.csv)、[家族指标](../../outputs/reliability-round5-followup-20261115-172901-913994/family-metrics.csv)。
-- [开发审计](../../outputs/reliability-round5-audit-20261115-173244-634367/summary.json)、[后续比较审计](../../outputs/reliability-round5-audit-20261115-173244-665368/summary.json)。
-- [六条件汇总表](../../outputs/reliability-round5-analysis-20261115-173426-754623/summary-metrics.csv)、[高置信错误](../../outputs/reliability-round5-analysis-20261115-173426-754623/high-confidence.csv)、[训练曲线](../../outputs/reliability-round5-analysis-20261115-173426-754623/training-loss.png)。
-- [Validation 曲线](../../outputs/reliability-round5-analysis-20261115-173426-754623/validation-risk-coverage.png)、[CIFAR-10.1 曲线](../../outputs/reliability-round5-analysis-20261115-173426-754623/cifar10_1-risk-coverage.png)、[CIFAR-10.2 曲线](../../outputs/reliability-round5-analysis-20261115-173426-754623/cifar10_2-risk-coverage.png)。阴影表示三个 seed 的范围，不是 95% CI。
+- [开发摘要](../../../outputs/experiments/round05/runs/reliability-round5-development-20261115-172552-446143/summary.json)、[CV 摘要](../../../outputs/experiments/round05/runs/reliability-round5-development-20261115-172552-446143/cv-summary.json)、[最终选择](../../../outputs/experiments/round05/runs/reliability-round5-development-20261115-172552-446143/final-selection.json)、[九个头](../../../outputs/experiments/round05/runs/reliability-round5-development-20261115-172552-446143/heads.pt)、[冻结协议](../../../outputs/experiments/round05/runs/reliability-round5-development-20261115-172552-446143/frozen-protocol.json)。
+- [已见数据后续比较](../../../outputs/experiments/round05/runs/reliability-round5-followup-20261115-172901-913994/summary.json)、[所有模型指标](../../../outputs/experiments/round05/runs/reliability-round5-followup-20261115-172901-913994/all-model-metrics.csv)、[家族指标](../../../outputs/experiments/round05/runs/reliability-round5-followup-20261115-172901-913994/family-metrics.csv)。
+- [开发审计](../../../outputs/experiments/round05/audits/reliability-round5-audit-20261115-173244-634367/summary.json)、[后续比较审计](../../../outputs/experiments/round05/audits/reliability-round5-audit-20261115-173244-665368/summary.json)。
+- [六条件汇总表](../../../outputs/experiments/round05/analysis/reliability-round5-analysis-20261115-173426-754623/summary-metrics.csv)、[高置信错误](../../../outputs/experiments/round05/analysis/reliability-round5-analysis-20261115-173426-754623/high-confidence.csv)、[训练曲线](../../../outputs/experiments/round05/analysis/reliability-round5-analysis-20261115-173426-754623/training-loss.png)。
+- [Validation 曲线](../../../outputs/experiments/round05/analysis/reliability-round5-analysis-20261115-173426-754623/validation-risk-coverage.png)、[CIFAR-10.1 曲线](../../../outputs/experiments/round05/analysis/reliability-round5-analysis-20261115-173426-754623/cifar10_1-risk-coverage.png)、[CIFAR-10.2 曲线](../../../outputs/experiments/round05/analysis/reliability-round5-analysis-20261115-173426-754623/cifar10_2-risk-coverage.png)。阴影表示三个 seed 的范围，不是 95% CI。
 
 ```powershell
 conda activate ece4450j

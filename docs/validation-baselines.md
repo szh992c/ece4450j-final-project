@@ -17,9 +17,9 @@
 
 AURC 按 0–1 比例计算，表中没有额外乘以 100 或 1,000。全部保留时，四种方法的错误率均为 4.50%。90% coverage 是验证集上的排序分析点，不是本次确定的部署阈值。
 
-在本次 Validation 上，Margin 的 AUROC 最高、AURC 最低，后续 RM 应同时与它和 MSP 比较。MSP、DOCTOR 和 Entropy 的总体指标接近；Entropy 在恰好 90% coverage 处少保留一个错误，说明不同指标与运行点的排序不必一致。随后进行的[独立复核与配对 bootstrap](reviews/validation-baselines-review.md)支持 Margin 在本验证集上的小幅总体改善；该分析不能消除模型选择影响，也不能推断干扰测试表现。
+在本次 Validation 上，Margin 的 AUROC 最高、AURC 最低，后续 RM 应同时与它和 MSP 比较。MSP、DOCTOR 和 Entropy 的总体指标接近；Entropy 在恰好 90% coverage 处少保留一个错误，说明不同指标与运行点的排序不必一致。随后进行的[独立复核与配对 bootstrap](review.md)支持 Margin 在本验证集上的小幅总体改善；该分析不能消除模型选择影响，也不能推断干扰测试表现。
 
-曲线：[PNG](../outputs/validation-baselines-20261114-194944-904381/risk-coverage.png)、[可缩放 SVG](../outputs/validation-baselines-20261114-194944-904381/risk-coverage.svg)。左图显示全部覆盖率，右图放大 80%–100%；曲线越低，保留样本错误率越低。
+曲线：[PNG](../../../outputs/experiments/baseline/history/validation-baselines-20261114-194944-904381/risk-coverage.png)、[可缩放 SVG](../../../outputs/experiments/baseline/history/validation-baselines-20261114-194944-904381/risk-coverage.svg)。左图显示全部覆盖率，右图放大 80%–100%；曲线越低，保留样本错误率越低。
 
 ## 分类器与数据隔离
 
@@ -42,7 +42,7 @@ AURC 按 0–1 比例计算，表中没有额外乘以 100 或 1,000。全部保
 | DOCTOR-α | `(1 - sum(p**2)) / sum(p**2)`，`T=1`，无输入扰动 |
 | Entropy | `-sum(p * log(p))`，自然对数 |
 
-分数基于缓存的 float32 logits，以 float64 计算。论文依据见[基线选择说明](research/reliability-baselines.md)。AUROC 以分类错误为正类。RC 曲线按错误分数从低到高保留图片；分数完全相同时，使用组内均匀随机排列下的期望风险，不依赖标签打破平局。本次四种方法各有 4,000 个不同分数，均无同分记录。
+分数基于缓存的 float32 logits，以 float64 计算。论文依据见[基线选择说明](../../research/reliability-baselines.md)。AUROC 以分类错误为正类。RC 曲线按错误分数从低到高保留图片；分数完全相同时，使用组内均匀随机排列下的期望风险，不依赖标签打破平局。本次四种方法各有 4,000 个不同分数，均无同分记录。
 
 AURC 定义为 `mean(risk(k/n)), k=1..n`，即步长 `1/n` 的右端点离散积分。零覆盖率风险未定义，不补零参与计算。本次只评估错误排序和拒答表现，未计算 ECE。
 
@@ -80,4 +80,4 @@ python -m src.evaluate_baselines --cache outputs/validation-baselines-20261114-2
 
 补充审查及修复（2026-11-14）：重新推理得到的 logits 与首次缓存逐元素一致，独立 AUROC/AURC 计算通过。审查发现的 `--cache` 完整性缺陷已修复：截断、改标签／logits／ID／来源、非法形状／类型及重新导出后复用旧数组证据都会被拒绝；校验在创建结果目录之前执行。正式 CLI 不接受无摘要旧缓存，需重新推理生成，不能通过直接给旧文件补摘要来视为已经验证。
 
-修复后 17 项测试通过；真实缓存 CLI 回放的 summary 和三个 CSV 与首次运行逐字节一致，原始缓存文件 SHA-256 未改变；10,000 次配对 bootstrap 复算结果一致。详见[修复验证记录](../outputs/validation-baselines-20261114-202251-733905/cache-fix-verification.json)及[代码和结果审查](reviews/validation-baselines-review.md)。
+修复后 17 项测试通过；真实缓存 CLI 回放的 summary 和三个 CSV 与首次运行逐字节一致，原始缓存文件 SHA-256 未改变；10,000 次配对 bootstrap 复算结果一致。详见[修复验证记录](../../../outputs/experiments/baseline/runs/validation-baselines-20261114-202251-733905/cache-fix-verification.json)及[代码和结果审查](review.md)。

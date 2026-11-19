@@ -2,7 +2,7 @@
 
 2026-11-15。**早期四特征 RM 和原型 A版只需一次主干推理，明显比当前 C版轻；同时，RM 的主要思路已有直接先例，尤其是“变换响应＋学习型错误检测器”。目前应定位为已有框架下的特征组合与受控验证，不能仅凭加入稳定性、保留逐变换特征或增加置信度头来主张新算法。**
 
-[前次成本分析](../experiments/reliability-cost-analysis.md) · [本次正式补测](../../outputs/rm-variants-cost-benchmark-20261115-233509-886703/) · [统计与来源核验](../../outputs/rm-variants-cost-audit-20261115-233820-637453/) · [第七轮计划](../experiments/round7-plan.md)
+[前次成本分析](../experiments/cost/results.md) · [本次正式补测](../../outputs/experiments/cost/runs/rm-variants-cost-benchmark-20261115-233509-886703) · [统计与来源核验](../../outputs/experiments/cost/audits/rm-variants-cost-audit-20261115-233820-637453) · [第七轮计划](../experiments/round07/history/round7-plan.md)
 
 ## 1. 已补测的早期方案
 
@@ -43,7 +43,7 @@
 
 40,000×512 个 float64 向量为 156.25 MiB；10×512 个类原型仅约 40 KiB，两者相差 4,000 倍。全参考余弦点积每张查询约需 4,096 万次浮点运算（乘法和加法各计一次），另加 top-k；GPU 的 float64 性能、参考数据是否常驻、索引方式都会影响实际速度。因此近邻方法不能仅按“一次主干”归类为与 A版同样便宜。
 
-以上依据：[四特征模型](../../src/reliability_model.py)、[原型／近邻实现](../../src/geometry_reliability.py)、[A–D 与固定变换](../../src/round2_reliability.py)、[辅助融合列选择](../../scripts/run_reliability_round4.py)、[第四轮结果](../reliability-round4-results.md)、[第五轮结果](../experiments/round5-results.md)。
+以上依据：[四特征模型](../../src/reliability_model.py)、[原型／近邻实现](../../src/geometry_reliability.py)、[A–D 与固定变换](../../src/round2_reliability.py)、[辅助融合列选择](../../scripts/run_reliability_round4.py)、[第四轮结果](../experiments/round04/results.md)、[第五轮结果](../experiments/round05/results.md)。
 
 ## 3. 最直接重合：Confidence from Invariance，2018
 
@@ -71,7 +71,7 @@ DBC Table 1 也提示距离信号并非始终优于简单分数：普通 CIFAR-1
 
 ## 5. 置信度头、拒答目标与融合
 
-[ConfidNet，2019](https://arxiv.org/html/1910.04851v2) 与我们共用“从已训练分类器表示学习置信度”的框架，TCP-MSE 是其主要目标；论文也比较过正确／错误 BCE。它与我们的手工摘要 LR 配方不同，但不能把增加 BCE／TCP 头本身视为新概念。项目已核验适配，效果与边界见[第六轮报告](../experiments/round6-results.md)。
+[ConfidNet，2019](https://arxiv.org/html/1910.04851v2) 与我们共用“从已训练分类器表示学习置信度”的框架，TCP-MSE 是其主要目标；论文也比较过正确／错误 BCE。它与我们的手工摘要 LR 配方不同，但不能把增加 BCE／TCP 头本身视为新概念。项目已核验适配，效果与边界见[第六轮报告](../experiments/round06/results.md)。
 
 [Selective Classification for Deep Neural Networks，2017](https://arxiv.org/html/1705.08500v2) 研究在已训练网络上通过选择函数权衡覆盖率与风险，并在相应抽样假设下控制风险。因此，改用拒答风险为目标、报告风险覆盖曲线也不是新问题；我们当前的经验 CV／bootstrap 不是该工作的风险保证。
 

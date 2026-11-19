@@ -1,5 +1,7 @@
 # 文件夹怎么用
 
+2026-11-19实验已按实体分组，入口见[分组索引](../experiments/README.md)及[迁移核验](../experiments/shared/directory-migration.md)。`docs/experiments/<实验ID>/`存README／plan／results／review，`outputs/experiments/<实验ID>/`存runs／audits／analysis／history；时间戳名和运行内部结构保留。课程、ZIP、数据、环境、third_party和.deja保持位置。
+
 2026-11-18整理后，从[项目首页](../../README.md)或[当前课程材料](../course/README.md)进入。英文Proposal及当前成品都放在固定入口；历史实验按原时间戳保存，路径映射由[运行登记表](../experiments/runs.json)维护。
 
 | 位置 | 内容 | 什么时候看 |
@@ -22,7 +24,7 @@
 
 本次旧课程构建、预览及历史核验记录进入`outputs/_archive/course-builds/20261118-evening/`。中文／未署名的两个旧ZIP保留于`outputs/_archive/course-packages/20261118-1632/`；旧材料工具进入`outputs/_archive/tools/course-tools-20261118/`，依赖锁文件和二进制仍在。当前英文成品在`docs/course/deliverables/`及本地交付目录，尚未重新打包ZIP。
 
-正式实验目录保留原路径，因为协议、源码和审计引用这些路径。失败记录与负结果完整保留。需要恢复归档内容时，先看[本次整理记录](../experiments/cleanup-20261118-evening.md)，再按`runs.json`的`relocations`复制回旧路径；已有目标先核对摘要。
+正式实验实体已经迁移，旧目录junction／旧文件hardlink供原入口访问。冻结键仍用原逻辑路径和预期摘要，历史源码／原文快照与当前修订分开保存。失败和负结果在所属实验history或独立失败记录中；现位置优先看登记的current_path，不能用新摘要覆盖旧协议。
 
 ## 删除范围
 

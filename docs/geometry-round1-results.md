@@ -1,6 +1,6 @@
 # 第一轮结果：原型有小幅增益，kNN 一致率未提供额外收益
 
-2026-11-15。已按[第一轮方案](geometry-round1-plan.md)完成。这是既有最终实验之后的开发集探索，不是新的独立测试结论。
+2026-11-15。已按[第一轮方案](plan.md)完成。这是既有最终实验之后的开发集探索，不是新的独立测试结论。
 
 加入原型距离差后，三特征 RM 在干净和模拟增强验证集的 AUROC、AURC 均改善，配对 95% 区间支持这次固定模型比较中的小幅增益。加入 kNN 一致率几乎没有改变结果。90% 保留率下的错误数及高置信错误捕获没有明确改善，因此不能把排序指标的提升解释为所有使用场景均受益。
 
@@ -70,9 +70,9 @@ Prototype-only 在干净验证上的点估计高于融合模型，说明这一�
 
 **产物与复现。**
 
-- [正式实验摘要](../outputs/geometry-round1-20261115-123353-109561/summary.json)、[完整指标 CSV](../outputs/geometry-round1-20261115-123353-109561/metrics.csv)、[风险曲线](../outputs/geometry-round1-20261115-123353-109561/risk-coverage.png)。
-- [独立审计摘要](../outputs/geometry-audit-20261115-123725-090741/summary.json)、[重建抽样计数](../outputs/geometry-audit-20261115-123725-090741/reconstructed-bootstrap-counts.npz)。
-- [运行入口](../scripts/run_geometry_round1.py)、[独立回放入口](../scripts/audit_geometry_round1.py)、[信号与模型实现](../src/geometry_reliability.py)。
+- [正式实验摘要](../../../outputs/experiments/round01/runs/geometry-round1-20261115-123353-109561/summary.json)、[完整指标 CSV](../../../outputs/experiments/round01/runs/geometry-round1-20261115-123353-109561/metrics.csv)、[风险曲线](../../../outputs/experiments/round01/runs/geometry-round1-20261115-123353-109561/risk-coverage.png)。
+- [独立审计摘要](../../../outputs/experiments/round01/audits/geometry-audit-20261115-123725-090741/summary.json)、[重建抽样计数](../../../outputs/experiments/round01/audits/geometry-audit-20261115-123725-090741/reconstructed-bootstrap-counts.npz)。
+- [运行入口](../../../scripts/run_geometry_round1.py)、[独立回放入口](../../../scripts/audit_geometry_round1.py)、[信号与模型实现](../../../src/geometry_reliability.py)。
 
 ```powershell
 conda activate ece4450j

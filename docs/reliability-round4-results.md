@@ -1,6 +1,6 @@
 # 第四轮结果：树融合与辅助分类器未稳定减少高覆盖率下的错误
 
-2026-11-15。已完成[预先固定的完整方案](reliability-round4-plan.md)：错误诊断、六特征 LR／浅层树的嵌套分组交叉验证、按门控触发的独立辅助分类器，以及冻结后的 CIFAR-10.2 新数据评估。
+2026-11-15。已完成[预先固定的完整方案](plan.md)：错误诊断、六特征 LR／浅层树的嵌套分组交叉验证、按门控触发的独立辅助分类器，以及冻结后的 CIFAR-10.2 新数据评估。
 
 **本轮没有达到主要改进目标。** 相比既有 C-LR，新增候选没有在新数据上稳定减少 90% 保留率下的接受错误。Aux-LR 的外部干净 AUROC 有小幅增益，但没有转化为这一实际拒答收益；C-HGB 在开发集的排序改善未能外推。当前不替换既有正式主模型或 Demo。
 
@@ -111,12 +111,12 @@ C-HGB 相比 C-LR 的固定阈值风险增加，干净差值 +0.6745 个百分�
 
 **主要产物。**
 
-- [诊断与非线性 CV 摘要](../outputs/reliability-round4-nonlinear-20261115-152224-905566/summary.json)、[完整诊断](../outputs/reliability-round4-nonlinear-20261115-152224-905566/diagnostic.json)、[错误逐图 CSV](../outputs/reliability-round4-nonlinear-20261115-152224-905566/diagnostic-errors.csv)。
-- [辅助训练摘要](../outputs/reliability-round4-auxiliary-20261115-152324-474409/summary.json)、[开发评估](../outputs/reliability-round4-finish-20261115-153056-846355/summary.json)、[冻结协议](../outputs/reliability-round4-finish-20261115-153056-846355/frozen-protocol.json)。
-- [外部评估](../outputs/reliability-round4-external-20261115-153734-369950/summary.json)、[来源与纳入清单](../outputs/reliability-round4-external-20261115-153734-369950/external-source.json)。
-- [完整指标 CSV](../outputs/reliability-round4-analysis-20261115-153856-797887/metrics.csv)、[高置信错误 CSV](../outputs/reliability-round4-analysis-20261115-153856-797887/high-confidence.csv)、[辅助行为](../outputs/reliability-round4-analysis-20261115-153856-797887/auxiliary-behavior.json)。
-- [开发曲线](../outputs/reliability-round4-analysis-20261115-153856-797887/development-risk-coverage.png)、[外部曲线](../outputs/reliability-round4-analysis-20261115-153856-797887/external-risk-coverage.png)、[12 张诊断图](../outputs/reliability-round4-analysis-20261115-153856-797887/diagnostic-cases.png)。
-- [开发／CV 审计](../outputs/reliability-round4-audit-20261115-153224-665387/summary.json)、[外部审计](../outputs/reliability-round4-audit-20261115-153856-932264/summary.json)。
+- [诊断与非线性 CV 摘要](../../../outputs/experiments/round04/runs/reliability-round4-nonlinear-20261115-152224-905566/summary.json)、[完整诊断](../../../outputs/experiments/round04/runs/reliability-round4-nonlinear-20261115-152224-905566/diagnostic.json)、[错误逐图 CSV](../../../outputs/experiments/round04/runs/reliability-round4-nonlinear-20261115-152224-905566/diagnostic-errors.csv)。
+- [辅助训练摘要](../../../outputs/experiments/round04/runs/reliability-round4-auxiliary-20261115-152324-474409/summary.json)、[开发评估](../../../outputs/experiments/round04/runs/reliability-round4-finish-20261115-153056-846355/summary.json)、[冻结协议](../../../outputs/experiments/round04/runs/reliability-round4-finish-20261115-153056-846355/frozen-protocol.json)。
+- [外部评估](../../../outputs/experiments/round04/runs/reliability-round4-external-20261115-153734-369950/summary.json)、[来源与纳入清单](../../../outputs/experiments/round04/runs/reliability-round4-external-20261115-153734-369950/external-source.json)。
+- [完整指标 CSV](../../../outputs/experiments/round04/analysis/reliability-round4-analysis-20261115-153856-797887/metrics.csv)、[高置信错误 CSV](../../../outputs/experiments/round04/analysis/reliability-round4-analysis-20261115-153856-797887/high-confidence.csv)、[辅助行为](../../../outputs/experiments/round04/analysis/reliability-round4-analysis-20261115-153856-797887/auxiliary-behavior.json)。
+- [开发曲线](../../../outputs/experiments/round04/analysis/reliability-round4-analysis-20261115-153856-797887/development-risk-coverage.png)、[外部曲线](../../../outputs/experiments/round04/analysis/reliability-round4-analysis-20261115-153856-797887/external-risk-coverage.png)、[12 张诊断图](../../../outputs/experiments/round04/analysis/reliability-round4-analysis-20261115-153856-797887/diagnostic-cases.png)。
+- [开发／CV 审计](../../../outputs/experiments/round04/audits/reliability-round4-audit-20261115-153224-665387/summary.json)、[外部审计](../../../outputs/experiments/round04/audits/reliability-round4-audit-20261115-153856-932264/summary.json)。
 
 复现本轮（各命令都会创建新目录；后续参数应使用各自刚生成的路径，下面保留本次路径供直接回放）：
 

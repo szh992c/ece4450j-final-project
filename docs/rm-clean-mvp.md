@@ -32,7 +32,7 @@ Margin、DOCTOR 与 Entropy 的原始分数不直接解释为概率，因此未�
 
 在默认 90% 保留率处，两个 RM 与 MSP／Margin 都保留 3,600 张，其中 42 张错误，保留集准确率 98.83%。因此，当前尚未观察到这个运行点上的净错误减少。Entropy 在该点少一个错误，但其总体 AUROC／AURC 更差；不能只凭单个点选择胜者。
 
-图表：[Risk-Coverage PNG](../outputs/rm-clean-mvp-20261114-212830-479925/risk-coverage.png)、[SVG](../outputs/rm-clean-mvp-20261114-212830-479925/risk-coverage.svg)。
+图表：[Risk-Coverage PNG](../../../outputs/experiments/baseline/runs/rm-clean-mvp-20261114-212830-479925/risk-coverage.png)、[SVG](../../../outputs/experiments/baseline/runs/rm-clean-mvp-20261114-212830-479925/risk-coverage.svg)。
 
 ## 差异的不确定性
 
@@ -71,14 +71,14 @@ Margin、DOCTOR 与 Entropy 的原始分数不直接解释为概率，因此未�
 
 最终运行目录：`outputs/rm-clean-mvp-20261114-212830-479925/`，保留 45 条带时间戳的过程事件。
 
-- [models.joblib](../outputs/rm-clean-mvp-20261114-212830-479925/models.joblib)：共享 scaler 和两个训练好的 LR。
-- [models.json](../outputs/rm-clean-mvp-20261114-212830-479925/models.json)：可独立重建的均值、缩放系数、权重、偏置、列选择与训练设置。
-- [validation.csv](../outputs/rm-clean-mvp-20261114-212830-479925/validation.csv)：逐图四特征、六种错误分数及开发阈值下的接受决定。
+- [models.joblib](../../../outputs/experiments/baseline/runs/rm-clean-mvp-20261114-212830-479925/models.joblib)：共享 scaler 和两个训练好的 LR。
+- [models.json](../../../outputs/experiments/baseline/runs/rm-clean-mvp-20261114-212830-479925/models.json)：可独立重建的均值、缩放系数、权重、偏置、列选择与训练设置。
+- [validation.csv](../../../outputs/experiments/baseline/runs/rm-clean-mvp-20261114-212830-479925/validation.csv)：逐图四特征、六种错误分数及开发阈值下的接受决定。
 - `validation-features.npz`、`validation-array-hashes.json`：Validation 原图 ID、logits、512 维向量、四特征和正确性标签及数组摘要。
-- [metrics.csv](../outputs/rm-clean-mvp-20261114-212830-479925/metrics.csv)、`training-metrics.csv`、[comparisons.json](../outputs/rm-clean-mvp-20261114-212830-479925/comparisons.json)、`bootstrap-draws.npz`：指标、配对区间与原始重采样结果。
-- [signal-diagnostics.json](../outputs/rm-clean-mvp-20261114-212830-479925/signal-diagnostics.json)：非零比例、相关矩阵、秩和常数分数对照。
+- [metrics.csv](../../../outputs/experiments/baseline/runs/rm-clean-mvp-20261114-212830-479925/metrics.csv)、`training-metrics.csv`、[comparisons.json](../../../outputs/experiments/baseline/runs/rm-clean-mvp-20261114-212830-479925/comparisons.json)、`bootstrap-draws.npz`：指标、配对区间与原始重采样结果。
+- [signal-diagnostics.json](../../../outputs/experiments/baseline/runs/rm-clean-mvp-20261114-212830-479925/signal-diagnostics.json)：非零比例、相关矩阵、秩和常数分数对照。
 - `development-thresholds.json`：MSP 0.974579、RM-Clean 0.854758、RM-NoNorm 0.854845；均为开发阈值，尚未作为最终测试协议冻结。
-- [trajectory.jsonl](../outputs/rm-clean-mvp-20261114-212830-479925/trajectory.jsonl)、`config.json`、`manifest.json`、`summary.json`：执行轨迹、配置、文件摘要及完成记录。
+- [trajectory.jsonl](../../../outputs/experiments/baseline/runs/rm-clean-mvp-20261114-212830-479925/trajectory.jsonl)、`config.json`、`manifest.json`、`summary.json`：执行轨迹、配置、文件摘要及完成记录。
 
 从项目根目录、`ece4450j` 环境运行：
 

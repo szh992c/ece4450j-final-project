@@ -1,10 +1,10 @@
 # B3 课程要求、当前证据与下一步
 
-状态说明：本页保留2026-11-17最初要求核查时的证据与待办；随后已完成一页Proposal、三成员ensemble、EDA／受扰案例和七分钟成品，当前进度见[课程交付](README.md)，[扩展结果](../experiments/b3-ensemble-results.md)。下文“尚未执行／未重生成”按核查当时理解。
+状态说明：本页保留2026-11-17最初要求核查时的证据与待办；随后已完成一页Proposal、三成员ensemble、EDA／受扰案例和七分钟成品，当前进度见[课程交付](README.md)，[扩展结果](../experiments/b3-ensemble/results.md)。下文“尚未执行／未重生成”按核查当时理解。
 
 2026-11-17。依据项目根目录的 [IntroML-FinalProject.pdf](../../IntroML-FinalProject.pdf) 全部六页，以及现有源码、正式实验记录和课程材料进行核对。**当前已有足够的技术证据形成一个聚焦 B3 的课程项目；主要工作应转为明确方法范围、完善材料与团队证据，而不是继续追求剪枝创新。** 本文是对齐评估，不是提交记录或新的训练计划。
 
-[课程材料索引](README.md) · [当前进度](../project-status.md) · [正式实验结果](../final-experiments.md)
+[课程材料索引](README.md) · [当前进度](../project-status.md) · [正式实验结果](../experiments/main/results.md)
 
 ## 1. 课程要求的实际边界
 
@@ -30,15 +30,15 @@ PDF 第3页明确：题目与数据是 starting points, not fixed assignments，
 | 复现 | 源码、依赖、种子、固定协议、保存预测、回放入口及两个ZIP | 现有包是原正式实验快照，未收录后续九轮；源码／要求更新后需新生成并核查最终交付 |
 | 格式与团队证据 | Proposal两页、报告八页、PPTX20页、AI声明一页；元数据成员为空 | Proposal需压为约一页；7分钟展示需重排；报告表格需编号；实际成员、贡献表与人工核验记录缺失 |
 
-证据入口：[正式结果](../final-experiments.md)、[训练标签与特征](../reliability-train-data.md)、[瓶颈诊断](../reliability-bottlenecks.md)、[课程报告源稿](final-report.md)、[当前分类器](../../src/models.py)、[分数baseline](../../src/baselines.py)、[包摘要](../../outputs/course-materials/package-summary.json)。
+证据入口：[正式结果](../experiments/main/results.md)、[训练标签与特征](../experiments/baseline/reliability-train-data.md)、[瓶颈诊断](../experiments/diagnostics/reliability-bottlenecks.md)、[课程报告源稿](final-report.md)、[当前分类器](../../src/models.py)、[分数baseline](../../src/baselines.py)、[包摘要](../../outputs/course-materials/package-summary.json)。
 
 ## 3. 当前可以支持的结论
 
-以下数值来自冻结正式主实验的 [summary.json](../../outputs/final-experiments-20261114-235920-226123/summary.json) 与配对比较，而非从后续不同数据集拼接。该实验首次测试前的规则保持不变，本次没有重新训练或追加确认实验。
+以下数值来自冻结正式主实验的 [summary.json](../../outputs/experiments/main/runs/final-experiments-20261114-235920-226123/summary.json) 与配对比较，而非从后续不同数据集拼接。该实验首次测试前的规则保持不变，本次没有重新训练或追加确认实验。
 
 1. **学习四特征的 RM 对 MSP 有有限收益，强简单 baseline 仍有竞争力。** 干净 AUROC：MSP 0.919435、Margin 0.924648、RM-Clean 0.924725；RM−MSP差值0.005290，95%区间[0.002486,0.008459]，RM−Margin差值0.000077，区间跨0。在干净测试排序曲线上恰好保留9,000张时，RM／Margin各漏150错，MSP漏151错；这是等覆盖率离线分析，不是冻结阈值的实际结果，不能把AUROC小幅改善描述为显著业务收益。
 2. **未观察到模拟增强改善预定四特征主指标的证据。** 12条件宏平均ΔAUROC为−0.000361，区间[−0.000826,+0.000084]，不能据跨0区间证明严格无效或等效；AURC和干净排序有退化证据。受扰ECE从10.5539%降至8.5389%，说明校准改善和错误检测改善可以不同。不同条件样本共享原图，应使用配对统计。
-3. **消融支持特征关系迁移问题，但不证明通用规律。** 去Norm后避免一些退化；Noise与其他干扰的方向不同，不能说范数普遍无用，也不能声称已证明信息上限。来源：[NoNorm结果](../final-experiments.md)。
+3. **消融支持特征关系迁移问题，但不证明通用规律。** 去Norm后避免一些退化；Noise与其他干扰的方向不同，不能说范数普遍无用，也不能声称已证明信息上限。来源：[NoNorm结果](../experiments/main/results.md)。
 4. **在干净Validation上按90%覆盖率选择并冻结的阈值，不能保证受扰预测安全。** 阈值由分位数选取，并未进行目标风险校准，见[实际实现](../../src/experiment_utils.py)的 `freeze_thresholds`。RM-Clean干净固定阈值接受89.48%，接受内风险1.5981%；Noise3接受38.20%，接受内风险44.3194%。这是B3的重要失败边界，不能把高分直接解释为预测安全。
 
 当前不能支持：提出新剪枝算法、全面超过所有baseline、OOD安全保证、增强普遍有效、早拒质量门槛已通过，或实验结果等于实际人工接管收益。第7–9轮可以压成一个有边界的扩展诊断或附录；不能把内部／历史比较称为新的独立测试，也不要让剪枝叙事取代B3的腐蚀可靠性问题。

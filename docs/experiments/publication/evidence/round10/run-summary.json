@@ -1,0 +1,47 @@
+{
+  "kind": "cross-layer-round10-v1",
+  "status": "complete",
+  "stop_stage": "fit_quality_screen_failed",
+  "stages": {
+    "fit": {
+      "screens": {
+        "B1": {
+          "pass": false,
+          "M_delta": 0.00037037037037037366,
+          "clean_delta": 0.0011111111111111107,
+          "improved_folds": 1,
+          "fold_M_delta": [
+            6.938893903907228e-18,
+            0.0,
+            0.0018518518518518476,
+            -0.0018518518518518406,
+            0.0018518518518518545
+          ],
+          "reason": "fixed_development_screen"
+        },
+        "B2": {
+          "pass": false,
+          "reason": "failed_inner_selection_or_missing_fold"
+        },
+        "B3": {
+          "pass": false,
+          "reason": "failed_inner_selection_or_missing_fold"
+        }
+      },
+      "selected_epochs": {
+        "B2": null,
+        "B3": null
+      },
+      "continue_policy": false,
+      "folds": 5,
+      "independent_confirmation": false
+    }
+  },
+  "demo_changed": false,
+  "classifier_changed": false,
+  "independent_confirmation_performed": false,
+  "report": "docs/experiments/round10-results.md",
+  "trajectory_events": 16,
+  "seconds": 371.316788600001,
+  "manifest_sha256": "fd7b835346ae6e4a3a3022ac247943a5dfac873d4e4513863e9837ee64b72c80"
+}

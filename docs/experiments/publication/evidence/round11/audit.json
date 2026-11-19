@@ -1,0 +1,202 @@
+{
+  "status": "passed",
+  "scope": "all_executed_stages",
+  "source": "D:\\ece4450j-final-project\\outputs\\experiments\\round11\\runs\\independent-model-round11-20261119",
+  "results": {
+    "fit": {
+      "methods": {
+        "R1-43": {
+          "pass": true,
+          "M_delta": -0.0031481481481481443,
+          "clean_delta": -0.0011111111111111118,
+          "improved_folds": 5,
+          "fold_M_delta": [
+            -0.00555555555555555,
+            -0.002777777777777768,
+            -0.002777777777777775,
+            -0.0018518518518518476,
+            -0.002777777777777782
+          ],
+          "fold_clean_delta": [
+            0.001851851851851851,
+            -0.0018518518518518528,
+            0.0,
+            -0.005555555555555557,
+            0.0
+          ]
+        },
+        "R1-44": {
+          "pass": true,
+          "M_delta": -0.005555555555555551,
+          "clean_delta": -0.0014814814814814816,
+          "improved_folds": 4,
+          "fold_M_delta": [
+            -0.006481481481481477,
+            -0.007407407407407404,
+            0.0009259259259259273,
+            -0.007407407407407397,
+            -0.007407407407407404
+          ],
+          "fold_clean_delta": [
+            0.001851851851851851,
+            -0.003703703703703704,
+            0.0,
+            -0.003703703703703704,
+            -0.001851851851851851
+          ]
+        },
+        "R2": {
+          "pass": true,
+          "M_delta": -0.005370370370370367,
+          "clean_delta": -0.0018518518518518521,
+          "improved_folds": 5,
+          "fold_M_delta": [
+            -0.006481481481481477,
+            -0.0046296296296296224,
+            -0.0018518518518518545,
+            -0.008333333333333331,
+            -0.00555555555555555
+          ],
+          "fold_clean_delta": [
+            0.001851851851851851,
+            0.0,
+            -0.0018518518518518528,
+            -0.009259259259259259,
+            0.0
+          ]
+        }
+      },
+      "families": {
+        "R1": true,
+        "R2": true
+      },
+      "continue_policy": true
+    },
+    "policy": {
+      "selected": "R1",
+      "primary": "R1-43",
+      "replication": "R1-44",
+      "eligible": {
+        "R1": true,
+        "R2": true
+      },
+      "R2_gain_vs_R1_mean": 0.0012962962962962954,
+      "continue_check": true,
+      "full_Fit_refits": 4,
+      "families_from_fit": {
+        "R1": true,
+        "R2": true
+      },
+      "selection_source": "Policy_once",
+      "threshold_calibration": "clean_Policy_only"
+    },
+    "check": {
+      "pass": true,
+      "point_pass": {
+        "R1-43": true,
+        "R1-44": true
+      },
+      "interval_pass": true,
+      "independent_confirmation": false,
+      "primary": "R1-43",
+      "replication": "R1-44",
+      "originals": 1500,
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 20261153
+    },
+    "confirmation": {
+      "completed": false,
+      "status": "input_contract_failure",
+      "predictions_computed": false,
+      "bootstrap_computed": false,
+      "failure_sha256": "871a8bc95b600ad7b6cf3f3644453ac74cd5d32fc81d80ebdb68bbe2bbc7f8c0"
+    }
+  },
+  "fields": 3845,
+  "maximum_difference": 2.220446049250313e-16,
+  "feature_values": 336000,
+  "score_values": 93000,
+  "maximum_feature_difference": 1.2212453270876722e-15,
+  "LR_models_checked": 24,
+  "maximum_LR_gradient_residual": 9.894971950226883e-07,
+  "bootstrap_draws": 2000,
+  "current_source_revisions": [
+    {
+      "path": "D:\\ece4450j-final-project\\scripts\\benchmark_independent_model_round11.py",
+      "executed_sha256": "48e785a96f17d68df059d43e5475f6b462a3754f586ffe0ce3add824f2493ff6",
+      "current_sha256": "90c6ad614cc9f1000a2039bcc5232c2ca555aad6d36947edcbf4dd3f61eaf5a8",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\experiments\\round11\\runs\\independent-model-round11-20261119\\source\\scripts\\benchmark_independent_model_round11.py",
+      "later_revision_not_used_for_fitting": true
+    },
+    {
+      "path": "D:\\ece4450j-final-project\\scripts\\run_independent_model_round11.py",
+      "executed_sha256": "3f59eed554b197f8a918380f34abf1274685f3e47efb2127d965b0538bc839a3",
+      "current_sha256": "f94852614f32e1354a9bd223e0f79982ac65951b2ad209c2e4b0c47fbc0061c5",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\experiments\\round11\\runs\\independent-model-round11-20261119\\source\\scripts\\run_independent_model_round11.py",
+      "later_revision_not_used_for_fitting": true
+    },
+    {
+      "path": "D:\\ece4450j-final-project\\src\\asset_paths.py",
+      "executed_sha256": "41a94967b9738145573029dcbeab2aaef0e44aa159ed7904f1518c258cb633a0",
+      "current_sha256": "a7c5735d0b011f52394e6ec0853bcb7cf91b544ed752d26ba10823f86bb2278c",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\experiments\\round11\\runs\\independent-model-round11-20261119\\source\\src\\asset_paths.py",
+      "later_revision_not_used_for_fitting": true
+    },
+    {
+      "path": "D:\\ece4450j-final-project\\src\\cinic_confirmation.py",
+      "executed_sha256": "d45bf50614b9d9f3fa093b58210e7cb5168bea3fde69ee1da68661e3bb4ad6e4",
+      "current_sha256": "5747244f5f24318abdfbe5b441b11d3ff13fedfc547a0eae5d1470df160a16c1",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\experiments\\round11\\runs\\independent-model-round11-20261119\\source\\src\\cinic_confirmation.py",
+      "later_revision_not_used_for_fitting": true
+    },
+    {
+      "path": "D:\\ece4450j-final-project\\src\\final_protocol.py",
+      "executed_sha256": "509541625dad3056112425786dd54e8cad74f8e7a3e1044f3f25b673cd2db3a1",
+      "current_sha256": "9bfe215cbcdd00726db10bd8ed9ec3a3700b25d33d8da0c58c5994deb2eb7f92",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\experiments\\round11\\runs\\independent-model-round11-20261119\\source\\src\\final_protocol.py",
+      "later_revision_not_used_for_fitting": true
+    },
+    {
+      "path": "D:\\ece4450j-final-project\\src\\independent_model_reliability.py",
+      "executed_sha256": "46a70e08ecd12f1f06ecf262425e327554bf0362e223ea79e1908939a1040dd5",
+      "current_sha256": "d40d4813be43259ba55523afc829e6e4b4ef5107949224bf7792ad355050301e",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\experiments\\round11\\runs\\independent-model-round11-20261119\\source\\src\\independent_model_reliability.py",
+      "later_revision_not_used_for_fitting": true
+    },
+    {
+      "path": "D:\\ece4450j-final-project\\src\\independent_model_runtime.py",
+      "executed_sha256": "de9ebbbc0d30f56c8b2a61479e58a05a24a7872c321191f388b00ee03006f48e",
+      "current_sha256": "a0ee4c73a71cb1b355ac37104d62d7138c5d08fe7f130601b996d6299a424dec",
+      "executed_snapshot": "D:\\ece4450j-final-project\\outputs\\experiments\\round11\\runs\\independent-model-round11-20261119\\source\\src\\independent_model_runtime.py",
+      "later_revision_not_used_for_fitting": true
+    }
+  ],
+  "R2_auxiliary_order_invariant": true,
+  "classifier_prediction_and_error_labels_preserved": true,
+  "training_repeated": false,
+  "classifier_forward_repeated": false,
+  "stop_gates_and_budget_verified": true,
+  "stage_receipts": {
+    "fit": {
+      "receipt_present": false,
+      "original_execution_unsealed": true,
+      "gate_recomputed_from_saved_predictions": true
+    },
+    "policy": {
+      "receipt_present": false,
+      "original_execution_unsealed": true,
+      "gate_recomputed_from_saved_predictions": true
+    },
+    "check": {
+      "receipt_present": false,
+      "original_execution_unsealed": true,
+      "gate_recomputed_from_saved_predictions": true
+    }
+  },
+  "original_stage_receipts_missing": true,
+  "source_revision_manifest_sha256": "534c6ccec32d601beb4e93207743c4129bab86a8c7ce20c4779d48dfe7c521b9",
+  "source_failure_sha256": "871a8bc95b600ad7b6cf3f3644453ac74cd5d32fc81d80ebdb68bbe2bbc7f8c0",
+  "source_summary_sha256": "ba51462cf3a43c7d0e4b306ad05c52eb36cf940b73802101628d7cd85abc3923",
+  "source_fit_input_sha256": "d6c6a5df167d48912ac04aa84f6e5057c100d39cdf49b4758053b20f585758fc",
+  "auditor_sha256": "f3631428acf1a41ba9ac0fc5db3de92fc599d0a13365d39f659fdd96fd03e5fd"
+}

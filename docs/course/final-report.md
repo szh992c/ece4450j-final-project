@@ -203,7 +203,7 @@ Ensemble冻结阈值在干净测试接受9,033张（90.33%），其中110个错�
 
 独立审计复算686个指标字段、保存的全部比较区间及540行计时，显式复算45组bootstrap，抽样重推1,152个成员预测，最大logit差为0。审计与当前评估manifest及summary摘要绑定。早期GPU归一化、channels-last布局造成的两版失败审计保留；统一原连续NCHW与CPU float32预处理后重新冻结Validation阈值并完整评估，模型与指标规则未改。
 
-[完整结果与来源](../experiments/b3-ensemble-results.md)。历史测试已用，此次扩展不构成新的独立确认。
+[完整结果与来源](../experiments/b3-ensemble/results.md)。历史测试已用，此次扩展不构成新的独立确认。
 
 ## 9. 复现、局限与结论
 

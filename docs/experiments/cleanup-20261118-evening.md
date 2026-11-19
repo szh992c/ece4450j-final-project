@@ -29,7 +29,7 @@
 
 ## 查找与恢复
 
-[文件夹说明](../guides/folders.md)是日常入口；[运行登记表](runs.json)的`relocations`列出原路径、归档路径、保留文件和摘要。本次逐文件证据位于本地：
+[文件夹说明](../../../guides/folders.md)是日常入口；[运行登记表](../../runs.json)的`relocations`列出原路径、归档路径、保留文件和摘要。本次逐文件证据位于本地：
 
 - `outputs/_archive/maintenance/cleanup-20261118-evening/plan.json`
 - `outputs/_archive/maintenance/cleanup-20261118-evening/protected.json`

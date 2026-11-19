@@ -1,10 +1,10 @@
 # 第七轮修订计划：单次推理、SDN 复现与提前退出
 
-此文件存档执行前的研究阶段方案。实际执行依据为[批准计划](round7-low-cost-plan.md)，完成状态见[结果报告](round7-results.md)；以下日期和“未启动”描述保留当时语境。
+此文件存档执行前的研究阶段方案。实际执行依据为[批准计划](plan.md)，完成状态见[结果报告](results.md)；以下日期和“未启动”描述保留当时语境。
 
-2026-11-16。状态：**文献与结构核查完成，出口训练、门控训练和新性能实验尚未启动。** 本文件是当前执行入口，依据用户最新要求替代[原三阶段计划](round7-plan.md)。原文件保留历史内容，SHA-256 为 `58e7f35a386737fa5cde8ab1e6a9d48c213dc73f85156bf0f7b727071803d6d9`。
+2026-11-16。状态：**文献与结构核查完成，出口训练、门控训练和新性能实验尚未启动。** 本文件是当前执行入口，依据用户最新要求替代[原三阶段计划](history/round7-plan.md)。原文件保留历史内容，SHA-256 为 `58e7f35a386737fa5cde8ab1e6a9d48c213dc73f85156bf0f7b727071803d6d9`。
 
-[文献与机制研究](../research/early-exit-and-low-cost-rm.md) · [已有成本](../research/rm-cost-and-prior-art.md) · [进度](../project-status.md)
+[文献与机制研究](../../research/early-exit-and-low-cost-rm.md) · [已有成本](../../research/rm-cost-and-prior-art.md) · [进度](../../project-status.md)
 
 ## 1. 本轮范围与主问题
 
@@ -32,7 +32,7 @@
 
 ## 3. 阶段 0：实现契约与成本可行性
 
-已完成：原文核查、三份作者仓库关键实现阅读，以及主 ResNet 结构 MAC 计算。layer2／layer3 后分别可跳过约 48.33%／24.17% 的主干 MACs，详见[研究报告](../research/early-exit-and-low-cost-rm.md)。
+已完成：原文核查、三份作者仓库关键实现阅读，以及主 ResNet 结构 MAC 计算。layer2／layer3 后分别可跳过约 48.33%／24.17% 的主干 MACs，详见[研究报告](../../research/early-exit-and-low-cost-rm.md)。
 
 下一步新增独立 early-exit 模块与脚本，保留历史实验脚本及其摘要。实现前固定以下契约：
 

@@ -1,0 +1,7 @@
+{
+  "phase": "confirm",
+  "error_type": "ValueError",
+  "error": "Unexpected CINIC test image size/mode.",
+  "partial_artifacts_preserved": true,
+  "later_data_accessed": false
+}

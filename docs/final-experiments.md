@@ -63,7 +63,7 @@ AUROC 获益的三个条件均为 Gaussian Noise。Motion Blur、Fog、JPEG 的�
 | JPEG 3 | 79.87% | 0.842875 | 0.840699 | 0.843136 | 0.841808 | −0.001327 |
 | JPEG 5 | 73.36% | 0.818175 | 0.815677 | 0.817078 | 0.815750 | −0.001328 |
 
-全部 13 条件 × 8 种方法的 Accuracy、AUROC、AURC、ECE、90% RC 风险及冻结阈值下的接受数／拒绝数／risk 见 [完整 metrics.csv](../outputs/final-experiments-20261114-235920-226123/metrics.csv)。[comparisons.json](../outputs/final-experiments-20261114-235920-226123/comparisons.json) 保留逐条件差值、区间与宏平均。
+全部 13 条件 × 8 种方法的 Accuracy、AUROC、AURC、ECE、90% RC 风险及冻结阈值下的接受数／拒绝数／risk 见 [完整 metrics.csv](../../../outputs/experiments/main/runs/final-experiments-20261114-235920-226123/metrics.csv)。[comparisons.json](../../../outputs/experiments/main/runs/final-experiments-20261114-235920-226123/comparisons.json) 保留逐条件差值、区间与宏平均。
 
 ## 独立测试是否支持此前的瓶颈诊断
 
@@ -78,7 +78,7 @@ AUROC 获益的三个条件均为 Gaussian Noise。Motion Blur、Fog、JPEG 的�
 
 三特征增强相对三特征干净 RM 的受扰宏平均 AUROC 增加 **0.000301**，区间 [0.000193, 0.000401]，9／12 条件改善；干净 AUROC 下降 0.000184。这是很小的对照收益，三特征消融没有替换四特征主实验，也没有成为事后选择的“获胜方法”。
 
-此前 [训练／Validation 诊断](reliability-bottlenecks.md) 中的特征冗余和训练量结果仍可解释收益有限：RM 的排序接近 Margin，增加同分布数据主要降低波动。当前最终测试进一步表明，干净开发集上相对 Margin 的小幅收益没有稳定延续到干净测试；不能宣称已经证明了信息上限或找到了有收益的新特征。
+此前 [训练／Validation 诊断](../diagnostics/reliability-bottlenecks.md) 中的特征冗余和训练量结果仍可解释收益有限：RM 的排序接近 Margin，增加同分布数据主要降低波动。当前最终测试进一步表明，干净开发集上相对 Margin 的小幅收益没有稳定延续到干净测试；不能宣称已经证明了信息上限或找到了有收益的新特征。
 
 ## 固定阈值与实际拒答
 
@@ -98,15 +98,15 @@ AUROC 获益的三个条件均为 Gaussian Noise。Motion Blur、Fog、JPEG 的�
 
 图均由保存的预测记录复算生成，保留 PNG 和 SVG：
 
-![Accuracy／ECE vs Severity](../outputs/final-analysis-20261115-002450-037160/accuracy-ece-severity.png)
+![Accuracy／ECE vs Severity](../../../outputs/experiments/main/analysis/final-analysis-20261115-002450-037160/accuracy-ece-severity.png)
 
-![Error AUROC Comparison](../outputs/final-analysis-20261115-002450-037160/auroc-comparison.png)
+![Error AUROC Comparison](../../../outputs/experiments/main/analysis/final-analysis-20261115-002450-037160/auroc-comparison.png)
 
-![Risk-Coverage](../outputs/final-analysis-20261115-002450-037160/risk-coverage.png)
+![Risk-Coverage](../../../outputs/experiments/main/analysis/final-analysis-20261115-002450-037160/risk-coverage.png)
 
 RC 代表条件是测试前确定的 Clean、Gaussian Noise 3、Motion Blur 3、Fog 3，图中方点为冻结阈值运行点。全部条件的 RC 数值另存于各条件目录。
 
-![六类失败案例](../outputs/final-analysis-20261115-002450-037160/failure-cases.png)
+![六类失败案例](../../../outputs/experiments/main/analysis/final-analysis-20261115-002450-037160/failure-cases.png)
 
 | 类别 | 原图 ID | 官方真实类别 → 预测类别 |
 | --- | ---: | --- |
@@ -117,7 +117,7 @@ RC 代表条件是测试前确定的 Clean、Gaussian Noise 3、Motion Blur 3、
 | 增强 RM 识别出的错误 | 58 | deer → dog |
 | 增强 RM 漏检的错误 | 1,227 | cat → dog |
 
-规则按声明的条件顺序、原图 ID 从小到大取首个匹配项，同一原图不重复选取；六类在第一条件 Clean 中均找到匹配，因此六个主案例都是干净图片。它们不是受扰域代表图，也不按收益幅度挑选。[failure-cases.csv](../outputs/final-analysis-20261115-002450-037160/failure-cases.csv) 保存分数与接受状态，单张原生 32×32 PNG 可直接用于 Demo。
+规则按声明的条件顺序、原图 ID 从小到大取首个匹配项，同一原图不重复选取；六类在第一条件 Clean 中均找到匹配，因此六个主案例都是干净图片。它们不是受扰域代表图，也不按收益幅度挑选。[failure-cases.csv](../../../outputs/experiments/main/analysis/final-analysis-20261115-002450-037160/failure-cases.csv) 保存分数与接受状态，单张原生 32×32 PNG 可直接用于 Demo。
 
 ## 复现与 Demo
 
@@ -150,13 +150,13 @@ Demo 无需真实标签，支持原生 32×32 图片；界面可切换 MSP、RM-
 ## 验证、来源与限制
 
 - **50 项测试及 pip check 通过；规范轴和规格轴复核通过。** 回归覆盖 severity 切片／标签配对、重导出协议的缺项／改路径、严格宏平均、跨条件原图配对、全拒绝、无标签推理和阈值相等时接受。
-- [最终审计](../outputs/final-audit-20261115-002601-571285/audit.json) 核验 130,000 条预测、1,040,000 个逐图方法接受决定及 1,040,000 个 RC 数据点；独立 AUROC／AURC／ECE 复算最大差异约 1.11e-16。
+- [最终审计](../../../outputs/experiments/main/audits/final-audit-20261115-002601-571285/audit.json) 核验 130,000 条预测、1,040,000 个逐图方法接受决定及 1,040,000 个 RC 数据点；独立 AUROC／AURC／ECE 复算最大差异约 1.11e-16。
 - JSON 模型参数独立重建的概率最大差异约 1.33e-15。展开 3 次真实 bootstrap 抽样，覆盖 13 条件 × 6 方法共 234 组比较，最大差异约 3.65e-14；全部宏平均区间从保存的 2,000 次抽样重新取分位数一致。
 - 从 Clean 及四种干扰 severity 3 各重推理首个 128 图片批次，共 640 张；logits 和 512 维原始池化向量与缓存逐元素一致。所有模型、协议、源码和数据摘要均未改变。
-- [Demo 核验](../outputs/demo-verification-20261115-002923-990627/summary.json) 覆盖六个保存案例、三种方法共 18 次无标签推理：类别与接受决定全部一致，概率差异不超过 2.23e-16；另检查了隐藏窗口状态、方法切换和控件请求尺寸，未宣称覆盖所有输入或设备。
+- [Demo 核验](../../../outputs/experiments/main/audits/demo-verification-20261115-002923-990627/summary.json) 覆盖六个保存案例、三种方法共 18 次无标签推理：类别与接受决定全部一致，概率差异不超过 2.23e-16；另检查了隐藏窗口状态、方法切换和控件请求尺寸，未宣称覆盖所有输入或设备。
 - 分析审查修复了“未受 manifest 保护的 summary 宏平均可能与预测不一致”的 P2 问题。现在完整宏平均必须从逐图回放指标重新计算并一致；修复后报告、表格、案例及四张 PNG 与初次分析逐字节相同，旧产物保留。
 
-推理运行保存于 `outputs/final-experiments-20261114-235920-226123/`，有 1,063 条真实执行事件；最终分析运行是 `outputs/final-analysis-20261115-002450-037160/`。模型／特征定义、环境、划分及前期选择过程见 [项目计划](project-plan.md)、[RM-Clean MVP](rm-clean-mvp.md) 和 [增强开发结果](rm-augmented-development.md)。
+推理运行保存于 `outputs/final-experiments-20261114-235920-226123/`，有 1,063 条真实执行事件；最终分析运行是 `outputs/final-analysis-20261115-002450-037160/`。模型／特征定义、环境、划分及前期选择过程见 [项目计划](plan.md)、[RM-Clean MVP](../baseline/rm-clean-mvp.md) 和 [增强开发结果](../baseline/rm-augmented-development.md)。
 
 CIFAR-10-C 来自官方 Zenodo 归档的 HTTP Range 下载，取规定 12 个完整 severity 区段。校验了响应范围、长度、原始偏移、本地 SHA-256 和全部标签对应；**没有下载整包，因此发布的整包 MD5 未验证**。来源信息保留于 `data/cifar10-c/source.json`。
 

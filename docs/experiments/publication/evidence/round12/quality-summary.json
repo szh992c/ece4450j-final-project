@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "point_pass": {
+    "R1-43": true,
+    "R1-44": true
+  },
+  "interval_pass": true,
+  "independent_confirmation": true,
+  "primary": "R1-43",
+  "replication": "R1-44",
+  "originals": 69373,
+  "groups": 68303,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261153,
+  "new_LR_fits": 0,
+  "classification_seed": 42
+}

@@ -2,7 +2,7 @@
 
 2026-11-15。本文的“当前 RM”指改进 RM（C版），代码中的 `C-LR`；原四特征版本叫 RM-Clean。本次完成六条件剩余错误分析、ConfidNet 互补性检查，以及两种固定特征方案的训练集内五折分组交叉验证。**有改进空间，优先证据指向保留逐变换稳定性信息、针对高置信错误改善训练目标，以及审慎利用 ConfidNet 的互补信息。尚无新方案达到稳定替换当前 RM 的证据。**
 
-[完整产物](../../outputs/rm-improvement-diagnosis-20261115-212532-925225/) · [运行脚本](../../scripts/diagnose_rm_improvements.py) · [第六轮基线](round6-results.md)
+[完整产物](../../../outputs/experiments/diagnostics/analysis/rm-improvement-diagnosis-20261115-212532-925225) · [运行脚本](../../../scripts/diagnose_rm_improvements.py) · [第六轮基线](../round06/results.md)
 
 新诊断模型只使用原 6,000 张 Reliability Train 拟合，并在其留出折及既有 Validation 上评估。CIFAR-10.1／10.2 仅描述既有冻结分数，没有评估或选择本次新模型。所有这些数据此前均已使用，本次不构成独立新测试；正式模型、阈值及主分类器未改。
 
@@ -27,7 +27,7 @@ RM 负责排序和拒答，不能改变主分类器已输出的类别。样本�
 
 若希望接受风险≤5%，该域即使完美排序，也至多接受 1,485/2,000=**74.25%**；实际 RM 没有达到这个上限。进一步降低风险需要结合更好的错误排序、覆盖率取舍或改善分类器本身。以上是样本内分析，不是部署风险保证。
 
-![风险下限与覆盖率关系](../../outputs/rm-improvement-diagnosis-20261115-212532-925225/rm-headroom.png)
+![风险下限与覆盖率关系](../../../outputs/experiments/diagnostics/analysis/rm-improvement-diagnosis-20261115-212532-925225/rm-headroom.png)
 
 ## 2. 明确的盲区：高置信错误
 
@@ -134,7 +134,7 @@ conda activate ece4450j
 python -m scripts.diagnose_rm_improvements
 ```
 
-采用目录：[rm-improvement-diagnosis-20261115-212532-925225](../../outputs/rm-improvement-diagnosis-20261115-212532-925225/)。早期 `212017` 版本的 5% 风险覆盖率为连续上界；采用版本改为整数样本可达到的界限，并补强独立抽样核验，其余结果一致。
+采用目录：[rm-improvement-diagnosis-20261115-212532-925225](../../../outputs/experiments/diagnostics/analysis/rm-improvement-diagnosis-20261115-212532-925225)。早期 `212017` 版本的 5% 风险覆盖率为连续上界；采用版本改为整数样本可达到的界限，并补强独立抽样核验，其余结果一致。
 
 - `headroom.csv`、`slices.csv`：完美排序下限、覆盖率曲线、预测类别和扰动分组。
 - `high-confidence.csv`、`contributions.csv`：高置信子组和特征描述；系数不解释为因果重要性。

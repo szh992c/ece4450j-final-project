@@ -9,7 +9,7 @@
 - 已解析并检查提交范围：`f124b11a5fe48444bba4fee20c15b8a2600943a4...a50d4a72eaba3997215dd38149e8916b7bd27dfd`。
 - 新增评估代码尚未提交，因此在固定提交差异之外，直接检查 `src/baselines.py`、`src/evaluate_baselines.py`、对应两个测试文件和工作区文档。仅检查提交差异会漏掉这些文件。
 - 评估源文件 SHA-256：`baselines.py` 为 `4613f4359f88643bd906e7a4ccffbc29621228c5c48ea894d084c974e7154f00`；`evaluate_baselines.py` 为 `60b0388714323f236a9f4444ccb7a6fdc635b6593c45539ebf7e53347b12f9aa`，与原运行记录一致。
-- 规格依据：[项目计划](../project-plan.md)第 3、5、7、9 节、[基线选择说明](../research/reliability-baselines.md)及用户“固定分类器、先跑 Validation 四种基线”的要求。
+- 规格依据：[项目计划](../main/plan.md)第 3、5、7、9 节、[基线选择说明](../../research/reliability-baselines.md)及用户“固定分类器、先跑 Validation 四种基线”的要求。
 
 ## Standards
 
@@ -82,14 +82,14 @@ Margin 的 AUROC 提高约 **0.452 个百分点**，不是分类准确率提高 
 python scripts/audit_validation_baselines.py --run-dir outputs/validation-baselines-20261114-202251-733905 --repeats 10000 --seed 20261114
 ```
 
-复核脚本：[audit_validation_baselines.py](../../scripts/audit_validation_baselines.py)。当前命令指向修复后重新生成的完整缓存；当前统计产物：[audit.json](../../outputs/baseline-audit-20261114-202433-921169/audit.json)、[差异表](../../outputs/baseline-audit-20261114-202433-921169/comparisons.csv)、`bootstrap-draws.npz`。首次审查的统计产物仍保留于 `outputs/_archive/superseded/baseline-audit-20261114-200444-035629/`；两次统计值和抽样结果一致。
+复核脚本：[audit_validation_baselines.py](../../../scripts/audit_validation_baselines.py)。当前命令指向修复后重新生成的完整缓存；当前统计产物：[audit.json](../../../outputs/experiments/baseline/audits/baseline-audit-20261114-202433-921169/audit.json)、[差异表](../../../outputs/experiments/baseline/audits/baseline-audit-20261114-202433-921169/comparisons.csv)、`bootstrap-draws.npz`。首次审查的统计产物仍保留于 `outputs/_archive/superseded/baseline-audit-20261114-200444-035629/`；两次统计值和抽样结果一致。
 
 ## 修复完成与验证
 
-2026-11-14 按用户授权修复，缓存职责移至 [validation_cache.py](../../src/validation_cache.py)，由评估入口统一调用。正式回放先检查格式版本、4,000×10 数组、合法且唯一的 ID、十类各 400 张标签、有限 logits，再核对完整载荷摘要、原始 ID／数组摘要和重算的 accuracy/loss。校验失败不会创建结果目录。
+2026-11-14 按用户授权修复，缓存职责移至 [validation_cache.py](../../../src/validation_cache.py)，由评估入口统一调用。正式回放先检查格式版本、4,000×10 数组、合法且唯一的 ID、十类各 400 张标签、有限 logits，再核对完整载荷摘要、原始 ID／数组摘要和重算的 accuracy/loss。校验失败不会创建结果目录。
 
 完整载荷与原始推理时的数组分别保存摘要，因此即使处理后重新导出并更新了外层摘要，也不能继续复用旧的数组证据。原始 `provenance` 保持不变；当前 `execution` 明确区分 `checkpoint_inference` 与 `cache_replay`，并记录回放未执行模型推理。
 
 无完整性摘要的旧格式不再接受，错误信息要求从 `--checkpoint` 重新生成。本次已自动使用同一权重生成 `outputs/validation-baselines-20261114-202251-733905/`；原缓存保持不变，没有修改模型或指标算法。
 
-验证：17 项测试通过，覆盖删行、改标签、改 logits、ID 重排、来源修改、重新导出、非法形状／类型／取值、旧缓存拒绝及多次回放。真实新缓存的 ID、标签和全部 logits 与首次运行逐元素一致；完整 CLI 回放的 summary、metrics/predictions/risk-coverage CSV 与首次运行逐字节一致。10,000 次 bootstrap 复算产物一致。规范轴和规格轴复核均确认原 P2 缺陷已解决，无新的待修复问题。[真实回放验证记录](../../outputs/validation-baselines-20261114-202251-733905/cache-fix-verification.json)。
+验证：17 项测试通过，覆盖删行、改标签、改 logits、ID 重排、来源修改、重新导出、非法形状／类型／取值、旧缓存拒绝及多次回放。真实新缓存的 ID、标签和全部 logits 与首次运行逐元素一致；完整 CLI 回放的 summary、metrics/predictions/risk-coverage CSV 与首次运行逐字节一致。10,000 次 bootstrap 复算产物一致。规范轴和规格轴复核均确认原 P2 缺陷已解决，无新的待修复问题。[真实回放验证记录](../../../outputs/experiments/baseline/runs/validation-baselines-20261114-202251-733905/cache-fix-verification.json)。

@@ -1,0 +1,31 @@
+{
+  "schema": "round12-two-axis-review-v1",
+  "review_date": "2026-11-19",
+  "standards": {
+    "agent": "/root/round12_standards",
+    "final_status": "复核核心文件范围内通过，未发现剩余可行动P1／P2",
+    "independent_round12_tests": 14,
+    "findings": [
+      {"priority": "P1", "issue": "审计状态指针没有核验外部实体字节、内容和执行源码。", "resolution": "统一核验审计边界、摘要、内容、阶段收据和登记的审计版本；直接worker也必须通过。"},
+      {"priority": "P1", "issue": "间接复用的执行模块没有完整冻结。", "resolution": "保留原摘要，为全部47个导入模块另存快照；遗漏来源的首次后补绑定明确标注。"},
+      {"priority": "P2", "issue": "手动finish可以缺完整计时证据而声称成本已测。", "resolution": "必须通过完整benchmark收据和独立成本审计，区分未测成本状态。"},
+      {"priority": "P2", "issue": "直接finish可以在失败后追加完成状态。", "resolution": "任何写入前拒绝summary／failure文件及终止事件，增加直接调用回归测试。"}
+    ],
+    "scope": "静态标准、终止状态、源码快照、登记worker及命令记录和合成行为测试；未访问图片／计时池，未运行GPU代码或数值实验复算。"
+  },
+  "specification": {
+    "agent": "/root/round12_spec",
+    "final_status": "指定静态闭合范围通过，未发现剩余P1／P2",
+    "findings": [
+      {"priority": "P1", "issue": "负结果封存后质量审计仍可能追加证据。", "resolution": "完成运行的审计留在外部独立目录；mkdir前检查词法和物理边界。"},
+      {"priority": "P1", "issue": "审计门禁没有绑定外部审计实体。", "resolution": "统一核验实体、内容、摘要、源码和对应阶段。"},
+      {"priority": "P2", "issue": "prepare冻结遗漏复用审计／计时源码依赖。", "resolution": "保留旧快照后追加工程源码修订，并披露首次绑定时机的历史限制。"},
+      {"priority": "P2", "issue": "轨迹回放缺协议、连续序列／时间和终止状态核验。", "resolution": "核验原锚点、连续序列、单调时间、评分／计时顺序及不可变终止状态。"},
+      {"priority": "P2", "issue": "成本审计缺worker来源、准确命令和进程时间证据。", "resolution": "核验登记worker摘要、完整argv／cwd、四个不同匹配PID、有时区的顺序起止时间及benchmark质量锚点。"}
+    ],
+    "scope": "仅静态规格／科学契约实现；未读取确认图片、计时池或审计结果，未推理、拟合或编辑文件。"
+  },
+  "scientific_results_are_independently_audited_separately": true,
+  "original_prepare_binding_omissions_remain_a_reported_limitation": true,
+  "demo_or_course_upgrade": false
+}

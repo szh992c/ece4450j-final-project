@@ -1,0 +1,503 @@
+{
+  "schema": "github-audited-display-copies-v1",
+  "created_at": "2026-11-19T21:10:41.545230+08:00",
+  "copies": [
+    {
+      "path": "evidence/round10/run-summary.json",
+      "source": "outputs/experiments/round10/runs/cross-layer-round10-20261119-003000/summary.json",
+      "bytes": 1333,
+      "sha256": "36689b9647698a0a375088e047a04d8503a3b06761a52f0419da999925b3e79d",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "36689b9647698a0a375088e047a04d8503a3b06761a52f0419da999925b3e79d",
+        "binding": "outputs\\experiments\\round10\\audits\\cross-layer-round10-verification-20261119\\verification.json"
+      }
+    },
+    {
+      "path": "evidence/round10/fit-summary.json",
+      "source": "outputs/experiments/round10/runs/cross-layer-round10-20261119-003000/fit/summary.json",
+      "bytes": 752,
+      "sha256": "94fa62bb5a62dad8b62c8e88931c31fcfd45e9669222fec95fad6f4a8cddd9c8",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "94fa62bb5a62dad8b62c8e88931c31fcfd45e9669222fec95fad6f4a8cddd9c8",
+        "binding": "outputs\\experiments\\round10\\audits\\cross-layer-round10-verification-20261119\\verification.json"
+      }
+    },
+    {
+      "path": "evidence/round10/audit.json",
+      "source": "outputs/experiments/round10/audits/cross-layer-round10-audit-20261119-delivery/audit.json",
+      "bytes": 3835,
+      "sha256": "800506069444d6f4da8006cb0eb1421b84517eeee1981e87afa40dd7da04d647",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "800506069444d6f4da8006cb0eb1421b84517eeee1981e87afa40dd7da04d647",
+        "binding": "outputs\\experiments\\round10\\audits\\cross-layer-round10-audit-20261119-delivery\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round11/run-summary.json",
+      "source": "outputs/experiments/round11/history/independent-model-round11-20261119/summary.json",
+      "bytes": 4315,
+      "sha256": "ba51462cf3a43c7d0e4b306ad05c52eb36cf940b73802101628d7cd85abc3923",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "ba51462cf3a43c7d0e4b306ad05c52eb36cf940b73802101628d7cd85abc3923",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\config.json"
+      }
+    },
+    {
+      "path": "evidence/round11/fit-summary.json",
+      "source": "outputs/experiments/round11/history/independent-model-round11-20261119/fit/summary.json",
+      "bytes": 1810,
+      "sha256": "89f00e4694b844a0224f8f902525361413365cacc19f91277c0a6a6c8bc9b229",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "89f00e4694b844a0224f8f902525361413365cacc19f91277c0a6a6c8bc9b229",
+        "binding": "outputs\\experiments\\round11\\history\\independent-model-round11-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round11/policy-summary.json",
+      "source": "outputs/experiments/round11/history/independent-model-round11-20261119/policy/summary.json",
+      "bytes": 384,
+      "sha256": "abc42cccdd500fbec3d8ac003c74742351f96a1165b10c1e1773619cb144b5cc",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "abc42cccdd500fbec3d8ac003c74742351f96a1165b10c1e1773619cb144b5cc",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\config.json"
+      }
+    },
+    {
+      "path": "evidence/round11/policy-metrics.json",
+      "source": "outputs/experiments/round11/history/independent-model-round11-20261119/policy/metrics.json",
+      "bytes": 30625,
+      "sha256": "229453cf3e2892546ddacbb9bacd10ea708e944a622df331642862ad93eaf364",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "229453cf3e2892546ddacbb9bacd10ea708e944a622df331642862ad93eaf364",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\config.json"
+      }
+    },
+    {
+      "path": "evidence/round11/check-summary.json",
+      "source": "outputs/experiments/round11/history/independent-model-round11-20261119/check/summary.json",
+      "bytes": 281,
+      "sha256": "671ec8a277908214512d835126e6ad1ffb8f33049dd5f34804050e4b8237880e",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "671ec8a277908214512d835126e6ad1ffb8f33049dd5f34804050e4b8237880e",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\config.json"
+      }
+    },
+    {
+      "path": "evidence/round11/check-metrics.json",
+      "source": "outputs/experiments/round11/history/independent-model-round11-20261119/check/metrics.json",
+      "bytes": 26859,
+      "sha256": "41df66fbce4dc2fd90712c66f1ae65aada02b5b88aaa9172aa716e8a679408a7",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "41df66fbce4dc2fd90712c66f1ae65aada02b5b88aaa9172aa716e8a679408a7",
+        "binding": "outputs\\experiments\\round11\\history\\independent-model-round11-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round11/check-comparisons.json",
+      "source": "outputs/experiments/round11/history/independent-model-round11-20261119/check/comparisons.json",
+      "bytes": 1894,
+      "sha256": "28a5675c612bc0b8f571778496d4e14f9ee9475a23dee308ceac27d9f3173bf0",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "28a5675c612bc0b8f571778496d4e14f9ee9475a23dee308ceac27d9f3173bf0",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\config.json"
+      }
+    },
+    {
+      "path": "evidence/round11/input-failure.json",
+      "source": "outputs/experiments/round11/history/independent-model-round11-20261119/failure.json",
+      "bytes": 186,
+      "sha256": "871a8bc95b600ad7b6cf3f3644453ac74cd5d32fc81d80ebdb68bbe2bbc7f8c0",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "871a8bc95b600ad7b6cf3f3644453ac74cd5d32fc81d80ebdb68bbe2bbc7f8c0",
+        "binding": "outputs\\experiments\\round11\\history\\independent-model-round11-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round11/audit.json",
+      "source": "outputs/experiments/round11/audits/completed-run-20261119/audit.json",
+      "bytes": 8342,
+      "sha256": "bc439456f2b4cc1492dee85db43e755b9ba1acb4667c8b61a246ee3b0a93d671",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "bc439456f2b4cc1492dee85db43e755b9ba1acb4667c8b61a246ee3b0a93d671",
+        "binding": "outputs\\experiments\\round11\\audits\\completed-run-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round11/source-failure-audit.json",
+      "source": "outputs/experiments/round11/audits/cinic-source-failure-20261119/source-failure-audit.json",
+      "bytes": 27347,
+      "sha256": "27cdcd072ea3ae8bb4b37bffd82ee585b8005ad466f3c2ffe6bfe17d3c37501b",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "27cdcd072ea3ae8bb4b37bffd82ee585b8005ad466f3c2ffe6bfe17d3c37501b",
+        "binding": "outputs/experiments/shared/audits/round11-verification-20261119/delivery-verification.json"
+      }
+    },
+    {
+      "path": "evidence/round12/run-summary.json",
+      "source": "outputs/experiments/round12/runs/independent-confirmation-20261119/summary.json",
+      "bytes": 689,
+      "sha256": "d008a570fcaaa6bea51446b1923f952cf00732bba4ddb3f51f026d52e9334804",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "d008a570fcaaa6bea51446b1923f952cf00732bba4ddb3f51f026d52e9334804",
+        "binding": "outputs\\experiments\\round12\\audits\\delivery-20261119\\delivery-verification.json"
+      }
+    },
+    {
+      "path": "evidence/round12/selection.json",
+      "source": "outputs/experiments/round12/runs/independent-confirmation-20261119/select/selection.json",
+      "bytes": 1514,
+      "sha256": "b4fb44d9094d2362f66ce80a7a90f146a398b9354907b8d2e6cf617686e95a16",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "b4fb44d9094d2362f66ce80a7a90f146a398b9354907b8d2e6cf617686e95a16",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round12/quality-summary.json",
+      "source": "outputs/experiments/round12/runs/independent-confirmation-20261119/confirm/summary.json",
+      "bytes": 352,
+      "sha256": "f5d7349d2df1a2edd3cbed26f31318aabd74fe9df231c36a28f2ef709d696d99",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "f5d7349d2df1a2edd3cbed26f31318aabd74fe9df231c36a28f2ef709d696d99",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round12/metrics.json",
+      "source": "outputs/experiments/round12/runs/independent-confirmation-20261119/confirm/metrics.json",
+      "bytes": 33690,
+      "sha256": "accad832e327a1b0decbf551118fb04984a08e6f82c04bada15440abe17be045",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "accad832e327a1b0decbf551118fb04984a08e6f82c04bada15440abe17be045",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round12/comparisons.json",
+      "source": "outputs/experiments/round12/runs/independent-confirmation-20261119/confirm/comparisons.json",
+      "bytes": 1908,
+      "sha256": "6d9cbfa15d22a3aa48f3e1e49f75356ed9254260f5c09c4a728161deb7567600",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "6d9cbfa15d22a3aa48f3e1e49f75356ed9254260f5c09c4a728161deb7567600",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round12/cutoffs.json",
+      "source": "outputs/experiments/round12/runs/independent-confirmation-20261119/cutoffs.json",
+      "bytes": 237,
+      "sha256": "839f09867110b8d2e4da0d43cca55dcaaa18dc140c809f90d1d4a34024f47810",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "839f09867110b8d2e4da0d43cca55dcaaa18dc140c809f90d1d4a34024f47810",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round12/cost-summary.json",
+      "source": "outputs/experiments/round12/runs/independent-confirmation-20261119/benchmark/summary.json",
+      "bytes": 4459,
+      "sha256": "c566a27ea1be10aca8123ae044f898ca9c9e258bac80735ccc706bf19e3ca473",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "c566a27ea1be10aca8123ae044f898ca9c9e258bac80735ccc706bf19e3ca473",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round12/explanation-summary.json",
+      "source": "outputs/experiments/round12/analysis/final-20261119/explanation-summary.json",
+      "bytes": 1418,
+      "sha256": "138db2434777f82caa0eee80f3aa34c1ba0045b22b27353bfcb9d9bf7963de6f",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "138db2434777f82caa0eee80f3aa34c1ba0045b22b27353bfcb9d9bf7963de6f",
+        "binding": "outputs\\experiments\\round12\\analysis\\final-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round12/selection-audit.json",
+      "source": "outputs/experiments/round12/audits/selection-20261119/audit.json",
+      "bytes": 741,
+      "sha256": "2147eef771decef1d140c7df11693af3698961fb8487d8d975eb9422ea1afdd0",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "2147eef771decef1d140c7df11693af3698961fb8487d8d975eb9422ea1afdd0",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\selection-audit.json"
+      }
+    },
+    {
+      "path": "evidence/round12/quality-audit.json",
+      "source": "outputs/experiments/round12/audits/quality-20261119/audit.json",
+      "bytes": 773,
+      "sha256": "601a1e49901eb29761610d9346822dd7244a73ae31119b8bd1261dbb7fdaa991",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "601a1e49901eb29761610d9346822dd7244a73ae31119b8bd1261dbb7fdaa991",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\quality-audit.json"
+      }
+    },
+    {
+      "path": "evidence/round12/cost-audit.json",
+      "source": "outputs/experiments/round12/audits/cost-20261119/audit.json",
+      "bytes": 559,
+      "sha256": "0e6b6140dcce66d4efa2c22b77ca1f85d10a471b595ed0afdad6c2e9a38171d2",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "0e6b6140dcce66d4efa2c22b77ca1f85d10a471b595ed0afdad6c2e9a38171d2",
+        "binding": "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\cost-audit.json"
+      }
+    },
+    {
+      "path": "evidence/round12/delivery-verification.json",
+      "source": "outputs/experiments/round12/audits/delivery-20261119/delivery-verification.json",
+      "bytes": 12382,
+      "sha256": "46369d573fb3a240938b93f13836eb630aba41e08dc9544cfc6aa0a899c52ef2",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "46369d573fb3a240938b93f13836eb630aba41e08dc9544cfc6aa0a899c52ef2",
+        "binding": "outputs\\experiments\\round12\\audits\\delivery-20261119\\final-verification.json"
+      }
+    },
+    {
+      "path": "evidence/round12/final-verification.json",
+      "source": "outputs/experiments/round12/audits/delivery-20261119/final-verification.json",
+      "bytes": 2903,
+      "sha256": "5b21d2a57916ac5252e0b2aba7f2ef6634ff3ef5b1683d16686383fedc7b834c",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "5b21d2a57916ac5252e0b2aba7f2ef6634ff3ef5b1683d16686383fedc7b834c",
+        "binding": "outputs\\experiments\\round12\\audits\\delivery-20261119\\final-verification.json"
+      }
+    },
+    {
+      "path": "evidence/round12/test-command.json",
+      "source": "outputs/experiments/round12/audits/verification-20261119/final-tests-v2-command.json",
+      "bytes": 620,
+      "sha256": "497fa828ea5ad1f2e220bbd69e27b257a6f9c9a13cbee11da4f4ebf94a81d9c5",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "497fa828ea5ad1f2e220bbd69e27b257a6f9c9a13cbee11da4f4ebf94a81d9c5",
+        "binding": "outputs\\experiments\\round12\\audits\\delivery-20261119\\final-verification.json"
+      }
+    },
+    {
+      "path": "evidence/round12/test-output.txt",
+      "source": "outputs/experiments/round12/audits/verification-20261119/final-tests-v2.log",
+      "bytes": 1754,
+      "sha256": "0be128d865be711acc374a309039b0b59fef703694bcee28c356d53ff1cbd78b",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "0be128d865be711acc374a309039b0b59fef703694bcee28c356d53ff1cbd78b",
+        "binding": "outputs\\experiments\\round12\\audits\\delivery-20261119\\final-verification.json"
+      }
+    },
+    {
+      "path": "evidence/round12/pip-check-command.json",
+      "source": "outputs/experiments/round12/audits/verification-20261119/pip-check-command.json",
+      "bytes": 532,
+      "sha256": "116bcaca5702f3a209b0a785acd4a1caa769d233d5c6d934ad712829a31ba7a8",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "116bcaca5702f3a209b0a785acd4a1caa769d233d5c6d934ad712829a31ba7a8",
+        "binding": "outputs\\experiments\\round12\\audits\\delivery-20261119\\delivery-verification.json"
+      }
+    },
+    {
+      "path": "evidence/round12/pip-check-output.txt",
+      "source": "outputs/experiments/round12/audits/verification-20261119/pip-check.log",
+      "bytes": 64,
+      "sha256": "6326999b2d47daff6338070efad9139a62dd802f33019eab621859ade33fc907",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "6326999b2d47daff6338070efad9139a62dd802f33019eab621859ade33fc907",
+        "binding": "outputs\\experiments\\round12\\audits\\verification-20261119\\pip-check-command.json"
+      }
+    },
+    {
+      "path": "evidence/round12/benchmark-recording-recovery.json",
+      "source": "outputs/experiments/round12/audits/verification-20261119/benchmark-recording-recovery.json",
+      "bytes": 1840,
+      "sha256": "4a476c4815d0548a0b952f37c7fc1696e35d83c659abec5fbe25123b9cf7f3d9",
+      "original_evidence": {
+        "status": "historical_binding_absent",
+        "reason": "post-measurement recording explanation; no original completed manifest, original worker records remain bound in run"
+      }
+    },
+    {
+      "path": "assets/round10/quality-and-gaps.png",
+      "source": "outputs/experiments/round10/analysis/cross-layer-round10-analysis-20261119-delivery/quality-and-gaps.png",
+      "bytes": 83859,
+      "sha256": "e458d5a3a1b300e90202859693c448e4d69e4576374594f38984c6dd842f91cd",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "e458d5a3a1b300e90202859693c448e4d69e4576374594f38984c6dd842f91cd",
+        "binding": "outputs\\experiments\\round10\\analysis\\cross-layer-round10-analysis-20261119-delivery\\manifest.json"
+      }
+    },
+    {
+      "path": "assets/round10/inner-learning-curves.png",
+      "source": "outputs/experiments/round10/analysis/cross-layer-round10-analysis-20261119-delivery/inner-learning-curves.png",
+      "bytes": 206658,
+      "sha256": "f37372e90cb51dd92a0da088b036860b06b47696cf407f8d958f68e27a3c31dd",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "f37372e90cb51dd92a0da088b036860b06b47696cf407f8d958f68e27a3c31dd",
+        "binding": "outputs\\experiments\\round10\\analysis\\cross-layer-round10-analysis-20261119-delivery\\manifest.json"
+      }
+    },
+    {
+      "path": "assets/round11/fit-quality.png",
+      "source": "outputs/experiments/round11/analysis/final-20261119/fit-quality.png",
+      "bytes": 125991,
+      "sha256": "9940a153951cf9beb21e021a73f0fb577ee244694c0195971e9748d5f1851be6",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "9940a153951cf9beb21e021a73f0fb577ee244694c0195971e9748d5f1851be6",
+        "binding": "outputs\\experiments\\round11\\analysis\\final-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "assets/round11/stage-quality.png",
+      "source": "outputs/experiments/round11/analysis/final-20261119/stage-quality.png",
+      "bytes": 56826,
+      "sha256": "c6be45552b406125ee11cd771a06083c091e8f21f5104ab69d7bf8508d691197",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "c6be45552b406125ee11cd771a06083c091e8f21f5104ab69d7bf8508d691197",
+        "binding": "outputs\\experiments\\round11\\analysis\\final-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "assets/round12/quality-at90.png",
+      "source": "outputs/experiments/round12/analysis/final-20261119/quality-at90.png",
+      "bytes": 111443,
+      "sha256": "aebbacb26f41c56e228baa3d2930fa03cedd7cc5c5ecc1ff20fc710cd1d94d3d",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "aebbacb26f41c56e228baa3d2930fa03cedd7cc5c5ecc1ff20fc710cd1d94d3d",
+        "binding": "outputs\\experiments\\round12\\analysis\\final-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "assets/round12/paired-differences.png",
+      "source": "outputs/experiments/round12/analysis/final-20261119/paired-differences.png",
+      "bytes": 100919,
+      "sha256": "d68a86506f0262264058a23a01f70b2d6ec9dbb6539d8c8e246411a4a39d49ad",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "d68a86506f0262264058a23a01f70b2d6ec9dbb6539d8c8e246411a4a39d49ad",
+        "binding": "outputs\\experiments\\round12\\analysis\\final-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "assets/round12/curves-and-calibration.png",
+      "source": "outputs/experiments/round12/analysis/final-20261119/curves-and-calibration.png",
+      "bytes": 340590,
+      "sha256": "7aa20cfa36db804ce99d621830ddae277d8611833086ddd41a16d8c18b3e5a79",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "7aa20cfa36db804ce99d621830ddae277d8611833086ddd41a16d8c18b3e5a79",
+        "binding": "outputs\\experiments\\round12\\analysis\\final-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "assets/round12/complete-inference-cost.png",
+      "source": "outputs/experiments/round12/analysis/final-20261119/complete-inference-cost.png",
+      "bytes": 98234,
+      "sha256": "dcb6a9d0bbc03fd87e02b6d0383e00fc03097ac66e5b36ea300a5fd1e220676a",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "dcb6a9d0bbc03fd87e02b6d0383e00fc03097ac66e5b36ea300a5fd1e220676a",
+        "binding": "outputs\\experiments\\round12\\analysis\\final-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "assets/round12/case-preview.png",
+      "source": "outputs/experiments/round12/analysis/final-20261119/case-preview.png",
+      "bytes": 122997,
+      "sha256": "fcfa091aaa96f3e13315f0df091b6b505955d4c9391826f8b2468d50d60b82d3",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "fcfa091aaa96f3e13315f0df091b6b505955d4c9391826f8b2468d50d60b82d3",
+        "binding": "outputs\\experiments\\round12\\analysis\\final-20261119\\manifest.json"
+      }
+    },
+    {
+      "path": "evidence/round10/results-original.md",
+      "source": "docs/experiments/round10/results.md",
+      "bytes": 8563,
+      "sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2",
+      "original_evidence": {
+        "status": "historical_binding_absent",
+        "reason": "navigation-adjusted historical report; original document bytes preserved separately, no new scientific result"
+      }
+    },
+    {
+      "path": "evidence/round11/results-original.md",
+      "source": "docs/experiments/round11/results.md",
+      "bytes": 9482,
+      "sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f",
+      "original_evidence": {
+        "status": "historical_binding_absent",
+        "reason": "navigation-adjusted historical report; original document bytes preserved separately, no new scientific result"
+      }
+    },
+    {
+      "path": "evidence/round12/results-original.md",
+      "source": "docs/experiments/round12/results.md",
+      "bytes": 15480,
+      "sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37",
+      "original_evidence": {
+        "status": "historical_digest_verified",
+        "expected_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37",
+        "binding": "outputs\\experiments\\round12\\audits\\delivery-20261119\\final-verification.json"
+      }
+    }
+  ],
+  "display_reports": [
+    {
+      "path": "round10.md",
+      "source": "docs/experiments/round10/results.md",
+      "source_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2",
+      "display_sha256": "6c6c3a4fb7e354a9f30dc7c7d768c53f0b7a9cbcd3a9de64a22c191102a2e88b",
+      "adaptation": "links only; no numerical or scientific settings changed"
+    },
+    {
+      "path": "round11.md",
+      "source": "docs/experiments/round11/results.md",
+      "source_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f",
+      "display_sha256": "1676be57c5e08c1273d25133798584e05b71c77bc8a892ca128eac38dfab1457",
+      "adaptation": "links only; no numerical or scientific settings changed"
+    },
+    {
+      "path": "round12.md",
+      "source": "docs/experiments/round12/results.md",
+      "source_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37",
+      "display_sha256": "3ff72acdd2a26f4ee32f8ad3e741dee5b8e8b973b869c8253df9eac2e5fc4d41",
+      "adaptation": "links only; no numerical or scientific settings changed"
+    }
+  ],
+  "new_model_training": false,
+  "new_candidate_scoring": false,
+  "full_raw_predictions_bootstrap_and_timing_not_in_repository": true,
+  "source_reports_and_frozen_assets_unchanged": true
+}

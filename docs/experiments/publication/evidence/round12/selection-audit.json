@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "official_ImageNet_candidates": 70000,
+  "removed_CIFAR_origins": 20000,
+  "native_modes": {
+    "RGB": 69890,
+    "L": 110
+  },
+  "old_originals_checked": 74000,
+  "included": 69373,
+  "excluded": 627,
+  "retained_groups": 68303,
+  "source_archive_sha256": "31b095acf6d75e25a9e028bae82a07a0f94ff6b00671be2802d34ac4efa81a9e",
+  "selection_receipt_sha256": "99bb8c83da5db210d0cfa6860e9bc57a9c34874e42a69f5ea3795c77b9d19532",
+  "all_origin_pixels_and_labels_verified": true,
+  "old_overlap_and_internal_groups_independently_recomputed": true,
+  "candidate_inference_performed": false,
+  "new_model_fits": 0,
+  "auditor_sha256": "a440f0020e8babe31f9a3af43d9a7d83956b742868de0841ebcb0622d6a3e5da"
+}

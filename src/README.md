@@ -2,6 +2,10 @@
 
 Python 模块保留原文件名和导入路径。[当前进度](../docs/project-status.md) · [运行指南](../docs/guides/running.md)
 
+第十二轮：[固定指标与门槛](independent_confirmation.py)复用冻结模型；[证据核验](confirmation_evidence.py)绑定外部审计实体、原协议／轨迹、独立源码修订与全部导入依赖，完成／失败目录拒绝写入。来源确认及成本均通过，原类别仍由seed42提供。[报告](../docs/experiments/round12/results.md)
+
+第十一轮新增[独立辅助特征与固定LR](independent_model_reliability.py)、[两至三次完整前向运行时](independent_model_runtime.py)，原seed42预测类别不变。[统一路径解析](asset_paths.py)保留原逻辑键＋预期摘要，历史快照和当前明确执行修订独立核验。[CINIC输入](cinic_confirmation.py)已补原生灰度无损三通道转换，此修正未用于重跑本轮失败确认。
+
 | 功能 | 主要模块 |
 | --- | --- |
 | 数据划分与主分类器 | [data.py](data.py)、[models.py](models.py)、[train_classifier.py](train_classifier.py) |
@@ -17,10 +21,12 @@ Python 模块保留原文件名和导入路径。[当前进度](../docs/project-
 | 第五轮：完整表示置信度头 | [confidence_heads.py](confidence_heads.py) |
 | 第六轮：ConfidNet 原法核验与适配 | [confidnet_baseline.py](confidnet_baseline.py)、[confidnet_upstream.py](confidnet_upstream.py)；[固定作者源码](../third_party/confidnet/README.md) |
 
-完整 512 维置信度头已完成[第五轮对照](../docs/experiments/round5-results.md)。`auxiliary_classifier.py` 是独立 ResNet-20 分类器，与第五轮的轻量置信度头不同。
+完整 512 维置信度头已完成[第五轮对照](../docs/experiments/round05/results.md)。`auxiliary_classifier.py` 是独立 ResNet-20 分类器，与第五轮的轻量置信度头不同。
 
-第七轮：early_exit.py 实现 SDN 单出口和真实条件推理；early_exit_reliability.py 实现 Fit 门控／存活 RM、不可撤回的提前接受与配对 risk@90。见[方法适配](../docs/experiments/round7-method-adaptation.md)。
+第七轮：early_exit.py 实现 SDN 单出口和真实条件推理；early_exit_reliability.py 实现 Fit 门控／存活 RM、不可撤回的提前接受与配对 risk@90。见[方法适配](../docs/experiments/round07/round7-method-adaptation.md)。
 
-第八轮：[early_exit_runtime.py](early_exit_runtime.py)提供固定权重／阈值的两版等价完整及早退推理；[early_exit_timing.py](early_exit_timing.py)按运行块与原图配对重采样时延，并以相同评分的优化完整路径验收。GPU uint8预处理的数值不一致优化已放弃，数值边界保留原CPU参考决定。见[结果](../docs/experiments/round8-results.md)。
+第八轮：[early_exit_runtime.py](early_exit_runtime.py)提供固定权重／阈值的两版等价完整及早退推理；[early_exit_timing.py](early_exit_timing.py)按运行块与原图配对重采样时延，并以相同评分的优化完整路径验收。GPU uint8预处理的数值不一致优化已放弃，数值边界保留原CPU参考决定。见[结果](../docs/experiments/round08/results.md)。
 
-第九轮：[early_error.py](early_error.py)提供最终错误概率的训练内 LR／有界 MLP、早拒阈值与保护早拒的预算；[early_error_runtime.py](early_error_runtime.py)提供真实 eager 早拒／完整RM参照，提前拒答没有最终类别。实际实验停在Policy，Graph与性能没有执行；见[结果](../docs/experiments/round9-results.md)。
+第九轮：[early_error.py](early_error.py)提供最终错误概率的训练内 LR／有界 MLP、早拒阈值与保护早拒的预算；[early_error_runtime.py](early_error_runtime.py)提供真实 eager 早拒／完整RM参照，提前拒答没有最终类别。实际实验停在Policy，Graph与性能没有执行；见[结果](../docs/experiments/round09/results.md)。
+
+第十轮：[cross_layer_reliability.py](cross_layer_reliability.py)提供16维跨层特征、配对原图LR/MLP、三seed内层选轮和同分预算；[cross_layer_runtime.py](cross_layer_runtime.py)一次主干前向与两个冻结出口；[cinic_confirmation.py](cinic_confirmation.py)核验官方ImageNet来源并排除旧图/近重复。实际停于Fit，确认与计时未触发；见[结果](../docs/experiments/round10/results.md)。

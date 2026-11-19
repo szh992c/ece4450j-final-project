@@ -1,6 +1,6 @@
 # 第三轮结果：增强训练未带来稳定增益，固定阈值存在明显覆盖率迁移
 
-2026-11-15。已按[预先记录的顺序与方案](reliability-round3-plan.md)完成增强训练比较、固定阈值迁移和 CIFAR-10.1 独立验证。**本轮不支持将 C-Clean 替换为 C-Augmented。** D-Clean 在外部干净域的排序更好，C-Clean 在外部受扰域的 AUROC 更好；高置信错误捕获仍很有限。既有正式主模型、Demo 和课程提交包未替换。
+2026-11-15。已按[预先记录的顺序与方案](plan.md)完成增强训练比较、固定阈值迁移和 CIFAR-10.1 独立验证。**本轮不支持将 C-Clean 替换为 C-Augmented。** D-Clean 在外部干净域的排序更好，C-Clean 在外部受扰域的 AUROC 更好；高置信错误捕获仍很有限。既有正式主模型、Demo 和课程提交包未替换。
 
 **实际训练了什么。** ResNet-18 及 BatchNorm 状态保持冻结。只新拟合一个六特征 C-Augmented LR；C-Clean、D-Clean 及干净 6,000 张训练数据拟合的 scaler 原样复用。新模型使用这 6,000 个原图各一个干净视图和一个既有轻中度增强视图，各占 0.5 权重，总权重 6,000。干净视图有 296 个错误，增强视图有 971 个错误；12,000 条训练记录仍只对应 6,000 个原图。四个稳定性探测视图只生成特征，不单独构成训练样本。
 
@@ -82,11 +82,11 @@ D-Clean−C-Clean 的外部干净 AUROC 差值为 +0.002131，95% CI [0.000625, 
 
 **产物与复现。**
 
-- [开发阶段摘要](../outputs/reliability-round3-development-20261115-144608-113741/summary.json)、[模型参数](../outputs/reliability-round3-development-20261115-144608-113741/models.json)、[冻结协议](../outputs/reliability-round3-development-20261115-144608-113741/frozen-protocol.json)。
-- [外部阶段摘要](../outputs/reliability-round3-external-20261115-144901-075313/summary.json)、[完整指标](../outputs/reliability-round3-external-20261115-144901-075313/metrics.csv)、[外部数据来源与摘要](../outputs/reliability-round3-external-20261115-144901-075313/external-source.json)。
-- [开发汇总图](../outputs/reliability-round3-development-20261115-144608-113741/risk-coverage.png)、[外部汇总图](../outputs/reliability-round3-external-20261115-144901-075313/risk-coverage.png)。
-- [开发独立审计](../outputs/reliability-round3-audit-20261115-145327-945749/summary.json)、[外部独立审计](../outputs/reliability-round3-audit-20261115-145327-868362/summary.json)。
-- [实现](../src/round3_reliability.py)、[阶段运行入口](../scripts/run_reliability_round3.py)、[独立审计入口](../scripts/audit_reliability_round3.py)。
+- [开发阶段摘要](../../../outputs/experiments/round03/runs/reliability-round3-development-20261115-144608-113741/summary.json)、[模型参数](../../../outputs/experiments/round03/runs/reliability-round3-development-20261115-144608-113741/models.json)、[冻结协议](../../../outputs/experiments/round03/runs/reliability-round3-development-20261115-144608-113741/frozen-protocol.json)。
+- [外部阶段摘要](../../../outputs/experiments/round03/runs/reliability-round3-external-20261115-144901-075313/summary.json)、[完整指标](../../../outputs/experiments/round03/runs/reliability-round3-external-20261115-144901-075313/metrics.csv)、[外部数据来源与摘要](../../../outputs/experiments/round03/runs/reliability-round3-external-20261115-144901-075313/external-source.json)。
+- [开发汇总图](../../../outputs/experiments/round03/runs/reliability-round3-development-20261115-144608-113741/risk-coverage.png)、[外部汇总图](../../../outputs/experiments/round03/runs/reliability-round3-external-20261115-144901-075313/risk-coverage.png)。
+- [开发独立审计](../../../outputs/experiments/round03/audits/reliability-round3-audit-20261115-145327-945749/summary.json)、[外部独立审计](../../../outputs/experiments/round03/audits/reliability-round3-audit-20261115-145327-868362/summary.json)。
+- [实现](../../../src/round3_reliability.py)、[阶段运行入口](../../../scripts/run_reliability_round3.py)、[独立审计入口](../../../scripts/audit_reliability_round3.py)。
 
 ```powershell
 conda activate ece4450j

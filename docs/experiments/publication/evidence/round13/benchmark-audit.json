@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "LR_refits": 0,
+  "cost_pass": true,
+  "raw_calls_recomputed": 250560,
+  "timing_order_membership_checked": true,
+  "bootstrap_draws_recomputed_per_pool": 10000,
+  "six_processes_verified": true,
+  "independent_timing_formulas_recomputed": true,
+  "recorded_predictions_acceptance_calls_replayed": 250560,
+  "replay_measured_as_benchmark": false,
+  "frozen_models_checked_after_replay": true,
+  "stage": "benchmark",
+  "run_stage_receipt_sha256": "5df8c3276368814036be3e06197609a56a73cf89ee3a2b5bb405ed85964f8edd",
+  "auditor_sha256": "2d2a3f29352429c58bff489e9524935a0a131c4543c9e6cabd9262989f4cfa95"
+}

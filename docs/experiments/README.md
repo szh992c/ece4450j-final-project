@@ -1,6 +1,6 @@
 # 实验与产物索引
 
-GitHub直接阅读：[最新结果展示入口](publication/README.md)，包含第十至十二轮报告副本、九张图和摘要绑定的指标／区间／审计。原报告与本地产物不改字节；当前停止新增实验，完整模型、数组及ZIP不在代码仓库。
+最新完成：[第十三轮按需辅助调用](round13/results.md)，开发选25%档位，valid质量／复验与三池成本全通过；主版M比MSP低0.598510pp，单图均值比完整R1节省38.04%／34.63%／29.65%，全部记录和区间独立核验。完整模型、数组及ZIP留在本地。[复核](round13/review.md)保留隔离规格轴额度失败、临时目录和凭证恢复记录，历史运行不改字节。
 
 2026-11-19已[按实验实体分组](shared/directory-migration.md)，文档为`<ID>/README.md、plan.md、results.md、review.md`，输出为`outputs/experiments/<ID>/runs、audits、analysis、history`。时间戳名称／原冻结字节保留；旧路径兼容链接、[逻辑路径解析表](path-map.json)与[当前执行源码修订](execution-sources.json)分别记录。
 
@@ -13,6 +13,7 @@ GitHub直接阅读：[最新结果展示入口](publication/README.md)，包含�
 | 第五至八轮 | [round05](round05/README.md)、[round06](round06/README.md)、[round07](round07/README.md)、[round08](round08/README.md) |
 | 第九至十一轮 | [round09](round09/README.md)、[round10](round10/README.md)、[round11](round11/README.md) |
 | 第十二轮独立确认 | [round12](round12/README.md) |
+| 第十三轮按需辅助调用 | [round13](round13/README.md) |
 | Ensemble／诊断／成本／共享 | [b3-ensemble](b3-ensemble/README.md)、[diagnostics](diagnostics/README.md)、[cost](cost/README.md)、[shared](shared/README.md) |
 
 [当前进度](../project-status.md) · [完整目录清单](inventory.md) · [机器可读登记表](runs.json) · [运行指南](../guides/running.md)

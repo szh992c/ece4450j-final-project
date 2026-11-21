@@ -1,0 +1,55 @@
+{
+  "status": "recomputed_from_saved_paired_draws",
+  "post_confirmation_display_comparison": true,
+  "original_RM_R0_gates_unchanged": true,
+  "new_inference": false,
+  "new_bootstrap_draws": 0,
+  "source_sha256": {
+    "metrics.json": "accad832e327a1b0decbf551118fb04984a08e6f82c04bada15440abe17be045",
+    "bootstrap.npz": "64b042ca2a3208becc0d671634aeef427b18d0155b9bdac2b2c8642685d5b0b0"
+  },
+  "comparisons": {
+    "R1-43 minus MSP": {
+      "point": {
+        "clean": -0.005317445063745263,
+        "augmented": -0.0035876737779486634,
+        "M": -0.0044525594208469355
+      },
+      "intervals": {
+        "clean": [
+          -0.006377133897821763,
+          -0.0040837031062863375
+        ],
+        "augmented": [
+          -0.004786864735707709,
+          -0.002417243606769064
+        ],
+        "M": [
+          -0.0052988913088312635,
+          -0.0035708552558849165
+        ]
+      }
+    },
+    "R1-44 minus MSP": {
+      "point": {
+        "clean": -0.004484592222435746,
+        "augmented": -0.005253379460567642,
+        "M": -0.0048689858415016385
+      },
+      "intervals": {
+        "clean": [
+          -0.00565616977590184,
+          -0.0032203513484779277
+        ],
+        "augmented": [
+          -0.006488219463020963,
+          -0.003958041568893448
+        ],
+        "M": [
+          -0.005798515214629665,
+          -0.003946360341812531
+        ]
+      }
+    }
+  }
+}

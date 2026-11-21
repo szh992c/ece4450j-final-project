@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "LR_refits": 0,
+  "LR_models_checked": 3,
+  "quality_pass": true,
+  "source_pixels_and_exclusions_recomputed": true,
+  "selection": {
+    "initial_ImageNet_candidates": 70000,
+    "old_originals_checked": 144000,
+    "old_unique_pixel_hashes": 143132,
+    "included": 67458,
+    "excluded": 2542,
+    "groups": 66646,
+    "cross_class_groups_removed": 3,
+    "exclusion_reasons": {
+      "phash_old_neighbor": 999,
+      "exact_old_pixels": 1537,
+      "near_duplicate_group_crosses_classes": 6
+    },
+    "per_class": {
+      "0": 6568,
+      "1": 6951,
+      "2": 6944,
+      "3": 6863,
+      "4": 6599,
+      "5": 6908,
+      "6": 6046,
+      "7": 6783,
+      "8": 6926,
+      "9": 6870
+    },
+    "model_scores_used_for_selection": false,
+    "phash_distance": 4,
+    "ImageNet": 70000,
+    "CIFAR": 20000,
+    "native_modes": {
+      "RGB": 69895,
+      "L": 105
+    },
+    "partition": "train",
+    "all_old_test_candidates": 70000,
+    "all_old_train_candidates": 0
+  },
+  "paired_input_bytes_recomputed": true,
+  "bootstrap_draws_recomputed": 0,
+  "features_scores_acceptance_cutoffs_gates_recomputed": true,
+  "net_rejection_decomposition_recomputed": true,
+  "fields": 948,
+  "maximum_difference": 2.3592239273284576e-16,
+  "maximum_LR_gradient_residual": 9.87475408297672e-07,
+  "stage": "develop",
+  "run_stage_receipt_sha256": "d4d605ac13e3fc89e742f6d9ca34486bf5f689c66d5f2932858f4733125eccc8",
+  "auditor_sha256": "2d2a3f29352429c58bff489e9524935a0a131c4543c9e6cabd9262989f4cfa95"
+}

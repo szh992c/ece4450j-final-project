@@ -1,0 +1,74 @@
+{
+  "C10-43": {
+    "clean": {
+      "called": 4576,
+      "originals": 67458,
+      "rate": 0.06783480091316078
+    },
+    "augmented": {
+      "called": 6745,
+      "originals": 67458,
+      "rate": 0.09998814076907113
+    }
+  },
+  "C10-44": {
+    "clean": {
+      "called": 4576,
+      "originals": 67458,
+      "rate": 0.06783480091316078
+    },
+    "augmented": {
+      "called": 6745,
+      "originals": 67458,
+      "rate": 0.09998814076907113
+    }
+  },
+  "C25-43": {
+    "clean": {
+      "called": 12676,
+      "originals": 67458,
+      "rate": 0.18790951406801268
+    },
+    "augmented": {
+      "called": 16864,
+      "originals": 67458,
+      "rate": 0.24999258798066945
+    }
+  },
+  "C25-44": {
+    "clean": {
+      "called": 12676,
+      "originals": 67458,
+      "rate": 0.18790951406801268
+    },
+    "augmented": {
+      "called": 16864,
+      "originals": 67458,
+      "rate": 0.24999258798066945
+    }
+  },
+  "C40-43": {
+    "clean": {
+      "called": 21407,
+      "originals": 67458,
+      "rate": 0.3173381956180142
+    },
+    "augmented": {
+      "called": 26983,
+      "originals": 67458,
+      "rate": 0.39999703519226776
+    }
+  },
+  "C40-44": {
+    "clean": {
+      "called": 21407,
+      "originals": 67458,
+      "rate": 0.3173381956180142
+    },
+    "augmented": {
+      "called": 26983,
+      "originals": 67458,
+      "rate": 0.39999703519226776
+    }
+  }
+}

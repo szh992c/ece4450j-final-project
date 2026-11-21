@@ -19,7 +19,11 @@ docs/experiments/execution-sources.json -text whitespace=cr-at-eol
 docs/experiments/round10/results.md -text whitespace=cr-at-eol
 docs/experiments/round11/results.md -text whitespace=cr-at-eol
 docs/experiments/round12/results.md -text whitespace=cr-at-eol
+docs/experiments/round13/results.md -text whitespace=cr-at-eol
+docs/experiments/round13/report-binding.json -text whitespace=cr-at-eol
 docs/experiments/publication/evidence/** -text whitespace=cr-at-eol
+# Presentation manifests bind the original delivered text and binary bytes.
+docs/presentations/current-method-20261120/** -text whitespace=cr-at-eol
 docs/course/data/*.json -text whitespace=cr-at-eol
 docs/course/data/*.csv -text whitespace=cr-at-eol
 docs/course/course-metadata.json -text whitespace=cr-at-eol

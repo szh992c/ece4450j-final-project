@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "generated_at": "2026-11-21T00:46:31+08:00",
+  "path_base": "repository_root",
+  "design_option": "A：清晰教学",
+  "canvas": "16:9",
+  "audience": "ECE4450J课程老师与同学",
+  "planned_main_talk_seconds": 420,
+  "planned_qa_seconds": 180,
+  "human_rehearsal_measured": false,
+  "static_slides": true,
+  "narration_audio": false,
+  "languages": {
+    "zh": {
+      "pptx": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
+        "bytes": 88644,
+        "sha256": "cc9751eb13d86824fdc2d575933259c59f236f3f2d00a285d8bcbcf9b7697ab1"
+      },
+      "pdf": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf",
+        "bytes": 19592341,
+        "sha256": "f747487a20c9b78a94a658f4c9950f98dc6a05c844a32a32e178d0ec7ade9676"
+      },
+      "talk_script": {
+        "path": "docs/presentations/current-method-20261120/talk-zh.md",
+        "bytes": 5403,
+        "sha256": "21671705ace43be010202c66a1702cf0d9980490220e62d0cb854d6174204b6d"
+      },
+      "full_speaker_notes": {
+        "path": "outputs/presentations/current_method_zh_20261120/notes/total.md",
+        "bytes": 14339,
+        "sha256": "a314f31113be9da385a5370d556f035530cf546763eb71943b0f9a91296e9fae"
+      },
+      "slide_count": 11,
+      "main_slide_count": 8,
+      "hidden_slide_numbers": [
+        9,
+        10,
+        11
+      ],
+      "speaker_note_count": 11,
+      "native_chart_count": 2,
+      "native_table_count": 4,
+      "embedded_workbook_count": 2,
+      "original_case_image_count": 3,
+      "source_export": {
+        "path": "outputs/presentations/current_method_zh_20261120/exports/current_method_zh_20261121_002524_native_charts_tables.pptx",
+        "bytes": 88622,
+        "sha256": "05a1e2dae8e1d1fdf27332b898440cce4bde97540ebe9da451f526d1cb48acc2"
+      },
+      "delivery_copy_mutation": "仅对第9–11页增加隐藏属性；其余包内内容保留原字节",
+      "pdf_export_receipt": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.export.json",
+        "bytes": 4139,
+        "sha256": "0b2dc598c768986d3317bf771f1104a8451277a10851103a5acb58c0df76b6b4"
+      },
+      "powerpoint_render_receipt": {
+        "path": "outputs/presentations/current_method_zh_20261120/review/svg-round13-results-final/render-receipt.json",
+        "bytes": 4444,
+        "sha256": "94e625a8ba2b7023045d5e307b02c5b1c8a516ee022e73d6639b2a3cae67ca84"
+      },
+      "svg_quality_receipt": {
+        "path": "outputs/presentations/current_method_zh_20261120/validation/svg_quality_report.json",
+        "bytes": 29286,
+        "sha256": "be2e96e5d30118e849e5a4ae2b0c89a002c321ae9af3e04d93fdf73f35fbaf2d"
+      },
+      "material_checks_passed": {
+        "tables_match_svg": true,
+        "chart_and_workbook_match_svg": true,
+        "notes_match_source": true
+      },
+      "native_pptx_rendered": false,
+      "visual_source": "final SVG via MuPDF"
+    },
+    "en": {
+      "pptx": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pptx",
+        "bytes": 85254,
+        "sha256": "b6bf7b8d9add4c5518eedd6b69a9f3af7a5e5a235249ec94428f1144ce50a35d"
+      },
+      "pdf": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pdf",
+        "bytes": 1050491,
+        "sha256": "09bf60df67da4bbc79e7757a75c30692f31982696fcd135b647b8929b1ee6596"
+      },
+      "talk_script": {
+        "path": "docs/presentations/current-method-20261120/talk-en.md",
+        "bytes": 6185,
+        "sha256": "8d1d81c712314df0bb1b4a436775b2b1cf5280b482fd9fda2989694ac5eaf929"
+      },
+      "full_speaker_notes": {
+        "path": "outputs/presentations/current_method_en_20261120/notes/total.md",
+        "bytes": 15520,
+        "sha256": "57419c5fbaeaeb425f0f1303961306be34820fa5e9027590be2fbb4c9226b97d"
+      },
+      "slide_count": 11,
+      "main_slide_count": 8,
+      "hidden_slide_numbers": [
+        9,
+        10,
+        11
+      ],
+      "speaker_note_count": 11,
+      "native_chart_count": 2,
+      "native_table_count": 4,
+      "embedded_workbook_count": 2,
+      "original_case_image_count": 3,
+      "source_export": {
+        "path": "outputs/presentations/current_method_en_20261120/exports/current_method_en_20261121_002627_native_charts_tables.pptx",
+        "bytes": 85234,
+        "sha256": "a166940c63d86d141ac62d5c63ef20456a08e859c3162dfa995d2f1ddad950ea"
+      },
+      "delivery_copy_mutation": "仅对第9–11页增加隐藏属性；其余包内内容保留原字节",
+      "pdf_export_receipt": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.export.json",
+        "bytes": 4139,
+        "sha256": "d5d752d23607a65533a34e54c8bb8cc4a82ae023e50d28dc97d0a5b7b01b9e9f"
+      },
+      "powerpoint_render_receipt": {
+        "path": "outputs/presentations/current_method_en_20261120/review/svg-round13-results-final/render-receipt.json",
+        "bytes": 4444,
+        "sha256": "07661b5f2008b075c41ba6df41595c07c9e6b0485dfc5c14088710e5e00d6375"
+      },
+      "svg_quality_receipt": {
+        "path": "outputs/presentations/current_method_en_20261120/validation/svg_quality_report.json",
+        "bytes": 29229,
+        "sha256": "b348f74246ca2b8d85d7430eca5e5619db99b284637ed727e2307f6c5d808c56"
+      },
+      "material_checks_passed": {
+        "tables_match_svg": true,
+        "chart_and_workbook_match_svg": true,
+        "notes_match_source": true
+      },
+      "native_pptx_rendered": false,
+      "visual_source": "final SVG via MuPDF"
+    }
+  },
+  "supporting_documents": {
+    "readme": {
+      "path": "docs/presentations/current-method-20261120/README.md",
+      "bytes": 4845,
+      "sha256": "e81d35814a4b3ee6f76658942785a750f9cbddd0401878a9cf43de72bb6102d6"
+    },
+    "verification": {
+      "path": "docs/presentations/current-method-20261120/verification.md",
+      "bytes": 6675,
+      "sha256": "6b591265331cc75941058fe9a2fa56924a7b451de7e1bd719499808db3b615c2"
+    },
+    "briefing": {
+      "path": "docs/presentations/current-method-20261120/briefing.md",
+      "bytes": 5483,
+      "sha256": "543c2f03199f8ad06f1d6b85f99d1ad6b1694ac0020e88dfe9cfb162fa5004a1"
+    },
+    "confirmed_solution": {
+      "path": "docs/presentations/current-method-20261120/solution.md",
+      "bytes": 10609,
+      "sha256": "437fcda83bada66a8513f1ca9c549c1d1b3e6f6a2dab99075c6dc30321feb073"
+    },
+    "preview_manifest": {
+      "path": "docs/presentations/current-method-20261120/assets/manifest.json",
+      "bytes": 3341,
+      "sha256": "1d44775919ca7315a68f9f28260d4f43c63bf504ab64c85c4c771a8f7c6ad70d"
+    },
+    "comparison_deltas": {
+      "path": "docs/presentations/current-method-20261120/deliverables/comparison-deltas.json",
+      "bytes": 3050,
+      "sha256": "130f616d7d5513a27f9646fae139845ef2d98339ff600f339cd14c46c2c13ef0"
+    },
+    "round13_results": {
+      "path": "docs/presentations/current-method-20261120/deliverables/round13-results.json",
+      "bytes": 48205,
+      "sha256": "de45f65cd282240c4ec2ecbc425f47321d83fd2ead2d60e6d99588e24b529354"
+    }
+  },
+  "audit_receipts": {
+    "final_artifacts": {
+      "path": "outputs/presentations/verification-final.json",
+      "bytes": 8679,
+      "sha256": "6d1a53c3c630300656c3ba8c6d563c673825f3eb905764ce7e22b8af27622457"
+    },
+    "pre_export": {
+      "path": "outputs/presentations/verification-pre-export.json",
+      "bytes": 3387,
+      "sha256": "de4236bea64969c5d315175b7d6ae4a834deacd13d4c86cfd1de12afcd914e48"
+    },
+    "delivery_copy": {
+      "path": "outputs/presentations/delivery-copy.json",
+      "bytes": 1544,
+      "sha256": "c5b4a037e249f1f853d11d3fea6e396107a0ec154881f49b9b9a5b20ac6ed1f9"
+    },
+    "original_sources": {
+      "path": "outputs/presentations/current_method_zh_20261120/validation/source-check.json",
+      "bytes": 3011,
+      "sha256": "32794510b96fb95d99bca57dcf344bb7775577b93de960ebf10ae6b6eee787a3"
+    }
+  },
+  "original_source_files": [
+    {
+      "path": "docs/experiments/publication/round12.md",
+      "bytes": 14788,
+      "sha256": "3ff72acdd2a26f4ee32f8ad3e741dee5b8e8b973b869c8253df9eac2e5fc4d41"
+    },
+    {
+      "path": "docs/experiments/publication/round11.md",
+      "bytes": 9157,
+      "sha256": "1676be57c5e08c1273d25133798584e05b71c77bc8a892ca128eac38dfab1457"
+    },
+    {
+      "path": "docs/experiments/round11/plan.md",
+      "bytes": 4061,
+      "sha256": "8d1f0ed3b978720014867ea0a8a11527f4b4bc0d201f44696ff8699103187cec"
+    },
+    {
+      "path": "docs/course/course-metadata.json",
+      "bytes": 2044,
+      "sha256": "b3d121351915e248f7aebc9f09ad1ab2e5a005c833a10267ef3a04661238acff"
+    },
+    {
+      "path": "docs/experiments/publication/evidence/round12/metrics.json",
+      "bytes": 33690,
+      "sha256": "accad832e327a1b0decbf551118fb04984a08e6f82c04bada15440abe17be045"
+    },
+    {
+      "path": "docs/experiments/publication/evidence/round12/comparisons.json",
+      "bytes": 1908,
+      "sha256": "6d9cbfa15d22a3aa48f3e1e49f75356ed9254260f5c09c4a728161deb7567600"
+    },
+    {
+      "path": "docs/experiments/publication/evidence/round12/cost-summary.json",
+      "bytes": 4459,
+      "sha256": "c566a27ea1be10aca8123ae044f898ca9c9e258bac80735ccc706bf19e3ca473"
+    },
+    {
+      "path": "docs/experiments/publication/evidence/round12/explanation-summary.json",
+      "bytes": 1418,
+      "sha256": "138db2434777f82caa0eee80f3aa34c1ba0045b22b27353bfcb9d9bf7963de6f"
+    }
+  ],
+  "bilingual_numeric_data_identical": true,
+  "metric_visual_revision": "R1主版加粗高亮、baseline灰蓝；风险Δ图和成本柱图；风险／排序／成本差值及趋势图标",
+  "previous_version_preserved": {
+    "path": "outputs/presentations/history/round13-results-continuation-20261120/snapshot-manifest.json",
+    "bytes": 21696,
+    "sha256": "8ab3257ac74dac0ff34ef5518d5ba7b2704b9bad1a6a1d845509144071d883b0"
+  },
+  "limitations": [
+    "420秒为主讲分配，尚无团队人工计时排练。",
+    "32×32原始案例保持原字节；SVG检查保留中文8项、英文8项非阻塞建议。",
+    "PPT工具venv的全环境pip check发现继承Anaconda旧包冲突；实际导出、渲染成功，原实验环境pip check通过，详见verification.md。",
+    "课件引用第十二轮原结果与第十三轮已封存并独立审计的结果；材料生成不重复评分或计时。",
+    "新版PowerPoint逐页渲染因本机访问拒绝、自动审批额度错误未执行；PDF与预览来自相同最终SVG，原生PPTX版面尚未经PowerPoint核验。"
+  ],
+  "github_pushed_this_task": false,
+  "old_demo_and_course_packages_upgraded": false,
+  "round13_results_in_main_and_appendix": true
+}

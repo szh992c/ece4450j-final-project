@@ -1,0 +1,36 @@
+{
+  "schema": "round13-report-binding-v1",
+  "generated_at": "2026-11-21T00:34:26.516184+08:00",
+  "source_summary_sha256": "186da899dacafaad1d20fec083da8701f5377d477b5a1e301bb3dce988e1a17f",
+  "run": "outputs/experiments/round13/runs/conditional-auxiliary-20261120",
+  "stage_receipts_sha256": {
+    "develop": "d4d605ac13e3fc89e742f6d9ca34486bf5f689c66d5f2932858f4733125eccc8",
+    "confirm": "459cac72305d0861fc5656519c3efc2183c6e2f5f4248029f8ccf8c46278283b",
+    "benchmark": "5df8c3276368814036be3e06197609a56a73cf89ee3a2b5bb405ed85964f8edd"
+  },
+  "audit_pointers_sha256": {
+    "develop": "fd11112c8a22074061168791c93a9bda33d88d671816b1cf06279c1f7279f283",
+    "confirm": "686dca2aad47e0e418227c19be73d82a9e6c8dbb90e3a24f2dc4759db7ec5dbe",
+    "benchmark": "dd1d1306103afc3c86289a700739851702fc02ba50a7ece65f11b8ed2fdf44c9"
+  },
+  "stage_metrics_sha256": {
+    "develop": "0b1de7b8908e24d942ca0fdae38ebd55dfe2f293f5e5882edeac581dcb5b8c80",
+    "confirm": "0736f97a17fc388baaba770d9690bc66dcdebd62e80145a13b16d32ec582410b"
+  },
+  "analysis_files_sha256": {
+    "analysis.json": "474f6df2fa39870a8d22647d977725e5e92651072d0af9b261e7003d787764d8",
+    "comparison-intervals.json": "e2aa99db47b46633c6a266e98cdefd97369f480d5b5f1e511d4f03546038cd11",
+    "confirm-quality-calls.png": "77ec86c8eaf74aab2840e5ea734ec3f617cab0b7f4cb1553956939bde644626e",
+    "cost.csv": "4d54724fb9761ca38417b8114ca02bcbd529342ed21f3ce953579c338cab9887",
+    "develop-quality-calls.png": "7cb399c24faab0955cfc34a23ca7364a3918a9460bcc7f7ace35fcd28c43b405",
+    "quality.csv": "b1b45ed3f4983b9b386f1d5738460d00b87ae70b1b20037cff8ce11eebaebac8",
+    "risk-cost.png": "0f5e212b8a52d0ada36aaac2165487422c073290bac2b902594b3fb8f5eb71d0"
+  },
+  "new_classifier_training": false,
+  "new_LR_fits": 0,
+  "results_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b",
+  "additional_figures": {
+    "outputs/experiments/round13/analysis/risk-cost-readable-20261121/figure-verification.json": "794cd82a82db81c689621c3abfefa713057f47a782006dfc0aaad511f2a20219",
+    "outputs/experiments/round13/analysis/risk-cost-readable-20261121/risk-cost.png": "54d2faa371a62a95e93ecc578bbfd4841b21c3fe94ca40411a8bb65abd3e31d6"
+  }
+}

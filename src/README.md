@@ -1,5 +1,7 @@
 # 源码导航
 
+第十三轮：[conditional_auxiliary.py](conditional_auxiliary.py)定义固定三档调用、整数风险门槛与分组配对bootstrap；[conditional_auxiliary_runtime.py](conditional_auxiliary_runtime.py)让辅助只处理实际被调用行，最终类别仍来自seed42；[cinic_partitions.py](cinic_partitions.py)提取官方train／valid ImageNet来源并排除旧图与近重复；[conditional_auxiliary_evidence.py](conditional_auxiliary_evidence.py)核验冻结摘要、阶段、独立审计和工程修订。见[实验索引](../docs/experiments/round13/README.md)。
+
 Python 模块保留原文件名和导入路径。[当前进度](../docs/project-status.md) · [运行指南](../docs/guides/running.md)
 
 第十二轮：[固定指标与门槛](independent_confirmation.py)复用冻结模型；[证据核验](confirmation_evidence.py)绑定外部审计实体、原协议／轨迹、独立源码修订与全部导入依赖，完成／失败目录拒绝写入。来源确认及成本均通过，原类别仍由seed42提供。[报告](../docs/experiments/round12/results.md)

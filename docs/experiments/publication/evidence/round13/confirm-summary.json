@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "point_gates": {
+    "C25-43": {
+      "pass": true,
+      "M_minus_full": -0.00028661024378730146,
+      "clean_minus_full": -0.00015173483494621844,
+      "M_minus_MSP": -0.00598509626732306
+    },
+    "C25-44": {
+      "pass": true,
+      "M_minus_full": 0.0003371885221027076,
+      "clean_minus_full": -0.00010115655663081229,
+      "M_minus_MSP": -0.006027244832585899
+    }
+  },
+  "primary_interval_pass": true,
+  "primary": "C25-43",
+  "replication": "C25-44",
+  "originals": 65904,
+  "groups": 65201,
+  "actual_conditional_auxiliary_forwards": true,
+  "new_LR_fits": 0,
+  "classification_seed": 42
+}

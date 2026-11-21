@@ -2,7 +2,9 @@
 
 先看[当前进度](project-status.md)，需要找模型／缓存时看[实验索引](experiments/README.md)。[返回项目首页](../README.md)
 
-GitHub阅读入口：[最新三轮展示报告、图表与小型审计证据](experiments/publication/README.md)。实验已经足够支撑课程结论，停止新增实验并归档；原冻结报告及完整本地运行保持原字节。
+最新完成：[第十三轮按需辅助调用](experiments/round13/results.md)，25%开发档位固定，valid质量及复验通过，三池单图成本全部达标；250,560调用／六进程／三池10,000次bootstrap和不计时决定重放独立核验通过。无新训练或LR拟合。[固定计划](experiments/round13/plan.md) · [复核与失败](experiments/round13/review.md)。此前[三轮展示证据](experiments/publication/README.md)保持历史运行字节。
+
+当前方法演示：[中英文两版PPTX、PDF与七分钟排练稿](presentations/current-method-20261120/README.md)，A「清晰教学」，8页主讲＋3页隐藏备份，已在PowerPoint渲染并核对表格／工作簿数据；新增课件另存，旧课程包保持原版本。
 
 最新完成：[第十二轮冻结R1独立确认](experiments/round12/results.md)，69,373张CINIC ImageNet来源排重原图，主版／复验均达固定质量门槛；七方法完整指标、全部2,000次配对bootstrap和125,280次成本调用独立复算通过。无新训练或LR拟合，Demo和课程包未升级。[计划](experiments/round12/plan.md) · [复核](experiments/round12/review.md)
 

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "recomputed_from_saved_evidence",
+  "candidate": "R1-43",
+  "baseline": "MSP for quality; RM-Clean for existing paired cost",
+  "delta_definition": "candidate minus baseline",
+  "risk_delta_unit": "percentage points",
+  "ranking_delta_unit": "original metric scale",
+  "latency_delta_unit": "milliseconds per complete call",
+  "relative_change_denominator": "baseline",
+  "rounding": "differences computed before rounding table cells",
+  "risk": {
+    "clean": {
+      "baseline_percent": 25.663078992888718,
+      "ours_percent": 25.13133448651419,
+      "delta_pp": -0.5317445063745263,
+      "relative_reduction_percent": 2.072021469138108,
+      "accepted_per_method": 62436
+    },
+    "augmented": {
+      "baseline_percent": 34.19982061631111,
+      "ours_percent": 33.84105323851624,
+      "delta_pp": -0.35876737779486634,
+      "relative_reduction_percent": 1.049032922774329,
+      "accepted_per_method": 62436
+    }
+  },
+  "M": {
+    "baseline_percent": 29.931449804599907,
+    "ours_percent": 29.486193862515215,
+    "delta_pp": -0.44525594208469355,
+    "relative_reduction_percent": 1.4875856164383472
+  },
+  "ranking": {
+    "clean": {
+      "error_AUROC_delta": 0.01976451175045202,
+      "AURC_delta": -0.010723913258965947
+    },
+    "augmented": {
+      "error_AUROC_delta": 0.01629289292759728,
+      "AURC_delta": -0.01016980175114518
+    }
+  },
+  "cost": {
+    "dev": {
+      "1": {
+        "baseline_mean_ms": 4.186878081054688,
+        "ours_mean_ms": 7.3266125390625,
+        "delta_mean_ms": 3.139734458007812,
+        "relative_latency_increase_percent": 74.98987066795368,
+        "relative_throughput_change_percent": -42.85383512869054
+      },
+      "128": {
+        "baseline_mean_ms": 23.480831749999997,
+        "ours_mean_ms": 43.845155,
+        "delta_mean_ms": 20.36432325,
+        "relative_latency_increase_percent": 86.72743566675403,
+        "relative_throughput_change_percent": -46.446005835764524
+      }
+    },
+    "historical": {
+      "1": {
+        "baseline_mean_ms": 4.222403627929688,
+        "ours_mean_ms": 7.396615117187499,
+        "delta_mean_ms": 3.1742114892578117,
+        "relative_latency_increase_percent": 75.17546328971345,
+        "relative_throughput_change_percent": -42.91437960428552
+      },
+      "128": {
+        "baseline_mean_ms": 23.38168625,
+        "ours_mean_ms": 43.888005250000006,
+        "delta_mean_ms": 20.506319000000005,
+        "relative_latency_increase_percent": 87.70248125282241,
+        "relative_throughput_change_percent": -46.72419920474741
+      }
+    }
+  },
+  "source_sha256": {
+    "metrics.json": "accad832e327a1b0decbf551118fb04984a08e6f82c04bada15440abe17be045",
+    "cost-summary.json": "c566a27ea1be10aca8123ae044f898ca9c9e258bac80735ccc706bf19e3ca473"
+  },
+  "new_model_inference": false,
+  "new_bootstrap": false,
+  "pool_ranges_are_confidence_intervals": false,
+  "supplemental_msp_comparisons": "msp-comparisons.json"
+}

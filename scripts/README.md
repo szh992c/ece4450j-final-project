@@ -4,6 +4,8 @@
 
 GitHub发布：[prepare_github_publication.py](prepare_github_publication.py)从已审计产物逐字节复制小型指标／审计和图表，另存只重绑定链接的展示报告；拒绝覆盖已有发布副本，不重训或重评候选。[公开阅读入口](../docs/experiments/publication/README.md)
 
+第十三轮：[冻结运行CLI](run_conditional_auxiliary_round13.py)按prepare→develop→confirm→benchmark→finish推进；[独立审计](audit_conditional_auxiliary_round13.py)重新计算来源／路由／质量及成本，不在原评分上调参。[三池计时与不计时决定重放](benchmark_conditional_auxiliary_round13.py)、[图表分析](analyze_conditional_auxiliary_round13.py)、[数据表与报告](report_conditional_auxiliary_round13.py)、[交付核验](verify_conditional_auxiliary_round13.py)保留各阶段独立凭证。新运行必须是round13/runs直接子目录，已封存阶段拒绝覆盖；[固定计划与结果入口](../docs/experiments/round13/README.md)。
+
 第十二轮：[冻结候选运行CLI](run_independent_confirmation_round12.py)按prepare→select→confirm→benchmark→finish推进，来源与质量分别经[独立审计](audit_independent_confirmation_round12.py)后进入下一阶段；计时完成还须成本审计才能finish声称已测成本。[源码工程修订登记](record_confirmation_sources_round12.py)保留原摘要及递归依赖；[案例图表](analyze_independent_confirmation_round12.py)、[结果报告](report_independent_confirmation_round12.py)及[最终交付核验](verify_independent_confirmation_round12.py)另用新目录。没有Fit／Policy／Check重跑或LR拟合。[结果与复现](../docs/experiments/round12/results.md)
 
 第十一轮固定CLI：[run_independent_model_round11.py](run_independent_model_round11.py)按prepare→fit→policy→check→confirm→benchmark推进，完成／失败阶段拒绝覆盖；[独立审计](audit_independent_model_round11.py)、[来源失败核验](audit_cinic_source_failure.py)和[案例图表](analyze_independent_model_round11.py)使用独立新目录。此次CINIC输入失败后没有重开确认。

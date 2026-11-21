@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "source_config_sha256": "238e95f3971f71eb663896781d814804792528ccb50c2e565c198e5413f828b8",
+  "previous_figure_sha256": "0f5e212b8a52d0ada36aaac2165487422c073290bac2b902594b3fb8f5eb71d0",
+  "new_figure_sha256": "54d2faa371a62a95e93ecc578bbfd4841b21c3fe94ca40411a8bb65abd3e31d6",
+  "scientific_values_unchanged": true,
+  "reason": "One panel per timing pool avoids overlapping same-quality method labels.",
+  "cost_summary_sha256": "054c297536ff3ae834ae9102668a71053ffdf477bca634d790d6dfeed218ef3e",
+  "quality_metrics_sha256": "0736f97a17fc388baaba770d9690bc66dcdebd62e80145a13b16d32ec582410b"
+}

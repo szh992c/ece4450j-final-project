@@ -4,6 +4,8 @@
 
 ## 当前材料
 
+2026-11-20新增[当前R1方法的中英文演示](../presentations/current-method-20261120/README.md)：两版可编辑PPTX与11页PDF，8页主讲＋3页隐藏备份，讲者备注和精简排练稿齐全，已用PowerPoint实际渲染。它们介绍独立辅助识错与CINIC确认，另存于新目录；下表2026-11-18课程成品及旧ZIP保持原版本。
+
 | 材料 | 可编辑来源 | 当前成品（2026-11-18核验） |
 | --- | --- | --- |
 | Proposal | [英文来源稿](proposal.md) | [一页PDF](deliverables/proposal.pdf) |

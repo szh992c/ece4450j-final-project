@@ -1,6 +1,6 @@
 # 本地实验输出
 
-GitHub仅保留入口，以及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。其余数据、模型、预测数组、日志、计时及ZIP按忽略规则留在本地。最新可直接阅读的报告和图表位于[公开结果目录](../docs/experiments/publication/README.md)，当前停止新增实验。
+GitHub仅保留入口，以及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。其余数据、模型、预测数组、日志、计时及ZIP按忽略规则留在本地。最新[第十三轮按需辅助调用](../docs/experiments/round13/README.md)产物位于`experiments/round13/`；[公开结果目录](../docs/experiments/publication/README.md)继续保留第十至十二轮原报告证据。
 
 2026-11-19实验已迁移到`experiments/<实验ID>/runs、audits、analysis、history`，按原阶段分组，时间戳名称与内部结构保持不变。[分组索引](../docs/experiments/README.md)及[迁移／兼容核验](../docs/experiments/shared/directory-migration.md)记录177实体／2,384文件逐字节一致。旧目录为junction，旧文件为hardlink，原逻辑摘要保留。课程成品／ZIP／数据／环境未迁移。
 

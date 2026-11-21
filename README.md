@@ -2,9 +2,9 @@
 
 基于冻结 ResNet-18 的图像分类错误检测与低可靠性拒答项目。
 
-**当前状态：实验已完成，进入GitHub归档。** [冻结R1的CINIC确认](docs/experiments/publication/round12.md)在69,373张排重原图及其固定受扰视图上，将同90%预算的平均风险M从正式RM的29.760074%降至29.486194%，差值95%区间［−0.362036，−0.189855］pp；固定R1-44复验也通过。完整成本与独立复算已完成，主版单图约7.33–7.40ms、同轮正式RM约4.19–4.22ms。最终分类仍为seed42，正式Demo和课程包未升级。
+**当前状态：第十三轮已完成，质量和三池成本全部通过。** [按需调用实验](docs/experiments/round13/results.md)开发固定选择25%档位，valid/ImageNet排重后65,904张原图，主版M30.149712%、MSP30.748221%，差−0.598510pp；来源／质量和2,000次配对bootstrap独立重建通过。三池相对完整R1单图均值节省38.04%／34.63%／29.65%，250,560条成本记录与决定重放核对一致。主预测仍seed42，无新训练或LR拟合。
 
-当前证据足够支撑课程项目结论，不再追加实验。[可直接阅读的结果与小型证据](docs/experiments/publication/README.md)包含第十至十二轮图表、原报告快照、指标／区间和审计摘要。完整数据、模型、逐图缓存、计时和ZIP留在本地；继续改变方法后需要新的确认数据。
+此前[冻结R1的CINIC test确认](docs/experiments/publication/round12.md)在69,373张原图上M29.486194%，相对正式RM差−0.273880pp，完整单图约为同轮RM的1.75倍。[可直接阅读的公开证据](docs/experiments/publication/README.md)保留第十至十三轮图表、报告和审计摘要；本轮train／valid与旧test分区分别解释。完整数据、模型、逐图缓存、计时和ZIP留在本地，正式Demo及旧课程包保持原版本。
 
 [第十一轮](docs/experiments/round11/results.md)的原灰度输入失败及全部历史记录保留；第十二轮复用冻结模型／Scaler／Policy阈值，新增训练与LR拟合均为0。高置信漏错仍多，冻结阈值迁移后覆盖不保持90%，完整限制见结果报告。
 
@@ -18,6 +18,7 @@
 
 | 要看什么 | 入口 |
 | --- | --- |
+| 第十三轮：按需辅助调用与同轮成本 | [结果](docs/experiments/round13/results.md)、[冻结计划](docs/experiments/round13/plan.md)、[复核](docs/experiments/round13/review.md) |
 | GitHub可直接显示的最新报告、图表和审计摘要 | [公开结果入口](docs/experiments/publication/README.md) |
 | 第十二轮：独立确认、完整指标与两次前向成本 | [展示结果](docs/experiments/publication/round12.md)、[固定计划](docs/experiments/round12/plan.md)、[复核](docs/experiments/round12/review.md) |
 | 第十一轮：独立辅助识错与输入失败 | [展示结果](docs/experiments/publication/round11.md)、[固定计划](docs/experiments/round11/plan.md)、[复核](docs/experiments/round11/review.md) |

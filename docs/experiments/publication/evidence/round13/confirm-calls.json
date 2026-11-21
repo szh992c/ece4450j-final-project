@@ -1,0 +1,26 @@
+{
+  "C25-43": {
+    "clean": {
+      "called": 12738,
+      "originals": 65904,
+      "rate": 0.19328113619810633
+    },
+    "augmented": {
+      "called": 16674,
+      "originals": 65904,
+      "rate": 0.2530043699927167
+    }
+  },
+  "C25-44": {
+    "clean": {
+      "called": 12738,
+      "originals": 65904,
+      "rate": 0.19328113619810633
+    },
+    "augmented": {
+      "called": 16674,
+      "originals": 65904,
+      "rate": 0.2530043699927167
+    }
+  }
+}

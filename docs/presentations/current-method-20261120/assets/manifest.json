@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "generated_at": "2026-11-21T00:46:31+08:00",
+  "path_base": "repository_root",
+  "previews": [
+    {
+      "path": "docs/presentations/current-method-20261120/assets/contact-sheet-zh.png",
+      "bytes": 562339,
+      "sha256": "192813b901ff36ea5d30c892726a47a9ad4573a29e826098da370f1bce2476d8",
+      "source_pptx": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
+        "bytes": 88644,
+        "sha256": "cc9751eb13d86824fdc2d575933259c59f236f3f2d00a285d8bcbcf9b7697ab1"
+      },
+      "derived_from": "全部11张最终SVG的MuPDF渲染",
+      "render_receipt": {
+        "path": "outputs/presentations/current_method_zh_20261120/review/svg-round13-results-final/render-receipt.json",
+        "bytes": 4444,
+        "sha256": "94e625a8ba2b7023045d5e307b02c5b1c8a516ee022e73d6639b2a3cae67ca84"
+      }
+    },
+    {
+      "path": "docs/presentations/current-method-20261120/assets/cover-zh.png",
+      "bytes": 99226,
+      "sha256": "e1fa901b8221aa75e0e2b75c1b3931bdae2b311935ed4125f4c473ac8c8dd8d4",
+      "source_pptx": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
+        "bytes": 88644,
+        "sha256": "cc9751eb13d86824fdc2d575933259c59f236f3f2d00a285d8bcbcf9b7697ab1"
+      },
+      "source_frame": {
+        "path": "outputs/presentations/current_method_zh_20261120/review/svg-round13-results-final/slide-01.png",
+        "bytes": 99226,
+        "sha256": "e1fa901b8221aa75e0e2b75c1b3931bdae2b311935ed4125f4c473ac8c8dd8d4"
+      }
+    },
+    {
+      "path": "docs/presentations/current-method-20261120/assets/contact-sheet-en.png",
+      "bytes": 555671,
+      "sha256": "ba55714c9927fc2609384d6db21c40e8b7d36cc14f37540b7cdc3541e2fde78c",
+      "source_pptx": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pptx",
+        "bytes": 85254,
+        "sha256": "b6bf7b8d9add4c5518eedd6b69a9f3af7a5e5a235249ec94428f1144ce50a35d"
+      },
+      "derived_from": "全部11张最终SVG的MuPDF渲染",
+      "render_receipt": {
+        "path": "outputs/presentations/current_method_en_20261120/review/svg-round13-results-final/render-receipt.json",
+        "bytes": 4444,
+        "sha256": "07661b5f2008b075c41ba6df41595c07c9e6b0485dfc5c14088710e5e00d6375"
+      }
+    },
+    {
+      "path": "docs/presentations/current-method-20261120/assets/cover-en.png",
+      "bytes": 100736,
+      "sha256": "f9f749dd2b5ff58177d6f4064eeca50527d0fa083a459a881024c43329a7918d",
+      "source_pptx": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pptx",
+        "bytes": 85254,
+        "sha256": "b6bf7b8d9add4c5518eedd6b69a9f3af7a5e5a235249ec94428f1144ce50a35d"
+      },
+      "source_frame": {
+        "path": "outputs/presentations/current_method_en_20261120/review/svg-round13-results-final/slide-01.png",
+        "bytes": 100736,
+        "sha256": "f9f749dd2b5ff58177d6f4064eeca50527d0fa083a459a881024c43329a7918d"
+      }
+    }
+  ],
+  "source_audit": {
+    "path": "outputs/presentations/verification-final.json",
+    "bytes": 8679,
+    "sha256": "6d1a53c3c630300656c3ba8c6d563c673825f3eb905764ce7e22b8af27622457"
+  }
+}

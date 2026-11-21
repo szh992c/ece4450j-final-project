@@ -1,0 +1,557 @@
+{
+  "run": "D:\\ece4450j-final-project\\outputs\\experiments\\round13\\runs\\conditional-auxiliary-20261120",
+  "stages": {
+    "develop": {
+      "summary": {
+        "pass": true,
+        "selected_budget": 0.25,
+        "primary": "C25-43",
+        "replication": "C25-44",
+        "call_threshold": -0.13683955410712878,
+        "screens": {
+          "0.1": {
+            "43": {
+              "pass": false,
+              "M_minus_full": 0.002528288834351786,
+              "clean_minus_full": 0.0036236061469537,
+              "M_minus_MSP": -0.002552995239899198
+            },
+            "44": {
+              "pass": false,
+              "M_minus_full": 0.0022976957159092782,
+              "clean_minus_full": 0.002783588358341706,
+              "M_minus_MSP": -0.002594172582478217
+            },
+            "pass": false
+          },
+          "0.25": {
+            "43": {
+              "pass": true,
+              "M_minus_full": -0.0004529507683692125,
+              "clean_minus_full": 0.00019765124437929273,
+              "M_minus_MSP": -0.0055342348426201966
+            },
+            "44": {
+              "pass": true,
+              "M_minus_full": -0.0003870670202427816,
+              "clean_minus_full": -4.941281109482318e-05,
+              "M_minus_MSP": -0.005278935318630277
+            },
+            "pass": true
+          },
+          "0.4": {
+            "43": {
+              "pass": true,
+              "M_minus_full": -6.588374812643091e-05,
+              "clean_minus_full": -6.588374812643091e-05,
+              "M_minus_MSP": -0.005147167822377415
+            },
+            "44": {
+              "pass": true,
+              "M_minus_full": -0.0002058867128950966,
+              "clean_minus_full": -0.00036236061469537,
+              "M_minus_MSP": -0.005097755011282592
+            },
+            "pass": true
+          }
+        },
+        "originals": 67458,
+        "groups": 66646,
+        "actual_conditional_auxiliary_forwards": true,
+        "new_LR_fits": 0,
+        "classification_seed": 42
+      },
+      "M": {
+        "R0": 0.3011957900284947,
+        "R1-43": 0.2975557129445094,
+        "R1-44": 0.2977451287203729,
+        "MSP": 0.3026369970187604,
+        "C10-43": 0.3000840017788612,
+        "C10-44": 0.30004282443628216,
+        "C25-43": 0.2971027621761402,
+        "C25-44": 0.2973580617001301,
+        "C40-43": 0.297489829196383,
+        "C40-44": 0.2975392420074778
+      },
+      "calls": {
+        "C10-43": {
+          "clean": {
+            "called": 4576,
+            "originals": 67458,
+            "rate": 0.06783480091316078
+          },
+          "augmented": {
+            "called": 6745,
+            "originals": 67458,
+            "rate": 0.09998814076907113
+          }
+        },
+        "C10-44": {
+          "clean": {
+            "called": 4576,
+            "originals": 67458,
+            "rate": 0.06783480091316078
+          },
+          "augmented": {
+            "called": 6745,
+            "originals": 67458,
+            "rate": 0.09998814076907113
+          }
+        },
+        "C25-43": {
+          "clean": {
+            "called": 12676,
+            "originals": 67458,
+            "rate": 0.18790951406801268
+          },
+          "augmented": {
+            "called": 16864,
+            "originals": 67458,
+            "rate": 0.24999258798066945
+          }
+        },
+        "C25-44": {
+          "clean": {
+            "called": 12676,
+            "originals": 67458,
+            "rate": 0.18790951406801268
+          },
+          "augmented": {
+            "called": 16864,
+            "originals": 67458,
+            "rate": 0.24999258798066945
+          }
+        },
+        "C40-43": {
+          "clean": {
+            "called": 21407,
+            "originals": 67458,
+            "rate": 0.3173381956180142
+          },
+          "augmented": {
+            "called": 26983,
+            "originals": 67458,
+            "rate": 0.39999703519226776
+          }
+        },
+        "C40-44": {
+          "clean": {
+            "called": 21407,
+            "originals": 67458,
+            "rate": 0.3173381956180142
+          },
+          "augmented": {
+            "called": 26983,
+            "originals": 67458,
+            "rate": 0.39999703519226776
+          }
+        }
+      }
+    },
+    "confirm": {
+      "summary": {
+        "pass": true,
+        "point_gates": {
+          "C25-43": {
+            "pass": true,
+            "M_minus_full": -0.00028661024378730146,
+            "clean_minus_full": -0.00015173483494621844,
+            "M_minus_MSP": -0.00598509626732306
+          },
+          "C25-44": {
+            "pass": true,
+            "M_minus_full": 0.0003371885221027076,
+            "clean_minus_full": -0.00010115655663081229,
+            "M_minus_MSP": -0.006027244832585899
+          }
+        },
+        "primary_interval_pass": true,
+        "primary": "C25-43",
+        "replication": "C25-44",
+        "originals": 65904,
+        "groups": 65201,
+        "actual_conditional_auxiliary_forwards": true,
+        "new_LR_fits": 0,
+        "classification_seed": 42
+      },
+      "M": {
+        "R0": 0.30593957581683917,
+        "R1-43": 0.3017837272819233,
+        "R1-44": 0.3011177799507705,
+        "MSP": 0.3074822133054591,
+        "C25-43": 0.30149711703813603,
+        "C25-44": 0.3014549684728732
+      },
+      "calls": {
+        "C25-43": {
+          "clean": {
+            "called": 12738,
+            "originals": 65904,
+            "rate": 0.19328113619810633
+          },
+          "augmented": {
+            "called": 16674,
+            "originals": 65904,
+            "rate": 0.2530043699927167
+          }
+        },
+        "C25-44": {
+          "clean": {
+            "called": 12738,
+            "originals": 65904,
+            "rate": 0.19328113619810633
+          },
+          "augmented": {
+            "called": 16674,
+            "originals": 65904,
+            "rate": 0.2530043699927167
+          }
+        }
+      }
+    },
+    "benchmark": {
+      "measured": true,
+      "pass": true,
+      "pools": {
+        "dev": {
+          "MSP": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 3.03823419921875,
+              "p95_ms": 4.935815,
+              "throughput_images_per_second": 329.1385503649256,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 20.179818,
+              "p95_ms": 22.413330000000002,
+              "throughput_images_per_second": 6342.970982196172,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 3.8838228027343744,
+              "p95_ms": 6.160844999999999,
+              "throughput_images_per_second": 257.47827611907474,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 21.541387000000004,
+              "p95_ms": 24.048144999999998,
+              "throughput_images_per_second": 5942.050063907212,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-43": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 6.838815698242186,
+              "p95_ms": 10.633029999999998,
+              "throughput_images_per_second": 146.2241481748126,
+              "actual_auxiliary_call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 40.59651875,
+              "p95_ms": 44.841705,
+              "throughput_images_per_second": 3152.9797120843027,
+              "actual_auxiliary_call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "conditional": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 4.237259091796875,
+              "p95_ms": 7.435044999999999,
+              "throughput_images_per_second": 236.00161763436907,
+              "actual_auxiliary_call_fraction": 0.0859375,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 28.03666575,
+              "p95_ms": 32.82808,
+              "throughput_images_per_second": 4565.450155213267,
+              "actual_auxiliary_call_fraction": 0.08587890625,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        "historical": {
+          "MSP": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 3.5192703125,
+              "p95_ms": 4.80441,
+              "throughput_images_per_second": 284.14981266091644,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 20.121933749999997,
+              "p95_ms": 22.535835,
+              "throughput_images_per_second": 6361.217643905622,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 4.475443662109375,
+              "p95_ms": 6.0498,
+              "throughput_images_per_second": 223.4415346273576,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 21.4260335,
+              "p95_ms": 24.161479999999997,
+              "throughput_images_per_second": 5974.040878821552,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-43": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 7.925139340820311,
+              "p95_ms": 10.56711,
+              "throughput_images_per_second": 126.18074673454164,
+              "actual_auxiliary_call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 40.420722000000005,
+              "p95_ms": 44.37121499999999,
+              "throughput_images_per_second": 3166.6925692222912,
+              "actual_auxiliary_call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "conditional": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 5.180432646484375,
+              "p95_ms": 10.76571,
+              "throughput_images_per_second": 193.03407036449656,
+              "actual_auxiliary_call_fraction": 0.15380859375,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 28.340938500000004,
+              "p95_ms": 35.93160499999999,
+              "throughput_images_per_second": 4516.43476803,
+              "actual_auxiliary_call_fraction": 0.1537109375,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        "valid": {
+          "MSP": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 3.125935791015625,
+              "p95_ms": 5.037464999999999,
+              "throughput_images_per_second": 319.9042036865054,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 20.154792999999998,
+              "p95_ms": 22.171245,
+              "throughput_images_per_second": 6350.846669573833,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 3.991063881835938,
+              "p95_ms": 6.3835049999999995,
+              "throughput_images_per_second": 250.55975790094038,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 21.452411249999997,
+              "p95_ms": 23.797044999999994,
+              "throughput_images_per_second": 5966.695235716219,
+              "actual_auxiliary_call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-43": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 7.032550688476563,
+              "p95_ms": 10.94294,
+              "throughput_images_per_second": 142.1959178536154,
+              "actual_auxiliary_call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 40.521580750000005,
+              "p95_ms": 44.174205,
+              "throughput_images_per_second": 3158.8106295680477,
+              "actual_auxiliary_call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "conditional": {
+            "1": {
+              "calls": 20480,
+              "mean_ms": 4.947540883789062,
+              "p95_ms": 9.637914999999998,
+              "throughput_images_per_second": 202.12061375309997,
+              "actual_auxiliary_call_fraction": 0.2373046875,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "calls": 400,
+              "mean_ms": 28.575189,
+              "p95_ms": 32.93139499999998,
+              "throughput_images_per_second": 4479.410442394624,
+              "actual_auxiliary_call_fraction": 0.23763671875,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        }
+      },
+      "gates": {
+        "dev": {
+          "pass": true,
+          "mean_saving": 0.3804103987060219,
+          "mean_saving_interval": [
+            0.37198434190363294,
+            0.3886266118954421
+          ],
+          "p95_increase": -0.30075952009916274,
+          "p95_increase_interval": [
+            -0.3248177889706866,
+            -0.2688639861761633
+          ],
+          "conditional_over_MSP_mean": 1.3946453149946247,
+          "conditional_over_MSP_interval": [
+            1.3755518957699688,
+            1.4136123107012415
+          ]
+        },
+        "historical": {
+          "pass": true,
+          "mean_saving": 0.34632914025860373,
+          "mean_saving_interval": [
+            0.33591932592372636,
+            0.35630842427905096
+          ],
+          "p95_increase": 0.018794164156519688,
+          "p95_increase_interval": [
+            -0.14925355214667502,
+            0.04784424805835608
+          ],
+          "conditional_over_MSP_mean": 1.4720189660010308,
+          "conditional_over_MSP_interval": [
+            1.4491332292779882,
+            1.49588651390251
+          ]
+        },
+        "valid": {
+          "pass": true,
+          "mean_saving": 0.29647988291132665,
+          "mean_saving_interval": [
+            0.283419666646203,
+            0.3094153707573419
+          ],
+          "p95_increase": -0.11925725627664985,
+          "p95_increase_interval": [
+            -0.15575120631841918,
+            -0.062083477284633835
+          ],
+          "conditional_over_MSP_mean": 1.5827391266349693,
+          "conditional_over_MSP_interval": [
+            1.5531763839188308,
+            1.6122564105186685
+          ]
+        }
+      },
+      "paired_calls": 250560,
+      "bootstrap_draws": 10000,
+      "processes_per_pool": 2,
+      "blocks_per_process": 5,
+      "images_per_pool": 1024
+    }
+  },
+  "source_config_sha256": "238e95f3971f71eb663896781d814804792528ccb50c2e565c198e5413f828b8",
+  "new_model_fits": 0,
+  "figures": {
+    "confirm-quality-calls.png": "77ec86c8eaf74aab2840e5ea734ec3f617cab0b7f4cb1553956939bde644626e",
+    "develop-quality-calls.png": "7cb399c24faab0955cfc34a23ca7364a3918a9460bcc7f7ace35fcd28c43b405",
+    "risk-cost.png": "0f5e212b8a52d0ada36aaac2165487422c073290bac2b902594b3fb8f5eb71d0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Schema": "repository-followup-failure-native-move-v1",
+  "Source": "outputs/experiments/round14/audits/repository-followup-20261122",
+  "Destination": "outputs/experiments/round14/history/repository-followup-navigation-incomplete-20261122",
+  "CreatedAt": "2026-11-22T15:36:34.0462147+08:00",
+  "Files": [
+    {
+      "Relative": "failure.json",
+      "Bytes": 147,
+      "SHA256": "e6c36b56603f58ba432aef07b453c2d2aeab2f3d9b7295dfdac0696e50661b08"
+    },
+    {
+      "Relative": "links-physical.json",
+      "Bytes": 9365,
+      "SHA256": "fe5638f5a2e110899d03e5f4b01bce3df9901346cff54ff447289583cf40090f"
+    },
+    {
+      "Relative": "links.json",
+      "Bytes": 24676,
+      "SHA256": "38a1555c89c6294eff1d241f864dc61531ad251fcec3ea411b74d5fd2b6c6894"
+    }
+  ],
+  "FileCount": 3,
+  "Bytes": 34188,
+  "Reason": "First navigation verifier started before two new referenced evidence files were written; original failed check retained before retry.",
+  "Status": "verified"
+}

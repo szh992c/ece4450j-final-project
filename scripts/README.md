@@ -1,5 +1,7 @@
 # 脚本导航
 
+后续维护新增[clean_reproducible_caches.ps1](clean_reproducible_caches.ps1)：默认只盘点当前源码和本地工具环境的`__pycache__`，`-Apply`才删除；必须核对源码副本、Git跟踪状态、路径及SHA-256，历史实验和归档排除。调用与实际凭证见[本次整理](../docs/experiments/shared/history/maintenance-20261122-followup/README.md)。
+
 <!-- round14-current -->
 第十四轮完整实验已完成：[接续入口](continue_pipeline_round14.py)核对已有完成manifest；训练、拟合、评分、统计、成本与六阶段独立审计均保留。[固定计划与结果](../docs/experiments/round14/README.md)。
 <!-- /round14-current -->

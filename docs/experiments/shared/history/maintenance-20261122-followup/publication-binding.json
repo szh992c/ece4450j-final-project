@@ -1,0 +1,86 @@
+{
+  "schema": "repository-maintenance-followup-publication-v1",
+  "status": "passed-staged-checks-before-final-check-copies",
+  "created_at": "2026-11-22T15:43:59.095741+08:00",
+  "git_head_before_commit": "a77060c7d2d6ace17bf9af0e0a03cad087e23a0f",
+  "copies": {
+    "navigation-archive-receipt.json": {
+      "source": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-archive-receipt.json",
+      "bytes": 3213,
+      "sha256": "8553389655476695e8e995fa1d4fd1b464995fcd817e671b3a3b7ff3805a4998"
+    },
+    "cleanup-guard-checks.json": {
+      "source": "outputs/experiments/shared/history/maintenance-20261122-followup/cleanup-guard-checks.json",
+      "bytes": 503,
+      "sha256": "6631916eccaf30a503f90489ae0c3c10bf8603745e5e0c5e24d35d85f5b4bc10"
+    },
+    "cleanup-summary.json": {
+      "source": "outputs/experiments/shared/history/maintenance-20261122-followup/cleanup-summary.json",
+      "bytes": 1832,
+      "sha256": "01844210bb80ad4c8648caa058c18779ad443f2c77dc8c8186955de8b5135e04"
+    },
+    "early-exit-evidence.json": {
+      "source": "outputs/experiments/shared/history/maintenance-20261122-followup/early-exit-evidence.json",
+      "bytes": 17819,
+      "sha256": "19b9d751040e8f80a2bfedd5c12c6916406b8e1d2b8ea8fbe8977e28ceee4d75"
+    },
+    "early-exit-recalculation-source.py": {
+      "source": "outputs/experiments/shared/history/maintenance-20261122-followup/verify_early_evidence.py",
+      "bytes": 7428,
+      "sha256": "f56dd0386ae6150e6ce65b59ba0aa2752a0a7cd604edc3af52ff735ca45e1b5a"
+    },
+    "maintenance-register.json": {
+      "source": "outputs/experiments/shared/history/maintenance-20261122-followup/maintenance-register.json",
+      "bytes": 1522,
+      "sha256": "4e28cd98ef741e7432e49b469d15b1811d52bc89bdd908a6d844c971f5461809"
+    },
+    "failure-move-receipt.json": {
+      "source": "outputs/experiments/shared/history/maintenance-20261122-followup/failure-move-receipt.json",
+      "bytes": 1010,
+      "sha256": "498512bda2d9789d4bb2b0b800d97e1e8e195d4f5278669dc2e4195dd7412970"
+    },
+    "archive-navigation-check.json": {
+      "source": "outputs/experiments/round14/audits/repository-followup-complete-20261122/summary.json",
+      "bytes": 5272,
+      "sha256": "333fb587edae3119909784c6284568b4825f632dd8af06991a22ad6652b0812a"
+    },
+    "staged-publication-check.json": {
+      "source": "outputs/experiments/shared/history/maintenance-20261122-followup/staged-publication-check.json",
+      "bytes": 8071,
+      "sha256": "36fdb551e362a0b1516a3d93205ef423c4ed86fe3e4a0d0eed635f9da2eac87c"
+    },
+    "supplemental-publication-check.json": {
+      "source": "outputs/experiments/shared/history/maintenance-20261122-followup/final-publication-check.json",
+      "bytes": 771,
+      "sha256": "83b2ff442e19a90ee1fa4b40d8f26bda5ec8d14b1c4ff997ba85207e1a01ecd8"
+    }
+  },
+  "documents": {
+    "README.md": "51403ba3f1ca2cd94e5cb15a60079f3bf3becfe25a35f90b9c73dcf7d9723c53",
+    "docs/README.md": "241b63a0bd3cc55df323eb62dccb1aadbdca52571b1e7d76b8ed4f74b5ab5f3f",
+    "docs/experiments/README.md": "76cce131a0ed8b828ad2f2c81824236bafe5cf02c86887874b6a7fdc0f903a6f",
+    "docs/project-status.md": "f7327405c461b1595f86df150b2117275b13aeefb26a82d8b707aba653dde2dc",
+    "docs/guides/folders.md": "1e701be084ed438ca35508cc47fe79a4c767528b3a3a881e8b207b789a2cf686",
+    "docs/experiments/shared/README.md": "532c0bfc71fc52505f162233e1cfac6ec632b7616543a346778bb14e81fc3fb8",
+    "scripts/README.md": "aeaf4be1289fb5d6002cbf4e426887711bc0036f436b0eb9662505c220a3c651",
+    "outputs/README.md": "9f650c708ff5ca3dd173c0afc51f99d72b4c6cd260f771af6be9fed7105c03c4",
+    "docs/research/early-exit-round14-assessment.md": "080b47e42bfcbcca9b70a26ba9564b4f553d23db5eaf9bf4514d6985573c0062",
+    "docs/experiments/shared/history/maintenance-20261122-followup/README.md": "513048d796e52a474894e890782fdde200bc83141b3deb8e35626768d42c0b0a",
+    "docs/experiments/shared/history/maintenance-20261122-followup/checks.md": "3f746be6b41238d50517e24acb1442c601dfa96aab759d0cbc3ab301f9854781",
+    ".gitignore": "788b0c1051fc2dd8cd8d619121e9792c247d8db868a4cb8f7c197bbc729d346e",
+    ".gitattributes": "d6fb40ebdfc032dbb16aae29fb2cf8cc0d268eed0381d7993f8748393a18b4e6"
+  },
+  "sources": {
+    "scripts/clean_reproducible_caches.ps1": "fa343c55fc772a479fd678d67ae54b93a574cc0c93544bae5f0f1f47d93e673c"
+  },
+  "preserved_registry_sha256": "40096bf69867c6bff40a81783a7bacc8f5b95b536ef266c0d6349c38f9e08c39",
+  "preserved_formal_report_bytes": {
+    "results.md": "2c944cb288418a9fb4ee9bed28cd0e791553cff665bbb94bfbe9f68d252a42dc",
+    "review.md": "083175d6993b10505aa1b5b58e2f36dc6ae2a40dd142045ff887d02385c44e0c"
+  },
+  "new_training": false,
+  "new_scoring": false,
+  "new_timing": false,
+  "new_bootstrap": false,
+  "full_local_archives_published": false
+}

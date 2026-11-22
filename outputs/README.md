@@ -11,6 +11,8 @@ GitHub保留本页及路径解析器需要的小型迁移清单／登记基线�
 
 维护与恢复从[维护指南](../docs/guides/maintenance.md)、[第十四轮执行说明](../docs/experiments/round14/execution.md)和[整理凭证](../docs/experiments/round14/repository/README.md)进入。先核对写入进程已退出，再归档并逐文件检查；旧兼容junction／hardlink按历史协议保留。
 
+本次后续[仓库整理与early-exit复核](../docs/experiments/shared/history/maintenance-20261122-followup/README.md)的旧导航、逐文件缓存删除凭证及原始复算保存在`experiments/shared/history/maintenance-20261122-followup*`。只清理当前源码与本地工具环境的可再生字节码，封存实验history内容及历史恢复入口保留。
+
 2026-11-19实验已迁移到`experiments/<实验ID>/runs、audits、analysis、history`，按原阶段分组，时间戳名称与内部结构保持不变。[分组索引](../docs/experiments/README.md)及[迁移／兼容核验](../docs/experiments/shared/directory-migration.md)记录177实体／2,384文件逐字节一致。旧目录为junction，旧文件为hardlink，原逻辑摘要保留。课程成品／ZIP／数据／环境未迁移。
 
 第十一轮Fit／Policy／Check通过，独立确认因原生灰度输入失败停止；已封存原失败，无独立评分或计时。[结果](../docs/experiments/round11/results.md)。

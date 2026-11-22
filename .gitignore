@@ -26,6 +26,9 @@ Desktop.ini
 # Python and local experiment artifacts
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
 /.deja/
 /data/*

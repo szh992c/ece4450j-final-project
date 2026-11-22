@@ -1,0 +1,62 @@
+{
+  "Schema": "repository-reproducible-bytecode-cleanup-summary-v1",
+  "Pass": true,
+  "Status": "verified",
+  "CreatedAt": "2026-11-22T15:20:16.3528864+08:00",
+  "CompletedAt": "2026-11-22T15:22:32.3656963+08:00",
+  "DirectoryCount": 397,
+  "DeletedFiles": 3902,
+  "DeletedBytes": 77609174,
+  "LogicalMiB": 74.01387596130371,
+  "Scopes": [
+    {
+      "Scope": ".venv",
+      "Directories": 292,
+      "Files": 2859,
+      "Bytes": 59965676
+    },
+    {
+      "Scope": "outputs/presentations/tooling",
+      "Directories": 101,
+      "Files": 859,
+      "Bytes": 13832043
+    },
+    {
+      "Scope": "scripts",
+      "Directories": 1,
+      "Files": 84,
+      "Bytes": 2408772
+    },
+    {
+      "Scope": "src",
+      "Directories": 1,
+      "Files": 52,
+      "Bytes": 836689
+    },
+    {
+      "Scope": "tests",
+      "Directories": 2,
+      "Files": 48,
+      "Bytes": 565994
+    }
+  ],
+  "RetainedSourcesRehashed": 3902,
+  "SourceMismatchCount": 0,
+  "RemainingDeletedFiles": 0,
+  "FullReceipt": "outputs/experiments/shared/history/maintenance-20261122-followup-cleanup/cleanup-receipt.json",
+  "FullReceiptSHA256": "bfe0bc47346e19462474fdbaac5075fb83241d6389d36921dcbd3b75dd4ea3e9",
+  "PlanReceipt": "outputs/experiments/shared/history/maintenance-20261122-followup-plan/cleanup-receipt.json",
+  "PlanReceiptSHA256": "60e6e8fccf4aa30edad8cf6b4615791ea68461218069f6a0ac9ec27e8b406934",
+  "SourceScript": "scripts/clean_reproducible_caches.ps1",
+  "SourceScriptSHA256": "fa343c55fc772a479fd678d67ae54b93a574cc0c93544bae5f0f1f47d93e673c",
+  "Excluded": [
+    "data",
+    "outputs/experiments",
+    "outputs/_archive",
+    "outputs/presentations/history",
+    ".git"
+  ],
+  "FormalSourcesModified": false,
+  "FormalReportsModified": false,
+  "NewExperiments": false
+}

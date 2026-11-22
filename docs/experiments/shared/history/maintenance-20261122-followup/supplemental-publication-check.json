@@ -1,0 +1,22 @@
+{
+  "schema": "repository-followup-staged-source-evidence-verification-v1",
+  "pass": true,
+  "staged_files": 24,
+  "bound_evidence_copies": 8,
+  "bound_document_configs": 13,
+  "retained_bytecode_sources_rehashed": 3902,
+  "deleted_bytecode_remaining": 0,
+  "early_evidence_sources_verified": 28,
+  "registry_rows_unchanged": 217,
+  "relocations_unchanged": 279,
+  "project_links_verified": 1815,
+  "staged_public_links_verified": 354,
+  "documented_full_local_archive_links": 18,
+  "private_artifacts_staged": 0,
+  "cached_diff_check": "passed",
+  "supplemental_verifier_sha256": "47d3cab82c438a34d85be8f205649d108244a3db03ad9004b8db99913ff5e14b",
+  "new_training": false,
+  "new_scoring": false,
+  "new_timing": false,
+  "new_bootstrap": false
+}

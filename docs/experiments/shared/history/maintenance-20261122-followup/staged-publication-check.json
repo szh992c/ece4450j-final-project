@@ -1,0 +1,163 @@
+{
+  "schema": "round14-git-index-prepublication-check-v1",
+  "pass": true,
+  "git_head_before_commit": "a77060c7d2d6ace17bf9af0e0a03cad087e23a0f",
+  "staged_files": 24,
+  "formal_source_files_verified": 122,
+  "round14_public_files_exact_bytes": 127,
+  "bound_evidence_copies_verified": 101,
+  "registry_rows_verified": 217,
+  "historical_registry_rows_preserved": 161,
+  "historical_relocations_preserved": 279,
+  "public_local_links_verified": 439,
+  "local_archive_links": [
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261121-201549-987-11789007-archive-smoke",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261121-201549-987-11789007.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261121-212115-895-076a101e-archive-native-smoke-20261121",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261121-212115-895-076a101e.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261121-213650-623-244593b8-pipeline-preflight-20261121",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261121-213650-623-244593b8.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261121-213931-471-b65a35ce-pipeline-preflight-20261121",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261121-213931-471-b65a35ce.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133126-330-8e25c1e6-cost",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133126-330-8e25c1e6.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133904-552-56dd6a7e-smoke-fixed-142",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133904-552-56dd6a7e.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133905-821-8365aa5f-smoke-fixed-uninterrupted-142",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133905-821-8365aa5f.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133906-988-fb81aecc-smoke-recovery-142",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133906-988-fb81aecc.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133908-003-33b6ee12-sources-independent-20261121",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133908-003-33b6ee12.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133908-720-80b4e03c-sources-independent-20261121-v2",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133908-720-80b4e03c.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133909-433-55dfa407-sources-independent-20261121-v3",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133909-433-55dfa407.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133910-110-67dcfdd7-spec-review-20261121",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133910-110-67dcfdd7.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133910-820-54c49a53-standards-review-20261121",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133910-820-54c49a53.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/20261122-133911-635-633dafde-pipeline-preflight-20261121",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "docs/experiments/round14/archives.md",
+      "target": "outputs/experiments/round14/history/movement-receipts/20261122-133911-635-633dafde.json",
+      "reason": "full local history; public receipts in round14/delivery"
+    },
+    {
+      "document": "outputs/README.md",
+      "target": "outputs/course-delivery-20261117/README.md",
+      "reason": "full local history; public receipts in round14/delivery"
+    }
+  ],
+  "excluded_artifacts_staged": 0,
+  "source_script_sha256": "15662aba02852e737f1c1e1c5a3b88338322a6e34ff45ee7a868070ab0af9c6d",
+  "git_cached_diff_check": "passed"
+}

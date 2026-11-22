@@ -1,0 +1,14 @@
+[
+  {
+    "Target": "D:\\ece4450j-final-project\\tmp\\invalid-cleanup-receipt",
+    "Rejected": true,
+    "Reason": "Use a new receipt directory inside outputs/experiments/shared/history.",
+    "FilesystemUnchanged": true
+  },
+  {
+    "Target": "D:\\ece4450j-final-project\\outputs\\experiments\\shared\\history\\maintenance-20261122-followup-plan",
+    "Rejected": true,
+    "Reason": "Existing cleanup receipts are immutable; use a new directory.",
+    "FilesystemUnchanged": true
+  }
+]

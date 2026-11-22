@@ -18,6 +18,8 @@
 
 补充文档：
 
+- [2026-11-22后续整理、旧导航归档与可再生缓存清理](history/maintenance-20261122-followup/README.md)
+- [Early-exit历史证据与第十四轮后的评估](../../research/early-exit-round14-assessment.md)
 - [仓库长期维护与本次临时材料归档](../../guides/maintenance.md)
 - [directory-migration.md](directory-migration.md)
 - [cleanup-20261116.md](history/cleanup-20261116.md)

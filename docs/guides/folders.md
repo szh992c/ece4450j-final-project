@@ -34,6 +34,8 @@
 
 ## 删除范围
 
+本次后续整理将当前源码和本地工具环境中的可再生Python字节码单独清理；每个文件核对对应`.py`源码、未被Git跟踪、绝对路径与摘要，历史实验中的缓存继续按原manifest保留。旧导航快照在`outputs/experiments/shared/history/maintenance-20261122-followup/`，逐文件凭证和小型公开核验见[本次记录](../experiments/shared/history/maintenance-20261122-followup/README.md)。
+
 2026-11-18整理只删除与保留文件大小、SHA-256相同的重复预览／课件／旧PDF、Python字节码缓存，以及已逐文件核对8个解压成员的CIFAR下载压缩包。此次2026-11-22仓库收尾采用归档保留，实际删除数量见整理凭证。已解压数据、固定划分、模型和冻结预测继续保留。
 
 GitHub上传范围见[说明](github.md)。代码、当前文档和少量成品随仓库保存，完整数据、权重、ZIP和归档留在本地。

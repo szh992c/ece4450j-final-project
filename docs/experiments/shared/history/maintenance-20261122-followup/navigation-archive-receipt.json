@@ -1,0 +1,75 @@
+{
+  "Schema": "repository-navigation-native-snapshot-v1",
+  "CreatedAt": "2026-11-22T15:10:19.7936199+08:00",
+  "Status": "verified",
+  "Workspace": "D:\\ece4450j-final-project",
+  "Files": [
+    {
+      "Source": "README.md",
+      "Destination": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-before/README.md",
+      "Bytes": 13487,
+      "SHA256": "bcbfea101faae663e2dce601d11152535f51ad8d63d719db5ce6e3f5c9c5be68",
+      "Status": "verified"
+    },
+    {
+      "Source": "docs/README.md",
+      "Destination": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-before/docs/README.md",
+      "Bytes": 8454,
+      "SHA256": "4e859ee2531270b5bc89c83917ad259fe69a7a0feefa7fe1d0c80b5c2bf6106c",
+      "Status": "verified"
+    },
+    {
+      "Source": "docs/experiments/README.md",
+      "Destination": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-before/docs/experiments/README.md",
+      "Bytes": 15170,
+      "SHA256": "57a4dbe807f9b64edc7f274d9d4e7ea4f837879e3285daeab1e89abffb63ff04",
+      "Status": "verified"
+    },
+    {
+      "Source": "docs/project-status.md",
+      "Destination": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-before/docs/project-status.md",
+      "Bytes": 27545,
+      "SHA256": "1401aed67f8f742a85eee96bd2bebaa8e961c1a366a6adba7c354ef9de60de1e",
+      "Status": "verified"
+    },
+    {
+      "Source": "docs/guides/folders.md",
+      "Destination": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-before/docs/guides/folders.md",
+      "Bytes": 4570,
+      "SHA256": "0d3f734c26a17c5da975418de6655618c9d4c7fc3106fd3b7c4736fdce8eacfa",
+      "Status": "verified"
+    },
+    {
+      "Source": "docs/experiments/shared/README.md",
+      "Destination": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-before/docs/experiments/shared/README.md",
+      "Bytes": 2195,
+      "SHA256": "d076e72ef6da45bdae677c890fc1fef80ae1429395f2cda281dbe34a62f31c3c",
+      "Status": "verified"
+    },
+    {
+      "Source": "scripts/README.md",
+      "Destination": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-before/scripts/README.md",
+      "Bytes": 11305,
+      "SHA256": "e97edec721d19bc93d875a120969a524d2d9f5657719b990fb4f4f77f2ae7280",
+      "Status": "verified"
+    },
+    {
+      "Source": "outputs/README.md",
+      "Destination": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-before/outputs/README.md",
+      "Bytes": 4893,
+      "SHA256": "6c7f9b1aa41c88b7637ec044b0df6a68b85628f71ab7959d1d5e0394e895036a",
+      "Status": "verified"
+    },
+    {
+      "Source": ".gitignore",
+      "Destination": "outputs/experiments/shared/history/maintenance-20261122-followup/navigation-before/.gitignore",
+      "Bytes": 1520,
+      "SHA256": "35fd0560e741bd8679fc7b2fad2921fbeabfb94fc43feb68ee36f6e4df13505e",
+      "Status": "verified"
+    }
+  ],
+  "FileCount": 9,
+  "Bytes": 89139,
+  "Operation": "PowerShell Copy-Item; originals archived before navigation edits",
+  "DeletedFiles": 0
+}

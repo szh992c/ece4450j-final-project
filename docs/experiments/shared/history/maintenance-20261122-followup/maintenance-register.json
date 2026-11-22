@@ -1,0 +1,34 @@
+{
+  "schema": "repository-followup-maintenance-register-v1",
+  "experiment_runs_unchanged": true,
+  "registry_sha256": "40096bf69867c6bff40a81783a7bacc8f5b95b536ef266c0d6349c38f9e08c39",
+  "registry_rows": 217,
+  "relocation_rows": 279,
+  "artifacts": [
+    {
+      "path": "outputs/experiments/shared/history/maintenance-20261122-followup",
+      "kind": "maintenance-evidence",
+      "entry": "outputs/experiments/shared/history/maintenance-20261122-followup/early-exit-evidence.json"
+    },
+    {
+      "path": "outputs/experiments/shared/history/maintenance-20261122-followup-cleanup",
+      "kind": "bytecode-cleanup",
+      "entry": "outputs/experiments/shared/history/maintenance-20261122-followup-cleanup/cleanup-receipt.json"
+    },
+    {
+      "path": "outputs/experiments/shared/history/maintenance-20261122-followup-plan",
+      "kind": "bytecode-inventory",
+      "entry": "outputs/experiments/shared/history/maintenance-20261122-followup-plan/cleanup-receipt.json"
+    },
+    {
+      "path": "outputs/experiments/round14/history/repository-followup-navigation-incomplete-20261122",
+      "kind": "failed-navigation-check",
+      "entry": "outputs/experiments/round14/history/repository-followup-navigation-incomplete-20261122/failure.json"
+    },
+    {
+      "path": "outputs/experiments/round14/audits/repository-followup-complete-20261122",
+      "kind": "passing-archive-navigation-check",
+      "entry": "outputs/experiments/round14/audits/repository-followup-complete-20261122/summary.json"
+    }
+  ]
+}

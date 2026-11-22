@@ -1,0 +1,195 @@
+{
+  "schema": "round14-final-public-delivery-v1",
+  "copies": {
+    "continuation-summary.json": {
+      "source": "outputs/experiments/round14/runs/continuation-20261121/summary.json",
+      "sha256": "d6a0b34a6a198099a04531cff86bf325969b3da19136792b8bcf51348a6cc46d",
+      "bytes": 14597
+    },
+    "continuation-config.json": {
+      "source": "outputs/experiments/round14/runs/continuation-20261121/config.json",
+      "sha256": "c75dc275e16076cabdc89dec05c5cda927f053dbd55c923409ef41680bc1e7b5",
+      "bytes": 13867
+    },
+    "delivery-audit.json": {
+      "source": "outputs/experiments/round14/audits/delivery-20261121/summary.json",
+      "sha256": "944d0fd38e51926a6b871eed27e2de228ed315117662edc82a44a0e9c7c8c097",
+      "bytes": 1968
+    },
+    "archive-audit.json": {
+      "source": "outputs/experiments/round14/audits/finalization-20261121/summary.json",
+      "sha256": "97331b2d6a8a91fc5ebb6d95faefd82b056ba6d675190a7f78b1f2debd002681",
+      "bytes": 10304
+    },
+    "raw-numerical-crosscheck.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/final-main-thread-numbers.json",
+      "sha256": "09f2238c75a5bdb0d3abb59cd11053839eba8dfb4e696ec831407235f346e291",
+      "bytes": 26999
+    },
+    "raw-numerical-crosscheck-source.py": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/preflight-sources/final-numbers-verifier-expanded.py",
+      "sha256": "2cfa2c7f332b7c538e23c87b55a06b2b97ae6c1db2ddbfe5f3bf41e0ad78f3b0",
+      "bytes": 11945
+    },
+    "combined-retained-boundaries.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/combined-retained-split-boundaries.json",
+      "sha256": "f9fe08a2810d7a73b15319b24cc32394268c1288988680fdd21d5821b2dce3d6",
+      "bytes": 1665
+    },
+    "observed-recovery-344.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/observed-recovery-344.json",
+      "sha256": "4b5411329fcde780fc54ac14d44c6b9c7037beaed46adc549426fcc9ddd9818a",
+      "bytes": 1752
+    },
+    "observed-training-duration-544.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/observed-training-duration-544.json",
+      "sha256": "ab5184cf494016d2997ec5b250f1ad2f6e241fb386d44f4885f1335011e0a9fe",
+      "bytes": 836
+    },
+    "windows-training-sleep-evidence.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/windows-training-sleep-evidence.json",
+      "sha256": "2cd82db8875504d3418df845a02762e7cbce4391e43c09a98c658877fba7143e",
+      "bytes": 1429
+    },
+    "observed-cost-duration.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/observed-cost-duration.json",
+      "sha256": "0ed07f58640de0d9ceb8ec65f27c43ce0382bdb72f55b02ef68463ae3f248092",
+      "bytes": 1732
+    },
+    "windows-sleep-evidence.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/windows-sleep-evidence.json",
+      "sha256": "a180bac208874f950d4ede397a63671d96ac42dd5749de91343e010d2e93eb4d",
+      "bytes": 2259
+    },
+    "final-tests-command.json": {
+      "source": "outputs/experiments/round14/runs/continuation-20261121/commands/final-tests-attempt-1.json",
+      "sha256": "f91c021b0905fea447dc77ced2dfd7b20b62c1c98e150e852633d169e1d0a7aa",
+      "bytes": 469
+    },
+    "test-output.txt": {
+      "source": "outputs/experiments/round14/runs/continuation-20261121/commands/final-tests-attempt-1.log",
+      "sha256": "b74ada110993e001a8643f4aad6f495db8972c9a9ab4beb517223aa46dfc1b7c",
+      "bytes": 45227
+    },
+    "final-dependencies-command.json": {
+      "source": "outputs/experiments/round14/runs/continuation-20261121/commands/final-dependencies-attempt-1.json",
+      "sha256": "6adcf93c94af33240d47a3b97952fd6fed2fe3e736171409d4e83e8e5aee818e",
+      "bytes": 432
+    },
+    "pip-check-output.txt": {
+      "source": "outputs/experiments/round14/runs/continuation-20261121/commands/final-dependencies-attempt-1.log",
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "bytes": 31
+    },
+    "final-source-snapshot-command.json": {
+      "source": "outputs/experiments/round14/runs/continuation-20261121/commands/final-source-snapshot-attempt-1.json",
+      "sha256": "cb910b03bd30c975852f0012777b7b712afde52198a365192756e0a80fbb50b2",
+      "bytes": 473
+    },
+    "execution-source-sha256.json": {
+      "source": "outputs/experiments/round14/runs/continuation-20261121/commands/final-source-snapshot-attempt-1.log",
+      "sha256": "d78bf79fdfb3921062e36caab4ad22f00f9372f4b92b8d484fd479187f0207e5",
+      "bytes": 12280
+    },
+    "movement-receipt-01.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261121-201549-987-11789007.json",
+      "sha256": "22a646e7c103b93a738222a22e7988014926554d4ca64313b58c90e54e4e4b14",
+      "bytes": 692
+    },
+    "movement-receipt-02.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261121-212115-895-076a101e.json",
+      "sha256": "32e0441b91157358081a14634da239ce1ad3e7375d048a96af995f4ee49ac06d",
+      "bytes": 719
+    },
+    "movement-receipt-03.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261121-213650-623-244593b8.json",
+      "sha256": "a075cd1a2f963e6bae22143dfde01e167e9ec01b16f23f902612d4f2dfbc257e",
+      "bytes": 23757
+    },
+    "movement-receipt-04.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261121-213931-471-b65a35ce.json",
+      "sha256": "4e4ded7950ffbad95fbce6afb8d824c5f973e5b811b040e35d4e644b917e32d8",
+      "bytes": 24362
+    },
+    "movement-receipt-05.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133126-330-8e25c1e6.json",
+      "sha256": "7bcc42df76427f5b4a83f89fb2288e10a3e659c6678a0775e30edd06923fc28b",
+      "bytes": 22952
+    },
+    "movement-receipt-06.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133904-552-56dd6a7e.json",
+      "sha256": "4ed79efd0761c03f78e08d50d0c83119a8c8280ba51ddddecc1e6cae8d7d680a",
+      "bytes": 3080
+    },
+    "movement-receipt-07.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133905-821-8365aa5f.json",
+      "sha256": "c0d2d28d092923800e7bf4032e95f1387c04308bedc2eb63c1e6e6845044f108",
+      "bytes": 3108
+    },
+    "movement-receipt-08.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133906-988-fb81aecc.json",
+      "sha256": "69cd5c2b981df1ed69dde99e3296507220fce3531cc86b709827c6eaa974bc10",
+      "bytes": 3086
+    },
+    "movement-receipt-09.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133908-003-33b6ee12.json",
+      "sha256": "0505bb44c595dd410f0a87ff4183e319aaef702ab5add00748385f3ea6a170fa",
+      "bytes": 1096
+    },
+    "movement-receipt-10.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133908-720-80b4e03c.json",
+      "sha256": "5c371412cbfd45502a92eed775bd3278a10570985b03e8498fe04fb6c9b06aef",
+      "bytes": 1069
+    },
+    "movement-receipt-11.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133909-433-55dfa407.json",
+      "sha256": "e3aac567f2ec55ad925926bda7f25ea8427380ec9e7134716863ad943a3e036c",
+      "bytes": 1069
+    },
+    "movement-receipt-12.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133910-110-67dcfdd7.json",
+      "sha256": "b3ad323ceb5fb34bce5d84337a579fba433e8389f64b9a89eee1d753b8c24dfa",
+      "bytes": 896
+    },
+    "movement-receipt-13.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133910-820-54c49a53.json",
+      "sha256": "f49f214f8dbdf8c1bf8ce7833397bf5f03bbb55e4d2594439dad28203a57e9c2",
+      "bytes": 901
+    },
+    "movement-receipt-14.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133911-635-633dafde.json",
+      "sha256": "7205057f038bb1637ce31dc85f39035d8c6ffeb7887d7b4fe8354ed993308001",
+      "bytes": 24373
+    }
+  },
+  "source_script": "scripts/publish_round14_evidence.py",
+  "source_script_sha256": "9b6ba734b1eb464fa0113a3ee662bbc58a6ea12a9041df986aa70abcdb856fd5",
+  "continuation_summary_sha256": "d6a0b34a6a198099a04531cff86bf325969b3da19136792b8bcf51348a6cc46d",
+  "delivery_summary_sha256": "944d0fd38e51926a6b871eed27e2de228ed315117662edc82a44a0e9c7c8c097",
+  "report_binding_sha256": "7aa453b05779f774531f509bff5b22e4ba97c1777728fbf672f5bfb86ee688bd",
+  "commands": {
+    "final-tests": {
+      "receipt_sha256": "f91c021b0905fea447dc77ced2dfd7b20b62c1c98e150e852633d169e1d0a7aa",
+      "log_sha256": "b74ada110993e001a8643f4aad6f495db8972c9a9ab4beb517223aa46dfc1b7c"
+    },
+    "final-dependencies": {
+      "receipt_sha256": "6adcf93c94af33240d47a3b97952fd6fed2fe3e736171409d4e83e8e5aee818e",
+      "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    },
+    "final-source-snapshot": {
+      "receipt_sha256": "cb910b03bd30c975852f0012777b7b712afde52198a365192756e0a80fbb50b2",
+      "log_sha256": "d78bf79fdfb3921062e36caab4ad22f00f9372f4b92b8d484fd479187f0207e5"
+    }
+  },
+  "curve_independent_check": {
+    "rows_recomputed": 8866,
+    "source_curves_verified": 10,
+    "plot_binding_sha256": "a512e81a6158701e9059357f5a953588a48ad9d04fb67c25262b7bc0b39b8796",
+    "new_inference": false,
+    "new_bootstrap": false
+  },
+  "raw_numerical_crosscheck_sha256": "09f2238c75a5bdb0d3abb59cd11053839eba8dfb4e696ec831407235f346e291",
+  "full_tests": 254,
+  "readme_sha256": "583e92afc0eb2977bd9bc9df8806ba5d6a52a85f56d6bf601cc2ad78b286114c",
+  "public_scope": "code, Chinese documents and small evidence; full local artifacts excluded"
+}

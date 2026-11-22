@@ -21,7 +21,27 @@ docs/experiments/round11/results.md -text whitespace=cr-at-eol
 docs/experiments/round12/results.md -text whitespace=cr-at-eol
 docs/experiments/round13/results.md -text whitespace=cr-at-eol
 docs/experiments/round13/report-binding.json -text whitespace=cr-at-eol
+docs/experiments/round14/** -text whitespace=cr-at-eol
+# The original failure traceback contains a trailing space bound by SHA-256.
+docs/experiments/round14/cost-precision/original-audit-failure.txt -text whitespace=cr-at-eol,-blank-at-eol
+scripts/*round14.py -text whitespace=cr-at-eol
+scripts/archive_pipeline_round14.ps1 -text whitespace=cr-at-eol
+src/round14_*.py -text whitespace=cr-at-eol
+tests/test_round14_pipeline.py -text whitespace=cr-at-eol
+scripts/audit_round14_cost_precision.py -text whitespace=cr-at-eol
+scripts/publish_round14_precision_evidence.py -text whitespace=cr-at-eol
+scripts/inspect_round14_slow_requests.py -text whitespace=cr-at-eol
+scripts/plot_round14_evidence.py -text whitespace=cr-at-eol
+scripts/publish_round14_evidence.py -text whitespace=cr-at-eol
+scripts/inspect_round14_cost_evidence.py -text whitespace=cr-at-eol
+scripts/archive_round14_support.py -text whitespace=cr-at-eol
+scripts/verify_round14_repository.py -text whitespace=cr-at-eol
+scripts/verify_round14_publication.py -text whitespace=cr-at-eol
+scripts/archive_repository_materials.ps1 -text whitespace=cr-at-eol
+docs/guides/maintenance.md -text whitespace=cr-at-eol
+tests/round14_supplemental/** -text whitespace=cr-at-eol
 docs/experiments/publication/evidence/** -text whitespace=cr-at-eol
+docs/experiments/shared/data-leakage-20261121/** -text whitespace=cr-at-eol
 # Presentation manifests bind the original delivered text and binary bytes.
 docs/presentations/current-method-20261120/** -text whitespace=cr-at-eol
 docs/course/data/*.json -text whitespace=cr-at-eol

@@ -1,0 +1,23 @@
+{
+  "Schema": "round14-byte-verified-move-v1",
+  "CreatedAt": "2026-11-22T13:39:10+08:00",
+  "Source": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\audits\\standards-review-20261121",
+  "Destination": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\history\\20261122-133910-820-54c49a53-standards-review-20261121",
+  "Reason": "最终六阶段审计已完成；早期试跑、失败或被替代验证按原字节归history",
+  "Files": [
+    {
+      "Relative": "report.md",
+      "Bytes": 2283,
+      "SHA256": "d45055fb21b2a284163e954a7588fcae7b64f052471111b6e4f94428cabbad36"
+    },
+    {
+      "Relative": "source-sha256.txt",
+      "Bytes": 1183,
+      "SHA256": "338b6250bb39446bd26a2d0109a7e4e3bc23efd551fca1925f51a3081d560ee1"
+    }
+  ],
+  "FileCount": 2,
+  "Bytes": 3466,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-22T13:39:10+08:00"
+}

@@ -1,0 +1,42 @@
+{
+  "completed_at": "2026-11-21T14:47:02.592559+08:00",
+  "read_only_inputs": true,
+  "new_training": false,
+  "new_image_model_inference": false,
+  "findings_detected": true,
+  "finding_counts": {
+    "exact_duplicate_groups": 0,
+    "cross_role_pHash_candidate_pairs": 227,
+    "current_fit_cross_fold_near_pairs": 3,
+    "formal_RM_old_Policy_Check_training_samples": 3000
+  },
+  "blanket_no_leakage_claim_supported": false,
+  "scope_limit": "Exact pixels and pHash<=4 do not cover all semantic near duplicates or adaptive test reuse.",
+  "originals_checked": 74000,
+  "current_fit_cross_fold_near_pairs": 3,
+  "formal_RM_old_evaluation_overlap": {
+    "fit": 3000,
+    "policy": 1500,
+    "check": 1500
+  },
+  "CINIC_manifest_neighbors": {
+    "develop": {
+      "retained_originals": 67458,
+      "old_originals": 144000,
+      "exact_pixel_neighbors": 0,
+      "pHash_neighbors": 0,
+      "manifest_neighbors_recomputed": true,
+      "official_image_bytes_require_the_separate_full_source_audit": true
+    },
+    "confirm": {
+      "retained_originals": 65904,
+      "old_originals": 214000,
+      "exact_pixel_neighbors": 0,
+      "pHash_neighbors": 0,
+      "manifest_neighbors_recomputed": true,
+      "official_image_bytes_require_the_separate_full_source_audit": true
+    }
+  },
+  "full_CINIC_source_audit_run_in_this_command": false,
+  "script_sha256": "4f7ce31e0d0201775ab8085632c4b48181d23ef594ff6f36a3de1dd2c5b75ed1"
+}

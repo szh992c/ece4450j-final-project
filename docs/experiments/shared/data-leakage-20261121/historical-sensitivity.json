@@ -1,0 +1,999 @@
+{
+  "purpose": "Sensitivity analysis on already evaluated frozen scores, excluding pHash<=4 train-neighbor official-test originals; no new inference or training",
+  "excluded_originals": 76,
+  "retained_originals": 9924,
+  "filter_uses_only_original_pixels_and_roles_not_model_scores_or_labels": true,
+  "conditions": {
+    "clean": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.9497,
+          "risk90": 0.016777777777777777,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 151.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9493147924224103,
+          "risk90": 0.01701746529332736,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 152.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.9497,
+          "risk90": 0.016666666666666666,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 150.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9493147924224103,
+          "risk90": 0.01701746529332736,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 152.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.9497,
+          "risk90": 0.016666666666666666,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 150.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9493147924224103,
+          "risk90": 0.01690550828481863,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 151.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.9497,
+          "risk90": 0.017,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 153.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9493147924224103,
+          "risk90": 0.01735333631885356,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 155.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.9567,
+          "risk90": 0.011888888888888888,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 107.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9563683998387746,
+          "risk90": 0.011979399910434393,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 107.0
+        }
+      }
+    },
+    "gaussian_noise-1": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.7819,
+          "risk90": 0.17155555555555554,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1544.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7810358726320032,
+          "risk90": 0.172525750111957,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1541.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.7819,
+          "risk90": 0.17222222222222222,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1550.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7810358726320032,
+          "risk90": 0.17308553515450067,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1546.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.7819,
+          "risk90": 0.17044444444444445,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1534.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7810358726320032,
+          "risk90": 0.17107030900134348,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1528.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.7819,
+          "risk90": 0.17077777777777778,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1537.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7810358726320032,
+          "risk90": 0.1715181370353784,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1532.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.7991,
+          "risk90": 0.15355555555555556,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1382.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7983675937122128,
+          "risk90": 0.15438871473354232,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1379.0
+        }
+      }
+    },
+    "gaussian_noise-3": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.3768,
+          "risk90": 0.6058888888888889,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 5453.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.3762595727529222,
+          "risk90": 0.606359158083296,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 5416.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.3768,
+          "risk90": 0.6072222222222222,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 5465.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.3762595727529222,
+          "risk90": 0.6075906851768921,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 5427.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.3768,
+          "risk90": 0.604,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 5436.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.3762595727529222,
+          "risk90": 0.6045678459471563,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 5400.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.3768,
+          "risk90": 0.6017777777777777,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 5416.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.3762595727529222,
+          "risk90": 0.6023287057769816,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 5380.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.3753,
+          "risk90": 0.6081111111111112,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 5473.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.37444578798871425,
+          "risk90": 0.6089341692789969,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 5439.0
+        }
+      }
+    },
+    "gaussian_noise-5": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.2558,
+          "risk90": 0.735,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 6615.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.25503829101168884,
+          "risk90": 0.7357814599193909,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 6572.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.2558,
+          "risk90": 0.7354444444444445,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 6619.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.25503829101168884,
+          "risk90": 0.7362292879534259,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 6576.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.2558,
+          "risk90": 0.7336666666666667,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 6603.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.25503829101168884,
+          "risk90": 0.7344379758172862,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 6560.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.2558,
+          "risk90": 0.733,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 6597.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.25503829101168884,
+          "risk90": 0.7339901477832512,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 6556.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.2571,
+          "risk90": 0.735,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 6615.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.25624748085449417,
+          "risk90": 0.7358934169278997,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 6573.0
+        }
+      }
+    },
+    "motion_blur-1": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.9073,
+          "risk90": 0.049555555555555554,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 446.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.906590084643289,
+          "risk90": 0.050156739811912224,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 448.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.9073,
+          "risk90": 0.051333333333333335,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 462.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.906590084643289,
+          "risk90": 0.05183609493954321,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 463.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.9073,
+          "risk90": 0.050666666666666665,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 456.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.906590084643289,
+          "risk90": 0.05116435288849082,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 457.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.9073,
+          "risk90": 0.050333333333333334,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 453.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.906590084643289,
+          "risk90": 0.05082848186296462,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 454.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.9173,
+          "risk90": 0.041444444444444443,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 373.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9166666666666666,
+          "risk90": 0.041983878190774745,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 375.0
+        }
+      }
+    },
+    "motion_blur-3": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.7347,
+          "risk90": 0.22533333333333333,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2028.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7339782345828295,
+          "risk90": 0.22615315718763995,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2020.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.7347,
+          "risk90": 0.227,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2043.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7339782345828295,
+          "risk90": 0.22794446932377968,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2036.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.7347,
+          "risk90": 0.22311111111111112,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2008.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7339782345828295,
+          "risk90": 0.22402597402597402,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2001.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.7347,
+          "risk90": 0.2222222222222222,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2000.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7339782345828295,
+          "risk90": 0.22313031795790417,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1993.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.7526,
+          "risk90": 0.20566666666666666,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1851.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7517130189439742,
+          "risk90": 0.20622480967308554,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1842.0
+        }
+      }
+    },
+    "motion_blur-5": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.641,
+          "risk90": 0.32266666666666666,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2904.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.6406690850463522,
+          "risk90": 0.3231079265562024,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2886.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.641,
+          "risk90": 0.32522222222222225,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2927.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.6406690850463522,
+          "risk90": 0.325794894760412,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2910.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.641,
+          "risk90": 0.31866666666666665,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2868.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.6406690850463522,
+          "risk90": 0.319077474249888,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2850.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.641,
+          "risk90": 0.32022222222222224,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2882.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.6406690850463522,
+          "risk90": 0.3206448723690103,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2864.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.6539,
+          "risk90": 0.30744444444444446,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2767.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.6534663442160419,
+          "risk90": 0.30776981639050605,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2749.0
+        }
+      }
+    },
+    "fog-1": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.9468,
+          "risk90": 0.018555555555555554,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 167.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9463925836356308,
+          "risk90": 0.01903269144648455,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 170.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.9468,
+          "risk90": 0.018666666666666668,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 168.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9463925836356308,
+          "risk90": 0.01903269144648455,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 170.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.9468,
+          "risk90": 0.018555555555555554,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 167.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9463925836356308,
+          "risk90": 0.019144648454993283,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 171.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.9468,
+          "risk90": 0.019,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 171.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9463925836356308,
+          "risk90": 0.019256605463502014,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 172.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.9532,
+          "risk90": 0.013444444444444445,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 121.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9528415961305925,
+          "risk90": 0.013546798029556651,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 121.0
+        }
+      }
+    },
+    "fog-3": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.9126,
+          "risk90": 0.04466666666666667,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 402.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.912031438935913,
+          "risk90": 0.045118674429019255,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 403.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.9126,
+          "risk90": 0.04511111111111111,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 406.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.912031438935913,
+          "risk90": 0.04567845947156292,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 408.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.9126,
+          "risk90": 0.04466666666666667,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 402.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.912031438935913,
+          "risk90": 0.045230631437527986,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 404.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.9126,
+          "risk90": 0.04511111111111111,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 406.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.912031438935913,
+          "risk90": 0.045454545454545456,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 406.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.9263,
+          "risk90": 0.035333333333333335,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 318.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.9257355904877066,
+          "risk90": 0.03571428571428571,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 319.0
+        }
+      }
+    },
+    "fog-5": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.7247,
+          "risk90": 0.23255555555555554,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2093.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7241031841999194,
+          "risk90": 0.23331840573219884,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2084.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.7247,
+          "risk90": 0.23366666666666666,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2103.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7241031841999194,
+          "risk90": 0.2345499328257949,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2095.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.7247,
+          "risk90": 0.2321111111111111,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2089.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7241031841999194,
+          "risk90": 0.23309449171518137,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2082.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.7247,
+          "risk90": 0.2328888888888889,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2096.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7241031841999194,
+          "risk90": 0.23365427675772504,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2087.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.7372,
+          "risk90": 0.21966666666666668,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1977.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7365981459089077,
+          "risk90": 0.2204433497536946,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1969.0
+        }
+      }
+    },
+    "jpeg_compression-1": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.8716,
+          "risk90": 0.0791111111111111,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 712.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.8707174526400645,
+          "risk90": 0.08038513210927004,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 718.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.8716,
+          "risk90": 0.08244444444444445,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 742.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.8707174526400645,
+          "risk90": 0.08329601433049709,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 744.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.8716,
+          "risk90": 0.0801111111111111,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 721.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.8707174526400645,
+          "risk90": 0.0809449171518137,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 723.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.8716,
+          "risk90": 0.07922222222222222,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 713.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.8707174526400645,
+          "risk90": 0.07993730407523511,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 714.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.8822,
+          "risk90": 0.07066666666666667,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 636.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.8813986295848448,
+          "risk90": 0.07154052843708016,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 639.0
+        }
+      }
+    },
+    "jpeg_compression-3": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.7987,
+          "risk90": 0.15666666666666668,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1410.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.798266827891979,
+          "risk90": 0.15752351097178682,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1407.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.7987,
+          "risk90": 0.15933333333333333,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1434.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.798266827891979,
+          "risk90": 0.16009852216748768,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1430.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.7987,
+          "risk90": 0.157,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1413.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.798266827891979,
+          "risk90": 0.15763546798029557,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1408.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.7987,
+          "risk90": 0.15677777777777777,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1411.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.798266827891979,
+          "risk90": 0.1574115539632781,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1406.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.8109,
+          "risk90": 0.14022222222222222,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1262.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.810459492140266,
+          "risk90": 0.14084191670398566,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1258.0
+        }
+      }
+    },
+    "jpeg_compression-5": {
+      "MSP": {
+        "original": {
+          "accuracy": 0.7336,
+          "risk90": 0.22177777777777777,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1996.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7330713422007256,
+          "risk90": 0.22223466188983432,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1985.0
+        }
+      },
+      "Margin": {
+        "original": {
+          "accuracy": 0.7336,
+          "risk90": 0.22266666666666668,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2004.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7330713422007256,
+          "risk90": 0.22335423197492163,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1995.0
+        }
+      },
+      "RM-Clean": {
+        "original": {
+          "accuracy": 0.7336,
+          "risk90": 0.22233333333333333,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2001.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7330713422007256,
+          "risk90": 0.22313031795790417,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1993.0
+        }
+      },
+      "RM-Augmented": {
+        "original": {
+          "accuracy": 0.7336,
+          "risk90": 0.22477777777777777,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 2023.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7330713422007256,
+          "risk90": 0.22525750111957007,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 2012.0
+        }
+      },
+      "Ensemble-MSP": {
+        "original": {
+          "accuracy": 0.7486,
+          "risk90": 0.2081111111111111,
+          "accepted": 9000,
+          "accepted_errors_uniform_ties": 1873.0
+        },
+        "without_train_neighbors": {
+          "accuracy": 0.7484885126964933,
+          "risk90": 0.20835199283475145,
+          "accepted": 8932,
+          "accepted_errors_uniform_ties": 1861.0
+        }
+      }
+    }
+  },
+  "corruption_macro": {
+    "MSP": {
+      "original": {
+        "accuracy": 0.7237916666666667,
+        "risk90": 0.2386111111111111
+      },
+      "without_train_neighbors": {
+        "accuracy": 0.7231794975144431,
+        "risk90": 0.239308105687416
+      }
+    },
+    "Margin": {
+      "original": {
+        "accuracy": 0.7237916666666667,
+        "risk90": 0.24002777777777776
+      },
+      "without_train_neighbors": {
+        "accuracy": 0.7231794975144431,
+        "risk90": 0.24070756829377515
+      }
+    },
+    "RM-Clean": {
+      "original": {
+        "accuracy": 0.7237916666666667,
+        "risk90": 0.23794444444444443
+      },
+      "without_train_neighbors": {
+        "accuracy": 0.7231794975144431,
+        "risk90": 0.23862703388565457
+      }
+    },
+    "RM-Augmented": {
+      "original": {
+        "accuracy": 0.7237916666666667,
+        "risk90": 0.23800925925925923
+      },
+      "without_train_neighbors": {
+        "accuracy": 0.7231794975144431,
+        "risk90": 0.2386177041349455
+      }
+    },
+    "Ensemble-MSP": {
+      "original": {
+        "accuracy": 0.7344749999999999,
+        "risk90": 0.22822222222222222
+      },
+      "without_train_neighbors": {
+        "accuracy": 0.7338690716109095,
+        "risk90": 0.22880280638901326
+      }
+    }
+  },
+  "saved_score_alignment_rechecked_conditions": 13,
+  "original_values_reproduce_both_main_and_ensemble_saved_metrics": true,
+  "confidence_intervals_not_recomputed": true
+}

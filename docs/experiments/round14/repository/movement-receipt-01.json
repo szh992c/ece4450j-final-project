@@ -1,0 +1,43 @@
+{
+  "Schema": "repository-temporary-materials-native-move-v1",
+  "CreatedAt": "2026-11-22T14:10:46+08:00",
+  "Workspace": "D:\\ece4450j-final-project",
+  "Reason": "仓库临时材料归档工具最小核验；模拟文件不计入正式实验",
+  "Moves": [
+    {
+      "Source": "tmp/round14-maintenance-smoke/note.txt",
+      "Destination": "outputs/experiments/round14/history/repository-move-smoke-20261122/note.txt",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 61,
+          "SHA256": "8a0307fdcfaa229ed2cacbf7ec4c6cb712cefc7b1bc5d63151b6d2be1fca3e5e"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 61,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/round14-maintenance-smoke/files",
+      "Destination": "outputs/experiments/round14/history/repository-move-smoke-20261122/files",
+      "Kind": "directory",
+      "Files": [
+        {
+          "Relative": "evidence.txt",
+          "Bytes": 50,
+          "SHA256": "684e9e7c88e3aaf5115f14dc22325262f723ea63e6d6a7c99dc451569f761e56"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 50,
+      "Status": "verified"
+    }
+  ],
+  "FileCount": 2,
+  "Bytes": 111,
+  "DeletedFiles": 0,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-22T14:10:46+08:00"
+}

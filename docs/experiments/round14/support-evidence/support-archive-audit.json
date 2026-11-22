@@ -1,0 +1,156 @@
+{
+  "kind": "round14-byte-verified-support-archive-v1",
+  "pass": true,
+  "mappings": [
+    {
+      "source": "outputs/experiments/round14/audits/preflight-20261121",
+      "destination": "outputs/experiments/round14/history/20261122-135537-827-ecfc31ab-preflight-20261121",
+      "receipt": "outputs/experiments/round14/history/support-movement-receipts/20261122-135537-827-ecfc31ab.json",
+      "receipt_sha256": "eb903c6dd38f7489289659f36fcc9d2ead5cdfe12ac145ee95dc4230f84afc27",
+      "files": 11,
+      "bytes": 15598
+    },
+    {
+      "source": "outputs/experiments/round14/audits/continuation-20261121",
+      "destination": "outputs/experiments/round14/history/20261122-135539-569-4318a64b-continuation-20261121",
+      "receipt": "outputs/experiments/round14/history/support-movement-receipts/20261122-135539-569-4318a64b.json",
+      "receipt_sha256": "818846d7989e19b7f1288fbd35048ef834e931b3a5c1cbf8e81be51ed6e44f2c",
+      "files": 133,
+      "bytes": 706310
+    }
+  ],
+  "files_moved": 144,
+  "files_deleted": 0,
+  "formal_map_preserved": [
+    {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/archive-smoke",
+      "destination": "outputs/experiments/round14/history/20261121-201549-987-11789007-archive-smoke",
+      "reason": "\u5f52\u6863\u5de5\u5177\u6700\u5c0f\u9a8c\u8bc1\uff1b\u4e34\u65f6\u4e24\u9636\u6bb5\u8bc1\u636e",
+      "files": 1,
+      "bytes": 34,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261121-201549-987-11789007.json",
+      "receipt_sha256": "22a646e7c103b93a738222a22e7988014926554d4ca64313b58c90e54e4e4b14"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/archive-native-smoke-20261121",
+      "destination": "outputs/experiments/round14/history/20261121-212115-895-076a101e-archive-native-smoke-20261121",
+      "reason": "\u4fee\u8ba2\u540ePowerShell\u5f52\u6863\u6700\u5c0f\u6838\u9a8c\uff0c\u4e0d\u8ba1\u6b63\u5f0f\u5b9e\u9a8c",
+      "files": 1,
+      "bytes": 42,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261121-212115-895-076a101e.json",
+      "receipt_sha256": "32e0441b91157358081a14634da239ce1ad3e7375d048a96af995f4ee49ac06d"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/pipeline-preflight-20261121",
+      "destination": "outputs/experiments/round14/history/20261121-213650-623-244593b8-pipeline-preflight-20261121",
+      "reason": "\u771f\u5b9e\u8f93\u5165\u5192\u70df\u53d1\u73b0\u5377\u79efTF32\u8de8\u6279\u6b21\u6570\u503c\u504f\u5dee\uff1b\u5931\u8d25\u5b8c\u6574\u4fdd\u7559\uff0c\u6539\u4e3a\u4e25\u683cfloat32\u540e\u540c\u8f93\u5165\u590d\u6838",
+      "files": 128,
+      "bytes": 1580520,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261121-213650-623-244593b8.json",
+      "receipt_sha256": "a075cd1a2f963e6bae22143dfde01e167e9ec01b16f23f902612d4f2dfbc257e"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/pipeline-preflight-20261121",
+      "destination": "outputs/experiments/round14/history/20261121-213931-471-b65a35ce-pipeline-preflight-20261121",
+      "reason": "\u901a\u8fc7\u7684\u5c0f\u6279\u6b21\u5192\u70df\u4fdd\u7559\uff1b\u6269\u5c55\u5230batch1\u548c128\u7684\u5b8c\u6574\u7f13\u5b58\uff0f\u90e8\u7f72\u91cd\u653e",
+      "files": 132,
+      "bytes": 1599904,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261121-213931-471-b65a35ce.json",
+      "receipt_sha256": "4e4ded7950ffbad95fbce6afb8d824c5f973e5b811b040e35d4e644b917e32d8"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/formal-20261121/cost",
+      "destination": "outputs/experiments/round14/history/20261122-133126-330-8e25c1e6-cost",
+      "reason": "\u539f\u6210\u672c\u72ec\u7acb\u5ba1\u8ba1\u7684\u56fa\u5b9a\u7edd\u5bf9\u5bb9\u5dee\u53d7\u957f\u8bf7\u6c42\u6d6e\u70b9\u6c42\u548c\u8bef\u5dee\u5f71\u54cd\uff1b\u4fdd\u7559\u5931\u8d25\u5e76\u7528\u9ad8\u7cbe\u5ea6\u590d\u6838\u540c\u4e00\u6b63\u5f0f\u6570\u636e",
+      "files": 123,
+      "bytes": 989274,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133126-330-8e25c1e6.json",
+      "receipt_sha256": "7bcc42df76427f5b4a83f89fb2288e10a3e659c6678a0775e30edd06923fc28b"
+    },
+    {
+      "source": "outputs/experiments/round14/runs/smoke-fixed-142",
+      "destination": "outputs/experiments/round14/history/20261122-133904-552-56dd6a7e-smoke-fixed-142",
+      "reason": "\u6700\u7ec8\u516d\u9636\u6bb5\u5ba1\u8ba1\u5df2\u5b8c\u6210\uff1b\u65e9\u671f\u8bd5\u8dd1\u3001\u5931\u8d25\u6216\u88ab\u66ff\u4ee3\u9a8c\u8bc1\u6309\u539f\u5b57\u8282\u5f52history",
+      "files": 15,
+      "bytes": 179115809,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133904-552-56dd6a7e.json",
+      "receipt_sha256": "4ed79efd0761c03f78e08d50d0c83119a8c8280ba51ddddecc1e6cae8d7d680a"
+    },
+    {
+      "source": "outputs/experiments/round14/runs/smoke-fixed-uninterrupted-142",
+      "destination": "outputs/experiments/round14/history/20261122-133905-821-8365aa5f-smoke-fixed-uninterrupted-142",
+      "reason": "\u6700\u7ec8\u516d\u9636\u6bb5\u5ba1\u8ba1\u5df2\u5b8c\u6210\uff1b\u65e9\u671f\u8bd5\u8dd1\u3001\u5931\u8d25\u6216\u88ab\u66ff\u4ee3\u9a8c\u8bc1\u6309\u539f\u5b57\u8282\u5f52history",
+      "files": 15,
+      "bytes": 179109653,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133905-821-8365aa5f.json",
+      "receipt_sha256": "c0d2d28d092923800e7bf4032e95f1387c04308bedc2eb63c1e6e6845044f108"
+    },
+    {
+      "source": "outputs/experiments/round14/runs/smoke-recovery-142",
+      "destination": "outputs/experiments/round14/history/20261122-133906-988-fb81aecc-smoke-recovery-142",
+      "reason": "\u6700\u7ec8\u516d\u9636\u6bb5\u5ba1\u8ba1\u5df2\u5b8c\u6210\uff1b\u65e9\u671f\u8bd5\u8dd1\u3001\u5931\u8d25\u6216\u88ab\u66ff\u4ee3\u9a8c\u8bc1\u6309\u539f\u5b57\u8282\u5f52history",
+      "files": 15,
+      "bytes": 179109332,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133906-988-fb81aecc.json",
+      "receipt_sha256": "69cd5c2b981df1ed69dde99e3296507220fce3531cc86b709827c6eaa974bc10"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/sources-independent-20261121",
+      "destination": "outputs/experiments/round14/history/20261122-133908-003-33b6ee12-sources-independent-20261121",
+      "reason": "\u6700\u7ec8\u516d\u9636\u6bb5\u5ba1\u8ba1\u5df2\u5b8c\u6210\uff1b\u65e9\u671f\u8bd5\u8dd1\u3001\u5931\u8d25\u6216\u88ab\u66ff\u4ee3\u9a8c\u8bc1\u6309\u539f\u5b57\u8282\u5f52history",
+      "files": 3,
+      "bytes": 29275,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133908-003-33b6ee12.json",
+      "receipt_sha256": "0505bb44c595dd410f0a87ff4183e319aaef702ab5add00748385f3ea6a170fa"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/sources-independent-20261121-v2",
+      "destination": "outputs/experiments/round14/history/20261122-133908-720-80b4e03c-sources-independent-20261121-v2",
+      "reason": "\u6700\u7ec8\u516d\u9636\u6bb5\u5ba1\u8ba1\u5df2\u5b8c\u6210\uff1b\u65e9\u671f\u8bd5\u8dd1\u3001\u5931\u8d25\u6216\u88ab\u66ff\u4ee3\u9a8c\u8bc1\u6309\u539f\u5b57\u8282\u5f52history",
+      "files": 3,
+      "bytes": 5456,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133908-720-80b4e03c.json",
+      "receipt_sha256": "5c371412cbfd45502a92eed775bd3278a10570985b03e8498fe04fb6c9b06aef"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/sources-independent-20261121-v3",
+      "destination": "outputs/experiments/round14/history/20261122-133909-433-55dfa407-sources-independent-20261121-v3",
+      "reason": "\u6700\u7ec8\u516d\u9636\u6bb5\u5ba1\u8ba1\u5df2\u5b8c\u6210\uff1b\u65e9\u671f\u8bd5\u8dd1\u3001\u5931\u8d25\u6216\u88ab\u66ff\u4ee3\u9a8c\u8bc1\u6309\u539f\u5b57\u8282\u5f52history",
+      "files": 3,
+      "bytes": 5557,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133909-433-55dfa407.json",
+      "receipt_sha256": "e3aac567f2ec55ad925926bda7f25ea8427380ec9e7134716863ad943a3e036c"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/spec-review-20261121",
+      "destination": "outputs/experiments/round14/history/20261122-133910-110-67dcfdd7-spec-review-20261121",
+      "reason": "\u6700\u7ec8\u516d\u9636\u6bb5\u5ba1\u8ba1\u5df2\u5b8c\u6210\uff1b\u65e9\u671f\u8bd5\u8dd1\u3001\u5931\u8d25\u6216\u88ab\u66ff\u4ee3\u9a8c\u8bc1\u6309\u539f\u5b57\u8282\u5f52history",
+      "files": 2,
+      "bytes": 3582,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133910-110-67dcfdd7.json",
+      "receipt_sha256": "b3ad323ceb5fb34bce5d84337a579fba433e8389f64b9a89eee1d753b8c24dfa"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/standards-review-20261121",
+      "destination": "outputs/experiments/round14/history/20261122-133910-820-54c49a53-standards-review-20261121",
+      "reason": "\u6700\u7ec8\u516d\u9636\u6bb5\u5ba1\u8ba1\u5df2\u5b8c\u6210\uff1b\u65e9\u671f\u8bd5\u8dd1\u3001\u5931\u8d25\u6216\u88ab\u66ff\u4ee3\u9a8c\u8bc1\u6309\u539f\u5b57\u8282\u5f52history",
+      "files": 2,
+      "bytes": 3466,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133910-820-54c49a53.json",
+      "receipt_sha256": "f49f214f8dbdf8c1bf8ce7833397bf5f03bbb55e4d2594439dad28203a57e9c2"
+    },
+    {
+      "source": "outputs/experiments/round14/audits/pipeline-preflight-20261121",
+      "destination": "outputs/experiments/round14/history/20261122-133911-635-633dafde-pipeline-preflight-20261121",
+      "reason": "\u6700\u7ec8\u516d\u9636\u6bb5\u5ba1\u8ba1\u5df2\u5b8c\u6210\uff1b\u65e9\u671f\u8bd5\u8dd1\u3001\u5931\u8d25\u6216\u88ab\u66ff\u4ee3\u9a8c\u8bc1\u6309\u539f\u5b57\u8282\u5f52history",
+      "files": 132,
+      "bytes": 1615283,
+      "receipt": "outputs/experiments/round14/history/movement-receipts/20261122-133911-635-633dafde.json",
+      "receipt_sha256": "7205057f038bb1637ce31dc85f39035d8c6ffeb7887d7b4fe8354ed993308001"
+    }
+  ],
+  "support_recovery_map_sha256": "c80417cf893413603d4970b3b91a82ee438e93dbe56045462a83afbfabad3755",
+  "trajectory_events": 3,
+  "seconds": 3.7673885999975028,
+  "manifest_sha256": "77d65670ea34f7765011ef16c69627b194a469c6b93cff5395f0407965ef7b68"
+}

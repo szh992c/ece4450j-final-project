@@ -1,0 +1,30 @@
+{
+  "schema": "round14-windows-training-sleep-evidence-v1",
+  "collected_at": "2026-11-22T13:18:32.7321844+08:00",
+  "wake": {
+    "time": "2026-11-22T03:11:06.5638167+08:00",
+    "id": 507,
+    "record_id": 1588862,
+    "message": "系统正在退出新型待机状态 \r\n\r\n原因: 16777220。",
+    "selected_event_data": {
+      "Reason": "16777220",
+      "PowerStateAc": "true",
+      "ScenarioInstanceIdV2": "1",
+      "SleepEntered": "true",
+      "ScreenOffDurationInUs": "10302525",
+      "SleepDurationInUs": "4580259688"
+    }
+  },
+  "sleep_seconds": 4580.259688,
+  "epoch_seconds": 4592.083498300002,
+  "epoch_end_local": "2026-11-22T03:11:08.183982+08:00",
+  "epoch_minus_sleep_seconds": 11.823810300002151,
+  "seed": 544,
+  "epoch": 186,
+  "original_observation_sha256": "ab5184cf494016d2997ec5b250f1ad2f6e241fb386d44f4885f1335011e0a9fe",
+  "original_trajectory": "outputs/experiments/round14/runs/pipelines-20261121/group-5/aux-B-544/trajectory.jsonl",
+  "original_trajectory_sha256": "a35d811804ce243ce895db2d126a518245c99a29391d406ffd5e0afa078ae0a1",
+  "original_observation_retained": true,
+  "original_training_data_modified": false,
+  "interpretation": "The original epoch timing crosses a confirmed Windows sleep session. Approximately 4580.260 seconds of its 4592.083-second elapsed duration are sleep; the completed 200-epoch model and original timing remain unchanged."
+}

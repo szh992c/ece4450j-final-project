@@ -1,0 +1,20 @@
+{
+  "independent_index": "three 21/21/22-bit bands, probe radius one per band, full distance <=4",
+  "reproduced_old74k_neighbor_pair_count": 491,
+  "stages": {
+    "develop": {
+      "retained_originals": 67458,
+      "old_scope_count": 144000,
+      "retained_pHash_neighbors_to_old_scope": 0,
+      "scope_recomputed_from_manifests": true,
+      "image_byte_truth_is_checked_separately_against_official_archive": true
+    },
+    "confirm": {
+      "retained_originals": 65904,
+      "old_scope_count": 214000,
+      "retained_pHash_neighbors_to_old_scope": 0,
+      "scope_recomputed_from_manifests": true,
+      "image_byte_truth_is_checked_separately_against_official_archive": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "round14-windows-sleep-evidence-v1",
+  "collected_at": "2026-11-22T13:04:59.4619984+08:00",
+  "query": {
+    "log": "System",
+    "provider": "Microsoft-Windows-Kernel-Power",
+    "event_ids": [
+      506,
+      507
+    ],
+    "selected_windows_local": [
+      "2026-11-22T03:11:40+08:00/2026-11-22T03:11:50+08:00",
+      "2026-11-22T10:23:00+08:00/2026-11-22T10:24:00+08:00"
+    ]
+  },
+  "enter": {
+    "time": "2026-11-22T03:11:45.5867195+08:00",
+    "record_id": 1588868,
+    "id": 506,
+    "message": "系统正在进入新型待机状态 \r\n\r\n原因: Idle Timeout。"
+  },
+  "wake": {
+    "time": "2026-11-22T10:23:11.7439045+08:00",
+    "record_id": 1588870,
+    "id": 507,
+    "message": "系统正在退出新型待机状态 \r\n\r\n原因: Input Mouse。",
+    "selected_event_data": {
+      "Reason": "32",
+      "PowerStateAc": "true",
+      "ScenarioInstanceIdV2": "6",
+      "SleepEntered": "true",
+      "ScreenOffDurationInUs": "3582399466",
+      "SleepDurationInUs": "22303757367",
+      "ScreenOffSwDripsResidencyInUs": "0",
+      "ScreenOffHwDripsResidencyInUs": "0",
+      "SleepSwDripsResidencyInUs": "12369116681",
+      "SleepHwDripsResidencyInUs": "12360564664"
+    }
+  },
+  "sleep_seconds": 22303.757367,
+  "observed_request_seconds": 22303.5384772,
+  "difference_seconds": 0.21888979999857838,
+  "derived_sleep_start_local": "2026-11-22T04:11:27.9865376+08:00",
+  "original_observation_path": "outputs/experiments/round14/audits/continuation-20261121/observed-cost-duration.json",
+  "original_observation_sha256": "0ed07f58640de0d9ceb8ec65f27c43ce0382bdb72f55b02ef68463ae3f248092",
+  "original_raw_csv": "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-3/raw.csv",
+  "original_raw_csv_sha256": "9e42d5b94cd133208d72c031b21c183112d1776a96a1cb8d28e2e1c1adb02cdc",
+  "interpretation": "Windows confirms sleep during this timing window; recorded sleep and the long request differ by approximately 0.22 seconds. The original request includes suspended time and is not a steady-state computation measurement.",
+  "old_unknown_cause_evidence_retained": true,
+  "formal_timing_data_modified": false,
+  "power_settings_modified": false
+}

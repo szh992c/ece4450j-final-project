@@ -1,0 +1,673 @@
+{
+  "Schema": "round14-byte-verified-move-v1",
+  "CreatedAt": "2026-11-21T21:39:31+08:00",
+  "Source": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\audits\\pipeline-preflight-20261121",
+  "Destination": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\history\\20261121-213931-471-b65a35ce-pipeline-preflight-20261121",
+  "Reason": "通过的小批次冒烟保留；扩展到batch1和128的完整缓存／部署重放",
+  "Files": [
+    {
+      "Relative": "completed-children.json",
+      "Bytes": 4,
+      "SHA256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    {
+      "Relative": "config.json",
+      "Bytes": 13351,
+      "SHA256": "69046210fc982cf94bd68e600e2733150d4104cf70e9011bc03dbf9a8ea8a622"
+    },
+    {
+      "Relative": "development-records.npz",
+      "Bytes": 582661,
+      "SHA256": "2ee233551c4014a2df84bf6f0cf128558e2a14454037822922b4541f699ae5c1"
+    },
+    {
+      "Relative": "manifest.json",
+      "Bytes": 14467,
+      "SHA256": "f8f11790d6a680787e1ae88cd91682088ed720612774e7582769d57112d1e8c1"
+    },
+    {
+      "Relative": "R0.joblib",
+      "Bytes": 3239,
+      "SHA256": "59d4775f2813e44983cc52bbab1b4b3ac84cbd62ebc61b8cea1c0831f25be4c4"
+    },
+    {
+      "Relative": "R1-A.joblib",
+      "Bytes": 3445,
+      "SHA256": "ad5d496f60268340ffaf4b2d31ea9eb4e1a3c8e3961dbc5a0d8b3dcd58c83ebd"
+    },
+    {
+      "Relative": "R1-B.joblib",
+      "Bytes": 3445,
+      "SHA256": "172aa6dab5e9785e3a8a6fa9ce268e2326cbdde25b5276bcf9c3e867fe22a7d9"
+    },
+    {
+      "Relative": "RM-Clean.joblib",
+      "Bytes": 3228,
+      "SHA256": "210abae4a61591fcab6f8c299deaea94f882cf93aee4d0f4ea5baa5e8327245a"
+    },
+    {
+      "Relative": "summary.json",
+      "Bytes": 3718,
+      "SHA256": "27ca05a7785d5e2f08723f2780d19c6e19497ebc8e2ec8dff86b6acee7eb4584"
+    },
+    {
+      "Relative": "trajectory.jsonl",
+      "Bytes": 127,
+      "SHA256": "3ecedd195de30ecff8bf620283567612496a5b4390b9fa8c09faccc45e46d039"
+    },
+    {
+      "Relative": "source\\requirements.txt",
+      "Bytes": 486,
+      "SHA256": "01d1df77c970513972a76d7ff8a152c380502fba15d82605eae203a5de85b165"
+    },
+    {
+      "Relative": "source\\docs\\experiments\\round14\\plan.md",
+      "Bytes": 5645,
+      "SHA256": "984711ecc7e82aac139ef6f670ab917d955288b363feaa6de6b16d6e60e12315"
+    },
+    {
+      "Relative": "source\\scripts\\analyze_pipeline_round14.py",
+      "Bytes": 8942,
+      "SHA256": "9a0d861b6396ecdc177f8a627e9ba448ad395303a0c7853bccd82cdae795f017"
+    },
+    {
+      "Relative": "source\\scripts\\archive_pipeline_round14.ps1",
+      "Bytes": 5486,
+      "SHA256": "f82f7d83478527ce2fd38dfcf576a62603c1318d78222f6a0c7ce3929cd536e8"
+    },
+    {
+      "Relative": "source\\scripts\\audit_data_leakage.py",
+      "Bytes": 16254,
+      "SHA256": "4f7ce31e0d0201775ab8085632c4b48181d23ef594ff6f36a3de1dd2c5b75ed1"
+    },
+    {
+      "Relative": "source\\scripts\\audit_pipeline_cost_round14.py",
+      "Bytes": 18707,
+      "SHA256": "15553fa3d4e32ba085bbbbb07f80554e7dd296bbb527ec357ccd11f8eb5f82ac"
+    },
+    {
+      "Relative": "source\\scripts\\audit_pipeline_round14.py",
+      "Bytes": 38240,
+      "SHA256": "92eee68218cafee143c338b4638d62f4caf0f3ddfa55917f04edacb1276bba1c"
+    },
+    {
+      "Relative": "source\\scripts\\audit_pipeline_training_round14.py",
+      "Bytes": 8544,
+      "SHA256": "cc41cb1c939265a5846968b69e5385a42c45400495bc68a3507f780498876e5a"
+    },
+    {
+      "Relative": "source\\scripts\\benchmark_pipeline_round14.py",
+      "Bytes": 18729,
+      "SHA256": "d4d7bc877449565bc5023bb54c3ec2c648bd816ddcea405d62a636f57feb5724"
+    },
+    {
+      "Relative": "source\\scripts\\continue_pipeline_round14.py",
+      "Bytes": 17406,
+      "SHA256": "a3f6dcf445c2c88fa6ee17466271d8ea73293429a867daf664e8edf0d1121135"
+    },
+    {
+      "Relative": "source\\scripts\\finalize_pipeline_round14.py",
+      "Bytes": 16151,
+      "SHA256": "8bb7dcfb0e30113c2469d478c9425d031a8e982658187801e3bfb77cc6877d74"
+    },
+    {
+      "Relative": "source\\scripts\\organize_experiments.py",
+      "Bytes": 24388,
+      "SHA256": "072a099a84833a96ae86157162075eb6b6ae782c471a8de3f953ce5ba45e0dd3"
+    },
+    {
+      "Relative": "source\\scripts\\prepare_pipeline_round14.py",
+      "Bytes": 9373,
+      "SHA256": "e3ceb073ab418a5acad53c9e862bd55babaf568c8cdd8f4df29f944893d039bc"
+    },
+    {
+      "Relative": "source\\scripts\\report_pipeline_round14.py",
+      "Bytes": 17894,
+      "SHA256": "e0ce58562bbae0001aba31e93f7b0e8aca974bcb5ab586bec87ff2b0f79636d7"
+    },
+    {
+      "Relative": "source\\scripts\\run_pipeline_round14.py",
+      "Bytes": 18074,
+      "SHA256": "2398d9b37ca287965bf5cf8a21e3550ee3e023d4024e36fa77bd0a18d55e11b6"
+    },
+    {
+      "Relative": "source\\scripts\\smoke_pipeline_round14.py",
+      "Bytes": 6062,
+      "SHA256": "ef36332cd9082505b143aa62074bd7f6dba585ec2606d170f871f7d3eb950c86"
+    },
+    {
+      "Relative": "source\\scripts\\train_ensemble_member.py",
+      "Bytes": 10299,
+      "SHA256": "2858892da3607022a3ca8deb4b7061b120210eee116c07e5bf8c128a3633031e"
+    },
+    {
+      "Relative": "source\\scripts\\train_pipeline_member_round14.py",
+      "Bytes": 12315,
+      "SHA256": "5b4bf4dbe2a37c54039504c0c5753995744a2e4ac20d125e64df72850f51673d"
+    },
+    {
+      "Relative": "source\\scripts\\train_pipeline_round14.py",
+      "Bytes": 4774,
+      "SHA256": "ccd162e22d9b9789f3162f61b2cb35fd353f6f05d51ff7200bd37fbad3bb7aae"
+    },
+    {
+      "Relative": "source\\scripts\\update_experiment_navigation.py",
+      "Bytes": 8423,
+      "SHA256": "1b0442058f6c422fc141251390d28bdf0b151d50fd88cf8b79f3d73f4b574cd7"
+    },
+    {
+      "Relative": "source\\scripts\\verify_conditional_auxiliary_round13.py",
+      "Bytes": 10504,
+      "SHA256": "0b3a942aa8294fac62825f06b48cd2990a1b69ab0aa927201d7310d5d8369788"
+    },
+    {
+      "Relative": "source\\scripts\\verify_pipeline_round14.py",
+      "Bytes": 14478,
+      "SHA256": "d8227bfa21ae4adde21d0136dd54e390e23a6d4252c61c27eb08b2f7c7e0c4c7"
+    },
+    {
+      "Relative": "source\\src\\__init__.py",
+      "Bytes": 59,
+      "SHA256": "393d2203e22c1d9d44f5265e0ec7ba93a59f5cb1c5fb39f74ace8b10648b2147"
+    },
+    {
+      "Relative": "source\\src\\analyze_final.py",
+      "Bytes": 20321,
+      "SHA256": "93aa563957e49f6a7b771fd6cd0e636d12feb16e4b44a3f1d9b26f72dd00080a"
+    },
+    {
+      "Relative": "source\\src\\asset_paths.py",
+      "Bytes": 8232,
+      "SHA256": "a7c5735d0b011f52394e6ec0853bcb7cf91b544ed752d26ba10823f86bb2278c"
+    },
+    {
+      "Relative": "source\\src\\augmentation.py",
+      "Bytes": 2149,
+      "SHA256": "1a39b3a8479141efa6c1136a2a1e16e67999f756c587e8ae53ea4a7d7d653bac"
+    },
+    {
+      "Relative": "source\\src\\augmented_model.py",
+      "Bytes": 2467,
+      "SHA256": "9ec7813577b25e9e1d135b4ee3d2201f9d32bb2a20dd3a6dc33d311b2d6371d0"
+    },
+    {
+      "Relative": "source\\src\\auxiliary_classifier.py",
+      "Bytes": 2602,
+      "SHA256": "fa3328090631f9017f9cd5216a984fa1eaca2899b0e957de68b1fd800487b1bf"
+    },
+    {
+      "Relative": "source\\src\\baselines.py",
+      "Bytes": 3262,
+      "SHA256": "4613f4359f88643bd906e7a4ccffbc29621228c5c48ea894d084c974e7154f00"
+    },
+    {
+      "Relative": "source\\src\\cinic_confirmation.py",
+      "Bytes": 9927,
+      "SHA256": "5747244f5f24318abdfbe5b441b11d3ff13fedfc547a0eae5d1470df160a16c1"
+    },
+    {
+      "Relative": "source\\src\\cinic_partitions.py",
+      "Bytes": 5606,
+      "SHA256": "473da46d733b8a7d426f3e6b628d138f3729b024c6670fc1e93b5ab180f39d6f"
+    },
+    {
+      "Relative": "source\\src\\conditional_auxiliary_evidence.py",
+      "Bytes": 14252,
+      "SHA256": "8146c247fc2d74c0a4fcc6db9c744977f51c356bb270e82654ea171cc7465905"
+    },
+    {
+      "Relative": "source\\src\\conditional_auxiliary_runtime.py",
+      "Bytes": 4876,
+      "SHA256": "7b7abb7f6109f9553214d00c41ce413c4d3e53ebcb266a0d7868b09c1e6a5224"
+    },
+    {
+      "Relative": "source\\src\\conditional_auxiliary.py",
+      "Bytes": 6863,
+      "SHA256": "a2a5307ae0d854e26761c7fd548db914179745aaf71dc6a9b532d8ae44108111"
+    },
+    {
+      "Relative": "source\\src\\confidence_heads.py",
+      "Bytes": 12289,
+      "SHA256": "c2cdd9d869f3b5a1d36a89d8f42801f8e20bb6140dfba66b9a54ab7db0379641"
+    },
+    {
+      "Relative": "source\\src\\confidnet_baseline.py",
+      "Bytes": 3857,
+      "SHA256": "8cf6e458376ce89c4fc73636d915dfc0cada43f934cf2340929492299546295e"
+    },
+    {
+      "Relative": "source\\src\\confidnet_upstream.py",
+      "Bytes": 3266,
+      "SHA256": "a0f6ba4ae68dcb0c65dbf16c68093babc7e6ec6e574314ea729258ec18259b07"
+    },
+    {
+      "Relative": "source\\src\\confirmation_evidence.py",
+      "Bytes": 15212,
+      "SHA256": "908a6708d48455675573eca28b8e5356ab1c81e74ffa7f17ae37342189c1a411"
+    },
+    {
+      "Relative": "source\\src\\cross_layer_reliability.py",
+      "Bytes": 20636,
+      "SHA256": "8736e45ecea8fcea8b1cb970ea79f29d47c4730f9e6a85c433d83c040c31131b"
+    },
+    {
+      "Relative": "source\\src\\cross_layer_runtime.py",
+      "Bytes": 3805,
+      "SHA256": "7be53f39b3b200a7c64c054fce19c681b1a3cd5b9cc7ca6be328c7c79bef29a6"
+    },
+    {
+      "Relative": "source\\src\\data.py",
+      "Bytes": 1631,
+      "SHA256": "4fd9b7b57606df4db9da0b602bab032c8aaf2db3655215ad7f23c2ed06eee0b9"
+    },
+    {
+      "Relative": "source\\src\\deep_ensemble.py",
+      "Bytes": 1887,
+      "SHA256": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e"
+    },
+    {
+      "Relative": "source\\src\\demo.py",
+      "Bytes": 9243,
+      "SHA256": "c029ea4e93948b399f5550569d1042f516e6828bab0cae38c0719dc6516e7966"
+    },
+    {
+      "Relative": "source\\src\\early_error_runtime.py",
+      "Bytes": 6296,
+      "SHA256": "da5f7683f8bf19b434f47203706f792a5fbaae81650720670cdd1b80d4e891ed"
+    },
+    {
+      "Relative": "source\\src\\early_error.py",
+      "Bytes": 18636,
+      "SHA256": "e8ec14262d111195bea1ca31f2cf718d026ee00fcc533c15eb497b268060468a"
+    },
+    {
+      "Relative": "source\\src\\early_exit_reliability.py",
+      "Bytes": 7711,
+      "SHA256": "6ab9957a6e6d5041de8ef5acb410c0819bd00453f4a1d3ee6709bc78e7946a57"
+    },
+    {
+      "Relative": "source\\src\\early_exit_runtime.py",
+      "Bytes": 8518,
+      "SHA256": "8ae2d6fc3aafa3447f74313430248289b8a6677c0ec92352e47eb5e3aaf22547"
+    },
+    {
+      "Relative": "source\\src\\early_exit_timing.py",
+      "Bytes": 3078,
+      "SHA256": "5bda89520cf1547244d4060cc45c9c71fa5eb8518f39c37ff00304b2e4e2cd0e"
+    },
+    {
+      "Relative": "source\\src\\early_exit.py",
+      "Bytes": 4911,
+      "SHA256": "96b3eab6be5d0661abafc56eeeab57a46f730fc18e0fc4ba8a69e2feb26ecf71"
+    },
+    {
+      "Relative": "source\\src\\evaluate_baselines.py",
+      "Bytes": 14587,
+      "SHA256": "2869a7f07e65a43e7120afdbafa90f406960170a21a6975b1e0583279aa47904"
+    },
+    {
+      "Relative": "source\\src\\evaluate_final.py",
+      "Bytes": 12426,
+      "SHA256": "7cbcf6e33813f02cb1d24a9c9c7d1f55c4170c40af1927a4c3524643b891d2c7"
+    },
+    {
+      "Relative": "source\\src\\experiment_utils.py",
+      "Bytes": 8008,
+      "SHA256": "d7902434984b849be29aa119525696a9093459d6760f27f87a5ad0894b985256"
+    },
+    {
+      "Relative": "source\\src\\final_data.py",
+      "Bytes": 4085,
+      "SHA256": "77404829d1b4700c2ab1fdea99eaadecc5797b61327540402e095b0144576eef"
+    },
+    {
+      "Relative": "source\\src\\final_protocol.py",
+      "Bytes": 14953,
+      "SHA256": "9bfe215cbcdd00726db10bd8ed9ec3a3700b25d33d8da0c58c5994deb2eb7f92"
+    },
+    {
+      "Relative": "source\\src\\geometry_reliability.py",
+      "Bytes": 7289,
+      "SHA256": "8823a05d56c15f6207b76e82b9fe77e1d8d037eeb000ba1f80b6ec17cabfd53d"
+    },
+    {
+      "Relative": "source\\src\\independent_confirmation.py",
+      "Bytes": 2804,
+      "SHA256": "38278dab13a2c6e1c75f959c46f14eef0b4f3da6ff378eceb507f33f2c9061b1"
+    },
+    {
+      "Relative": "source\\src\\independent_model_reliability.py",
+      "Bytes": 10458,
+      "SHA256": "d40d4813be43259ba55523afc829e6e4b4ef5107949224bf7792ad355050301e"
+    },
+    {
+      "Relative": "source\\src\\independent_model_runtime.py",
+      "Bytes": 3795,
+      "SHA256": "a0ee4c73a71cb1b355ac37104d62d7138c5d08fe7f130601b996d6299a424dec"
+    },
+    {
+      "Relative": "source\\src\\models.py",
+      "Bytes": 354,
+      "SHA256": "6538179fb49d5d5438d0e8b9683fde080c08abfaf44bbc9ef1f7568e8f43913e"
+    },
+    {
+      "Relative": "source\\src\\prepare_reliability_data.py",
+      "Bytes": 16256,
+      "SHA256": "156a83ce3ace5eccbc1fa796c9d42a2fd28d71265373989e7d4d74512c2e13e9"
+    },
+    {
+      "Relative": "source\\src\\reliability_features.py",
+      "Bytes": 5951,
+      "SHA256": "a4d626f8d7b55e6f6bb3021795c782eda84648e3999c01aa8d84ea586f8c7cef"
+    },
+    {
+      "Relative": "source\\src\\reliability_model.py",
+      "Bytes": 2199,
+      "SHA256": "621b6d5d539e1373568f44b7df2e72269e33c432e49844376521cb49f8bbc9b3"
+    },
+    {
+      "Relative": "source\\src\\rm_evaluation.py",
+      "Bytes": 6617,
+      "SHA256": "8f67c06e5f4516982bb320fb9b6746aa368a6eebd43bda735df2ccbbe8df8a42"
+    },
+    {
+      "Relative": "source\\src\\round14_data.py",
+      "Bytes": 13198,
+      "SHA256": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34"
+    },
+    {
+      "Relative": "source\\src\\round14_execution.py",
+      "Bytes": 6610,
+      "SHA256": "6e150fb2377e8df2ac09021628a8471bf88adb8eff07c91d114fe3ce06f0f9d2"
+    },
+    {
+      "Relative": "source\\src\\round14_pipeline.py",
+      "Bytes": 14522,
+      "SHA256": "7168f9dde7973ffdf221fa6006f84160b4a44859d31c0a981aa9de6e39a468ce"
+    },
+    {
+      "Relative": "source\\src\\round14_reliability.py",
+      "Bytes": 14493,
+      "SHA256": "5a6c5a1e02dbd6a0beb9c69de92d49051a7e96d0fbb604f1bc512a2647a2a779"
+    },
+    {
+      "Relative": "source\\src\\round14_statistics.py",
+      "Bytes": 9912,
+      "SHA256": "c10c7a50f878aa2fc027c43fd0e6c5dbba202d97894a2cfb6f703cc59738802f"
+    },
+    {
+      "Relative": "source\\src\\round2_reliability.py",
+      "Bytes": 7423,
+      "SHA256": "d94e1585737637271d6821c3d5daf4ea13adf36041e996bc89805bf486fb1d50"
+    },
+    {
+      "Relative": "source\\src\\round3_reliability.py",
+      "Bytes": 11573,
+      "SHA256": "b50919cbeb783ffac21bc10ec005407d3467ad8a78a2c525a3559f642a1e3eb3"
+    },
+    {
+      "Relative": "source\\src\\round4_reliability.py",
+      "Bytes": 10641,
+      "SHA256": "9d9b2abb10dfd34feb766dca96adda9a7237b002a1aaeb9105bb25f9ce128867"
+    },
+    {
+      "Relative": "source\\src\\train_augmented.py",
+      "Bytes": 9201,
+      "SHA256": "6d535fec2d3570659d10e209b0e77e55bdcc2521bee291be8c4c5cffcff3dd51"
+    },
+    {
+      "Relative": "source\\src\\train_classifier.py",
+      "Bytes": 8517,
+      "SHA256": "5ca266e52f69a28caaf34c72bfc8869e8daa6c57f20d811f76626cb1c4ff25cc"
+    },
+    {
+      "Relative": "source\\src\\train_reliability.py",
+      "Bytes": 19493,
+      "SHA256": "2f7e4dcabe40eebbc0d6ae943b084d1dce689fcc9a9474d767730e3a5ccc8b3d"
+    },
+    {
+      "Relative": "source\\src\\validation_cache.py",
+      "Bytes": 6107,
+      "SHA256": "68989d76408b407da2588bf51ac4d60c5f0ecbe9a3b88a65609f9932c4dce7de"
+    },
+    {
+      "Relative": "source\\tests\\test_analyze_final.py",
+      "Bytes": 2252,
+      "SHA256": "723b8372a4ecd9f14dc92a3f3793b17f991b5a0b3cb13f68dc7942b79d2b9812"
+    },
+    {
+      "Relative": "source\\tests\\test_augmentation.py",
+      "Bytes": 1827,
+      "SHA256": "184c383598ee54bd0ed4ed13d210b935b079cbf08f8cf6008c098bc8237e2cca"
+    },
+    {
+      "Relative": "source\\tests\\test_augmented_model.py",
+      "Bytes": 2050,
+      "SHA256": "f18bfa49822d16d6a82af4e859656e705e96e82c545329c8a12ba1fefb41170e"
+    },
+    {
+      "Relative": "source\\tests\\test_b3_delivery_provenance.py",
+      "Bytes": 8399,
+      "SHA256": "c5fa8b7734f9894471a2db237e185dfbdfe8bf5b08ac15f388311dfe10e44e75"
+    },
+    {
+      "Relative": "source\\tests\\test_b3_ensemble_evaluation.py",
+      "Bytes": 2839,
+      "SHA256": "d59ffd4a70f93834734b1fd4a7117276c5d84e92b538e45fa8687d4759fe4cb9"
+    },
+    {
+      "Relative": "source\\tests\\test_b3_ensemble_provenance.py",
+      "Bytes": 2317,
+      "SHA256": "ba5cf8ecd313cabf16d16bc9f7222b2b9a5a6ff92d44afda9ef5d5c4b12c88a6"
+    },
+    {
+      "Relative": "source\\tests\\test_baselines.py",
+      "Bytes": 2262,
+      "SHA256": "ac78f205c381d2e465558d8193f91e331f12827b824b1a6e030c0dc53dc64f2e"
+    },
+    {
+      "Relative": "source\\tests\\test_classifier.py",
+      "Bytes": 2903,
+      "SHA256": "cf55045fb32bdcce149b5456726a06c011d229681d5bd5a38b0288d96fb02729"
+    },
+    {
+      "Relative": "source\\tests\\test_conditional_auxiliary.py",
+      "Bytes": 15657,
+      "SHA256": "3fc022e49e2dc98f7b043b322a1779084536d8dc0011130e58531bb49e1b868a"
+    },
+    {
+      "Relative": "source\\tests\\test_confidence_heads.py",
+      "Bytes": 5547,
+      "SHA256": "d48d8aa26d0cc8e4a664425c53733120b9d821829aacf68ef9b4d44b04f7da3d"
+    },
+    {
+      "Relative": "source\\tests\\test_confidnet_baseline.py",
+      "Bytes": 4296,
+      "SHA256": "56dc214adf903a328dc081cbae99cf2892a7096b0d1613d55f1163571dfe870a"
+    },
+    {
+      "Relative": "source\\tests\\test_cross_layer_audit.py",
+      "Bytes": 5822,
+      "SHA256": "47f0713a9f266e8798b4c7d215c9ce2245ae470d6a65b6a379345b6a57083a84"
+    },
+    {
+      "Relative": "source\\tests\\test_cross_layer_reliability.py",
+      "Bytes": 7803,
+      "SHA256": "bdd7fb581ba9e896df157d5d225bad02fde4d9768d208d758f3690b1e3a39e78"
+    },
+    {
+      "Relative": "source\\tests\\test_cross_layer_runner.py",
+      "Bytes": 6352,
+      "SHA256": "af9ea8ff3560bd9b4f8f05f15a238d212528e2a51470283b736c95f2f9de2c49"
+    },
+    {
+      "Relative": "source\\tests\\test_deep_ensemble.py",
+      "Bytes": 3415,
+      "SHA256": "93fd09c04694fd83b0d8cbe5e2ae3717d0252118903f039af0e2b4be811c6e2b"
+    },
+    {
+      "Relative": "source\\tests\\test_demo.py",
+      "Bytes": 2033,
+      "SHA256": "d796fede95d1ee461d0e94e5b8d6386f666b991c54f58eb7380f39dfbf62b4d2"
+    },
+    {
+      "Relative": "source\\tests\\test_diagnose_reliability.py",
+      "Bytes": 2855,
+      "SHA256": "fa9087840dd3e8f126b610bfa838a448a850f34fc9951f6f68f5b572c8eaa896"
+    },
+    {
+      "Relative": "source\\tests\\test_download_cifar10c.py",
+      "Bytes": 946,
+      "SHA256": "3454734bdc66d814a7bcbcf2a9dcf594307566c7336a4930ea1f8f8008b37030"
+    },
+    {
+      "Relative": "source\\tests\\test_early_error_analysis.py",
+      "Bytes": 3435,
+      "SHA256": "3cea8bd5f06d3099a60dcec50678d8b99f439b1a77187db5713ea719b032a1b9"
+    },
+    {
+      "Relative": "source\\tests\\test_early_error_audit.py",
+      "Bytes": 7380,
+      "SHA256": "74cbe049b43b791e8305bd5b521c3b41ca2c83b32a603b9ba9e1733d0c8af54f"
+    },
+    {
+      "Relative": "source\\tests\\test_early_error_runner.py",
+      "Bytes": 4973,
+      "SHA256": "8d08e81cfd4b623d2f1e9699e46b355560dd37a1f793136738d77cc47d019226"
+    },
+    {
+      "Relative": "source\\tests\\test_early_error_runtime.py",
+      "Bytes": 10865,
+      "SHA256": "2e5b4a83bb2682b3891f5784f01f32f7e14b328a589c11042f16be9bbbaafa10"
+    },
+    {
+      "Relative": "source\\tests\\test_early_error.py",
+      "Bytes": 11047,
+      "SHA256": "b50f425f7822b0784999b6783aaef0dffcc082981aed7c9a31732861ba3752fd"
+    },
+    {
+      "Relative": "source\\tests\\test_early_exit_metric_confirmation.py",
+      "Bytes": 4741,
+      "SHA256": "05e91b33588b63e711c8c64c63a010c121ce6286be767d821464fff36825ab5e"
+    },
+    {
+      "Relative": "source\\tests\\test_early_exit_protocol.py",
+      "Bytes": 2651,
+      "SHA256": "5f28566cf1213cd9d70e3ab94cdd947f47a8e08f68e285d3cf28711d6d8eb024"
+    },
+    {
+      "Relative": "source\\tests\\test_early_exit_runtime.py",
+      "Bytes": 4211,
+      "SHA256": "a52ab64736eb2633866e7f73cc6d9d0d92d8f576d333a099cab489987934f864"
+    },
+    {
+      "Relative": "source\\tests\\test_early_exit_timing.py",
+      "Bytes": 1081,
+      "SHA256": "411bf434a6507a8cd175172f2b4582bf0b823e0a31819a5d69d6774916b38f7e"
+    },
+    {
+      "Relative": "source\\tests\\test_early_exit.py",
+      "Bytes": 6933,
+      "SHA256": "31082424b78b3d11573c3ca6b3488a66e070c36889e2e95528ce16f07d546d8a"
+    },
+    {
+      "Relative": "source\\tests\\test_evaluate_baselines.py",
+      "Bytes": 11095,
+      "SHA256": "599a161bf4c0ca828c08e6634e2767e811d11c0b184182a44795a5a73c8142cc"
+    },
+    {
+      "Relative": "source\\tests\\test_evaluate_final.py",
+      "Bytes": 5877,
+      "SHA256": "f7f1bab1039f3df07947283c042f09e4bbd9029327901d3f6e1e2c84bcf9f618"
+    },
+    {
+      "Relative": "source\\tests\\test_experiment_migration.py",
+      "Bytes": 5980,
+      "SHA256": "2c5bc5958aafe9f0ea4f2d07e03e9692f210c1b4c68a186bba0aec5013465fa7"
+    },
+    {
+      "Relative": "source\\tests\\test_final_data.py",
+      "Bytes": 1504,
+      "SHA256": "2ee14f59c6cb680ccdd834af527998b99f778d46f32b1fc09a782b3549ecd201"
+    },
+    {
+      "Relative": "source\\tests\\test_final_protocol.py",
+      "Bytes": 5480,
+      "SHA256": "c88d6988a99fc8fc1509a163d369201058f1cc3576536ce85f574c72b0ef422b"
+    },
+    {
+      "Relative": "source\\tests\\test_geometry_reliability.py",
+      "Bytes": 3436,
+      "SHA256": "c638fb3d434495bca37f99931c41fb7e09bc782a595beff65d37e0cd6fff5c5a"
+    },
+    {
+      "Relative": "source\\tests\\test_github_publication.py",
+      "Bytes": 3044,
+      "SHA256": "b09492f98cc513d4ad0fd57a59a08c80d133c3ea0972d5cbf74a46b191b7358c"
+    },
+    {
+      "Relative": "source\\tests\\test_independent_confirmation_round12.py",
+      "Bytes": 13143,
+      "SHA256": "b724e0e46a32abac6865183a299c851197688ed3ac866bc518a7f583bb899cd9"
+    },
+    {
+      "Relative": "source\\tests\\test_independent_model_round11.py",
+      "Bytes": 8734,
+      "SHA256": "e4522bc27bba2f61936a866d5d00232efa7c07ace028e6379fb04d4e53374a95"
+    },
+    {
+      "Relative": "source\\tests\\test_prepare_reliability_data.py",
+      "Bytes": 2864,
+      "SHA256": "6b65e2fc1ce8543374ec94c72bdcc9c7ab9109d76309d171f550342550d9fadd"
+    },
+    {
+      "Relative": "source\\tests\\test_reliability_features.py",
+      "Bytes": 3520,
+      "SHA256": "e40f47b8110d223c62e4e8d6230b577c266f7fccd0fe3bc23a438634bf24fcea"
+    },
+    {
+      "Relative": "source\\tests\\test_reliability_model.py",
+      "Bytes": 1782,
+      "SHA256": "d87e11697c44efc1df7fff4dd59105724b51539b3fd314406432d39dc8f7220a"
+    },
+    {
+      "Relative": "source\\tests\\test_rm_evaluation.py",
+      "Bytes": 2459,
+      "SHA256": "cd27fcb5a79938fcee7c420736acdbfb5eea9be09f22da63e058f6faeb0505e7"
+    },
+    {
+      "Relative": "source\\tests\\test_round14_pipeline.py",
+      "Bytes": 15114,
+      "SHA256": "ab12a6866be8d2b9419767d74944adec444cee444afa37cefcc04e98dac50434"
+    },
+    {
+      "Relative": "source\\tests\\test_round2_reliability.py",
+      "Bytes": 4441,
+      "SHA256": "18a7adf1a071072603ce0164fbdef6d1fd082bb415c3cc899f1d472757f847fd"
+    },
+    {
+      "Relative": "source\\tests\\test_round3_reliability.py",
+      "Bytes": 5641,
+      "SHA256": "bba01263503f2c30dc7fad32ef3c83147da4fb306c9c805453ef1f946be019ab"
+    },
+    {
+      "Relative": "source\\tests\\test_round4_reliability.py",
+      "Bytes": 3782,
+      "SHA256": "d4582a08cf2476471c52c3707726a4b1d8bee4cade1ee3b2615ffbc7d046681e"
+    },
+    {
+      "Relative": "source\\tests\\test_round8_diagnostics.py",
+      "Bytes": 2037,
+      "SHA256": "52ce1232221f5d715e235d1dbfd483280e979bd75a9668a87e93a324cdd08014"
+    },
+    {
+      "Relative": "source\\tests\\test_train_reliability.py",
+      "Bytes": 1156,
+      "SHA256": "fbc8f8e172a2f974ba51b5b406d1affe220afc73b379e2394672524f65ce3bba"
+    }
+  ],
+  "FileCount": 132,
+  "Bytes": 1599904,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-21T21:39:31+08:00"
+}

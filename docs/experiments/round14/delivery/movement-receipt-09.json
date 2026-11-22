@@ -1,0 +1,28 @@
+{
+  "Schema": "round14-byte-verified-move-v1",
+  "CreatedAt": "2026-11-22T13:39:08+08:00",
+  "Source": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\audits\\sources-independent-20261121",
+  "Destination": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\history\\20261122-133908-003-33b6ee12-sources-independent-20261121",
+  "Reason": "最终六阶段审计已完成；早期试跑、失败或被替代验证按原字节归history",
+  "Files": [
+    {
+      "Relative": "failure.json",
+      "Bytes": 462,
+      "SHA256": "f6ee780cd1b40c14418113c8a9c624e90edb119d7862f8b862e0b1a0cc7294d3"
+    },
+    {
+      "Relative": "trajectory.jsonl",
+      "Bytes": 4460,
+      "SHA256": "f2b24d42ce711fc519bee039d3a1fd797458596db4ba781180dad0e21a96840e"
+    },
+    {
+      "Relative": "source\\scripts\\audit_pipeline_round14.py",
+      "Bytes": 24353,
+      "SHA256": "d5dfc93e46bfaf37255e44befbae0ba60ee047634ebe9eb0b81c704103110d51"
+    }
+  ],
+  "FileCount": 3,
+  "Bytes": 29275,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-22T13:39:08+08:00"
+}

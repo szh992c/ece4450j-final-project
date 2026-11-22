@@ -1,0 +1,24 @@
+{
+  "schema": "round14-support-public-evidence-v1",
+  "copies": {
+    "movement-receipt-01.json": {
+      "source": "outputs/experiments/round14/history/support-movement-receipts/20261122-135537-827-ecfc31ab.json",
+      "sha256": "eb903c6dd38f7489289659f36fcc9d2ead5cdfe12ac145ee95dc4230f84afc27",
+      "bytes": 2428
+    },
+    "movement-receipt-02.json": {
+      "source": "outputs/experiments/round14/history/support-movement-receipts/20261122-135539-569-4318a64b.json",
+      "sha256": "818846d7989e19b7f1288fbd35048ef834e931b3a5c1cbf8e81be51ed6e44f2c",
+      "bytes": 25058
+    },
+    "support-archive-audit.json": {
+      "source": "outputs/experiments/round14/audits/support-archive-20261121/summary.json",
+      "sha256": "b495e2b99332c885251abf5e2ca7eb60d75332a4180813891ecffd1b449221d0",
+      "bytes": 10479
+    }
+  },
+  "source_script": "scripts/archive_round14_support.py",
+  "source_script_sha256": "c91f98a2776353548e4b8c0863259276a536f7502e1cc2358521b25366d384ab",
+  "recovery_map_support_sha256": "c80417cf893413603d4970b3b91a82ee438e93dbe56045462a83afbfabad3755",
+  "archives_support_sha256": "32094c699fd60d83d03cfca9ef07a5c31a2c8f36708e2fa3154a04b3d86a0575"
+}

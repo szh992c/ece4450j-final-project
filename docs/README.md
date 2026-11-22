@@ -2,7 +2,9 @@
 
 先看[当前进度](project-status.md)，需要找模型／缓存时看[实验索引](experiments/README.md)。[返回项目首页](../README.md)
 
-最新完成：[第十三轮按需辅助调用](experiments/round13/results.md)，25%开发档位固定，valid质量及复验通过，三池单图成本全部达标；250,560调用／六进程／三池10,000次bootstrap和不计时决定重放独立核验通过。无新训练或LR拟合。[固定计划](experiments/round13/plan.md) · [复核与失败](experiments/round13/review.md)。此前[三轮展示证据](experiments/publication/README.md)保持历史运行字节。
+第十四轮已完成十五成员、五组完整 pipeline、STL 九类确认与完整成本，C25-A 相对 MSP 的五组平均 M 差为 CINIC -0.6689 pp、STL 九类 -0.6305 pp；两域 seed t95 与层次 bootstrap95 区间均低于零，五组全部改善。相对完整 R1 的质量保持目标未通过。 [结果与证据](experiments/round14/README.md) · [执行与恢复](experiments/round14/execution.md) · [成本异常](experiments/round14/cost-events/README.md) · [归档](experiments/round14/archives-support.md)。
+
+第十三轮历史结果：[按需辅助调用](experiments/round13/results.md)，25%开发档位固定，valid质量及复验通过，三池单图成本全部达标；250,560调用／六进程／三池10,000次bootstrap和不计时决定重放独立核验通过。该轮没有新增训练或LR拟合。[固定计划](experiments/round13/plan.md) · [复核与失败](experiments/round13/review.md)。
 
 当前方法演示：[中英文两版PPTX、PDF与七分钟排练稿](presentations/current-method-20261120/README.md)，A「清晰教学」，8页主讲＋3页隐藏备份，已在PowerPoint渲染并核对表格／工作簿数据；新增课件另存，旧课程包保持原版本。
 
@@ -29,6 +31,7 @@
 | [guides/running.md](guides/running.md) | 从原 README 整理出的训练、回放、Demo 和复现命令 |
 | [guides/github.md](guides/github.md) | GitHub文件范围、`.gitignore`／`.gitkeep`与提交步骤 |
 | [guides/folders.md](guides/folders.md) | 当前文件夹用途、归档位置和恢复方法 |
+| [guides/maintenance.md](guides/maintenance.md) | 长期维护约定、封存边界、收尾与发布前检查 |
 | [experiments/](experiments/README.md) | 各阶段采用的运行目录、完整清单与机器可读登记表 |
 | [experiments/cleanup-20261118-evening.md](experiments/shared/history/cleanup-20261118-evening.md) | 最新归档／删除范围、完整性核验与恢复方式 |
 | [research/](research/confidence-heads-and-related-work.md) | 文献核查与尚未实施的方法建议 |

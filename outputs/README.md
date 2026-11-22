@@ -1,12 +1,21 @@
 # 本地实验输出
 
-GitHub仅保留入口，以及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。其余数据、模型、预测数组、日志、计时及ZIP按忽略规则留在本地。最新[第十三轮按需辅助调用](../docs/experiments/round13/README.md)产物位于`experiments/round13/`；[公开结果目录](../docs/experiments/publication/README.md)继续保留第十至十二轮原报告证据。
+GitHub保留本页及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。数据、模型、预测数组、日志、计时及ZIP按忽略规则留本地。最新[第十四轮五组完整pipeline](../docs/experiments/round14/README.md)产物位于`experiments/round14/`；小型结果和证据在对应`docs/`中，[公开结果目录](../docs/experiments/publication/README.md)继续保留历史报告。
+
+| 当前目录 | 内容 |
+| --- | --- |
+| `experiments/round14/runs/` | 来源与分组、十五成员权重、五组拟合／阈值封存、75项评分、100块成本、完成态接续 |
+| `experiments/round14/audits/`、`analysis/` | 六阶段独立审计、交付／归档核验与两域10,000次层次bootstrap |
+| `experiments/round14/history/` | 试跑、失败、被替代审计、已退出的早期日志及临时核验；原字节与移动凭证同存 |
+| `experiments/shared/history/` | 跨实验维护与泄露审计的历史辅助材料 |
+
+维护与恢复从[维护指南](../docs/guides/maintenance.md)、[第十四轮执行说明](../docs/experiments/round14/execution.md)和[整理凭证](../docs/experiments/round14/repository/README.md)进入。先核对写入进程已退出，再归档并逐文件检查；旧兼容junction／hardlink按历史协议保留。
 
 2026-11-19实验已迁移到`experiments/<实验ID>/runs、audits、analysis、history`，按原阶段分组，时间戳名称与内部结构保持不变。[分组索引](../docs/experiments/README.md)及[迁移／兼容核验](../docs/experiments/shared/directory-migration.md)记录177实体／2,384文件逐字节一致。旧目录为junction，旧文件为hardlink，原逻辑摘要保留。课程成品／ZIP／数据／环境未迁移。
 
 第十一轮Fit／Policy／Check通过，独立确认因原生灰度输入失败停止；已封存原失败，无独立评分或计时。[结果](../docs/experiments/round11/results.md)。
 
-报告采用的实验及其依赖按原时间戳路径保留。查找模型、结果与当前采用版本请从[实验索引](../docs/experiments/README.md)进入；完整的123项目录登记见[产物清单](../docs/experiments/inventory.md)。
+报告采用的实验及其依赖按原时间戳路径保留。查找模型、结果与当前采用版本从[实验索引](../docs/experiments/README.md)进入；完整登记和当前路径见[产物清单](../docs/experiments/inventory.md)与[机器可读登记](../docs/experiments/runs.json)。
 
 - `course-delivery-20261117/`：当前一页Proposal、报告、课件、正式ZIP及审计；从[交付入口](course-delivery-20261117/README.md)进入。
 - `course-materials/`：原正式实验的旧课程材料和ZIP快照。
@@ -26,6 +35,6 @@ GitHub仅保留入口，以及路径解析器需要的小型迁移清单／登�
 - `_archive/course-package-check/20261118-{candidate,final}/`：本次保留的两套独立解包回放文件。
 - `_archive/maintenance/cleanup-20261116/`：本次移动映射、删除文件摘要和核验记录。
 
-本目录的实验内容不纳入Git，只放行本说明与`.gitkeep`。仓库内可直接阅读的成品、图表和小型数据表位于[docs/course](../docs/course/README.md)，上传范围见[GitHub说明](../docs/guides/github.md)。克隆仓库后，本页所列的本地实验目录需要另行生成或从复现包取得。
+本目录只放行本说明、`.gitkeep`及开头列出的明确白名单。仓库内可直接阅读的实验图表／结果表在[第十四轮文档](../docs/experiments/round14/README.md)，课程成品在[docs/course](../docs/course/README.md)，上传范围见[GitHub说明](../docs/guides/github.md)。克隆仓库后，本页所列的本地完整实验目录需另行生成或从复现包取得。
 
 不要改写冻结产物或随意移动其依赖。旧版本归档内部保留原路径记录；[晚间整理记录](../docs/experiments/cleanup-20261118-evening.md)说明1,029个归档文件、136个删除文件与恢复映射，较早记录见[此前整理](../docs/experiments/cleanup-20261118.md)。当前结果与待办见[进度总览](../docs/project-status.md)。历史ZIP保持打包时原字节，工作区导航可继续更新。

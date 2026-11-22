@@ -1,0 +1,19 @@
+{
+  "schema": "round14-supplemental-precision-original-draw-check-v1",
+  "pass": true,
+  "domain": "cinic-valid",
+  "group": 1,
+  "draws_checked": 10000,
+  "means_checked": 100000,
+  "tails_checked": 100000,
+  "evidence": {
+    "affected_fields_above_original_tolerance": 1108,
+    "compensated_fields_checked": 1108,
+    "maximum_difference_ms": 2.7284841053187847e-11,
+    "maximum_saved_compensated_error_ulps": 15.0,
+    "maximum_independent_compensated_error_ulps": 3.0
+  },
+  "source_script_sha256": "d45d0311f152e4910e25fe1d2b73a96d12cb6feb2207ee3105c03d3420790766",
+  "new_timing": false,
+  "complete_cost_audit": false
+}

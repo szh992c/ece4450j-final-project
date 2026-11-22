@@ -1,0 +1,18 @@
+{
+  "name": "final-source-snapshot",
+  "attempt": 1,
+  "argv": [
+    "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+    "-X",
+    "utf8",
+    "-u",
+    "-m",
+    "scripts.verify_pipeline_round14",
+    "--snapshot-only"
+  ],
+  "pid": 172408,
+  "exit_code": 0,
+  "started_at": "2026-11-22T13:37:36.967721+08:00",
+  "ended_at": "2026-11-22T13:37:42.329770+08:00",
+  "log_sha256": "d78bf79fdfb3921062e36caab4ad22f00f9372f4b92b8d484fd479187f0207e5"
+}

@@ -1,0 +1,43 @@
+{
+  "R0": {
+    "train_samples": 3000,
+    "train_id_intersections": {
+      "fit": 3000,
+      "policy": 0,
+      "check": 0
+    },
+    "training_only_scaler_and_LR_objective_recomputed": true
+  },
+  "R1-43": {
+    "train_samples": 3000,
+    "train_id_intersections": {
+      "fit": 3000,
+      "policy": 0,
+      "check": 0
+    },
+    "training_only_scaler_and_LR_objective_recomputed": true
+  },
+  "R1-44": {
+    "train_samples": 3000,
+    "train_id_intersections": {
+      "fit": 3000,
+      "policy": 0,
+      "check": 0
+    },
+    "training_only_scaler_and_LR_objective_recomputed": true
+  },
+  "formal_RM": {
+    "train_samples": 6000,
+    "training_only_scaler_recomputed": true,
+    "train_id_intersections": {
+      "fit": 3000,
+      "policy": 1500,
+      "check": 1500
+    },
+    "old_Policy_Check_are_independent_holdout_for_this_model": false
+  },
+  "LR_checks": {
+    "LR_models_checked": 3,
+    "maximum_LR_gradient_residual": 9.87475408297672e-07
+  }
+}

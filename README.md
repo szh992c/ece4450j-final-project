@@ -2,9 +2,15 @@
 
 基于冻结 ResNet-18 的图像分类错误检测与低可靠性拒答项目。
 
-**当前状态：第十三轮已完成，质量和三池成本全部通过。** [按需调用实验](docs/experiments/round13/results.md)开发固定选择25%档位，valid/ImageNet排重后65,904张原图，主版M30.149712%、MSP30.748221%，差−0.598510pp；来源／质量和2,000次配对bootstrap独立重建通过。三池相对完整R1单图均值节省38.04%／34.63%／29.65%，250,560条成本记录与决定重放核对一致。主预测仍seed42，无新训练或LR拟合。
+**第十四轮完整实验、独立复核与归档已完成。** C25-A 相对 MSP 的五组平均 M 差为 CINIC −0.6689 pp、STL 九类 −0.6305 pp；两域 seed t95 与层次 bootstrap95 区间均低于零，五组全部改善。相对完整 R1 的质量保持目标未通过。[本轮结果与证据](docs/experiments/round14/README.md)记录固定划分、五组训练、完整baseline和失败证据。
+
+原始单图成本的 CINIC／STL 平均节省为98.10%／42.61%，分别包含系统睡眠22,303.5秒和原因未知46.37秒的请求。事后共同去除对应块后的节省点数为34.69%／38.33%，不替代正式区间与判据。[异常与来源](docs/experiments/round14/cost-events/README.md)单独解释成本；[维护指南](docs/guides/maintenance.md)说明仓库收尾、恢复和发布检查。
+
+第十三轮历史结果：[按需调用实验](docs/experiments/round13/results.md)开发固定选择25%档位，valid/ImageNet排重后65,904张原图，主版M30.149712%、MSP30.748221%，差−0.598510pp；来源／质量和2,000次配对bootstrap独立重建通过。三池相对完整R1单图均值节省38.04%／34.63%／29.65%，250,560条成本记录与决定重放核对一致。该轮主预测为seed42，没有新增训练或LR拟合。
 
 此前[冻结R1的CINIC test确认](docs/experiments/publication/round12.md)在69,373张原图上M29.486194%，相对正式RM差−0.273880pp，完整单图约为同轮RM的1.75倍。[可直接阅读的公开证据](docs/experiments/publication/README.md)保留第十至十三轮图表、报告和审计摘要；本轮train／valid与旧test分区分别解释。完整数据、模型、逐图缓存、计时和ZIP留在本地，正式Demo及旧课程包保持原版本。
+
+2026-11-21[数据泄露与方法盘点审计](docs/experiments/shared/data-leakage-audit-20261121.md)发现旧CIFAR跨集合近重复（主训练—Test 86对候选，涉及76张Test图）、Fit内3对跨CV折近重复，以及正式RM训练过旧Policy／Check。第十四轮随后按近重复连通组隔离、统一训练范围，并完成五组pipeline重复；旧冻结结果继续按历史范围解释。
 
 [第十一轮](docs/experiments/round11/results.md)的原灰度输入失败及全部历史记录保留；第十二轮复用冻结模型／Scaler／Policy阈值，新增训练与LR拟合均为0。高置信漏错仍多，冻结阈值迁移后覆盖不保持90%，完整限制见结果报告。
 
@@ -18,6 +24,8 @@
 
 | 要看什么 | 入口 |
 | --- | --- |
+| 第十四轮：五组训练重复、STL 九类确认与完整成本 | [固定计划与阶段](docs/experiments/round14/README.md)、[风险与覆盖率](docs/experiments/round14/curves/README.md) |
+| 已试方法、baseline选择、重复实验与数据泄露 | [本轮审计与改进建议](docs/experiments/shared/data-leakage-audit-20261121.md) |
 | 第十三轮：按需辅助调用与同轮成本 | [结果](docs/experiments/round13/results.md)、[冻结计划](docs/experiments/round13/plan.md)、[复核](docs/experiments/round13/review.md) |
 | GitHub可直接显示的最新报告、图表和审计摘要 | [公开结果入口](docs/experiments/publication/README.md) |
 | 第十二轮：独立确认、完整指标与两次前向成本 | [展示结果](docs/experiments/publication/round12.md)、[固定计划](docs/experiments/round12/plan.md)、[复核](docs/experiments/round12/review.md) |
@@ -42,6 +50,7 @@
 | 课程报告、课件和提交包 | [课程材料](docs/course/README.md) |
 | 当前结果具体意味着什么 | [通俗解释与图表](docs/course/results-explained.md) |
 | GitHub文件范围、忽略规则与提交步骤 | [GitHub上传说明](docs/guides/github.md) |
+| 长期维护、收尾与发布前核验 | [维护指南](docs/guides/maintenance.md)、[本次整理凭证](docs/experiments/round14/repository/README.md) |
 | 文件夹用途、归档位置与恢复方式 | [文件夹说明](docs/guides/folders.md)、[晚间整理记录](docs/experiments/shared/history/cleanup-20261118-evening.md) |
 | 全部文档与论文 | [文档索引](docs/README.md)、[本地论文](docs/references/README.md) |
 

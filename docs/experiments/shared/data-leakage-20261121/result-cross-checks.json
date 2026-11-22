@@ -1,0 +1,29 @@
+{
+  "verified_at": "2026-11-21T14:54:32.588321+08:00",
+  "current_M_percent": {
+    "MSP": 30.74822133054591,
+    "C25-43": 30.149711703813605
+  },
+  "M_delta_pp": -0.5985096267323076,
+  "M_relative_risk_reduction_percent": 1.9464853602368728,
+  "saved_bootstrap_M_delta_pp_interval": [
+    -0.6844520249549348,
+    -0.5195385729650496
+  ],
+  "C25_to_MSP_batch1_mean_ratios_recomputed_from_saved_timing": {
+    "dev": 1.3946453149946247,
+    "historical": 1.4720189660010308,
+    "valid": 1.5827391266349693
+  },
+  "C25_batch1_mean_savings_vs_full_R1_percent": {
+    "dev": 38.04103987060219,
+    "historical": 34.63291402586037,
+    "valid": 29.647988291132666
+  },
+  "cross_role_near_candidate_counts_agree_between_independent_searches": true,
+  "source_summary_and_route_integer_counts_reproduce_frozen_results": true,
+  "new_training": false,
+  "new_model_image_inference": false,
+  "new_timing": false,
+  "new_bootstrap": false
+}

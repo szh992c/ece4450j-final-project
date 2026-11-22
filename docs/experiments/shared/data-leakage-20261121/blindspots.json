@@ -1,0 +1,46 @@
+{
+  "develop": {
+    "clean": {
+      "originals": 67458,
+      "all_errors": 20503,
+      "MSP_ge_0_99_errors": 4345,
+      "high_confidence_errors_called_aux": 0,
+      "high_confidence_errors_not_called_aux": 4345,
+      "high_confidence_errors_accepted_C25": 4345,
+      "high_confidence_errors_accepted_R0": 4345,
+      "all_errors_accepted_C25": 15407
+    },
+    "augmented": {
+      "originals": 67458,
+      "all_errors": 25955,
+      "MSP_ge_0_99_errors": 4729,
+      "high_confidence_errors_called_aux": 0,
+      "high_confidence_errors_not_called_aux": 4729,
+      "high_confidence_errors_accepted_C25": 4729,
+      "high_confidence_errors_accepted_R0": 4729,
+      "all_errors_accepted_C25": 20669
+    }
+  },
+  "confirm": {
+    "clean": {
+      "originals": 65904,
+      "all_errors": 20301,
+      "MSP_ge_0_99_errors": 4359,
+      "high_confidence_errors_called_aux": 0,
+      "high_confidence_errors_not_called_aux": 4359,
+      "high_confidence_errors_accepted_C25": 4359,
+      "high_confidence_errors_accepted_R0": 4359,
+      "all_errors_accepted_C25": 15306
+    },
+    "augmented": {
+      "originals": 65904,
+      "all_errors": 25619,
+      "MSP_ge_0_99_errors": 4708,
+      "high_confidence_errors_called_aux": 0,
+      "high_confidence_errors_not_called_aux": 4708,
+      "high_confidence_errors_accepted_C25": 4708,
+      "high_confidence_errors_accepted_R0": 4708,
+      "all_errors_accepted_C25": 20460
+    }
+  }
+}

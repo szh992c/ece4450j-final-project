@@ -1,0 +1,2784 @@
+{
+  "kind": "round14-five-seed-cost-v1",
+  "domains": {
+    "cinic-valid": {
+      "aggregate": {
+        "MSP": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.041504260742188,
+            "p95_ms": 5.205309999999998,
+            "throughput_images_s": 328.7846783275523,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 20.295760450000003,
+            "p95_ms": 24.484705,
+            "throughput_images_s": 6306.735848372707,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "Margin": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.021774956054687,
+            "p95_ms": 5.1865,
+            "throughput_images_s": 330.9313282897902,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 20.24516405,
+            "p95_ms": 24.391405000000002,
+            "throughput_images_s": 6322.497544790209,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "DOCTOR": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.037563478515625,
+            "p95_ms": 5.217504999999999,
+            "throughput_images_s": 329.21122704855304,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 20.33715995,
+            "p95_ms": 24.639055,
+            "throughput_images_s": 6293.897491817681,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "Deep Ensemble": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 8.552202390625,
+            "p95_ms": 13.808124999999993,
+            "throughput_images_s": 116.92894465362616,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 58.267639249999995,
+            "p95_ms": 67.634705,
+            "throughput_images_s": 2196.759670506129,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "RM-Clean": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.460527655273438,
+            "p95_ms": 5.866814999999996,
+            "throughput_images_s": 288.9732721760271,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 21.15897055,
+            "p95_ms": 25.649939999999997,
+            "throughput_images_s": 6049.443648382034,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "R0": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.455210047851563,
+            "p95_ms": 5.8457,
+            "throughput_images_s": 289.4180053168682,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 21.114975100000002,
+            "p95_ms": 25.579335,
+            "throughput_images_s": 6062.048351645936,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "R1-A": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 224.33424730078127,
+            "p95_ms": 10.661814999999995,
+            "throughput_images_s": 4.457634142054232,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 40.48460385,
+            "p95_ms": 46.777025,
+            "throughput_images_s": 3161.695751655478,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "R1-B": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 6.523276201171875,
+            "p95_ms": 10.640309999999998,
+            "throughput_images_s": 153.29720360765268,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 40.50324845,
+            "p95_ms": 46.881569999999996,
+            "throughput_images_s": 3160.240348573819,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "C25-A": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 4.262210484375,
+            "p95_ms": 8.362464999999984,
+            "throughput_images_s": 234.62004132971333,
+            "call_fraction": 0.2353515625,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 27.23128945,
+            "p95_ms": 32.852475,
+            "throughput_images_s": 4700.475173422242,
+            "call_fraction": 0.23534375,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "C25-B": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 4.256173698242187,
+            "p95_ms": 8.331629999999993,
+            "throughput_images_s": 234.95281698982424,
+            "call_fraction": 0.2353515625,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 27.195317449999997,
+            "p95_ms": 32.934975,
+            "throughput_images_s": 4706.692622188899,
+            "call_fraction": 0.23534375,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        }
+      },
+      "per_seed": [
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.8694703759765625,
+              "p95_ms": 4.67251,
+              "throughput_images_s": 348.4963665671828,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.843149999999998,
+              "p95_ms": 21.588939999999997,
+              "throughput_images_s": 6450.588742210789,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.857631889648437,
+              "p95_ms": 4.657214999999999,
+              "throughput_images_s": 349.9401037699877,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.73872775,
+              "p95_ms": 21.37243,
+              "throughput_images_s": 6484.713788101161,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.8673751318359377,
+              "p95_ms": 4.6785049999999995,
+              "throughput_images_s": 348.7510193197898,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.835433,
+              "p95_ms": 21.51701,
+              "throughput_images_s": 6453.098351823225,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 8.112915927734374,
+              "p95_ms": 12.801894999999996,
+              "throughput_images_s": 123.26024439393662,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 56.89855175,
+              "p95_ms": 60.07387,
+              "throughput_images_s": 2249.6178911970283,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.263486743164062,
+              "p95_ms": 5.25486,
+              "throughput_images_s": 306.420733007319,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.688505,
+              "p95_ms": 22.587815,
+              "throughput_images_s": 6187.0106128983225,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.2748681835937496,
+              "p95_ms": 5.24692,
+              "throughput_images_s": 305.3558018028767,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.6489215,
+              "p95_ms": 22.330185,
+              "throughput_images_s": 6198.87096766773,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 1095.1943836523437,
+              "p95_ms": 9.724519999999998,
+              "throughput_images_s": 0.9130799198084986,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.529267,
+              "p95_ms": 41.97712,
+              "throughput_images_s": 3238.1070966987577,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.159991728515625,
+              "p95_ms": 9.728399999999999,
+              "throughput_images_s": 162.33788032065593,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.534972749999994,
+              "p95_ms": 41.9699,
+              "throughput_images_s": 3237.6397679444467,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 4.037387006835937,
+              "p95_ms": 7.510505,
+              "throughput_images_s": 247.68495026779482,
+              "call_fraction": 0.24267578125,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 26.536662,
+              "p95_ms": 29.971220000000002,
+              "throughput_images_s": 4823.5154820904,
+              "call_fraction": 0.242578125,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 4.035071723632813,
+              "p95_ms": 7.481114999999998,
+              "throughput_images_s": 247.8270693785068,
+              "call_fraction": 0.24267578125,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 26.37693625,
+              "p95_ms": 29.161714999999987,
+              "throughput_images_s": 4852.724318958764,
+              "call_fraction": 0.242578125,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.7347223828125,
+              "p95_ms": 4.283905,
+              "throughput_images_s": 365.66783022836825,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.666910249999997,
+              "p95_ms": 21.25297,
+              "throughput_images_s": 6508.393965951007,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.71772208984375,
+              "p95_ms": 4.250325,
+              "throughput_images_s": 367.95520915734727,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.586038,
+              "p95_ms": 21.025879999999997,
+              "throughput_images_s": 6535.267622783128,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.731695869140625,
+              "p95_ms": 4.286689999999998,
+              "throughput_images_s": 366.0729626957316,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.618714,
+              "p95_ms": 21.244615,
+              "throughput_images_s": 6524.3827908394,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 7.699171259765625,
+              "p95_ms": 11.724519999999998,
+              "throughput_images_s": 129.88410911519867,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 56.430581000000004,
+              "p95_ms": 59.663945,
+              "throughput_images_s": 2268.273651125442,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.1082616699218755,
+              "p95_ms": 4.7966299999999995,
+              "throughput_images_s": 321.7232351049564,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.34886825,
+              "p95_ms": 21.804899999999996,
+              "throughput_images_s": 6290.2761189188,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.1092903564453125,
+              "p95_ms": 4.77382,
+              "throughput_images_s": 321.6167952687594,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.295289000000004,
+              "p95_ms": 21.933815,
+              "throughput_images_s": 6306.882350874628,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 5.875807656250001,
+              "p95_ms": 8.97223,
+              "throughput_images_s": 170.18936944546104,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.065202,
+              "p95_ms": 41.576025,
+              "throughput_images_s": 3276.573355489113,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 5.87558689453125,
+              "p95_ms": 9.019474999999998,
+              "throughput_images_s": 170.19576392117662,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.03481825,
+              "p95_ms": 41.35913,
+              "throughput_images_s": 3279.1237602342367,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.793035751953125,
+              "p95_ms": 6.5177999999999985,
+              "throughput_images_s": 263.6410688945065,
+              "call_fraction": 0.22265625,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.92857175,
+              "p95_ms": 28.63571,
+              "throughput_images_s": 4936.639057259295,
+              "call_fraction": 0.2221484375,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.7989705615234377,
+              "p95_ms": 6.5813,
+              "throughput_images_s": 263.22920480831175,
+              "call_fraction": 0.22265625,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.926432999999996,
+              "p95_ms": 28.84783,
+              "throughput_images_s": 4937.04629557024,
+              "call_fraction": 0.2221484375,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.109026123046875,
+              "p95_ms": 5.43521,
+              "throughput_images_s": 321.6441291975992,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.30161975,
+              "p95_ms": 24.64274,
+              "throughput_images_s": 6304.915645954801,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.093303012695313,
+              "p95_ms": 5.468929999999999,
+              "throughput_images_s": 323.2790308275237,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.357525,
+              "p95_ms": 24.904159999999997,
+              "throughput_images_s": 6287.601267835849,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.105981796875,
+              "p95_ms": 5.4524,
+              "throughput_images_s": 321.95938849549054,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.430469000000002,
+              "p95_ms": 24.767964999999997,
+              "throughput_images_s": 6265.152307565724,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 8.732019545898437,
+              "p95_ms": 14.584979999999996,
+              "throughput_images_s": 114.52104461558555,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 58.512547,
+              "p95_ms": 68.08479,
+              "throughput_images_s": 2187.565002084083,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.538382543945312,
+              "p95_ms": 6.154509999999998,
+              "throughput_images_s": 282.61500490136257,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 21.298238,
+              "p95_ms": 26.219529999999995,
+              "throughput_images_s": 6009.886827257728,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.5333768505859373,
+              "p95_ms": 6.131064999999997,
+              "throughput_images_s": 283.0153822494679,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 21.101390249999998,
+              "p95_ms": 25.589924999999997,
+              "throughput_images_s": 6065.951033723952,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.695008774414063,
+              "p95_ms": 11.31766,
+              "throughput_images_s": 149.36500215229643,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 40.60492875,
+              "p95_ms": 47.34406999999999,
+              "throughput_images_s": 3152.326674135588,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.680946284179687,
+              "p95_ms": 11.231874999999999,
+              "throughput_images_s": 149.67939532278157,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 40.665281750000005,
+              "p95_ms": 47.627779999999994,
+              "throughput_images_s": 3147.6481777972676,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 4.393495224609374,
+              "p95_ms": 8.969024999999998,
+              "throughput_images_s": 227.60921518673325,
+              "call_fraction": 0.24267578125,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 27.43726225,
+              "p95_ms": 33.40212499999999,
+              "throughput_images_s": 4665.188488330318,
+              "call_fraction": 0.2431640625,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 4.375655732421874,
+              "p95_ms": 8.882579999999999,
+              "throughput_images_s": 228.53717503193784,
+              "call_fraction": 0.24267578125,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 27.544423500000004,
+              "p95_ms": 33.616755,
+              "throughput_images_s": 4647.038628345225,
+              "call_fraction": 0.2431640625,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.485826479492187,
+              "p95_ms": 6.395884999999999,
+              "throughput_images_s": 286.87601229814493,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 21.903882000000003,
+              "p95_ms": 25.4801,
+              "throughput_images_s": 5843.713000280041,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.4412839990234376,
+              "p95_ms": 6.362044999999999,
+              "throughput_images_s": 290.5892103888486,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 21.7721525,
+              "p95_ms": 25.15527,
+              "throughput_images_s": 5879.069605083833,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.4837360351562503,
+              "p95_ms": 6.382344999999999,
+              "throughput_images_s": 287.0481545985296,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 21.9649865,
+              "p95_ms": 25.505885,
+              "throughput_images_s": 5827.456347400896,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 9.712466508789063,
+              "p95_ms": 15.668245,
+              "throughput_images_s": 102.9604579943801,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 62.7876635,
+              "p95_ms": 68.904105,
+              "throughput_images_s": 2038.617028646081,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.975814096679687,
+              "p95_ms": 7.137825,
+              "throughput_images_s": 251.5208145257918,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 22.871788249999998,
+              "p95_ms": 26.838999999999995,
+              "throughput_images_s": 5596.414176316101,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.9491765820312494,
+              "p95_ms": 7.019405,
+              "throughput_images_s": 253.21734271138934,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 22.92356725,
+              "p95_ms": 26.645254999999995,
+              "throughput_images_s": 5583.773179979219,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 7.43247310546875,
+              "p95_ms": 12.2651,
+              "throughput_images_s": 134.54471826668416,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 43.699641250000006,
+              "p95_ms": 48.33942999999999,
+              "throughput_images_s": 2929.085830881964,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 7.4401736962890626,
+              "p95_ms": 12.346765,
+              "throughput_images_s": 134.40546428355165,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 43.801056499999994,
+              "p95_ms": 48.021075,
+              "throughput_images_s": 2922.3039403170565,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 4.844872021484375,
+              "p95_ms": 10.010229999999998,
+              "throughput_images_s": 206.40380087761727,
+              "call_fraction": 0.2255859375,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 29.718306499999997,
+              "p95_ms": 34.73557499999999,
+              "throughput_images_s": 4307.109491585599,
+              "call_fraction": 0.2256640625,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 4.841270678710937,
+              "p95_ms": 9.96674,
+              "throughput_images_s": 206.5573413189666,
+              "call_fraction": 0.2255859375,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 29.555867499999998,
+              "p95_ms": 34.25701999999999,
+              "throughput_images_s": 4330.781358388483,
+              "call_fraction": 0.2256640625,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.0084759423828125,
+              "p95_ms": 4.883014999999999,
+              "throughput_images_s": 332.39421526102245,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.76324025,
+              "p95_ms": 21.239294999999995,
+              "throughput_images_s": 6476.67074734873,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.9989337890625,
+              "p95_ms": 4.900544999999999,
+              "throughput_images_s": 333.45184333416415,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.771377,
+              "p95_ms": 21.341555,
+              "throughput_images_s": 6474.0053259821,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.999028559570313,
+              "p95_ms": 4.841015,
+              "throughput_images_s": 333.44130612189815,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.83619725,
+              "p95_ms": 21.572685,
+              "throughput_images_s": 6452.8497265270935,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 8.5044387109375,
+              "p95_ms": 13.120024999999998,
+              "throughput_images_s": 117.58565544295203,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 56.708853,
+              "p95_ms": 60.854935,
+              "throughput_images_s": 2257.143165988563,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.4166932226562494,
+              "p95_ms": 5.476549999999999,
+              "throughput_images_s": 292.6806519733625,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.58745325,
+              "p95_ms": 22.350775,
+              "throughput_images_s": 6217.379024285095,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.409338266601563,
+              "p95_ms": 5.463954999999999,
+              "throughput_images_s": 293.31205113794783,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.605707500000005,
+              "p95_ms": 22.287869999999995,
+              "throughput_images_s": 6211.871152689126,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.473563315429688,
+              "p95_ms": 10.17203,
+              "throughput_images_s": 154.47442950260606,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.52398025,
+              "p95_ms": 42.63941,
+              "throughput_images_s": 3238.5402277393355,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.45968240234375,
+              "p95_ms": 10.112419999999998,
+              "throughput_images_s": 154.80637246765764,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.480113,
+              "p95_ms": 42.56471,
+              "throughput_images_s": 3242.138643321512,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 4.242262416992188,
+              "p95_ms": 8.284105,
+              "throughput_images_s": 235.72327727642352,
+              "call_fraction": 0.2431640625,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 26.535644750000003,
+              "p95_ms": 29.286325,
+              "throughput_images_s": 4823.700392657691,
+              "call_fraction": 0.2431640625,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 4.229899794921875,
+              "p95_ms": 8.236109999999998,
+              "throughput_images_s": 236.41221978840514,
+              "call_fraction": 0.2431640625,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 26.572927,
+              "p95_ms": 29.387264999999992,
+              "throughput_images_s": 4816.932662329596,
+              "call_fraction": 0.2431640625,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        }
+      ]
+    },
+    "stl": {
+      "aggregate": {
+        "MSP": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 2.8342642773437503,
+            "p95_ms": 4.5,
+            "throughput_images_s": 352.825249216771,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 19.6215138,
+            "p95_ms": 20.92279,
+            "throughput_images_s": 6523.451824598773,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "Margin": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 2.8178682773437504,
+            "p95_ms": 4.485609999999998,
+            "throughput_images_s": 354.87819215688995,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 19.575060650000005,
+            "p95_ms": 20.871525000000002,
+            "throughput_images_s": 6538.932486015055,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "DOCTOR": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 2.832587755859375,
+            "p95_ms": 4.503009999999998,
+            "throughput_images_s": 353.03407561917226,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 19.611585950000002,
+            "p95_ms": 21.007395000000002,
+            "throughput_images_s": 6526.754150650421,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "Deep Ensemble": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 8.003855603515627,
+            "p95_ms": 12.365904999999998,
+            "throughput_images_s": 124.93978521561013,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 56.160245950000004,
+            "p95_ms": 58.997445,
+            "throughput_images_s": 2279.19229759,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "RM-Clean": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.219586662109375,
+            "p95_ms": 5.065904999999999,
+            "throughput_images_s": 310.59887648585004,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 20.395496950000002,
+            "p95_ms": 22.025855,
+            "throughput_images_s": 6275.895130861226,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "R0": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.2162268183593756,
+            "p95_ms": 5.060804999999999,
+            "throughput_images_s": 310.9233448000749,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 20.384138200000002,
+            "p95_ms": 21.860985,
+            "throughput_images_s": 6279.392277668132,
+            "call_fraction": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "R1-A": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 6.549099381835938,
+            "p95_ms": 9.482904999999999,
+            "throughput_images_s": 152.69275081906997,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 39.06314895,
+            "p95_ms": 41.615705,
+            "throughput_images_s": 3276.7455630327518,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "R1-B": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 6.085790682617187,
+            "p95_ms": 9.4714,
+            "throughput_images_s": 164.31718607350314,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 39.05230805,
+            "p95_ms": 41.686305,
+            "throughput_images_s": 3277.655185862952,
+            "call_fraction": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "C25-A": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.758241966796875,
+            "p95_ms": 6.742604999999999,
+            "throughput_images_s": 266.0818565794191,
+            "call_fraction": 0.17001953125,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 25.80021035,
+            "p95_ms": 28.94784,
+            "throughput_images_s": 4961.199860915088,
+            "call_fraction": 0.1701171875,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        },
+        "C25-B": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.7608931787109374,
+            "p95_ms": 6.731209999999998,
+            "throughput_images_s": 265.89428427817097,
+            "call_fraction": 0.17001953125,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 70.66796875
+          },
+          "128": {
+            "requests": 2000,
+            "mean_ms": 25.82848835,
+            "p95_ms": 28.893065,
+            "throughput_images_s": 4955.768152804033,
+            "call_fraction": 0.1701171875,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125,
+            "incremental_peak_mib": 352.0
+          }
+        }
+      },
+      "per_seed": [
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.8957903857421874,
+              "p95_ms": 4.559405,
+              "throughput_images_s": 345.3288625183764,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.530972000000002,
+              "p95_ms": 20.782030000000002,
+              "throughput_images_s": 6553.693282648707,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.8759367382812497,
+              "p95_ms": 4.57966,
+              "throughput_images_s": 347.712794474621,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.471508,
+              "p95_ms": 20.5758,
+              "throughput_images_s": 6573.707593679956,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.8888282421874996,
+              "p95_ms": 4.575514999999999,
+              "throughput_images_s": 346.16111314488285,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.54701675,
+              "p95_ms": 20.64019,
+              "throughput_images_s": 6548.313823898473,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 8.178191889648437,
+              "p95_ms": 12.355715,
+              "throughput_images_s": 122.27641677933138,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 55.73619425000001,
+              "p95_ms": 58.209849999999996,
+              "throughput_images_s": 2296.532831536125,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.287465600585938,
+              "p95_ms": 5.157825,
+              "throughput_images_s": 304.185692413562,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.34171425,
+              "p95_ms": 21.641639999999995,
+              "throughput_images_s": 6292.488353089514,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.2759635058593743,
+              "p95_ms": 5.125725,
+              "throughput_images_s": 305.25370573005597,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.3181105,
+              "p95_ms": 21.665335,
+              "throughput_images_s": 6299.798399068653,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.22495828125,
+              "p95_ms": 9.555229999999998,
+              "throughput_images_s": 160.64364688387846,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 38.9067735,
+              "p95_ms": 40.824155,
+              "throughput_images_s": 3289.9155721560924,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.210685893554688,
+              "p95_ms": 9.489029999999996,
+              "throughput_images_s": 161.01281197263216,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 38.883737499999995,
+              "p95_ms": 40.923775,
+              "throughput_images_s": 3291.864625924913,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.851123623046875,
+              "p95_ms": 7.191039999999999,
+              "throughput_images_s": 259.66447662587234,
+              "call_fraction": 0.17919921875,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.64743425,
+              "p95_ms": 28.361184999999995,
+              "throughput_images_s": 4990.7526324977325,
+              "call_fraction": 0.178984375,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.8718391015625,
+              "p95_ms": 7.237849999999999,
+              "throughput_images_s": 258.2751952673976,
+              "call_fraction": 0.17919921875,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.893536999999995,
+              "p95_ms": 28.34282,
+              "throughput_images_s": 4943.318481364675,
+              "call_fraction": 0.178984375,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.847238388671875,
+              "p95_ms": 4.506,
+              "throughput_images_s": 351.21751799169186,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.5404865,
+              "p95_ms": 20.611755,
+              "throughput_images_s": 6550.502209860538,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.8232607373046874,
+              "p95_ms": 4.47102,
+              "throughput_images_s": 354.20037079348214,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.4768145,
+              "p95_ms": 20.551415,
+              "throughput_images_s": 6571.916572907751,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.83691947265625,
+              "p95_ms": 4.5027099999999995,
+              "throughput_images_s": 352.4950248459767,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.520735,
+              "p95_ms": 20.571874999999995,
+              "throughput_images_s": 6557.130149044081,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 8.041705195312499,
+              "p95_ms": 12.274885,
+              "throughput_images_s": 124.35173582126573,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 55.75397124999999,
+              "p95_ms": 58.26856,
+              "throughput_images_s": 2295.800588375129,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.214337504882812,
+              "p95_ms": 5.011514999999999,
+              "throughput_images_s": 311.1060983735925,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.28053375,
+              "p95_ms": 21.503204999999998,
+              "throughput_images_s": 6311.470969051788,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.221555961914062,
+              "p95_ms": 5.031409999999999,
+              "throughput_images_s": 310.409010994134,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.24709775,
+              "p95_ms": 21.48562,
+              "throughput_images_s": 6321.893714371978,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.113212705078125,
+              "p95_ms": 9.410004999999998,
+              "throughput_images_s": 163.58010889582164,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 38.83094825,
+              "p95_ms": 40.940129999999996,
+              "throughput_images_s": 3296.339795152955,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.103442846679687,
+              "p95_ms": 9.445289999999998,
+              "throughput_images_s": 163.84195365145536,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 38.777485750000004,
+              "p95_ms": 40.8,
+              "throughput_images_s": 3300.8844571621044,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.7574065576171876,
+              "p95_ms": 6.948239999999999,
+              "throughput_images_s": 266.14101632753955,
+              "call_fraction": 0.17041015625,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.734303250000004,
+              "p95_ms": 28.677114999999993,
+              "throughput_images_s": 4973.905792456222,
+              "call_fraction": 0.169921875,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.758775737304687,
+              "p95_ms": 6.98213,
+              "throughput_images_s": 266.04407123183995,
+              "call_fraction": 0.17041015625,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.595204,
+              "p95_ms": 28.435084999999997,
+              "throughput_images_s": 5000.936894271286,
+              "call_fraction": 0.169921875,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.9188012255859372,
+              "p95_ms": 4.643339999999999,
+              "throughput_images_s": 342.60640677895225,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.63757175,
+              "p95_ms": 20.963039999999996,
+              "throughput_images_s": 6518.117495866056,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.9079864453125,
+              "p95_ms": 4.659405,
+              "throughput_images_s": 343.880557494324,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.56144675,
+              "p95_ms": 20.888309999999997,
+              "throughput_images_s": 6543.483293228298,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.913876069335937,
+              "p95_ms": 4.634564999999999,
+              "throughput_images_s": 343.1854945800412,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.58456325,
+              "p95_ms": 21.02328,
+              "throughput_images_s": 6535.75973924259,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 8.282212519531251,
+              "p95_ms": 12.604424999999999,
+              "throughput_images_s": 120.74068343957407,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 56.0252415,
+              "p95_ms": 58.830825,
+              "throughput_images_s": 2284.684484581829,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.3125924951171877,
+              "p95_ms": 5.231605,
+              "throughput_images_s": 301.8783630869222,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.37029075,
+              "p95_ms": 22.088070000000002,
+              "throughput_images_s": 6283.660924181949,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.316825576171875,
+              "p95_ms": 5.233594999999998,
+              "throughput_images_s": 301.4930924266911,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.359320249999996,
+              "p95_ms": 21.78091,
+              "throughput_images_s": 6287.046837921813,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 8.5452402734375,
+              "p95_ms": 9.667605,
+              "throughput_images_s": 117.02421090586014,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.02394875,
+              "p95_ms": 41.839234999999995,
+              "throughput_images_s": 3280.037107982313,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 6.2762387402343744,
+              "p95_ms": 9.691214999999998,
+              "throughput_images_s": 159.33109643988095,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 38.96222350000001,
+              "p95_ms": 41.554395,
+              "throughput_images_s": 3285.2334518331577,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.8668926318359373,
+              "p95_ms": 7.2359949999999955,
+              "throughput_images_s": 258.60557693457764,
+              "call_fraction": 0.16650390625,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.73342625,
+              "p95_ms": 28.868775,
+              "throughput_images_s": 4974.075304099857,
+              "call_fraction": 0.16666015625,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.861100532226563,
+              "p95_ms": 7.169164999999995,
+              "throughput_images_s": 258.99351536007134,
+              "call_fraction": 0.16650390625,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.757476750000002,
+              "p95_ms": 29.05933499999999,
+              "throughput_images_s": 4969.430866321174,
+              "call_fraction": 0.16666015625,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.7518778613281247,
+              "p95_ms": 4.405405,
+              "throughput_images_s": 363.38822084108597,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.604370000000003,
+              "p95_ms": 21.100525,
+              "throughput_images_s": 6529.156509492525,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.7316802783203125,
+              "p95_ms": 4.380584999999998,
+              "throughput_images_s": 366.07505202435027,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.64189225,
+              "p95_ms": 21.675695,
+              "throughput_images_s": 6516.68374771784,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.755712470703125,
+              "p95_ms": 4.41202,
+              "throughput_images_s": 362.88256145418836,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.627218250000002,
+              "p95_ms": 21.08909,
+              "throughput_images_s": 6521.555850126647,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 7.745999741210937,
+              "p95_ms": 12.383899999999997,
+              "throughput_images_s": 129.09889406266225,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 56.47667500000001,
+              "p95_ms": 60.41605,
+              "throughput_images_s": 2266.4223770255594,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.134331875,
+              "p95_ms": 4.97132,
+              "throughput_images_s": 319.04726106899574,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.426451750000002,
+              "p95_ms": 22.319589999999998,
+              "throughput_images_s": 6266.384468854214,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.127437895507813,
+              "p95_ms": 4.991705,
+              "throughput_images_s": 319.75055409937295,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.41774475,
+              "p95_ms": 22.19438,
+              "throughput_images_s": 6269.056723319063,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 5.918171596679687,
+              "p95_ms": 9.430445,
+              "throughput_images_s": 168.97110596810626,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.143190249999996,
+              "p95_ms": 42.08586,
+              "throughput_images_s": 3270.045164497036,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 5.904789536132812,
+              "p95_ms": 9.39364,
+              "throughput_images_s": 169.3540462163405,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.207091250000005,
+              "p95_ms": 42.44526499999999,
+              "throughput_images_s": 3264.7155379066785,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.6419719824218753,
+              "p95_ms": 6.2575449999999995,
+              "throughput_images_s": 274.5765219574836,
+              "call_fraction": 0.16455078125,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.648678250000003,
+              "p95_ms": 28.73421,
+              "throughput_images_s": 4990.510573385979,
+              "call_fraction": 0.1655078125,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.643645385742188,
+              "p95_ms": 6.237164999999999,
+              "throughput_images_s": 274.45041823034217,
+              "call_fraction": 0.16455078125,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 25.749329250000002,
+              "p95_ms": 28.69395,
+              "throughput_images_s": 4971.003273803724,
+              "call_fraction": 0.1655078125,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        },
+        {
+          "MSP": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.7576135253906253,
+              "p95_ms": 4.32653,
+              "throughput_images_s": 362.63239601653265,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.794168749999997,
+              "p95_ms": 21.319059999999997,
+              "throughput_images_s": 6466.550912879331,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Margin": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.7504771875000005,
+              "p95_ms": 4.328069999999999,
+              "throughput_images_s": 363.57327541005094,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.723641750000002,
+              "p95_ms": 21.40241,
+              "throughput_images_s": 6489.673743947412,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "DOCTOR": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 2.7676025244140625,
+              "p95_ms": 4.36241,
+              "throughput_images_s": 361.3235611611942,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 19.7783965,
+              "p95_ms": 21.609175,
+              "throughput_images_s": 6471.707653347935,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "Deep Ensemble": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 7.771168671875,
+              "p95_ms": 11.935439999999996,
+              "throughput_images_s": 128.68077405386228,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 56.80914775,
+              "p95_ms": 60.97799499999999,
+              "throughput_images_s": 2253.158251260687,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "RM-Clean": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.149205834960937,
+              "p95_ms": 4.890325,
+              "throughput_images_s": 317.54037443297324,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.55849425,
+              "p95_ms": 22.278844999999997,
+              "throughput_images_s": 6226.136916617811,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R0": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.13935115234375,
+              "p95_ms": 4.853944999999998,
+              "throughput_images_s": 318.53715990115614,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 20.57841775,
+              "p95_ms": 22.62534,
+              "throughput_images_s": 6220.108929414653,
+              "call_fraction": 0.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 5.9439140527343755,
+              "p95_ms": 9.169915,
+              "throughput_images_s": 168.23931017979146,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.410884,
+              "p95_ms": 42.576335,
+              "throughput_images_s": 3247.8337709958496,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "R1-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 5.933796396484375,
+              "p95_ms": 9.141115,
+              "throughput_images_s": 168.5261733268224,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 39.43100225,
+              "p95_ms": 42.525944999999986,
+              "throughput_images_s": 3246.17668068531,
+              "call_fraction": 1.0,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-A": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.6738150390625,
+              "p95_ms": 6.3460149999999995,
+              "throughput_images_s": 272.1966101633642,
+              "call_fraction": 0.16943359375,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 26.23720975,
+              "p95_ms": 29.71434,
+              "throughput_images_s": 4878.5675466119255,
+              "call_fraction": 0.16951171875,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          },
+          "C25-B": {
+            "1": {
+              "requests": 20480,
+              "mean_ms": 3.6691051367187497,
+              "p95_ms": 6.3077,
+              "throughput_images_s": 272.5460194619257,
+              "call_fraction": 0.16943359375,
+              "peak_allocated_mib": 201.32470703125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 70.66796875
+            },
+            "128": {
+              "requests": 400,
+              "mean_ms": 26.14689475,
+              "p95_ms": 29.256784999999997,
+              "throughput_images_s": 4895.418795381046,
+              "call_fraction": 0.16951171875,
+              "peak_allocated_mib": 482.65673828125,
+              "shared_resident_mib": 130.65673828125,
+              "incremental_peak_mib": 352.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "cinic-valid": {
+      "C25-A": {
+        "mean_saving": 0.9810006250242285,
+        "saving95": [
+          0.3375188582186969,
+          0.9975276615564312
+        ],
+        "p95_increase": -0.2127654402520881,
+        "p95_increase95": [
+          -0.24744659271533892,
+          -0.17593725625523043
+        ],
+        "relative_MSP_mean": 1.4013495030695553,
+        "relative_MSP_mean95": [
+          1.37889080032306,
+          1.4242010047363136
+        ],
+        "pass": true,
+        "p95_estimand": "ratio of five-seed mean within-seed P95; pooled P95 also reported"
+      },
+      "C25-B": {
+        "mean_saving": 0.3475404739910314,
+        "saving95": [
+          0.3374488618796467,
+          0.3574143487641105
+        ],
+        "p95_increase": -0.21531882750860587,
+        "p95_increase95": [
+          -0.24836180706733318,
+          -0.18252112524590555
+        ],
+        "relative_MSP_mean": 1.399364700282746,
+        "relative_MSP_mean95": [
+          1.3776860473597456,
+          1.4212098399647926
+        ],
+        "pass": true,
+        "p95_estimand": "ratio of five-seed mean within-seed P95; pooled P95 also reported"
+      }
+    },
+    "stl": {
+      "C25-A": {
+        "mean_saving": 0.42614369584611334,
+        "saving95": [
+          0.37571408261724515,
+          0.6110320786236607
+        ],
+        "p95_increase": -0.2806154357528179,
+        "p95_increase95": [
+          -0.3131622468591967,
+          -0.2239290347574878
+        ],
+        "relative_MSP_mean": 1.326002658552035,
+        "relative_MSP_mean95": [
+          1.3087332922058894,
+          1.3438477060305278
+        ],
+        "pass": true,
+        "p95_estimand": "ratio of five-seed mean within-seed P95; pooled P95 also reported"
+      },
+      "C25-B": {
+        "mean_saving": 0.3820206157511862,
+        "saving95": [
+          0.37346915240613643,
+          0.390100256207328
+        ],
+        "p95_increase": -0.28045374614956775,
+        "p95_increase95": [
+          -0.3154258186190944,
+          -0.22177873887953906
+        ],
+        "relative_MSP_mean": 1.3269380730563405,
+        "relative_MSP_mean95": [
+          1.3095165536563684,
+          1.3451279827858866
+        ],
+        "pass": true,
+        "p95_estimand": "ratio of five-seed mean within-seed P95; pooled P95 also reported"
+      }
+    }
+  },
+  "primary_cost_pass": true,
+  "processes": 20,
+  "blocks": 100,
+  "single_requests": 2048000,
+  "batch128_requests": 40000,
+  "images_per_pool": 1024,
+  "methods": [
+    "MSP",
+    "Margin",
+    "DOCTOR",
+    "Deep Ensemble",
+    "RM-Clean",
+    "R0",
+    "R1-A",
+    "R1-B",
+    "C25-A",
+    "C25-B"
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261173,
+  "source_sha256": "d4d7bc877449565bc5023bb54c3ec2c648bd816ddcea405d62a636f57feb5724",
+  "fitting_sha256": "38c3599f9098f2227b9e93001dce0f1a254bccde424013f54ddb4e48edd59c67",
+  "trajectory_events": 12,
+  "seconds": 33766.109098099994,
+  "manifest_sha256": "ff50e62d32d28efac83b10e48ed1e48f098388fabcec3fdbae2dc8b3f9a4d95f"
+}

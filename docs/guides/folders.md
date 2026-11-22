@@ -1,5 +1,7 @@
 # 文件夹怎么用
 
+当前第十四轮完整实验、独立复核与归档已完成，从[本轮索引](../experiments/round14/README.md)查看正式结果、成本异常与证据。[维护指南](maintenance.md)记录今后的收尾规则，[本次整理凭证](../experiments/round14/repository/README.md)记录临时材料与早期支持日志的移动。
+
 2026-11-19实验已按实体分组，入口见[分组索引](../experiments/README.md)及[迁移核验](../experiments/shared/directory-migration.md)。`docs/experiments/<实验ID>/`存README／plan／results／review，`outputs/experiments/<实验ID>/`存runs／audits／analysis／history；时间戳名和运行内部结构保留。课程、ZIP、数据、环境、third_party和.deja保持位置。
 
 2026-11-18整理后，从[项目首页](../../README.md)或[当前课程材料](../course/README.md)进入。英文Proposal及当前成品都放在固定入口；历史实验按原时间戳保存，路径映射由[运行登记表](../experiments/runs.json)维护。
@@ -13,7 +15,9 @@
 | `src/`、`scripts/`、`tests/` | 模型实现、运行及验证工具 | 训练、评估、回放、生成材料 |
 | `third_party/` | 引用的作者源码与许可证 | 核对复用范围 |
 | 根目录`data/` | 已解压CIFAR、受扰数组、外部数据与固定划分 | 本地训练或图片评估 |
-| `outputs/时间戳目录/` | 正式模型、预测、bootstrap、日志和审计 | 复算结果或追溯实验 |
+| `outputs/experiments/<实验ID>/runs、audits、analysis、history` | 正式模型、预测、bootstrap、日志和审计，试跑／失败另归history | 复算结果或追溯实验 |
+| `outputs/旧时间戳目录/` | 历史junction／hardlink兼容入口 | 原协议按逻辑路径和预期摘要访问 |
+| `tmp/` | 运行中的临时核验与缓存，任务收尾时按证据价值归档 | 不作为正式结果入口 |
 | `outputs/course-delivery-20261117/` | 当前本地成品、构建、35张验证预览与测试日志 | 检查生成和交付证据 |
 | `outputs/_archive/` | 被替代构建、旧包、失败轨迹、旧工具与整理记录 | 查询历史版本或恢复旧路径 |
 | `.venv/` | PDF工具环境 | 生成PDF，保留本地 |
@@ -22,12 +26,14 @@
 
 ## 归档位置
 
-本次旧课程构建、预览及历史核验记录进入`outputs/_archive/course-builds/20261118-evening/`。中文／未署名的两个旧ZIP保留于`outputs/_archive/course-packages/20261118-1632/`；旧材料工具进入`outputs/_archive/tools/course-tools-20261118/`，依赖锁文件和二进制仍在。当前英文成品在`docs/course/deliverables/`及本地交付目录，尚未重新打包ZIP。
+第十四轮试跑、原成本审计失败、被替代版本、早期支持与临时核验材料集中在`outputs/experiments/round14/history/`。正式、支持和维护三份恢复映射分别保留原摘要；最新说明见[执行与恢复](../experiments/round14/execution.md)。旧泄露审计的临时JSON、图片、日志与辅助程序归`outputs/experiments/shared/history/`，原正式来源和公开副本继续保留。
+
+2026-11-18旧课程构建、预览及历史核验记录进入`outputs/_archive/course-builds/20261118-evening/`。中文／未署名的两个旧ZIP保留于`outputs/_archive/course-packages/20261118-1632/`；旧材料工具进入`outputs/_archive/tools/course-tools-20261118/`，依赖锁文件和二进制仍在。当前课程成品及ZIP版本以[课程入口](../course/README.md)为准。
 
 正式实验实体已经迁移，旧目录junction／旧文件hardlink供原入口访问。冻结键仍用原逻辑路径和预期摘要，历史源码／原文快照与当前修订分开保存。失败和负结果在所属实验history或独立失败记录中；现位置优先看登记的current_path，不能用新摘要覆盖旧协议。
 
 ## 删除范围
 
-本次只删除与保留文件大小、SHA-256相同的重复预览／课件／旧PDF、Python字节码缓存，以及已逐文件核对8个解压成员的CIFAR下载压缩包。已解压数据、固定划分、模型和冻结预测保留。
+2026-11-18整理只删除与保留文件大小、SHA-256相同的重复预览／课件／旧PDF、Python字节码缓存，以及已逐文件核对8个解压成员的CIFAR下载压缩包。此次2026-11-22仓库收尾采用归档保留，实际删除数量见整理凭证。已解压数据、固定划分、模型和冻结预测继续保留。
 
 GitHub上传范围见[说明](github.md)。代码、当前文档和少量成品随仓库保存，完整数据、权重、ZIP和归档留在本地。

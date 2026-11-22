@@ -1,0 +1,7 @@
+test_large_request_roundoff_is_compensated_and_tampering_is_rejected (test_cost_precision.CostPrecisionTests.test_large_request_roundoff_is_compensated_and_tampering_is_rejected) ... ok
+test_normal_means_keep_the_original_absolute_limit (test_cost_precision.CostPrecisionTests.test_normal_means_keep_the_original_absolute_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.162s
+
+OK

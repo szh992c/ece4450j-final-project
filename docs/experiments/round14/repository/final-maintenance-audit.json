@@ -1,0 +1,22 @@
+{
+  "schema": "round14-repository-maintenance-final-record-v1",
+  "pass": true,
+  "support_files_moved": 144,
+  "temporary_files_moved": 61,
+  "failure_files_moved": 1,
+  "total_files_moved": 206,
+  "files_deleted": 0,
+  "registry_rows_verified": 217,
+  "historical_registry_rows_preserved": 161,
+  "historical_relocations_preserved": 279,
+  "initial_repository_verification_sha256": "3b3a7ceeeb25ea8a53a952154bb10485a0a3a9d59d493a7de1e4f7654dd75687",
+  "initial_project_links_verified": 1949,
+  "failure_recovery_move_sha256": "fb21f3ae2734e838f40533966cae035aecb074ffd7056db21703ea03c4fa8f2d",
+  "original_failed_verifier_sha256": "b73cd95372525a01ffa5fa4eb2fa4810c49dad7cb1fde7b41fec7e709821a9c6",
+  "corrected_verifier_sha256": "aeba52431394c40b60265f4192180531b6808168f02f2d7aa3af2e071371a0b8",
+  "source_script_sha256": "9864102dc2fcf032eb2193dec2d373c6e85f7bdf8794d2dd3ae3c82ff51a623d",
+  "new_training": false,
+  "new_scoring": false,
+  "new_timing": false,
+  "new_bootstrap": false
+}

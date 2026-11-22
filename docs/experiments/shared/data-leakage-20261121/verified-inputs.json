@@ -1,0 +1,12 @@
+{
+  "split-ids.npz": "ced2e357bfd0d9343dfc68ea4a3af2d240b903978e62b4313730fc995e115019",
+  "fit/input.npz": "d6c6a5df167d48912ac04aa84f6e5057c100d39cdf49b4758053b20f585758fc",
+  "fit/fold-0/split.json": "fb4449688b70a7ee029dd6bd418eecaff51b83eb1a9a86cbf057453944d25bd7",
+  "fit/fold-1/split.json": "f830e83d703091cf3c7e33a873a63c86bc3dfef210e4ead1a9ad51de9cec01c3",
+  "fit/fold-2/split.json": "e29623e955addac6ac2199ed46ef1d96399d8521243883e57b3165bcc30504b9",
+  "fit/fold-3/split.json": "3c8f8327ccbb513ca144a682d41a6c3304b8f320f43506c9d5c7085a64adf39f",
+  "fit/fold-4/split.json": "45248bb9a65e82d07034001127589570179afa49ff742ccd83d1f5be96ec6a21",
+  "policy/models/R0.joblib": "4018f1de90018540bc171d0138dd7c34120f158fda27f03a61ee0ac288658c41",
+  "policy/models/R1-43.joblib": "f0a19f705fdba7f69641b6751ac330d987fc9a22d4f8a51baa820d7c13e55e8e",
+  "policy/models/R1-44.joblib": "5d7a7d419437ea429fc4a48d685e713fb1279ada81e5930c5bc0aa88d7abf402"
+}

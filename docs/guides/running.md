@@ -1,5 +1,7 @@
 # 运行与复现指南
 
+第十四轮采用显式 seed／group／main、aux-A、aux-B 角色与整组隔离 manifest，十五个成员各 200 epoch，完整实验及六阶段独立审计已完成。[结果](../experiments/round14/results.md)、[执行与恢复](../experiments/round14/execution.md)与[补充成本精度证据](../experiments/round14/cost-precision/README.md)记录正式源码及同数据审计恢复；254 项正式完整测试与 2 项补充核心回归分别保存。
+
 第十二轮冻结候选确认已完成，见[指标／成本与复核](../experiments/round12/results.md)。原运行目录不可覆盖；新审计使用`python -m scripts.audit_independent_confirmation_round12 selection|quality|cost --run outputs/experiments/round12/runs/independent-confirmation-20261119 --output outputs/experiments/round12/audits/YOUR_NEW_AUDIT`，只复算保存产物，不重新训练或计时，已封存运行不追加审计指针。原第十一轮失败目录保持原字节，Demo和课程提交包未自动升级。
 
 第十一轮已结束于CINIC输入模式失败，独立质量未确认，原Demo继续使用RM-Clean；[结果](../experiments/round11/results.md)记录未执行范围。新的分阶段CLI为`python -m scripts.run_independent_model_round11 prepare|fit|policy|check|confirm|benchmark --output NEW_RUN`，默认输出进入`outputs/experiments/round11/runs/`新时间戳目录，完成／失败目录不可继续或覆盖。本轮禁止重开确认追求过线。
@@ -44,7 +46,7 @@ python -m src.train_classifier --download --device cuda --epochs 200 --batch-siz
 
 程序结束前重建最佳模型，确认重载后的验证指标一致。`--output-dir` 可指定新目录；已有输出目录会被拒绝，避免覆盖实验。
 
-当前 checkpoint 用于保存最佳分类器，不提供中断训练续跑功能。固定缩放将像素映射到 `[-1, 1]`；训练使用随机裁剪和水平翻转，验证不使用随机增强。Windows 默认 `--workers 0`，可按设备情况调整。
+上述历史入口的 checkpoint 用于保存最佳分类器，不提供中断训练续跑功能。第十四轮的 `train_pipeline_member_round14` 另保存模型、优化器、scheduler和完整随机状态，支持同seed、同配置恢复。固定缩放将像素映射到 `[-1, 1]`；训练使用随机裁剪和水平翻转，验证不使用随机增强。Windows 默认 `--workers 0`，可按设备情况调整。
 
 运行基础测试：
 

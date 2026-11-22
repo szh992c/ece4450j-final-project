@@ -1,0 +1,14 @@
+{
+  "kind": "round14-independent-hierarchical-statistics-audit-v1",
+  "pass": true,
+  "bootstrap_draws_each": 10000,
+  "risk_fields_reconstructed": 2200000,
+  "maximum_difference": 0.0,
+  "all_seed_and_group_draws_regenerated": true,
+  "t_df4_and_percentile_intervals_recomputed": true,
+  "analysis_summary_sha256": "34cba724dce4d8afb787f2370bf288f427d5491788eb063f22d58f4c44558090",
+  "auditor_sha256": "92eee68218cafee143c338b4638d62f4caf0f3ddfa55917f04edacb1276bba1c",
+  "trajectory_events": 13,
+  "seconds": 574.9607467999958,
+  "manifest_sha256": "edf7cfc9a61521062c358ecc181ba31c1712dbffcd714e0f3b717d2a3da72482"
+}

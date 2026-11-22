@@ -1,0 +1,278 @@
+[
+  {
+    "distance": 2,
+    "left": {
+      "dataset": "CIFAR10/train",
+      "id": 7524,
+      "role": "classifier_train",
+      "class": 6,
+      "phash64": "2fcdd80b941e9836",
+      "source_filename": "leopard_frog_s_001615.png"
+    },
+    "right": {
+      "dataset": "CIFAR10/test",
+      "id": 6563,
+      "role": "official_test",
+      "class": 6,
+      "phash64": "2fcdd80a941eb836",
+      "source_filename": "rana_pipiens_s_000882.png"
+    },
+    "RGB_mean_absolute_difference": 10.618489583333334,
+    "RGB_RMSE": 16.00321419538379,
+    "RGB_correlation": 0.988586216605331,
+    "same_label": true
+  },
+  {
+    "distance": 2,
+    "left": {
+      "dataset": "CIFAR10/train",
+      "id": 39948,
+      "role": "classifier_train",
+      "class": 1,
+      "phash64": "90e16d1ed2396fc2",
+      "source_filename": "convertible_s_001001.png"
+    },
+    "right": {
+      "dataset": "CIFAR10/test",
+      "id": 8445,
+      "role": "official_test",
+      "class": 1,
+      "phash64": "90616d1ed23d6fc2",
+      "source_filename": "convertible_s_000051.png"
+    },
+    "RGB_mean_absolute_difference": 10.976236979166666,
+    "RGB_RMSE": 16.09565118220343,
+    "RGB_correlation": 0.9610699559516825,
+    "same_label": true
+  },
+  {
+    "distance": 4,
+    "left": {
+      "dataset": "CIFAR10/train",
+      "id": 6566,
+      "role": "classifier_train",
+      "class": 6,
+      "phash64": "3875b8c4d3b885e2",
+      "source_filename": "texas_toad_s_000052.png"
+    },
+    "right": {
+      "dataset": "CIFAR10/test",
+      "id": 9350,
+      "role": "official_test",
+      "class": 6,
+      "phash64": "3e75b0c4d3b88562",
+      "source_filename": "texas_toad_s_000260.png"
+    },
+    "RGB_mean_absolute_difference": 10.851888020833334,
+    "RGB_RMSE": 16.159473405070063,
+    "RGB_correlation": 0.8984137705407744,
+    "same_label": true
+  },
+  {
+    "distance": 4,
+    "left": {
+      "dataset": "CIFAR10/train",
+      "id": 8388,
+      "role": "reliability_train",
+      "class": 9,
+      "phash64": "36b6ed04c94b8696",
+      "source_filename": "articulated_lorry_s_000836.png"
+    },
+    "right": {
+      "dataset": "CIFAR10/train",
+      "id": 17869,
+      "role": "classifier_train",
+      "class": 9,
+      "phash64": "36a6ed04cb4b8c96",
+      "source_filename": "articulated_lorry_s_000070.png"
+    },
+    "RGB_mean_absolute_difference": 9.193359375,
+    "RGB_RMSE": 16.141202292838454,
+    "RGB_correlation": 0.9647817209768361,
+    "same_label": true
+  },
+  {
+    "distance": 4,
+    "left": {
+      "dataset": "CIFAR10/train",
+      "id": 13468,
+      "role": "reliability_train",
+      "class": 1,
+      "phash64": "6aa5aa1ec07ae523",
+      "source_filename": "station_wagon_s_000085.png"
+    },
+    "right": {
+      "dataset": "CIFAR10/train",
+      "id": 34287,
+      "role": "classifier_train",
+      "class": 1,
+      "phash64": "6b84aa1ec07ae533",
+      "source_filename": "station_wagon_s_000601.png"
+    },
+    "RGB_mean_absolute_difference": 11.421875,
+    "RGB_RMSE": 16.68022235188528,
+    "RGB_correlation": 0.9636629019109714,
+    "same_label": true
+  },
+  {
+    "distance": 4,
+    "left": {
+      "dataset": "CIFAR10/train",
+      "id": 20744,
+      "role": "classifier_train",
+      "class": 7,
+      "phash64": "574dc8b3802c4f73",
+      "source_filename": "quarter_horse_s_001778.png"
+    },
+    "right": {
+      "dataset": "CIFAR10/train",
+      "id": 46412,
+      "role": "reliability_train",
+      "class": 7,
+      "phash64": "574dd8b3802c497b",
+      "source_filename": "quarter_horse_s_001768.png"
+    },
+    "RGB_mean_absolute_difference": 11.353515625,
+    "RGB_RMSE": 16.890579228275943,
+    "RGB_correlation": 0.9648639474234926,
+    "same_label": true
+  },
+  {
+    "distance": 4,
+    "left": {
+      "dataset": "CIFAR10/train",
+      "id": 8975,
+      "role": "validation",
+      "class": 9,
+      "phash64": "1db072ccc4233d3e",
+      "source_filename": "ladder_truck_s_001747.png"
+    },
+    "right": {
+      "dataset": "CIFAR10/train",
+      "id": 9432,
+      "role": "classifier_train",
+      "class": 9,
+      "phash64": "1db07accc4203d3f",
+      "source_filename": "fire_truck_s_000031.png"
+    },
+    "RGB_mean_absolute_difference": 11.087890625,
+    "RGB_RMSE": 16.777593099379104,
+    "RGB_correlation": 0.9748209140973871,
+    "same_label": true
+  },
+  {
+    "distance": 2,
+    "left": {
+      "dataset": "CIFAR10/train",
+      "id": 28402,
+      "role": "validation",
+      "class": 0,
+      "phash64": "44983be79eb38298",
+      "source_filename": "jetliner_s_001016.png"
+    },
+    "right": {
+      "dataset": "CIFAR10/train",
+      "id": 47176,
+      "role": "classifier_train",
+      "class": 0,
+      "phash64": "64983be69eb38298",
+      "source_filename": "jetliner_s_000918.png"
+    },
+    "RGB_mean_absolute_difference": 13.119466145833334,
+    "RGB_RMSE": 17.474115902170844,
+    "RGB_correlation": 0.9591796005678475,
+    "same_label": true
+  },
+  {
+    "distance": 0,
+    "left": {
+      "dataset": "CIFAR10/train",
+      "id": 23991,
+      "role": "validation",
+      "class": 9,
+      "phash64": "d687cbd283b8d21a",
+      "source_filename": "lorry_s_000738.png"
+    },
+    "right": {
+      "dataset": "CIFAR10/train",
+      "id": 29825,
+      "role": "classifier_train",
+      "class": 9,
+      "phash64": "d687cbd283b8d21a",
+      "source_filename": "lorry_s_001348.png"
+    },
+    "RGB_mean_absolute_difference": 12.167317708333334,
+    "RGB_RMSE": 17.48498239561596,
+    "RGB_correlation": 0.9588513053632135,
+    "same_label": true
+  },
+  {
+    "distance": 0,
+    "left": {
+      "dataset": "CIFAR10.2/train",
+      "id": 6883,
+      "role": "CIFAR10.2/train",
+      "class": 6,
+      "phash64": "51462179f4f17985",
+      "ti_index": 45090566
+    },
+    "right": {
+      "dataset": "CIFAR10.2/test",
+      "id": 1342,
+      "role": "CIFAR10.2/test",
+      "class": 6,
+      "phash64": "51462179f4f17985",
+      "ti_index": 1876152
+    },
+    "RGB_mean_absolute_difference": 0.9957682291666666,
+    "RGB_RMSE": 1.3703757468300437,
+    "RGB_correlation": 0.9994773591298293,
+    "same_label": true
+  },
+  {
+    "distance": 0,
+    "left": {
+      "dataset": "CIFAR10.2/train",
+      "id": 2710,
+      "role": "CIFAR10.2/train",
+      "class": 9,
+      "phash64": "6ea69115cad2cb2c",
+      "ti_index": 65938196
+    },
+    "right": {
+      "dataset": "CIFAR10.2/test",
+      "id": 547,
+      "role": "CIFAR10.2/test",
+      "class": 9,
+      "phash64": "6ea69115cad2cb2c",
+      "ti_index": 72512508
+    },
+    "RGB_mean_absolute_difference": 0.8525390625,
+    "RGB_RMSE": 1.4968499910924051,
+    "RGB_correlation": 0.9997583523422638,
+    "same_label": true
+  },
+  {
+    "distance": 2,
+    "left": {
+      "dataset": "CIFAR10.2/train",
+      "id": 4317,
+      "role": "CIFAR10.2/train",
+      "class": 4,
+      "phash64": "895d3237654d9273",
+      "ti_index": 13353505
+    },
+    "right": {
+      "dataset": "CIFAR10.2/test",
+      "id": 916,
+      "role": "CIFAR10.2/test",
+      "class": 4,
+      "phash64": "8c5d3237654d9273",
+      "ti_index": 61055697
+    },
+    "RGB_mean_absolute_difference": 1.115234375,
+    "RGB_RMSE": 1.5649980031936144,
+    "RGB_correlation": 0.9993445834232179,
+    "same_label": true
+  }
+]

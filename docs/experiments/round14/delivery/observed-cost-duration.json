@@ -1,0 +1,49 @@
+{
+  "schema": "round14-observed-cost-duration-v1",
+  "domain": "cinic-valid",
+  "group": 1,
+  "process": 0,
+  "block": 3,
+  "requests_in_block": 20880,
+  "long_requests": [
+    {
+      "method": "R1-A",
+      "group": "1",
+      "process": "0",
+      "block": "3",
+      "batch": "1",
+      "view": "0",
+      "original_id": "3000879",
+      "iteration": "",
+      "order": "1",
+      "milliseconds": "22303538.4772",
+      "prediction": "2",
+      "accepted": "1",
+      "called": "1",
+      "peak_allocated_mib": "201.32470703125",
+      "shared_resident_mib": "130.65673828125",
+      "incremental_peak_mib": "70.66796875"
+    }
+  ],
+  "long_request_seconds": 22303.5384772,
+  "sum_request_seconds_in_block": 22409.613705800162,
+  "raw_cost_csv": "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-3/raw.csv",
+  "raw_cost_csv_sha256": "9e42d5b94cd133208d72c031b21c183112d1776a96a1cb8d28e2e1c1adb02cdc",
+  "block_receipt_sha256": "29fad09cd7ee1956c4dcaccc2e08b562e270ca779825ddba85a3f123e192d783",
+  "system_event_query": {
+    "log": "System",
+    "ids": [
+      1,
+      42,
+      107
+    ],
+    "start_local": "2026-11-22T04:08:00+08:00",
+    "end_local": "2026-11-22T10:27:00+08:00",
+    "result": "NoMatchingEventsFound"
+  },
+  "cause": "unknown; no evidence here confirms sleep, suspension or hardware fault",
+  "original_request_retained": true,
+  "formal_timing_data_modified": false,
+  "interpretation": "The raw R1-A mean and its saving ratios include this duration; arithmetic audit alone cannot establish steady-state compute performance.",
+  "source_script_sha256": "f62dac3f23b4c32be148ee0d4c53bab3d2df402087219cd1581511c37e62ae11"
+}

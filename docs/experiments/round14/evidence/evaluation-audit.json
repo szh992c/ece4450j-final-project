@@ -1,0 +1,14 @@
+{
+  "kind": "round14-independent-evaluation-audit-v1",
+  "pass": true,
+  "score_values": 22337590,
+  "max_score_delta": 3.552713678800501e-15,
+  "every_acceptance_and_risk_recomputed": true,
+  "actual_conditional_logits_used": true,
+  "ensemble_own_errors_recomputed": true,
+  "evaluation_summary_sha256": "854781f03cb3fedbfbd9d2493670919e4c10d1759cb861b87f4931484a9af74d",
+  "auditor_sha256": "92eee68218cafee143c338b4638d62f4caf0f3ddfa55917f04edacb1276bba1c",
+  "trajectory_events": 76,
+  "seconds": 86.17655709999963,
+  "manifest_sha256": "cc4f8723b73e6129abe280a52cbd9a2f2a0d1202209e105899f723b8a429e294"
+}

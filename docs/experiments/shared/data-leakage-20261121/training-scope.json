@@ -1,0 +1,65 @@
+{
+  "fit_policy_check_sizes": {
+    "fit": 3000,
+    "policy": 1500,
+    "check": 1500
+  },
+  "fit_policy_check_id_intersections": {
+    "fit vs policy": 0,
+    "fit vs check": 0,
+    "policy vs check": 0
+  },
+  "fit_policy_check_union_matches_6000_reliability_ids": true,
+  "current_models": {
+    "R0": {
+      "train_samples": 3000,
+      "vs_partition_overlap": {
+        "fit": 3000,
+        "policy": 0,
+        "check": 0
+      },
+      "scaler_fitted_on_only_fit_paired_views_recomputed": true,
+      "LR_training_objective_gradient_checked": true,
+      "bytes_match_round11_policy": true
+    },
+    "R1-43": {
+      "train_samples": 3000,
+      "vs_partition_overlap": {
+        "fit": 3000,
+        "policy": 0,
+        "check": 0
+      },
+      "scaler_fitted_on_only_fit_paired_views_recomputed": true,
+      "LR_training_objective_gradient_checked": true,
+      "bytes_match_round11_policy": true
+    },
+    "R1-44": {
+      "train_samples": 3000,
+      "vs_partition_overlap": {
+        "fit": 3000,
+        "policy": 0,
+        "check": 0
+      },
+      "scaler_fitted_on_only_fit_paired_views_recomputed": true,
+      "LR_training_objective_gradient_checked": true,
+      "bytes_match_round11_policy": true
+    }
+  },
+  "formal_RM": {
+    "train_cache": "outputs\\experiments\\baseline\\runs\\reliability-train-20261114-204959-216744\\features.npz",
+    "train_samples": 6000,
+    "split_ids_match": true,
+    "scaler_training_only_recomputed": true,
+    "vs_partition_overlap": {
+      "fit": 3000,
+      "policy": 1500,
+      "check": 1500
+    },
+    "history_is_independent_holdout_for_formal_RM": false
+  },
+  "history_cache_pair_alignment_and_labels_checked": true,
+  "LR_checks": {
+    "LR_models_checked": 3,
+    "maximum_LR_gradient_residual": 9.87475408297672e-07
+  }
+}

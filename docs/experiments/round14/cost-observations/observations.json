@@ -1,0 +1,544 @@
+{
+  "schema": "round14-retained-cost-observation-sensitivity-v1",
+  "cost_summary_sha256": "3f5e0c5b510551ac4e87ef93be57fc1540d5a471fc1cfa75a4d704c371580765",
+  "cost_audit_summary_sha256": "86a88bd4cd753990ebd456a7f5664fb4e8f1f67c26db4aa2990f88744a1a3feb",
+  "source_script": "scripts/inspect_round14_cost_evidence.py",
+  "source_script_sha256": "a05f7b1c7a260b528f67ef153091bce1a9f6646251212669441c5de4a63f9379",
+  "raw_block_csv_sha256": {
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-0/raw.csv": "3ab2023b6cc24b3a255889fa64c4afe4d026dbe1ed5465b9e5a8c546c408f73c",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-1/raw.csv": "2be7ec6a53f24060a511e3ddc2ad2af19e75da1039bc15fa5def6b4849454587",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-2/raw.csv": "be9229c58bfd99649566a9eec43a6a92d5953cbd70081a672bf8e0ea98bef92e",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-3/raw.csv": "9e42d5b94cd133208d72c031b21c183112d1776a96a1cb8d28e2e1c1adb02cdc",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-4/raw.csv": "098e8a770647fe76dc90073f6d2bbf4adedfd3c12ef7a1bec4946d67ee5a51f8",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-5/raw.csv": "d6eacedd81b2f695a98cdc539989ceec052620308be63376c1f0c8fe34d09a0b",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-6/raw.csv": "4d713c90af4198a1c60269aa45aa4a59f2df27a40b92ae78443383bf9ec7b8b7",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-7/raw.csv": "0bc70488929d890db832bbd0f275a357802a25c4c229971f6b62efabcf767233",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-8/raw.csv": "78a4f8420c00af26568d641671fc859593d01c2466774e4e7d57ef9853f23c0a",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-9/raw.csv": "a156dd31807e61c1cfa0e9648bcd6a32efc1f610211d74582f638da675692f85",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-0/block-0/raw.csv": "28fea26e04c1fcb18ee62397f0058b21e9fe717cfce2aec80fc04439020eba51",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-0/block-1/raw.csv": "1f0dda1c376984608f994df4ea13bb9cf323206b0584d8bac1caee35315746f1",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-0/block-2/raw.csv": "5f2ef521a5c44a0a5acda60dea98258531c353e596164cb7016a69dadc0f67a8",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-0/block-3/raw.csv": "449d32dcbecebfa5e0be8929c6588a0d41ca82cc803d2e53d4cbd32d3d2bb177",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-0/block-4/raw.csv": "34fa902edc842326a7a5dc888d2ea7d9eda8acb760554648b171a1ed28a719ed",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-1/block-5/raw.csv": "2714b028722b1223b375431cfb1334e0da93d6f1e520117df8c75c92bb0eccb9",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-1/block-6/raw.csv": "f5029ab8dad69bd5ed0489e5ab45573357e8c7c4fba72a69cf9135d6ccc2b9b2",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-1/block-7/raw.csv": "3ceed45d14beae669645a39b298245fd2b0e4de7a7949100eba0b37efce01d7c",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-1/block-8/raw.csv": "7d3805d7f296f2aec2dfd61dd383717b8eb92b4cf7d09f117b514d3925775d60",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-2/process-1/block-9/raw.csv": "32762b74a8f574b615570022e93652c3ae4016d415b58f8e77114a36835e497d",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-0/block-0/raw.csv": "af8b641d5d60dccc3ccd9fbf7c4d3ae9505d27ca5e42e26a3ca5a16d2f7d9d9a",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-0/block-1/raw.csv": "2a1bfda567b2833be23fd8d6c428c84ff0d18b8694a1c45a26fd49baeb57cabb",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-0/block-2/raw.csv": "15e0a93cd94abe108a393dc90d0865215466984e32d8dd863947c123e09a2a79",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-0/block-3/raw.csv": "a306d2308aea18c04220c9c8278494ed44096855904e619ce7d5734e0d7c0ff1",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-0/block-4/raw.csv": "b5e814be115ef2f8558b0de32e7d20854a726c1459ecb307a968fc4c667ef8a7",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-1/block-5/raw.csv": "6622b910eed9b79f8e26993c5abce782432d51d61daf7155c4b7e26c66dd82bf",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-1/block-6/raw.csv": "78ab00bfe2d896128b4efbc42f1281498c230f65e5440f67419e90c83f4f6894",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-1/block-7/raw.csv": "b6b16891b563da68fc9aa6700bf146a6834d05c88ac2fe452132867a58668f7d",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-1/block-8/raw.csv": "4f8df9f4e19480519d8e1537cc5049547c6fc8e319fde1e632efc4d0ad742d03",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-3/process-1/block-9/raw.csv": "bdca21424d2c83f7b82bb4bc1a8c23e3d05c24ef9e708478ec5755967687a682",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-0/block-0/raw.csv": "94479b21e6dc6719a6197a8036ded9433d4bce38a66cef53d4cdef2b034c2b21",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-0/block-1/raw.csv": "8025dc9603e657e3baec3d63cc844f124b5188db2a2b3b22ce884f17e7f66467",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-0/block-2/raw.csv": "ca189809392c963748e5c9f85256eb1346142281b343a272ffc770eb6814efdf",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-0/block-3/raw.csv": "b40294d416e0fd90e8ba55d91212bd014dd98aef17dc389dce6d76a3fdc9cf5e",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-0/block-4/raw.csv": "c0bf973c2c7c7e3c741b820994ea9de4038589cd2f546c314302c92365350b2a",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-1/block-5/raw.csv": "0b1892f78182929d360308dfcb5dccd1a8670cdb227d14521d0807675b58713e",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-1/block-6/raw.csv": "03b4143f7099fa8534b0b55b916298f526da7f0090fe1c18c56ebe162a8527f4",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-1/block-7/raw.csv": "02ce3c908d5599dfa7f45fe7eef6ae3c761fa0ffb0c9109a8f5bc3bd1c7d33f4",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-1/block-8/raw.csv": "a705dd55ba0c69fbb421bdc6ba02fcd1756484bd796f41f315e9cdd392a28b1b",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-4/process-1/block-9/raw.csv": "9d96c3638fee7cdba1bfe097a12f285e256c104173dbf068f13005efe7c13999",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-0/block-0/raw.csv": "ef4d4a09bd04f938226a9447b0fd808938344429ad1b877a51d4c28e32dfa8b3",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-0/block-1/raw.csv": "6133899411b3a663e1525b7d760920c0b7f0d703cd35626180d3be375bc341ca",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-0/block-2/raw.csv": "8ff75928545db3d6ae766514e7a62f8a4c37990c8ccbd7b40b384fd40d1e9afb",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-0/block-3/raw.csv": "f6e52f240c0d5cef69cb5610524e192eb65dffb7069554c27417620167f601d5",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-0/block-4/raw.csv": "a5faebd8fa083a8a68ff581ce5fa6bbc00e5e66506fb77c67b54e7148f4e4111",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-1/block-5/raw.csv": "0b2f45ee3a46850ecb77a9011107be586e5f595cbf319204b08df11880e5a8d8",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-1/block-6/raw.csv": "7b5e4d474a2cac77312547e9ca8c21ab3d74e7c65c7dbbda7771e4a4d07ca0ec",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-1/block-7/raw.csv": "f1bf24c13b66f0c840d3fdcd973a72051b596bdb4fbf9b91029d8521ff99c8c4",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-1/block-8/raw.csv": "2da79e994d049f756df3a618e3d0c70026b6b8b44e17dca531a1a84ad860abbb",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-5/process-1/block-9/raw.csv": "4eeed93d722404815ec25be2a342bc054c621993ac18a6feefd74ae3fa74c01d",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-0/block-0/raw.csv": "79888da8ba0e6d2ee145c739031613114ccb5602829cb03bcfa48a3848a22b3c",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-0/block-1/raw.csv": "5f4fc343a157bb458187bafa25add2b6fd6e72118b124c5226229f8c5a038b59",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-0/block-2/raw.csv": "abcd20eb999ed5cdd9c529af3c68940dc6c4fae5f3dbb6319bc7582bde60a80f",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-0/block-3/raw.csv": "532155599af31336034805b058eb6d67c97d5837cce8479c07a9e4fe054196d7",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-0/block-4/raw.csv": "7881370b22bb63f90f9820c5b6f4a0e27918a95c613b8439dc922173c4092385",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-1/block-5/raw.csv": "dd73d7833ace77b56d03a972b0cabc9aa0454779986f1a6afb201ff5cd29900b",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-1/block-6/raw.csv": "23521e5f8bab07dd76a04af8d916fcec213d6c262b7d1e0722583996aff9c300",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-1/block-7/raw.csv": "718d7393c218383fd51e89711034c58c9286dbb8543fd3bca4c28337013f49d3",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-1/block-8/raw.csv": "c74f12f39a142534f0c1d2c3c40cd6a9a70ae1f4ac6189bb4565c55d8f1a9d9b",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-1/process-1/block-9/raw.csv": "7240860280c9b5cb0f74325de9fb928e1b390a950e29bc1448a02ecae5ece927",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-0/block-0/raw.csv": "c14eae6657609eca4e2f03545a4f8f3f9bf01208690ea2db6368820bd28fd9f6",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-0/block-1/raw.csv": "4803e34fe0c0beeaf225ffcafe442a376ad8c2cce099003898774ba8227e85fa",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-0/block-2/raw.csv": "d94292d90860285aea0a50ddf8a4079d1c117a9f8e7bed64d580c8069edebf22",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-0/block-3/raw.csv": "53e01b0ae5aa2a24c42b793896d795e1a1dab299635418d771d2115ec7962808",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-0/block-4/raw.csv": "86c1d2a3a6ac19dd031698c12d668a17358f991b4658902e72b926569ada2766",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-1/block-5/raw.csv": "1e5d5e7ff7fbd80ad222d5af1bc6b4c092f390244dee47a9cb783742884108b3",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-1/block-6/raw.csv": "6079ad34c62aeda9695dbc1af593004b9f0b9509a87eaa849f3c3514b966d5d0",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-1/block-7/raw.csv": "3d8ab6c83acf1d63cbc3fe56661c25fb9b099c2f4611a7f7d730872375315a83",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-1/block-8/raw.csv": "c491c6816fe493b847eed1885e5a7dcf100c2991d9153c765ddfc9f568f95fcb",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-2/process-1/block-9/raw.csv": "43fb235e0e2357e2efb345c61035a95242e9b4830064cb9b9f0ec58fec36c3fd",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-0/block-0/raw.csv": "c503ba7dc9a4cc6aa096738f4cfe1859781150b6eab3099e3efc1ebda9afc1ee",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-0/block-1/raw.csv": "8c9171c75ab9579f2104bc8665765a95232e92ad3c797423b50b64403e7c1630",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-0/block-2/raw.csv": "a31d83424815a7fc1204197101727a1b2d92b1e7b5eb02178421d4ae6bec3419",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-0/block-3/raw.csv": "036e01c2e427c4f4b5b7b1bb183e42e477bf0b0f432df55f9dd85959f20ea688",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-0/block-4/raw.csv": "9f2f2a65e0154290db520a502df7965fe174a48463b2622d182aaffe1dc8e67e",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-1/block-5/raw.csv": "1366a11f03d637caf1942773b313121df980dbe6f59863f39d103b43886813e6",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-1/block-6/raw.csv": "1cbc573d06165f3c54d6ea17f1e4ef981c8f9258e73fa850055b3fa7f37c6db1",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-1/block-7/raw.csv": "04d9c6903e0fec35d0e74f6f9199f348ac5632cb84f22c60463f3a108dd11917",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-1/block-8/raw.csv": "868a5b8b84e06810283e82d851fa32619c2238f5ef535b2897dc890eb4653119",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-3/process-1/block-9/raw.csv": "b0decf85d8d31493167bfe1f2f7ad62cf36a46b7c6c2e7c0563018ec6ff48640",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-0/block-0/raw.csv": "7349bb128e8edc89cd1ccbd9172758c032b2d3b72311cbe3bcd3529cdb732e89",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-0/block-1/raw.csv": "36ef421779a09eee8980415df7fdaa50366ebabb6d76332b51eff8cd5dd76de6",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-0/block-2/raw.csv": "3a84c78c08a018a908873eb4a6112dd1b9bdf95d7f3a444e22bccda16d9daa29",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-0/block-3/raw.csv": "f4e9ebdef7dd2aaba6958a0a92695a1ec4454c27eba43e510f21db45865bb2e7",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-0/block-4/raw.csv": "7f50acf49ae115398758247f46c9c68340d8d51712ba91ca220775218c0a7280",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-1/block-5/raw.csv": "3122b8dadf9f3f9853067b125abf6004ea35e695f647700c59545a9e3cce5cb9",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-1/block-6/raw.csv": "1fc1f73de3a83c3bda258b614f5f7353c7f57c948ed8309f0bcd499006ac5be2",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-1/block-7/raw.csv": "6c6c8d7184a866a8a69ada0ba2529eeb57dbecb2e585be10d2229d9f6cee7f85",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-1/block-8/raw.csv": "f1ad1b5dbff8bee5856a561c33af780033ba3645cf0c2dc7ee9a7679b3d33a9a",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-4/process-1/block-9/raw.csv": "6ffad1d32b1377ef0069c9d850f1464dc099b01b0028bb7f45d94c49d6ca837c",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-0/block-0/raw.csv": "bd736dafb44508a68ea993ad720aac1a2ce094674f7d11e1ebbe9020e738ea56",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-0/block-1/raw.csv": "c6c45cfb3085c68067160fb2f4a5b14c5986bcb4feb94bc77d0d61b92aff6dba",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-0/block-2/raw.csv": "419051ae60f104bf33e3aadcd863b9eab5def04e9bf9c301550cfc0929118c31",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-0/block-3/raw.csv": "dfa25fd86d2846cb012eeddf46f08d2ff3b05bc8afe8c4ac98021d8825caa97d",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-0/block-4/raw.csv": "d8af83227ddef52fe2d03367d1aef2b1f91e22408eaea1211a099ac1e72543bc",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-1/block-5/raw.csv": "bbfed6b7ec38d2fa077dc59ebc2869e309ad418959d5d80db73741765ec3387a",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-1/block-6/raw.csv": "50e32ab9446246b33ee36bf37234654bcd410c758e3fababcc70dc3335733162",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-1/block-7/raw.csv": "95a31911d469a9ae673f76d9fcfbd0440f50fd9a2751927d8dcd4976d3557487",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-1/block-8/raw.csv": "88328aaaafbcb0a649f6bc4d32e9c8f098c06af25613a55601abeae8f466c9b8",
+    "outputs/experiments/round14/runs/cost-20261121/stl/group-5/process-1/block-9/raw.csv": "6b32f65b95b13de7d26d220cce1ad809bdf5734eb4a116d2a8cc38d2f0b6fca5"
+  },
+  "domains": {
+    "cinic-valid": {
+      "long_requests": [
+        {
+          "group": 1,
+          "block": 3,
+          "process": 0,
+          "source": "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-3/raw.csv",
+          "row": {
+            "method": "R1-A",
+            "group": "1",
+            "process": "0",
+            "block": "3",
+            "batch": "1",
+            "view": "0",
+            "original_id": "3000879",
+            "iteration": "",
+            "order": "1",
+            "milliseconds": "22303538.4772",
+            "prediction": "2",
+            "accepted": "1",
+            "called": "1",
+            "peak_allocated_mib": "201.32470703125",
+            "shared_resident_mib": "130.65673828125",
+            "incremental_peak_mib": "70.66796875"
+          }
+        }
+      ],
+      "long_request_count": 1,
+      "maximum_request_seconds": 22303.5384772,
+      "omitted_block_indices_for_all_five_seeds_methods_and_views": [
+        3
+      ],
+      "retained_block_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "batches": {
+        "1": {
+          "formal_mean_ms": {
+            "MSP": 3.041504260742187,
+            "Margin": 3.0217749560546885,
+            "DOCTOR": 3.037563478515625,
+            "Deep Ensemble": 8.552202390625006,
+            "RM-Clean": 3.4605276552734376,
+            "R0": 3.4552100478515637,
+            "R1-A": 224.33424730078124,
+            "R1-B": 6.523276201171877,
+            "C25-A": 4.262210484375,
+            "C25-B": 4.256173698242188
+          },
+          "shared_block_sensitivity_mean_ms": {
+            "MSP": 3.028286553819444,
+            "Margin": 3.008723750000001,
+            "DOCTOR": 3.024911602647569,
+            "Deep Ensemble": 8.51851828667535,
+            "RM-Clean": 3.446595745442708,
+            "R0": 3.4397507714843756,
+            "R1-A": 6.498851142578125,
+            "R1-B": 6.496774442274306,
+            "C25-A": 4.2443014409722215,
+            "C25-B": 4.236962890625
+          },
+          "formal_ratios": {
+            "C25-A": {
+              "relative_MSP": 1.4013495030695557,
+              "saving_vs_R1": 0.9810006250242285
+            },
+            "C25-B": {
+              "relative_MSP": 1.3993647002827467,
+              "saving_vs_R1": 0.3475404739910314
+            }
+          },
+          "shared_block_sensitivity_ratios": {
+            "C25-A": {
+              "relative_MSP": 1.4015521204950276,
+              "saving_vs_R1": 0.34691511655574137
+            },
+            "C25-B": {
+              "relative_MSP": 1.3991287863036295,
+              "saving_vs_R1": 0.34783592561637733
+            }
+          },
+          "formal_requests_per_method": {
+            "MSP": 102400,
+            "Margin": 102400,
+            "DOCTOR": 102400,
+            "Deep Ensemble": 102400,
+            "RM-Clean": 102400,
+            "R0": 102400,
+            "R1-A": 102400,
+            "R1-B": 102400,
+            "C25-A": 102400,
+            "C25-B": 102400
+          },
+          "sensitivity_requests_per_method": {
+            "MSP": 92160,
+            "Margin": 92160,
+            "DOCTOR": 92160,
+            "Deep Ensemble": 92160,
+            "RM-Clean": 92160,
+            "R0": 92160,
+            "R1-A": 92160,
+            "R1-B": 92160,
+            "C25-A": 92160,
+            "C25-B": 92160
+          }
+        },
+        "128": {
+          "formal_mean_ms": {
+            "MSP": 20.29576045,
+            "Margin": 20.245164050000003,
+            "DOCTOR": 20.33715995,
+            "Deep Ensemble": 58.26763924999999,
+            "RM-Clean": 21.158970549999992,
+            "R0": 21.114975100000002,
+            "R1-A": 40.48460384999999,
+            "R1-B": 40.50324845,
+            "C25-A": 27.231289449999995,
+            "C25-B": 27.19531745
+          },
+          "shared_block_sensitivity_mean_ms": {
+            "MSP": 20.246705388888888,
+            "Margin": 20.203680555555554,
+            "DOCTOR": 20.294539500000003,
+            "Deep Ensemble": 58.16092783333332,
+            "RM-Clean": 21.119120055555552,
+            "R0": 21.07170177777778,
+            "R1-A": 40.397345833333326,
+            "R1-B": 40.423027111111104,
+            "C25-A": 27.188339944444444,
+            "C25-B": 27.13117661111111
+          },
+          "formal_ratios": {
+            "C25-A": {
+              "relative_MSP": 1.3417230419666288,
+              "saving_vs_R1": 0.32736677995183094
+            },
+            "C25-B": {
+              "relative_MSP": 1.3399506521077411,
+              "saving_vs_R1": 0.3285645351737213
+            }
+          },
+          "shared_block_sensitivity_ratios": {
+            "C25-A": {
+              "relative_MSP": 1.3428525492036363,
+              "saving_vs_R1": 0.32697707278555044
+            },
+            "C25-B": {
+              "relative_MSP": 1.3400292091966886,
+              "saving_vs_R1": 0.32881878102460205
+            }
+          },
+          "formal_requests_per_method": {
+            "MSP": 2000,
+            "Margin": 2000,
+            "DOCTOR": 2000,
+            "Deep Ensemble": 2000,
+            "RM-Clean": 2000,
+            "R0": 2000,
+            "R1-A": 2000,
+            "R1-B": 2000,
+            "C25-A": 2000,
+            "C25-B": 2000
+          },
+          "sensitivity_requests_per_method": {
+            "MSP": 1800,
+            "Margin": 1800,
+            "DOCTOR": 1800,
+            "Deep Ensemble": 1800,
+            "RM-Clean": 1800,
+            "R0": 1800,
+            "R1-A": 1800,
+            "R1-B": 1800,
+            "C25-A": 1800,
+            "C25-B": 1800
+          }
+        }
+      },
+      "formal_comparisons": {
+        "C25-A": {
+          "mean_saving": 0.9810006250242285,
+          "saving95": [
+            0.3375188582186969,
+            0.9975276615564312
+          ],
+          "p95_increase": -0.2127654402520881,
+          "p95_increase95": [
+            -0.24744659271533892,
+            -0.17593725625523043
+          ],
+          "relative_MSP_mean": 1.4013495030695553,
+          "relative_MSP_mean95": [
+            1.37889080032306,
+            1.4242010047363136
+          ],
+          "pass": true,
+          "p95_estimand": "ratio of five-seed mean within-seed P95; pooled P95 also reported"
+        },
+        "C25-B": {
+          "mean_saving": 0.3475404739910314,
+          "saving95": [
+            0.3374488618796467,
+            0.3574143487641105
+          ],
+          "p95_increase": -0.21531882750860587,
+          "p95_increase95": [
+            -0.24836180706733318,
+            -0.18252112524590555
+          ],
+          "relative_MSP_mean": 1.399364700282746,
+          "relative_MSP_mean95": [
+            1.3776860473597456,
+            1.4212098399647926
+          ],
+          "pass": true,
+          "p95_estimand": "ratio of five-seed mean within-seed P95; pooled P95 also reported"
+        }
+      }
+    },
+    "stl": {
+      "long_requests": [],
+      "long_request_count": 0,
+      "maximum_request_seconds": 46.3686986,
+      "omitted_block_indices_for_all_five_seeds_methods_and_views": [],
+      "retained_block_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "batches": {
+        "1": {
+          "formal_mean_ms": {
+            "MSP": 2.8342642773437494,
+            "Margin": 2.81786827734375,
+            "DOCTOR": 2.8325877558593735,
+            "Deep Ensemble": 8.003855603515625,
+            "RM-Clean": 3.2195866621093745,
+            "R0": 3.2162268183593743,
+            "R1-A": 6.549099381835938,
+            "R1-B": 6.085790682617188,
+            "C25-A": 3.758241966796875,
+            "C25-B": 3.7608931787109356
+          },
+          "shared_block_sensitivity_mean_ms": {
+            "MSP": 2.834264277343749,
+            "Margin": 2.81786827734375,
+            "DOCTOR": 2.8325877558593735,
+            "Deep Ensemble": 8.003855603515625,
+            "RM-Clean": 3.219586662109373,
+            "R0": 3.2162268183593734,
+            "R1-A": 6.549099381835939,
+            "R1-B": 6.085790682617188,
+            "C25-A": 3.758241966796875,
+            "C25-B": 3.760893178710936
+          },
+          "formal_ratios": {
+            "C25-A": {
+              "relative_MSP": 1.3260026585520353,
+              "saving_vs_R1": 0.42614369584611334
+            },
+            "C25-B": {
+              "relative_MSP": 1.3269380730563403,
+              "saving_vs_R1": 0.3820206157511866
+            }
+          },
+          "shared_block_sensitivity_ratios": {
+            "C25-A": {
+              "relative_MSP": 1.3260026585520355,
+              "saving_vs_R1": 0.42614369584611345
+            },
+            "C25-B": {
+              "relative_MSP": 1.3269380730563407,
+              "saving_vs_R1": 0.3820206157511865
+            }
+          },
+          "formal_requests_per_method": {
+            "MSP": 102400,
+            "Margin": 102400,
+            "DOCTOR": 102400,
+            "Deep Ensemble": 102400,
+            "RM-Clean": 102400,
+            "R0": 102400,
+            "R1-A": 102400,
+            "R1-B": 102400,
+            "C25-A": 102400,
+            "C25-B": 102400
+          },
+          "sensitivity_requests_per_method": {
+            "MSP": 102400,
+            "Margin": 102400,
+            "DOCTOR": 102400,
+            "Deep Ensemble": 102400,
+            "RM-Clean": 102400,
+            "R0": 102400,
+            "R1-A": 102400,
+            "R1-B": 102400,
+            "C25-A": 102400,
+            "C25-B": 102400
+          }
+        },
+        "128": {
+          "formal_mean_ms": {
+            "MSP": 19.621513799999992,
+            "Margin": 19.575060650000005,
+            "DOCTOR": 19.61158595,
+            "Deep Ensemble": 56.16024594999998,
+            "RM-Clean": 20.39549695,
+            "R0": 20.384138200000006,
+            "R1-A": 39.063148950000006,
+            "R1-B": 39.05230805000001,
+            "C25-A": 25.80021035,
+            "C25-B": 25.82848835
+          },
+          "shared_block_sensitivity_mean_ms": {
+            "MSP": 19.621513800000006,
+            "Margin": 19.57506065,
+            "DOCTOR": 19.61158595,
+            "Deep Ensemble": 56.16024595,
+            "RM-Clean": 20.395496950000002,
+            "R0": 20.38413820000001,
+            "R1-A": 39.06314895000002,
+            "R1-B": 39.05230805000001,
+            "C25-A": 25.800210349999997,
+            "C25-B": 25.82848835
+          },
+          "formal_ratios": {
+            "C25-A": {
+              "relative_MSP": 1.314893978771404,
+              "saving_vs_R1": 0.33952558758067053
+            },
+            "C25-B": {
+              "relative_MSP": 1.3163351519799666,
+              "saving_vs_R1": 0.3386181345048569
+            }
+          },
+          "shared_block_sensitivity_ratios": {
+            "C25-A": {
+              "relative_MSP": 1.314893978771403,
+              "saving_vs_R1": 0.33952558758067086
+            },
+            "C25-B": {
+              "relative_MSP": 1.3163351519799655,
+              "saving_vs_R1": 0.3386181345048569
+            }
+          },
+          "formal_requests_per_method": {
+            "MSP": 2000,
+            "Margin": 2000,
+            "DOCTOR": 2000,
+            "Deep Ensemble": 2000,
+            "RM-Clean": 2000,
+            "R0": 2000,
+            "R1-A": 2000,
+            "R1-B": 2000,
+            "C25-A": 2000,
+            "C25-B": 2000
+          },
+          "sensitivity_requests_per_method": {
+            "MSP": 2000,
+            "Margin": 2000,
+            "DOCTOR": 2000,
+            "Deep Ensemble": 2000,
+            "RM-Clean": 2000,
+            "R0": 2000,
+            "R1-A": 2000,
+            "R1-B": 2000,
+            "C25-A": 2000,
+            "C25-B": 2000
+          }
+        }
+      },
+      "formal_comparisons": {
+        "C25-A": {
+          "mean_saving": 0.42614369584611334,
+          "saving95": [
+            0.37571408261724515,
+            0.6110320786236607
+          ],
+          "p95_increase": -0.2806154357528179,
+          "p95_increase95": [
+            -0.3131622468591967,
+            -0.2239290347574878
+          ],
+          "relative_MSP_mean": 1.326002658552035,
+          "relative_MSP_mean95": [
+            1.3087332922058894,
+            1.3438477060305278
+          ],
+          "pass": true,
+          "p95_estimand": "ratio of five-seed mean within-seed P95; pooled P95 also reported"
+        },
+        "C25-B": {
+          "mean_saving": 0.3820206157511862,
+          "saving95": [
+            0.37346915240613643,
+            0.390100256207328
+          ],
+          "p95_increase": -0.28045374614956775,
+          "p95_increase95": [
+            -0.3154258186190944,
+            -0.22177873887953906
+          ],
+          "relative_MSP_mean": 1.3269380730563405,
+          "relative_MSP_mean95": [
+            1.3095165536563684,
+            1.3451279827858866
+          ],
+          "pass": true,
+          "p95_estimand": "ratio of five-seed mean within-seed P95; pooled P95 also reported"
+        }
+      }
+    }
+  },
+  "long_duration_observation_threshold_ms": 60000,
+  "formal_data_changed": false,
+  "post_hoc_point_sensitivity": true,
+  "new_timing": false,
+  "new_bootstrap": false,
+  "sensitivity_policy": "Omit every block index containing a duration above 60 seconds from all five seeds, all methods and both views within that domain; point means and ratios only; no new confirmatory interval or gate.",
+  "cause_of_long_durations": "The CINIC R1-A long request matches the confirmed Windows sleep duration; see the separately bound delivery/windows-sleep-evidence.json. Other causes require separate evidence."
+}

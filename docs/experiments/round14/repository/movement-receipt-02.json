@@ -1,0 +1,265 @@
+{
+  "Schema": "repository-temporary-materials-native-move-v1",
+  "CreatedAt": "2026-11-22T14:13:15+08:00",
+  "Workspace": "D:\\ece4450j-final-project",
+  "Reason": "完整实验和公开证据完成；临时诊断、试跑源码与缓存按原字节归档，长期核验入口已进入scripts",
+  "Moves": [
+    {
+      "Source": "tmp/round14-verification",
+      "Destination": "outputs/experiments/round14/history/repository-temporary-materials-20261122/round14-verification",
+      "Kind": "directory",
+      "Files": [
+        {
+          "Relative": "__pycache__\\audit_recovery.cpython-311.pyc",
+          "Bytes": 3850,
+          "SHA256": "5faa1fe3181c3ff9c23c6d5d6dbba6b7366a622eb6039b9583eba9c3e1ffa188"
+        },
+        {
+          "Relative": "__pycache__\\diagnose_batch.cpython-311.pyc",
+          "Bytes": 4892,
+          "SHA256": "408579786c8a5d8a86bb40c9ead4e93fb4a5104ebe0e141f283574c672924742"
+        },
+        {
+          "Relative": "__pycache__\\dry_cost_block.cpython-311.pyc",
+          "Bytes": 5305,
+          "SHA256": "96cea75361543755f36c0f301bf3daf502030ca11d47109b9c32eb39e0046deb"
+        },
+        {
+          "Relative": "__pycache__\\dry_report.cpython-311.pyc",
+          "Bytes": 8425,
+          "SHA256": "5549949a4063a32dd56f0e9852a3840fc0f87b075b7c0bb5584ead7bfe518484"
+        },
+        {
+          "Relative": "__pycache__\\dry_statistics.cpython-311.pyc",
+          "Bytes": 5472,
+          "SHA256": "ea3b4be6dd188175a4c1ce18bc08c21a14605038f87875c580f4d30b34c500c8"
+        },
+        {
+          "Relative": "__pycache__\\verify_static.cpython-311.pyc",
+          "Bytes": 3698,
+          "SHA256": "569d424ab05a94610281ff3069fcd51e91840da328cc7bd31b51a767efe9a959"
+        },
+        {
+          "Relative": "audit_completed_training.py",
+          "Bytes": 4322,
+          "SHA256": "82ff3828e629dd57e63c96a821cb82cfd26ae04de99d74a165af03d6150e48d7"
+        },
+        {
+          "Relative": "audit_recovery.py",
+          "Bytes": 1962,
+          "SHA256": "d33ecd34a037378fc36cfc30ca8c4c5e79f14d08fa4f6a374c242927a4bdb9c5"
+        },
+        {
+          "Relative": "check_group_bootstrap.py",
+          "Bytes": 3391,
+          "SHA256": "e33c63669f634b5a16b89bbd9ade867cf40bbd9da3cd845d06529c03d118dc57"
+        },
+        {
+          "Relative": "curves-synthetic-preview.png",
+          "Bytes": 501481,
+          "SHA256": "e97823ade554e142fc4ec9860e8d97ce4db5423d4fe32ccb148232034600d089"
+        },
+        {
+          "Relative": "diagnose_batch.py",
+          "Bytes": 2331,
+          "SHA256": "2114f66aea6d9533c15bb156287c0aac9985008fad9127548c0956d34c185b46"
+        },
+        {
+          "Relative": "diagnose_cost_precision.py",
+          "Bytes": 4556,
+          "SHA256": "5f582b6a1a4c8e93714fa8a2ede038ef5c0e3a088fdd84ec473916b67d73a624"
+        },
+        {
+          "Relative": "dry_cost_block.py",
+          "Bytes": 3067,
+          "SHA256": "ae120f6c1e70756c02134715be48838e38d0fd9312880a76935121e560d8c9e3"
+        },
+        {
+          "Relative": "dry_cost_observations.py",
+          "Bytes": 4708,
+          "SHA256": "d51ea0ad9b6316e05cb8b2a0d5191c1bfbf0264d7078adc9dae6c59b3d160f5b"
+        },
+        {
+          "Relative": "dry_curves.py",
+          "Bytes": 2924,
+          "SHA256": "ad293520c926303f302ae38eecc7064b7c2d1174c0bf124c7d27a97ce9bf20a5"
+        },
+        {
+          "Relative": "dry_precision_publication.py",
+          "Bytes": 6736,
+          "SHA256": "be8fe12a16cec495d5eb03c94aea20820ac018c409e7e9ec5796821496becdd0"
+        },
+        {
+          "Relative": "dry_public_delivery.py",
+          "Bytes": 11418,
+          "SHA256": "3ea817301be3ce844b3382fa9b3a3d1104f3feccda3f5d46559e7d98e306766c"
+        },
+        {
+          "Relative": "dry_report.py",
+          "Bytes": 5244,
+          "SHA256": "c31a25897e646e3aa88fbe4ab2ce0f49324abedc4de0bda5465e938d0dd5889a"
+        },
+        {
+          "Relative": "dry_slow_request_inspection.py",
+          "Bytes": 6036,
+          "SHA256": "32fc8c59e2dda00306716c57bb2116ba0375211d4b49d0b2e13aeca57f08f2d1"
+        },
+        {
+          "Relative": "dry_statistics.py",
+          "Bytes": 2755,
+          "SHA256": "adfc25fd8264592d3177a8f4186e4855b483c2bd33c301f38a2cf96f3c701c59"
+        },
+        {
+          "Relative": "dry_support_archive.py",
+          "Bytes": 3329,
+          "SHA256": "8958b411287a76dd411456967c60c966e129f0a316415d8595b73e4cce194862"
+        },
+        {
+          "Relative": "hold_awake_for_cost.py",
+          "Bytes": 1436,
+          "SHA256": "a92a9911ae2944f4955d3d423335151263d4cad7da1105886976010de77c37d7"
+        },
+        {
+          "Relative": "prepublish_check.py",
+          "Bytes": 16111,
+          "SHA256": "5e7a9a869c4ee8294fc097fc1536d0c0ec03d9c55048391cb358ce875f8e3c8b"
+        },
+        {
+          "Relative": "record_both_sleep_checks.py",
+          "Bytes": 2910,
+          "SHA256": "cddc96a830f9f498cbbc2d6d51e59e20594355edd327741919d0f4a2aec88108"
+        },
+        {
+          "Relative": "record_cost_duration.py",
+          "Bytes": 2357,
+          "SHA256": "f62dac3f23b4c32be148ee0d4c53bab3d2df402087219cd1581511c37e62ae11"
+        },
+        {
+          "Relative": "record_prescoring_review.py",
+          "Bytes": 6219,
+          "SHA256": "8bb63603bbb57f93c8fb3f9b4d22deff642ea89916aa2c3500f886b2dad5a35e"
+        },
+        {
+          "Relative": "record_sleep_followup.py",
+          "Bytes": 3464,
+          "SHA256": "1c12696483c22e3ca89f49e1f35ce58f4c7f5c6a78717a0e7a3a3d9b856a1786"
+        },
+        {
+          "Relative": "record_training_duration.py",
+          "Bytes": 1640,
+          "SHA256": "a4dfdb19a3333c02b75bceb23760bd9dcc9da5b439c1471f738d58227e757330"
+        },
+        {
+          "Relative": "recover_cost_audit_precision.py",
+          "Bytes": 5434,
+          "SHA256": "eccc14aa2b3c7f4fb849edb2fbd53fb4a0eadc4e552dc26143cc738d6ec06064"
+        },
+        {
+          "Relative": "register_supplemental_delivery.py",
+          "Bytes": 4592,
+          "SHA256": "dfd7fb75d17a79c8bf499d608eb011818a8f0087da039ffd2bdfc13b98d1ce1a"
+        },
+        {
+          "Relative": "update_final_navigation.py",
+          "Bytes": 12928,
+          "SHA256": "d124cbcb0fe0b2499b9afcd7843589329faf98e002a94e3a6aeeb8ba0206a852"
+        },
+        {
+          "Relative": "verify_archive_delivery.py",
+          "Bytes": 7628,
+          "SHA256": "ca480eebc28c2e6b10b47a73d0f0477574cab3018b427394d9bd7bf2ee5b9c95"
+        },
+        {
+          "Relative": "verify_combined_boundaries.py",
+          "Bytes": 3800,
+          "SHA256": "d084e43a09b9e4ca4e2b9f32f0d27ee0abb05bb341dbc8c0550769561769b506"
+        },
+        {
+          "Relative": "verify_final_numbers.py",
+          "Bytes": 11945,
+          "SHA256": "2cfa2c7f332b7c538e23c87b55a06b2b97ae6c1db2ddbfe5f3bf41e0ad78f3b0"
+        },
+        {
+          "Relative": "verify_precision_original_draws.py",
+          "Bytes": 1720,
+          "SHA256": "d45d0311f152e4910e25fe1d2b73a96d12cb6feb2207ee3105c03d3420790766"
+        },
+        {
+          "Relative": "verify_static.py",
+          "Bytes": 2196,
+          "SHA256": "6675d829311d65af735d9cfe2bc5a9e33671cec84345d7ba38245c8d6f67d00c"
+        },
+        {
+          "Relative": "verify_supplemental_precision.py",
+          "Bytes": 2447,
+          "SHA256": "f6aec13304f9caca73fe2c43593f376aab938281000ebc013775f6f80a633c9f"
+        },
+        {
+          "Relative": "watch_progress.py",
+          "Bytes": 2011,
+          "SHA256": "04fc5856865fdf70962ee2ec26129bc66413e3ac66ee40c5240948c807887a0e"
+        }
+      ],
+      "FileCount": 38,
+      "Bytes": 684740,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/round14-stat-diagnosis",
+      "Destination": "outputs/experiments/round14/history/repository-temporary-materials-20261122/round14-stat-diagnosis",
+      "Kind": "directory",
+      "Files": [
+        {
+          "Relative": "draws.npz",
+          "Bytes": 2335,
+          "SHA256": "608082ab594d7ac3f7adc01554ca921c67223067f8812c4ae20853a7ebe90bf9"
+        },
+        {
+          "Relative": "group-counts.npy",
+          "Bytes": 428,
+          "SHA256": "f6a5ab094e7b4af5836e047c0b5710c1fb2cc61acd6ddbd1ff8aec3e92ec89d2"
+        },
+        {
+          "Relative": "seed-counts.npy",
+          "Bytes": 143,
+          "SHA256": "7f50c7b97d6b060ddaf609c776b8ea92ec31b32fbdb242ad8b1427fbad0f522b"
+        }
+      ],
+      "FileCount": 3,
+      "Bytes": 2906,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/round14-tests",
+      "Destination": "outputs/experiments/round14/history/repository-temporary-materials-20261122/round14-tests",
+      "Kind": "directory",
+      "Files": [],
+      "FileCount": 0,
+      "Bytes": 0,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/torchinductor_ld",
+      "Destination": "outputs/experiments/round14/history/repository-temporary-materials-20261122/torchinductor_ld",
+      "Kind": "directory",
+      "Files": [],
+      "FileCount": 0,
+      "Bytes": 0,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/round14-maintenance-smoke",
+      "Destination": "outputs/experiments/round14/history/repository-temporary-materials-20261122/round14-maintenance-smoke",
+      "Kind": "directory",
+      "Files": [],
+      "FileCount": 0,
+      "Bytes": 0,
+      "Status": "verified"
+    }
+  ],
+  "FileCount": 41,
+  "Bytes": 687646,
+  "DeletedFiles": 0,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-22T14:13:15+08:00"
+}

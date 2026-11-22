@@ -1,0 +1,103 @@
+{
+  "schema": "round14-retained-cost-mean-roundoff-diagnostic-v1",
+  "draws_checked": 10000,
+  "scope": "cinic-valid group-1, ten complete original timing blocks, all ten methods",
+  "original_matmul_draws_exactly_reproduced": true,
+  "affected_mean_fields_above_2e_12_ms": 1108,
+  "maximum_independent_difference_ms": 2.7284841053187847e-11,
+  "maximum_independent_difference_ulps": 16.0,
+  "maximum_saved_error_vs_compensated_ulps": 15.0,
+  "maximum_independent_error_vs_compensated_ulps": 3.0,
+  "compensated_sum": "math.fsum of the same positive float64 weighted products, divided by exact integer weight sum",
+  "samples": [
+    {
+      "draw": 0,
+      "method_index": 6,
+      "saved_mean_ms": 4362.2130055957105,
+      "independent_mean_ms": 4362.213005595704,
+      "compensated_mean_ms": 4362.213005595704,
+      "difference_ms": 6.366462912410498e-12,
+      "difference_ulps": 7.0
+    },
+    {
+      "draw": 1,
+      "method_index": 6,
+      "saved_mean_ms": 3273.1508435009796,
+      "independent_mean_ms": 3273.1508435009764,
+      "compensated_mean_ms": 3273.150843500977,
+      "difference_ms": 3.183231456205249e-12,
+      "difference_ulps": 7.0
+    },
+    {
+      "draw": 2,
+      "method_index": 6,
+      "saved_mean_ms": 6540.645905532239,
+      "independent_mean_ms": 6540.6459055322275,
+      "compensated_mean_ms": 6540.6459055322275,
+      "difference_ms": 1.1823431123048067e-11,
+      "difference_ulps": 13.0
+    },
+    {
+      "draw": 11,
+      "method_index": 6,
+      "saved_mean_ms": 3273.206923481448,
+      "independent_mean_ms": 3273.2069234814458,
+      "compensated_mean_ms": 3273.2069234814453,
+      "difference_ms": 2.2737367544323206e-12,
+      "difference_ulps": 5.0
+    },
+    {
+      "draw": 12,
+      "method_index": 6,
+      "saved_mean_ms": 4362.226505200198,
+      "independent_mean_ms": 4362.226505200195,
+      "compensated_mean_ms": 4362.226505200195,
+      "difference_ms": 2.7284841053187847e-12,
+      "difference_ulps": 3.0
+    },
+    {
+      "draw": 21,
+      "method_index": 6,
+      "saved_mean_ms": 2184.2040185791057,
+      "independent_mean_ms": 2184.2040185791016,
+      "compensated_mean_ms": 2184.204018579102,
+      "difference_ms": 4.092726157978177e-12,
+      "difference_ulps": 9.0
+    },
+    {
+      "draw": 29,
+      "method_index": 6,
+      "saved_mean_ms": 2184.2708868554664,
+      "independent_mean_ms": 2184.2708868554696,
+      "compensated_mean_ms": 2184.2708868554687,
+      "difference_ms": 3.183231456205249e-12,
+      "difference_ulps": 7.0
+    },
+    {
+      "draw": 41,
+      "method_index": 6,
+      "saved_mean_ms": 2184.410922192386,
+      "independent_mean_ms": 2184.410922192383,
+      "compensated_mean_ms": 2184.410922192383,
+      "difference_ms": 2.7284841053187847e-12,
+      "difference_ulps": 6.0
+    }
+  ],
+  "input_sha256": {
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-0/paired.npz": "a11bab274d3178fbaf0414ad3364552a7056c68308fd1caacb9d0357715fa269",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-1/paired.npz": "cc44cbf89dfe6dc31b432b5be1c97fde8a1ab2cc445d3f3333c9bb162f78a6f2",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-2/paired.npz": "739243931efdb7ff7d0b8625e121d6aab98d3f6cfe7b4c9fbf7e07ae4599ba36",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-3/paired.npz": "d1caa2b51a76449688d4791d8d4ef13d6a51e6dca0ed6362edc986f3885fd5ec",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-0/block-4/paired.npz": "0dbde6b46e9b6c6295b58b2a7541b467b9638a7358abee43b6cce90d725c9a86",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-5/paired.npz": "581e7df6a6f59a5a41f455055dd678d5e69f618d81bfb9543e736db9a78b80d9",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-6/paired.npz": "4d97980ccb4eb9789dbe43667f579d812a38300f83a3db35e66d0cea1d863888",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-7/paired.npz": "e317e531857708ee3f57ef8e5f61c9550f2c2f798cf7a91a28a803cefe8cde6a",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-8/paired.npz": "919fd66ca0410ceea9c0c7eda0560d8b72c21c77e183814d95c47f20602ded5d",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1/process-1/block-9/paired.npz": "42a611d157a9b15ba92c676729bfbaafafcfcf8a4728a5c91a8cd9a95dfe06cc",
+    "outputs/experiments/round14/runs/cost-20261121/cinic-valid/group-1-bootstrap.npz": "3150201068ef8f6b49872b6b8e4ed1c7d7dedc78a117264e36165e5eff4cae5f"
+  },
+  "source_script_sha256": "5f582b6a1a4c8e93714fa8a2ede038ef5c0e3a088fdd84ec473916b67d73a624",
+  "new_timing": false,
+  "formal_data_changed": false,
+  "complete_cost_audit": false
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "round14-repository-maintenance-publication-v1",
+  "copies": {
+    "movement-receipt-01.json": {
+      "source": "outputs/experiments/round14/history/repository-move-smoke-20261122/movement-receipt.json",
+      "sha256": "327bbd9ea029b0c75961c75aa5e6f78611745c630605e414248ee1c55b66edd9",
+      "bytes": 1328
+    },
+    "movement-receipt-02.json": {
+      "source": "outputs/experiments/round14/history/repository-temporary-materials-20261122/movement-receipt.json",
+      "sha256": "83454c61c35b964c1729af1a04b3d035b79dfa6065a5c6e480d34bdb7aac5908",
+      "bytes": 9751
+    },
+    "movement-receipt-03.json": {
+      "source": "outputs/experiments/shared/history/repository-temporary-materials-20261122/movement-receipt.json",
+      "sha256": "682690b8dd93b8ec7e8900b27d0bcd1c01b70ee8c26b30dfca554775bad8eb52",
+      "bytes": 9472
+    },
+    "maintenance-audit.json": {
+      "source": "outputs/experiments/round14/audits/repository-maintenance-20261122/summary.json",
+      "sha256": "e6e42fb1fb111bf43d1a2abec12f341620c1c7aa4bffc0c6b61aeebb030ce4cd",
+      "bytes": 2408
+    },
+    "first-verification-failure.json": {
+      "source": "outputs/experiments/round14/history/repository-verification-failed-20261122/failure.json",
+      "sha256": "5fd9bbaae34d7e5a78ab51b029900a82a2538c650c755621ab3684ce6caf153c",
+      "bytes": 267
+    },
+    "first-verifier-source.py": {
+      "source": "outputs/experiments/round14/audits/repository-maintenance-20261122/first-verifier-source.py",
+      "sha256": "b73cd95372525a01ffa5fa4eb2fa4810c49dad7cb1fde7b41fec7e709821a9c6",
+      "bytes": 10624
+    },
+    "failure-recovery-move.json": {
+      "source": "outputs/experiments/round14/audits/repository-maintenance-20261122/failure-recovery-move.json",
+      "sha256": "fb21f3ae2734e838f40533966cae035aecb074ffd7056db21703ea03c4fa8f2d",
+      "bytes": 609
+    },
+    "initial-archive-navigation-verification.json": {
+      "source": "outputs/experiments/round14/audits/repository-verification-20261122/summary.json",
+      "sha256": "3b3a7ceeeb25ea8a53a952154bb10485a0a3a9d59d493a7de1e4f7654dd75687",
+      "bytes": 5272
+    },
+    "initial-project-links.json": {
+      "source": "outputs/experiments/round14/audits/repository-verification-20261122/links.json",
+      "sha256": "635073a881413d239d3ac87304fcc593941d908930f6c1090150d0979d2c74e4",
+      "bytes": 24382
+    },
+    "maintenance-finalization-source.py": {
+      "source": "outputs/experiments/round14/audits/repository-maintenance-20261122/finalize-maintenance.py",
+      "sha256": "9864102dc2fcf032eb2193dec2d373c6e85f7bdf8794d2dd3ae3c82ff51a623d",
+      "bytes": 7935
+    },
+    "maintenance-record-source.py": {
+      "source": "outputs/experiments/round14/audits/repository-maintenance-20261122/record-maintenance.py",
+      "sha256": "48836fc3fef52250170a555c5f7674348f6af9c0e68f6db7bd01f2459d52474f",
+      "bytes": 8052
+    },
+    "final-maintenance-audit.json": {
+      "source": "outputs/experiments/round14/audits/repository-maintenance-20261122/final-summary.json",
+      "sha256": "a608c4f477cecadf11a94f6c418a8c77da4e8cce1f33c5bcf17753776e7aef22",
+      "bytes": 1015
+    }
+  },
+  "sources": {
+    "scripts/archive_repository_materials.ps1": "052a314c965ce6bef42b19a1813a9b27f1f324f30c9d366bbc60c8657a8beebd",
+    "scripts/verify_round14_repository.py": "aeba52431394c40b60265f4192180531b6808168f02f2d7aa3af2e071371a0b8",
+    "scripts/verify_round14_publication.py": "15662aba02852e737f1c1e1c5a3b88338322a6e34ff45ee7a868070ab0af9c6d"
+  },
+  "documents": {
+    "docs/experiments/round14/repository/README.md": "8d3367e19637833037f6a087cdad623cd3448ef337130eca76d727b1e2956edb",
+    "docs/experiments/round14/recovery-map-maintenance.json": "36a100ceb59ad077faea7d6e71f581f98bfc7ec35f5fd2c2dce1fd6f86e0fa3c",
+    "docs/guides/maintenance.md": "d6b6ad7f8832eeeec8b186f87ce30a216cf901e167d36727a287c1017cff315b"
+  },
+  "formal_report_bytes_preserved": {
+    "results.md": "2c944cb288418a9fb4ee9bed28cd0e791553cff665bbb94bfbe9f68d252a42dc",
+    "review.md": "083175d6993b10505aa1b5b58e2f36dc6ae2a40dd142045ff887d02385c44e0c"
+  }
+}

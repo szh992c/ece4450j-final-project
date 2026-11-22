@@ -1,0 +1,156 @@
+{
+  "schema": "round14-final-archive-navigation-reproduction-verification-v1",
+  "pass": true,
+  "formal_sources_verified": 122,
+  "continuation_summary_sha256": "d6a0b34a6a198099a04531cff86bf325969b3da19136792b8bcf51348a6cc46d",
+  "formal_archive_summary_sha256": "97331b2d6a8a91fc5ebb6d95faefd82b056ba6d675190a7f78b1f2debd002681",
+  "support_archive_summary_sha256": "b495e2b99332c885251abf5e2ca7eb60d75332a4180813891ecffd1b449221d0",
+  "formal_movement_receipts_verified": 14,
+  "support_files_rehashed": 144,
+  "support_directories_verified": 2,
+  "temporary_files_rehashed": 61,
+  "temporary_sources_verified": 25,
+  "maintenance_recovery_map_sha256": "36a100ceb59ad077faea7d6e71f581f98bfc7ec35f5fd2c2dce1fd6f86e0fa3c",
+  "leakage_evidence_copies_verified": 21,
+  "prior_registry_rows_preserved": 161,
+  "prior_relocations_preserved": 279,
+  "current_registry_rows_verified": 217,
+  "project_links_verified": 1958,
+  "completed_reproduction_preserved_bytes": {
+    "summary.json": "d6a0b34a6a198099a04531cff86bf325969b3da19136792b8bcf51348a6cc46d",
+    "manifest.json": "0db115799cf4043ca86dcc2b8f3ca54c1e916173f4bb703b6caf9cb6dd28f615",
+    "status.json": "1f72cb7b046e3d048aad5c0173d76c12211272f7278d042637d4935e71e1cb8c"
+  },
+  "cli_checks": {
+    "continue-completed": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.continue_pipeline_round14",
+        "--sources",
+        "outputs/experiments/round14/runs/sources-20261121",
+        "--training",
+        "outputs/experiments/round14/runs/pipelines-20261121",
+        "--output",
+        "outputs/experiments/round14/runs/continuation-20261121"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cost-observations-help": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.inspect_round14_cost_evidence",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "55393d8ae05d77040a0a6ced87de08adfe6e36e8b3ad07be5a0ef998c2dcbea1"
+    },
+    "slow-requests-help": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.inspect_round14_slow_requests",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "c7aeb000ef84f77b51f6b061cbddaa5d4d7dba484e86b55f0b4f0f0e61f9d412"
+    },
+    "precision-auditor-help": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.audit_round14_cost_precision",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "0dd09096d1ba8c7c121fee948a150b62c56cc4ce58e04b1a3a1e222793bf936c"
+    },
+    "precision-publisher-help": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.publish_round14_precision_evidence",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5dd51dccc7f4e6dcf4b559dbeec394c0ebc18053b2af5d781f180f6eaa2ed03d"
+    },
+    "publisher-help": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.publish_round14_evidence",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "714393ba171a1ba0016f5d165da6d3bd66a8458a5546725da301b9a054a70328"
+    },
+    "support-archive-help": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.archive_round14_support",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "be77d687ad3b0ff1d03c9db646edbd0a61e8e045f76c6f6eec00b93f4279d367"
+    },
+    "formal-auditor-help": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.verify_pipeline_round14",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "917b8b6374454035834fc88fa52b036ecbd3098336588a36d0e65ed6fe66f986"
+    },
+    "repository-verifier-help": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.verify_round14_repository",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4b4b5d3474b127e7b55e7eb4156b7a4281554f8b63e911585437569cd31f7d94"
+    },
+    "publication-verifier-help": {
+      "argv": [
+        "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.verify_round14_publication",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2687f17a16e4664b82854366d39a17fed0f9712b83a552eff1eb722ed4abea78"
+    }
+  },
+  "source_script_sha256": "aeba52431394c40b60265f4192180531b6808168f02f2d7aa3af2e071371a0b8",
+  "new_training": false,
+  "new_scoring": false,
+  "new_timing": false,
+  "new_bootstrap": false
+}

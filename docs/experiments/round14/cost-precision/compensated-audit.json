@@ -1,0 +1,8708 @@
+{
+  "kind": "round14-independent-cost-audit-v1",
+  "pass": true,
+  "requests_recomputed": 2088000,
+  "bootstrap_draws_each": 10000,
+  "maximum_mean_draw_difference": 2.7284841053187847e-11,
+  "real_weight_reload_decision_replays": [
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000030,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3000045,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3032678,
+      "called": 0
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 3065749,
+      "called": 1
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000000,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4000008,
+      "called": 1
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4003966,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 1,
+      "id": 4007996,
+      "called": 0
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 0,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-A",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Margin",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "MSP",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "C25-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-B",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "Deep Ensemble",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "DOCTOR",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "RM-Clean",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R0",
+      "view": 1,
+      "batch": 128
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "method": "R1-A",
+      "view": 1,
+      "batch": 128
+    }
+  ],
+  "request_order_and_memberships_reconstructed": true,
+  "cost_summary_sha256": "3f5e0c5b510551ac4e87ef93be57fc1540d5a471fc1cfa75a4d704c371580765",
+  "auditor_sha256": "e05a51de6fe0f54d35b9dca2d7a2257926570fa4493810c1a9a9c3d415593e4e",
+  "reference_auditor_sha256": "15553fa3d4e32ba085bbbbb07f80554e7dd296bbb527ec357ccd11f8eb5f82ac",
+  "draw_mean_precision_checks": {
+    "cinic-valid": {
+      "1": {
+        "affected_fields_above_original_tolerance": 1108,
+        "compensated_fields_checked": 1108,
+        "maximum_difference_ms": 2.7284841053187847e-11,
+        "maximum_saved_compensated_error_ulps": 15.0,
+        "maximum_independent_compensated_error_ulps": 3.0
+      },
+      "2": {
+        "affected_fields_above_original_tolerance": 0,
+        "compensated_fields_checked": 0,
+        "maximum_difference_ms": 5.329070518200751e-15,
+        "maximum_saved_compensated_error_ulps": 0.0,
+        "maximum_independent_compensated_error_ulps": 0.0
+      },
+      "3": {
+        "affected_fields_above_original_tolerance": 0,
+        "compensated_fields_checked": 0,
+        "maximum_difference_ms": 5.329070518200751e-15,
+        "maximum_saved_compensated_error_ulps": 0.0,
+        "maximum_independent_compensated_error_ulps": 0.0
+      },
+      "4": {
+        "affected_fields_above_original_tolerance": 0,
+        "compensated_fields_checked": 0,
+        "maximum_difference_ms": 7.105427357601002e-15,
+        "maximum_saved_compensated_error_ulps": 0.0,
+        "maximum_independent_compensated_error_ulps": 0.0
+      },
+      "5": {
+        "affected_fields_above_original_tolerance": 0,
+        "compensated_fields_checked": 0,
+        "maximum_difference_ms": 5.329070518200751e-15,
+        "maximum_saved_compensated_error_ulps": 0.0,
+        "maximum_independent_compensated_error_ulps": 0.0
+      },
+      "hierarchical": {
+        "maximum_difference_ms": 1.000444171950221e-11,
+        "seed_counts_identical": true
+      }
+    },
+    "stl": {
+      "1": {
+        "affected_fields_above_original_tolerance": 0,
+        "compensated_fields_checked": 0,
+        "maximum_difference_ms": 5.329070518200751e-15,
+        "maximum_saved_compensated_error_ulps": 0.0,
+        "maximum_independent_compensated_error_ulps": 0.0
+      },
+      "2": {
+        "affected_fields_above_original_tolerance": 0,
+        "compensated_fields_checked": 0,
+        "maximum_difference_ms": 5.329070518200751e-15,
+        "maximum_saved_compensated_error_ulps": 0.0,
+        "maximum_independent_compensated_error_ulps": 0.0
+      },
+      "3": {
+        "affected_fields_above_original_tolerance": 0,
+        "compensated_fields_checked": 0,
+        "maximum_difference_ms": 4.263256414560601e-14,
+        "maximum_saved_compensated_error_ulps": 0.0,
+        "maximum_independent_compensated_error_ulps": 0.0
+      },
+      "4": {
+        "affected_fields_above_original_tolerance": 0,
+        "compensated_fields_checked": 0,
+        "maximum_difference_ms": 5.329070518200751e-15,
+        "maximum_saved_compensated_error_ulps": 0.0,
+        "maximum_independent_compensated_error_ulps": 0.0
+      },
+      "5": {
+        "affected_fields_above_original_tolerance": 0,
+        "compensated_fields_checked": 0,
+        "maximum_difference_ms": 5.329070518200751e-15,
+        "maximum_saved_compensated_error_ulps": 0.0,
+        "maximum_independent_compensated_error_ulps": 0.0
+      },
+      "hierarchical": {
+        "maximum_difference_ms": 1.5987211554602254e-14,
+        "seed_counts_identical": true
+      }
+    }
+  },
+  "mean_check": {
+    "absolute_tolerance_ms": 2e-12,
+    "additional_float64_ulps": 32,
+    "compensated_check_for_every_affected_seed_draw": true
+  },
+  "experiment_gates_changed": false,
+  "formal_measurements_changed": false,
+  "new_timing": false,
+  "trajectory_events": 11,
+  "seconds": 164.93283320000046,
+  "manifest_sha256": "3afcc71b75a0838aaf64adf9f4e40c981331561f153af3433f063bfe0f64a076"
+}

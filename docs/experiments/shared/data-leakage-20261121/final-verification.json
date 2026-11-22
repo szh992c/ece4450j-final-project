@@ -1,0 +1,10 @@
+{
+  "evidence_hashes_verified": 22,
+  "local_links_checked": 381,
+  "relocated_links_checked": 0,
+  "current_M_cost_and_historical_sensitivity_report_values_checked": true,
+  "frozen_audit_script_sha256": "4f7ce31e0d0201775ab8085632c4b48181d23ef594ff6f36a3de1dd2c5b75ed1",
+  "evidence_checkout_keeps_bytes": true,
+  "no_new_test_files": true,
+  "global_AGENTS_contains_one_new_section_and_existing_sections": true
+}

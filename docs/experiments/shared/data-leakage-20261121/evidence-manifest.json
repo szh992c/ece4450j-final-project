@@ -1,0 +1,125 @@
+{
+  "created_at": "2026-11-21T14:54:32.588321+08:00",
+  "copy_mode": "byte-preserving",
+  "copied_files": {
+    "summary.json": {
+      "source": "outputs/experiments/shared/audits/data-leakage-20261121-final/summary.json",
+      "sha256": "793b827ae68c6eef293029eb179faaa61b6d4a89d8aeadda9b48864771d3aa28",
+      "bytes": 1476
+    },
+    "originals.json": {
+      "source": "outputs/experiments/shared/audits/data-leakage-20261121-final/originals.json",
+      "sha256": "426f00d030cdda193c55226363f5e7b2305cf851424fc48c9fdff8860e42e028",
+      "bytes": 5734
+    },
+    "near-neighbor-pairs.json": {
+      "source": "outputs/experiments/shared/audits/data-leakage-20261121-final/near-neighbor-pairs.json",
+      "sha256": "543f4120be73ebef5dc1a18ff3ef41531024943898ed2c475caedcce6723e495",
+      "bytes": 239675
+    },
+    "training.json": {
+      "source": "outputs/experiments/shared/audits/data-leakage-20261121-final/training.json",
+      "sha256": "6973f0bfc168e56949ec1961246deb34d0fe70ab399d91ca639ec183ef719045",
+      "bytes": 1013
+    },
+    "cinic-neighbors.json": {
+      "source": "outputs/experiments/shared/audits/data-leakage-20261121-final/cinic-neighbors.json",
+      "sha256": "1aca41a51c36b2c62019ec3a8d0f8720dfd0a218c100c8d173c299feb3184610",
+      "bytes": 531
+    },
+    "verified-inputs.json": {
+      "source": "outputs/experiments/shared/audits/data-leakage-20261121-final/verified-inputs.json",
+      "sha256": "a71f5137397e7ca2543c2e48f2fcc6b9fd37c83dddd31d90c36862650c6fd542",
+      "bytes": 961
+    },
+    "pixels-and-splits.json": {
+      "source": "tmp/leakage-pixels-20261121.json",
+      "sha256": "a21f14811e1ce8a98a3ca99af244c97f5d73c89d4641eeb7190e54c964f0f3b6",
+      "bytes": 2852
+    },
+    "near-neighbors-first-pass.json": {
+      "source": "tmp/leakage-near-pixels-20261121.json",
+      "sha256": "cacb9b9221d8819844913e618e1ef95eedb8a43fcd0b6ed6267b29bfc0d0808e",
+      "bytes": 156428
+    },
+    "official-md5.json": {
+      "source": "tmp/leakage-md5-20261121.json",
+      "sha256": "978184fea5b81c60ffdca0e8996dc490e3c138142c74a77001399c701ad52d06",
+      "bytes": 1480
+    },
+    "training-scope.json": {
+      "source": "tmp/leakage-training-scope-20261121.json",
+      "sha256": "5def684643f850bb3fd27f19c139459f8804b15ee7ccd38f3297ce9908bf8075",
+      "bytes": 1861
+    },
+    "routing.json": {
+      "source": "tmp/leakage-routing-20261121.json",
+      "sha256": "634ef7b47099d90486698583d2652709b1b4cd759338f8982a8abed937b0f51e",
+      "bytes": 4104
+    },
+    "cinic-full-sources.json": {
+      "source": "tmp/leakage-cinic-sources-20261121.json",
+      "sha256": "6255935bd8b911507b77c0de02c15cdb18846f840e67f9785e803bd02ff140d0",
+      "bytes": 2422
+    },
+    "cinic-independent-neighbors.json": {
+      "source": "tmp/leakage-cinic-independent-neighbors-20261121.json",
+      "sha256": "9a902ab19feaf552e0b9bba6811976c7ffa938c3640042f2ed89a872b9ada4e8",
+      "bytes": 720
+    },
+    "blindspots.json": {
+      "source": "tmp/leakage-current-blindspots-20261121.json",
+      "sha256": "2cc730d64309251ef46fff0de410d383e8d3c89f4ef79426e24cf73ec81e4139",
+      "bytes": 1487
+    },
+    "historical-sensitivity.json": {
+      "source": "tmp/leakage-historical-sensitivity-20261121.json",
+      "sha256": "50e2a8430daacd9c17b0a7207f25aec1ddfbb7d04554beb3e9ec0ca6f2343062",
+      "bytes": 30088
+    },
+    "test-neighbor-ids.json": {
+      "source": "tmp/leakage-test-neighbor-ids-20261121.json",
+      "sha256": "a52607f8f09195f4a008cfed97f7b8dfd47894d1743eca69cc7db8684fa7a7c5",
+      "bytes": 2025
+    },
+    "near-duplicate-examples.json": {
+      "source": "tmp/leakage-near-duplicate-examples-20261121.json",
+      "sha256": "224ccb73c92c80a1552e5c1bfb7da9834b4d7110384b3b18f7a17cb146ce5c4a",
+      "bytes": 7447
+    },
+    "near-duplicate-examples.png": {
+      "source": "tmp/leakage-near-duplicate-examples-20261121.png",
+      "sha256": "fe47cef0988ec6f091e58aaa605a2379c8d33d386183a090dba3cc0b452231b0",
+      "bytes": 203679
+    },
+    "cv-neighbors.png": {
+      "source": "tmp/leakage-cv-neighbors-20261121.png",
+      "sha256": "60012cdf8c6e2cf412483bf0f7ac5aac1ee73548cb1a6b3b95f138b9e92fabeb",
+      "bytes": 55284
+    },
+    "related-tests.txt": {
+      "source": "tmp/data-leakage-related-tests-20261121-final.log",
+      "sha256": "5e43bb6f789d6c834c065c2a2d65b4f90356d89b75ab23b837b883cb09b31728",
+      "bytes": 7688
+    },
+    "final-verification.json": {
+      "source": "tmp/data-leakage-final-verification-20261121.json",
+      "sha256": "cf9b85b9e5abc6b4c4719531140e5924127c81657c98ec295113644f7bb8f785",
+      "bytes": 426
+    }
+  },
+  "created_evidence": {
+    "failed-attempts.json": {
+      "sha256": "83548d0c2a906396483b812fc96b900236953655ba973484d7af55a154dacc5f",
+      "bytes": 980
+    },
+    "result-cross-checks.json": {
+      "sha256": "15e73dc2b2beeace20a49ca0280627136e84cf26808aa1995408e0d3d470e46a",
+      "bytes": 964
+    }
+  },
+  "final_audit_script": {
+    "path": "scripts/audit_data_leakage.py",
+    "sha256": "4f7ce31e0d0201775ab8085632c4b48181d23ef594ff6f36a3de1dd2c5b75ed1"
+  }
+}

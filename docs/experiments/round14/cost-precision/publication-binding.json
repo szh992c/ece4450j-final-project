@@ -1,0 +1,89 @@
+{
+  "schema": "round14-cost-precision-publication-v1",
+  "copies": {
+    "compensated-audit.json": {
+      "source": "outputs/experiments/round14/audits/formal-20261121/cost/summary.json",
+      "sha256": "86a88bd4cd753990ebd456a7f5664fb4e8f1f67c26db4aa2990f88744a1a3feb",
+      "bytes": 162879
+    },
+    "compensated-audit-config.json": {
+      "source": "outputs/experiments/round14/audits/formal-20261121/cost/config.json",
+      "sha256": "423b1d0192509365ef0acbac069100c9db9922f005c0e4b67a05fab49eec9d57",
+      "bytes": 14833
+    },
+    "compensated-auditor-source.py": {
+      "source": "scripts/audit_round14_cost_precision.py",
+      "sha256": "e05a51de6fe0f54d35b9dca2d7a2257926570fa4493810c1a9a9c3d415593e4e",
+      "bytes": 16367
+    },
+    "regression-test-source.py": {
+      "source": "tests/round14_supplemental/test_cost_precision.py",
+      "sha256": "ec27bc04c32055d9ac54a9eb99ee611cb85e39ad348306992930008de2bafb4e",
+      "bytes": 2430
+    },
+    "regression.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/cost-precision-regression.json",
+      "sha256": "c11f610ebe0b300b3d63ce99473c66c542def5d0d74adda2fdeb77bed71f855f",
+      "bytes": 1061
+    },
+    "regression-output.txt": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/cost-precision-regression.txt",
+      "sha256": "58c9fbeb7950e6739790125588ef26db7bc864bbed3d3c3ddad4f81417a8554e",
+      "bytes": 441
+    },
+    "original-draw-diagnostic.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/cost-mean-roundoff-diagnostic.json",
+      "sha256": "040316f4abd94978eac7d2a87c6f8f4a3d01d3210cf3d15836ed2a578cd80d48",
+      "bytes": 4975
+    },
+    "original-draw-check.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/cost-precision-original-draw-check.json",
+      "sha256": "01f0b1da2432710a843ddab3c6a467f1b4f5d35819ff40f22d0af9b3108f83d8",
+      "bytes": 649
+    },
+    "recovery-command.json": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/cost-precision-recovery-command.json",
+      "sha256": "d99f3278025c60b98b0826552758a23b3ded7b25fc46d761b92213186e745526",
+      "bytes": 2956
+    },
+    "recovery-output.txt": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/cost-precision-recovery-command.txt",
+      "sha256": "a618719715628410c420596eafef87f35a4ac34364034cb7ae7e2743503bfe6a",
+      "bytes": 2788
+    },
+    "original-audit-failure.txt": {
+      "source": "outputs/experiments/round14/runs/continuation-20261121/commands/cost-audit-attempt-0.log",
+      "sha256": "896841d36ff5709ac26cb2d85f0418ac84647b25ca8d0727f3baddbd0285a743",
+      "bytes": 1960
+    },
+    "original-audit-failure-move.json": {
+      "source": "outputs/experiments/round14/history/movement-receipts/20261122-133126-330-8e25c1e6.json",
+      "sha256": "7bcc42df76427f5b4a83f89fb2288e10a3e659c6678a0775e30edd06923fc28b",
+      "bytes": 22952
+    },
+    "diagnostic-source.py": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/preflight-sources/cost-mean-roundoff-diagnostic-source.py",
+      "sha256": "5f582b6a1a4c8e93714fa8a2ede038ef5c0e3a088fdd84ec473916b67d73a624",
+      "bytes": 4556
+    },
+    "original-draw-check-source.py": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/preflight-sources/cost-precision-original-draw-source.py",
+      "sha256": "d45d0311f152e4910e25fe1d2b73a96d12cb6feb2207ee3105c03d3420790766",
+      "bytes": 1720
+    },
+    "recovery-source.py": {
+      "source": "outputs/experiments/round14/audits/continuation-20261121/preflight-sources/cost-precision-recovery-source.py",
+      "sha256": "eccc14aa2b3c7f4fb849edb2fbd53fb4a0eadc4e552dc26143cc738d6ec06064",
+      "bytes": 5434
+    }
+  },
+  "source_script": "scripts/publish_round14_precision_evidence.py",
+  "source_script_sha256": "813afd96f97b85e05f2c26f322d4ca431ce159fa49e34d7b852d28d5b61dfd05",
+  "readme_sha256": "2174d3ff0349dde91544162ee0d3ac15ea2a04a3f54011538d1c4399416e052b",
+  "continuation_summary_sha256": "d6a0b34a6a198099a04531cff86bf325969b3da19136792b8bcf51348a6cc46d",
+  "cost_audit_summary_sha256": "86a88bd4cd753990ebd456a7f5664fb4e8f1f67c26db4aa2990f88744a1a3feb",
+  "cost_summary_sha256": "3f5e0c5b510551ac4e87ef93be57fc1540d5a471fc1cfa75a4d704c371580765",
+  "formal_source_files_changed": false,
+  "experiment_gates_changed": false,
+  "new_timing": false
+}

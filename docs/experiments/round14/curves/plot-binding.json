@@ -1,0 +1,85 @@
+{
+  "schema": "round14-audited-risk-coverage-export-v1",
+  "created_at": "2026-11-22T03:54:42.008537+08:00",
+  "evaluation_summary_sha256": "854781f03cb3fedbfbd9d2493670919e4c10d1759cb861b87f4931484a9af74d",
+  "evaluation_audit_summary_sha256": "31aad2df93ab9953518ed285ac54950433adce4941636847e70476fba3747249",
+  "source_script": "scripts/plot_round14_evidence.py",
+  "source_script_sha256": "d0c31eda0e0f06753d645eb1d802c618d8737d52a05395ff4ea34c09c9867f4c",
+  "input_curves": {
+    "outputs/experiments/round14/runs/evaluation-20261121/cinic-valid/group-1/risk-coverage.npz": {
+      "sha256": "1b94b3291c5c385d848f999a07c47d8747349e6032595991e5fc95a520a80997",
+      "manifest_sha256": "cb3dd14c6fb91eacea9c28ff21bc70e4ba23db0d442f3ed16d0b99144a994f86",
+      "summary_sha256": "2c7c30042938bd5b24b5575a34310f768f66c98c038dcf2f62b363d568c062f4"
+    },
+    "outputs/experiments/round14/runs/evaluation-20261121/cinic-valid/group-2/risk-coverage.npz": {
+      "sha256": "81c6a971f265a2e894cf7859b66737b0d800237f591ac27de85069b7840e5a7d",
+      "manifest_sha256": "b96a2abb69a6be35b07644fc4af0e6871dab6f61eeba2297f35d07839f19e78f",
+      "summary_sha256": "877d1738c298f0db84a12d67e12c7b384003bf6ecb88394b6642efeed1fe017b"
+    },
+    "outputs/experiments/round14/runs/evaluation-20261121/cinic-valid/group-3/risk-coverage.npz": {
+      "sha256": "23b8f3d4d072fb6eee25c33cc2762f172a4e15335a6f218cc417852bbda83e84",
+      "manifest_sha256": "f7bb2fa2b3dd19b643d1cc02ee8068e34f0e6cc10c099fd6eb2c280a48f3ef53",
+      "summary_sha256": "70ddd7365c287d905e757f7d77b44dab3a11265df52878f1d23a69d011ca74dd"
+    },
+    "outputs/experiments/round14/runs/evaluation-20261121/cinic-valid/group-4/risk-coverage.npz": {
+      "sha256": "1f3648adcf6a7af025a7ce87db0c442e6c0090c9a2a3193787efea15356569cd",
+      "manifest_sha256": "c2dab2925ef8a534555f8cd160bc0348d2f77d987958b9546e3a7074eabb78be",
+      "summary_sha256": "46f8ee6b01239577ba79a516f3b6980434c395d4d66c097dbb26c4c3f0454461"
+    },
+    "outputs/experiments/round14/runs/evaluation-20261121/cinic-valid/group-5/risk-coverage.npz": {
+      "sha256": "637672799b11d0632e8bdcf22f319786bc437307642cf888c6e51e7b79c58b0b",
+      "manifest_sha256": "c4d2206765727362a02209a294b924055dbd3086b5fb5390f01dd833f0ac541a",
+      "summary_sha256": "7769599942fc7dd08b6e7ca917bdeb2e598c813e15746d0c4ebb6efe4cabb6de"
+    },
+    "outputs/experiments/round14/runs/evaluation-20261121/stl/group-1/risk-coverage.npz": {
+      "sha256": "8490a9420af1b535dd2349f4bbb676e00cd690cf5e5ac61791a525520228df68",
+      "manifest_sha256": "98385b963a983c02e240c67ca850c362477b53fa31a7c9315a0d19b9e7f82383",
+      "summary_sha256": "320edd5de55c489acee2cf00a3b89415b94c8a461b638a4333a272cfa7c3c10a"
+    },
+    "outputs/experiments/round14/runs/evaluation-20261121/stl/group-2/risk-coverage.npz": {
+      "sha256": "866e821fb2128b185e819eda0621544cec21e761e5abc69d491cfd212e3bfe10",
+      "manifest_sha256": "c0306f633081170f8726a85b62b508ace42d44600087b0e983d10ff839d7bc38",
+      "summary_sha256": "6c5749cd74c2e33d5b3d803a4890d1ca8aca6289576c26876d68d453e70cb8af"
+    },
+    "outputs/experiments/round14/runs/evaluation-20261121/stl/group-3/risk-coverage.npz": {
+      "sha256": "7d79387fdaf1782ddfa86dc4a6b4ab28cf56cab7b1ef5665920c0b1afa606dbd",
+      "manifest_sha256": "ccca22278291b288d2750b3e1f9f1bd304ceb325f486b1ef6636c00551a27503",
+      "summary_sha256": "2466a5b3bf03f8d7c1fb9d44b2e7402793526e977f65fcbbc5cfa954fc1b7c3c"
+    },
+    "outputs/experiments/round14/runs/evaluation-20261121/stl/group-4/risk-coverage.npz": {
+      "sha256": "3f1e6c975464f45aabbe30323878bb648873463bcfc7040f73b81f4f7b2646ec",
+      "manifest_sha256": "872901952b9eeffb2a71446721a57e158734f32210faea5b725343209878cf53",
+      "summary_sha256": "cbbb68b571b4093140d1ff4da79865be3be183300c5eef80f550a374d66704bd"
+    },
+    "outputs/experiments/round14/runs/evaluation-20261121/stl/group-5/risk-coverage.npz": {
+      "sha256": "6afdf759c19e9fa3b88d0c3b6eeeb4818ee66e959aacc12b54dac7cbe2f41b72",
+      "manifest_sha256": "0bb8b92c711bc7546fc476f42e1c474ad99e9af6df7881a436163252f50da850",
+      "summary_sha256": "2fe177ab7b730d9afae208126c440cbd63f8b73261cae0215353c4f59c4894cb"
+    }
+  },
+  "output_files": {
+    "README.md": {
+      "sha256": "d2650a40f4fdf6ca2472ebf7147e474d3c5b50bc092b2fe14a65db8d747601c6",
+      "bytes": 843
+    },
+    "risk-coverage-summary.csv": {
+      "sha256": "7f3747aa134fa3fcf3859e8ca23e849bcfeec04907c72f452eadbd6eceec3c02",
+      "bytes": 826820
+    },
+    "risk-coverage.png": {
+      "sha256": "c26e2faa0d58377ae2423c0e68aa7208be732c360fd8f0347c55895c416ba602",
+      "bytes": 409331
+    }
+  },
+  "seeds": [
+    142,
+    242,
+    342,
+    442,
+    542
+  ],
+  "csv_rows": 8866,
+  "new_model_inference": false,
+  "new_bootstrap": false,
+  "display_sampling": "201 uniformly spaced actual ranks plus exact ceil(.9N) rank; full curves remain local"
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "round14-report-binding-v1",
+  "created_at": "2026-11-22T13:38:49.173480+08:00",
+  "inputs": {
+    "sources": {
+      "path": "outputs/experiments/round14/runs/sources-20261121",
+      "summary_sha256": "50385e6a886d836f010a5d3b9f386c369b5763328866f939295b355a468b0ecd",
+      "manifest_sha256": "c72027ed7f3994de3a0748b2f364d102064eb3e0313510ecb041cea76adcc7a7"
+    },
+    "training": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121",
+      "summary_sha256": "69e57b12d0986494ade032218d34ea3460216994423347c6462adc2eb772afed",
+      "manifest_sha256": "c1fffb17b82471a49c13d292905c2d15bf098f03a8a8d7bfcb7e4532657f961f"
+    },
+    "fitting": {
+      "path": "outputs/experiments/round14/runs/fitting-20261121",
+      "summary_sha256": "38c3599f9098f2227b9e93001dce0f1a254bccde424013f54ddb4e48edd59c67",
+      "manifest_sha256": "b1490ba837602d46c90231605212183d71c2a897ca146278ac11f0704f160378"
+    },
+    "evaluation": {
+      "path": "outputs/experiments/round14/runs/evaluation-20261121",
+      "summary_sha256": "854781f03cb3fedbfbd9d2493670919e4c10d1759cb861b87f4931484a9af74d",
+      "manifest_sha256": "fbc882e0524e8cfb2add9a84d6203c85c3003179aa0c3858bd99f29ea343330c"
+    },
+    "analysis": {
+      "path": "outputs/experiments/round14/analysis/final-20261121",
+      "summary_sha256": "34cba724dce4d8afb787f2370bf288f427d5491788eb063f22d58f4c44558090",
+      "manifest_sha256": "bb49436bb926cbc2df104551e883de408cb48e3134f241e80f55c2427d505e2f"
+    },
+    "benchmark": {
+      "path": "outputs/experiments/round14/runs/cost-20261121",
+      "summary_sha256": "3f5e0c5b510551ac4e87ef93be57fc1540d5a471fc1cfa75a4d704c371580765",
+      "manifest_sha256": "ff50e62d32d28efac83b10e48ed1e48f098388fabcec3fdbae2dc8b3f9a4d95f"
+    }
+  },
+  "copies": {
+    "evidence/sources-summary.json": {
+      "source": "outputs/experiments/round14/runs/sources-20261121/summary.json",
+      "sha256": "50385e6a886d836f010a5d3b9f386c369b5763328866f939295b355a468b0ecd",
+      "bytes": 4326
+    },
+    "evidence/training-summary.json": {
+      "source": "outputs/experiments/round14/runs/pipelines-20261121/summary.json",
+      "sha256": "69e57b12d0986494ade032218d34ea3460216994423347c6462adc2eb772afed",
+      "bytes": 14244
+    },
+    "evidence/fitting-summary.json": {
+      "source": "outputs/experiments/round14/runs/fitting-20261121/summary.json",
+      "sha256": "38c3599f9098f2227b9e93001dce0f1a254bccde424013f54ddb4e48edd59c67",
+      "bytes": 95229
+    },
+    "evidence/evaluation-summary.json": {
+      "source": "outputs/experiments/round14/runs/evaluation-20261121/summary.json",
+      "sha256": "854781f03cb3fedbfbd9d2493670919e4c10d1759cb861b87f4931484a9af74d",
+      "bytes": 1868087
+    },
+    "evidence/analysis-summary.json": {
+      "source": "outputs/experiments/round14/analysis/final-20261121/summary.json",
+      "sha256": "34cba724dce4d8afb787f2370bf288f427d5491788eb063f22d58f4c44558090",
+      "bytes": 28154
+    },
+    "evidence/benchmark-summary.json": {
+      "source": "outputs/experiments/round14/runs/cost-20261121/summary.json",
+      "sha256": "3f5e0c5b510551ac4e87ef93be57fc1540d5a471fc1cfa75a4d704c371580765",
+      "bytes": 104462
+    },
+    "evidence/sources-audit.json": {
+      "source": "outputs/experiments/round14/audits/formal-20261121/sources/summary.json",
+      "sha256": "dc37d199381cfdebc4737ef116814aca5c528278f78078a371dd7bf6803739fe",
+      "bytes": 877
+    },
+    "evidence/training-audit.json": {
+      "source": "outputs/experiments/round14/audits/formal-20261121/training/summary.json",
+      "sha256": "0567a9a2a4f119ed76bebe5b498996672f594f0c968b0f5ad5c976859fe5df29",
+      "bytes": 6652
+    },
+    "evidence/fit-audit.json": {
+      "source": "outputs/experiments/round14/audits/formal-20261121/fit/summary.json",
+      "sha256": "e6ebeb0641d61747d4031ce85f31de81015a45d54999e6aa658e765f1a2c4954",
+      "bytes": 17453
+    },
+    "evidence/evaluation-audit.json": {
+      "source": "outputs/experiments/round14/audits/formal-20261121/evaluation/summary.json",
+      "sha256": "31aad2df93ab9953518ed285ac54950433adce4941636847e70476fba3747249",
+      "bytes": 625
+    },
+    "evidence/statistics-audit.json": {
+      "source": "outputs/experiments/round14/audits/formal-20261121/statistics/summary.json",
+      "sha256": "6d5b28a0ca87731af19bbed5498d0ac4a25c3b691d69caa4e9a54f336f614132",
+      "bytes": 635
+    },
+    "evidence/cost-audit.json": {
+      "source": "outputs/experiments/round14/audits/formal-20261121/cost/summary.json",
+      "sha256": "86a88bd4cd753990ebd456a7f5664fb4e8f1f67c26db4aa2990f88744a1a3feb",
+      "bytes": 162879
+    },
+    "evidence/all-quality.csv": {
+      "source": "outputs/experiments/round14/analysis/final-20261121/all-quality.csv",
+      "sha256": "71e02f01da6d2cba3eb7e48099ce14eceaacb9eabc33de8e2782d458f34fd038",
+      "bytes": 48521
+    },
+    "evidence/classification-calibration.csv": {
+      "source": "outputs/experiments/round14/analysis/final-20261121/classification-calibration.csv",
+      "sha256": "0f76e9a1845cae013f08175f0433e8cb008b89be8708bd9e33443a0aab2f7f29",
+      "bytes": 4717
+    },
+    "evidence/seed-differences.csv": {
+      "source": "outputs/experiments/round14/analysis/final-20261121/seed-differences.csv",
+      "sha256": "67ff891d58b64e5a31d37ae382fc945c320514ede42bf0e2d56af26974492544",
+      "bytes": 3660
+    },
+    "evidence/cinic-valid-statistics.json": {
+      "source": "outputs/experiments/round14/analysis/final-20261121/cinic-valid-statistics.json",
+      "sha256": "cd94b6c0b56b234a9a62bcc61544eb28310107049afe5bef8ad809d75648901b",
+      "bytes": 11788
+    },
+    "evidence/stl-statistics.json": {
+      "source": "outputs/experiments/round14/analysis/final-20261121/stl-statistics.json",
+      "sha256": "b855bc93b1b37f8e0d830da76626b2c5f5a829f1025f1581cb6d4345a4cdddcb",
+      "bytes": 11816
+    },
+    "evidence/cost-summary.csv": {
+      "source": "outputs/experiments/round14/runs/cost-20261121/cost-summary.csv",
+      "sha256": "e4547c14d11037e7639c957e1a82af2ad71555dbb244902a81f5d85d141305f4",
+      "bytes": 4942
+    }
+  },
+  "results_sha256": "2c944cb288418a9fb4ee9bed28cd0e791553cff665bbb94bfbe9f68d252a42dc",
+  "review_sha256": "083175d6993b10505aa1b5b58e2f36dc6ae2a40dd142045ff887d02385c44e0c",
+  "figures": {
+    "assets/method-quality.png": "3c1aa2167175f408a489301b5c51c7ba4e91bb9b8aebbca20698e9d63de40aaa",
+    "assets/seed-differences.png": "e8460166cff523e601cab766ff29b036f483b4c6be885c326ac994c7875130ea"
+  },
+  "average_gain_pass": true,
+  "primary_cost_pass": true
+}

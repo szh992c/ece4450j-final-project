@@ -1,5 +1,68 @@
 # 实验产物完整清单
 
+<!-- round14-inventory -->
+第十四轮及其维护新增56项登记；共217项。原161项字段及279条历史恢复映射逐项保留。
+
+| 运行／证据 | 状态 | 当前入口 |
+| --- | --- | --- |
+| 完整来源与固定分组划分 | 已完成 | [round14:runs/sources-20261121](../../outputs/experiments/round14/runs/sources-20261121/summary.json) |
+| 十五个正式主干 | 已完成 | [round14:runs/pipelines-20261121](../../outputs/experiments/round14/runs/pipelines-20261121/summary.json) |
+| 五组LR／Scaler／阈值预评分封存 | 已完成 | [round14:runs/fitting-20261121](../../outputs/experiments/round14/runs/fitting-20261121/summary.json) |
+| 十五条件统一评分 | 已完成 | [round14:runs/evaluation-20261121](../../outputs/experiments/round14/runs/evaluation-20261121/summary.json) |
+| seed与图片组层次统计 | 已完成 | [round14:analysis/final-20261121](../../outputs/experiments/round14/analysis/final-20261121/summary.json) |
+| 五组双进程成本 | 已完成 | [round14:runs/cost-20261121](../../outputs/experiments/round14/runs/cost-20261121/summary.json) |
+| 接续命令／轨迹与恢复 | 已完成；十五成员及全部六阶段核验／报告／归档 | [round14:runs/continuation-20261121](../../outputs/experiments/round14/runs/continuation-20261121/summary.json) |
+| 非正式证据归档与登记核验 | 已完成 | [round14:audits/finalization-20261121](../../outputs/experiments/round14/audits/finalization-20261121/summary.json) |
+| 独立cost核验 | 已完成 | [round14:audits/formal-20261121/cost](../../outputs/experiments/round14/audits/formal-20261121/cost/summary.json) |
+| 独立evaluation核验 | 已完成 | [round14:audits/formal-20261121/evaluation](../../outputs/experiments/round14/audits/formal-20261121/evaluation/summary.json) |
+| 独立fit核验 | 已完成 | [round14:audits/formal-20261121/fit](../../outputs/experiments/round14/audits/formal-20261121/fit/summary.json) |
+| 独立sources核验 | 已完成 | [round14:audits/formal-20261121/sources](../../outputs/experiments/round14/audits/formal-20261121/sources/summary.json) |
+| 独立statistics核验 | 已完成 | [round14:audits/formal-20261121/statistics](../../outputs/experiments/round14/audits/formal-20261121/statistics/summary.json) |
+| 独立training核验 | 已完成 | [round14:audits/formal-20261121/training](../../outputs/experiments/round14/audits/formal-20261121/training/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-1/aux-A-143](../../outputs/experiments/round14/runs/pipelines-20261121/group-1/aux-A-143/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-1/aux-B-144](../../outputs/experiments/round14/runs/pipelines-20261121/group-1/aux-B-144/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-1/main-142](../../outputs/experiments/round14/runs/pipelines-20261121/group-1/main-142/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-2/aux-A-243](../../outputs/experiments/round14/runs/pipelines-20261121/group-2/aux-A-243/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-2/aux-B-244](../../outputs/experiments/round14/runs/pipelines-20261121/group-2/aux-B-244/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-2/main-242](../../outputs/experiments/round14/runs/pipelines-20261121/group-2/main-242/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-3/aux-A-343](../../outputs/experiments/round14/runs/pipelines-20261121/group-3/aux-A-343/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-3/aux-B-344](../../outputs/experiments/round14/runs/pipelines-20261121/group-3/aux-B-344/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-3/main-342](../../outputs/experiments/round14/runs/pipelines-20261121/group-3/main-342/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-4/aux-A-443](../../outputs/experiments/round14/runs/pipelines-20261121/group-4/aux-A-443/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-4/aux-B-444](../../outputs/experiments/round14/runs/pipelines-20261121/group-4/aux-B-444/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-4/main-442](../../outputs/experiments/round14/runs/pipelines-20261121/group-4/main-442/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-5/aux-A-543](../../outputs/experiments/round14/runs/pipelines-20261121/group-5/aux-A-543/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-5/aux-B-544](../../outputs/experiments/round14/runs/pipelines-20261121/group-5/aux-B-544/summary.json) |
+| 正式主干／角色／seed | 已完成 | [round14:runs/pipelines-20261121/group-5/main-542](../../outputs/experiments/round14/runs/pipelines-20261121/group-5/main-542/summary.json) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/20261121-201549-987-11789007-archive-smoke](../../outputs/experiments/round14/history/20261121-201549-987-11789007-archive-smoke) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/20261121-212115-895-076a101e-archive-native-smoke-20261121](../../outputs/experiments/round14/history/20261121-212115-895-076a101e-archive-native-smoke-20261121) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/20261121-213650-623-244593b8-pipeline-preflight-20261121](../../outputs/experiments/round14/history/20261121-213650-623-244593b8-pipeline-preflight-20261121/config.json) |
+| 历史／非正式验证；完整保留 | 已完成 | [round14:history/20261121-213931-471-b65a35ce-pipeline-preflight-20261121](../../outputs/experiments/round14/history/20261121-213931-471-b65a35ce-pipeline-preflight-20261121/summary.json) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/20261122-133126-330-8e25c1e6-cost](../../outputs/experiments/round14/history/20261122-133126-330-8e25c1e6-cost/config.json) |
+| 历史／非正式验证；完整保留 | 已完成 | [round14:history/20261122-133904-552-56dd6a7e-smoke-fixed-142](../../outputs/experiments/round14/history/20261122-133904-552-56dd6a7e-smoke-fixed-142/summary.json) |
+| 历史／非正式验证；完整保留 | 已完成 | [round14:history/20261122-133905-821-8365aa5f-smoke-fixed-uninterrupted-142](../../outputs/experiments/round14/history/20261122-133905-821-8365aa5f-smoke-fixed-uninterrupted-142/summary.json) |
+| 历史／非正式验证；完整保留 | 已完成 | [round14:history/20261122-133906-988-fb81aecc-smoke-recovery-142](../../outputs/experiments/round14/history/20261122-133906-988-fb81aecc-smoke-recovery-142/summary.json) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/20261122-133908-003-33b6ee12-sources-independent-20261121](../../outputs/experiments/round14/history/20261122-133908-003-33b6ee12-sources-independent-20261121/failure.json) |
+| 历史／非正式验证；完整保留 | 已完成 | [round14:history/20261122-133908-720-80b4e03c-sources-independent-20261121-v2](../../outputs/experiments/round14/history/20261122-133908-720-80b4e03c-sources-independent-20261121-v2/summary.json) |
+| 历史／非正式验证；完整保留 | 已完成 | [round14:history/20261122-133909-433-55dfa407-sources-independent-20261121-v3](../../outputs/experiments/round14/history/20261122-133909-433-55dfa407-sources-independent-20261121-v3/summary.json) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/20261122-133910-110-67dcfdd7-spec-review-20261121](../../outputs/experiments/round14/history/20261122-133910-110-67dcfdd7-spec-review-20261121) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/20261122-133910-820-54c49a53-standards-review-20261121](../../outputs/experiments/round14/history/20261122-133910-820-54c49a53-standards-review-20261121) |
+| 历史／非正式验证；完整保留 | 已完成 | [round14:history/20261122-133911-635-633dafde-pipeline-preflight-20261121](../../outputs/experiments/round14/history/20261122-133911-635-633dafde-pipeline-preflight-20261121/summary.json) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/movement-receipts](../../outputs/experiments/round14/history/movement-receipts) |
+| 历史／非正式验证；完整保留 | 已完成 | [round14:history/pipeline-smoke-20261121](../../outputs/experiments/round14/history/pipeline-smoke-20261121/summary.json) |
+| 最终报告／原始统计／归档与复现交付核验 | 已完成 | [round14:audits/delivery-20261121](../../outputs/experiments/round14/audits/delivery-20261121/summary.json) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/20261122-135537-827-ecfc31ab-preflight-20261121](../../outputs/experiments/round14/history/20261122-135537-827-ecfc31ab-preflight-20261121/recovery-verification.json) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/20261122-135539-569-4318a64b-continuation-20261121](../../outputs/experiments/round14/history/20261122-135539-569-4318a64b-continuation-20261121) |
+| 历史／非正式验证；完整保留 | 命令／恢复证据保留，完成状态见实际入口 | [round14:history/support-movement-receipts](../../outputs/experiments/round14/history/support-movement-receipts) |
+| 已退出早期诊断／失败／日志的补充逐文件归档核验 | 已完成 | [round14:audits/support-archive-20261121](../../outputs/experiments/round14/audits/support-archive-20261121/summary.json) |
+| 发布前临时材料／模拟核验原字节归档 | 移动与逐文件核验已完成 | [round14:round14/history/repository-move-smoke-20261122](../../outputs/experiments/round14/history/repository-move-smoke-20261122/movement-receipt.json) |
+| 发布前临时材料／模拟核验原字节归档 | 移动与逐文件核验已完成 | [round14:round14/history/repository-temporary-materials-20261122](../../outputs/experiments/round14/history/repository-temporary-materials-20261122/movement-receipt.json) |
+| 发布前临时材料／模拟核验原字节归档 | 移动与逐文件核验已完成 | [round14:shared/history/repository-temporary-materials-20261122](../../outputs/experiments/shared/history/repository-temporary-materials-20261122/movement-receipt.json) |
+| 仓库整理原始移动凭证与历史登记保护 | 已完成 | [round14:round14/audits/repository-maintenance-20261122](../../outputs/experiments/round14/audits/repository-maintenance-20261122/summary.json) |
+| 归档／登记／链接与完成态复现核验 | 已完成；归档／链接／完成态接续及9个CLI帮助通过 | [round14:round14/audits/repository-verification-20261122](../../outputs/experiments/round14/audits/repository-verification-20261122/summary.json) |
+| 首次仓库核验遗漏维护映射解析的失败；修复前字节保留 | 失败保留；修正后同来源完整核验通过 | [round14:repository-verification-failed-20261122](../../outputs/experiments/round14/history/repository-verification-failed-20261122/failure.json) |
+<!-- /round14-inventory -->
+
 2026-11-21第十三轮追加9项正式运行、来源／质量／成本审计、图表、工程历史、命令与交付核验登记，当前161项。原152项完整字段和279条恢复映射保持不变；[第十三轮索引](round13/README.md)记录实际实体与[结果](round13/results.md)。25%档位质量与三池成本通过，无新训练／拟合，Demo和旧课程包不升级。
 
 2026-11-19第十二轮新增8项独立确认／来源与质量／成本审计／分析／工程历史和交付核验登记，当前152项。前144项完整字段与279恢复映射逐项保留，没有新增迁移；结果和实体从[round12索引](round12/README.md)进入。冻结原预测不变，质量确认通过并完整计时，无新训练或LR拟合，Demo及课程包未升级。

@@ -1,0 +1,22 @@
+# 第十四轮归档与恢复
+
+正式十五个训练、五组拟合／阈值、全部评分、统计抽样和成本原始请求均保留。试跑、失败、被替代审计归入history；每次移动先检查工作区内绝对路径，再以PowerShell原生命令移动，逐文件核对数量、大小和SHA-256。本轮未删除数据、权重或失败证据。
+
+| 原位置 | 保留位置 | 文件数 | 字节 | 移动凭证 |
+| --- | --- | ---: | ---: | --- |
+| outputs/experiments/round14/audits/continuation-20261121/archive-smoke | [history](../../../outputs/experiments/round14/history/20261121-201549-987-11789007-archive-smoke) | 1 | 34 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261121-201549-987-11789007.json) |
+| outputs/experiments/round14/audits/archive-native-smoke-20261121 | [history](../../../outputs/experiments/round14/history/20261121-212115-895-076a101e-archive-native-smoke-20261121) | 1 | 42 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261121-212115-895-076a101e.json) |
+| outputs/experiments/round14/audits/pipeline-preflight-20261121 | [history](../../../outputs/experiments/round14/history/20261121-213650-623-244593b8-pipeline-preflight-20261121) | 128 | 1580520 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261121-213650-623-244593b8.json) |
+| outputs/experiments/round14/audits/pipeline-preflight-20261121 | [history](../../../outputs/experiments/round14/history/20261121-213931-471-b65a35ce-pipeline-preflight-20261121) | 132 | 1599904 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261121-213931-471-b65a35ce.json) |
+| outputs/experiments/round14/audits/formal-20261121/cost | [history](../../../outputs/experiments/round14/history/20261122-133126-330-8e25c1e6-cost) | 123 | 989274 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133126-330-8e25c1e6.json) |
+| outputs/experiments/round14/runs/smoke-fixed-142 | [history](../../../outputs/experiments/round14/history/20261122-133904-552-56dd6a7e-smoke-fixed-142) | 15 | 179115809 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133904-552-56dd6a7e.json) |
+| outputs/experiments/round14/runs/smoke-fixed-uninterrupted-142 | [history](../../../outputs/experiments/round14/history/20261122-133905-821-8365aa5f-smoke-fixed-uninterrupted-142) | 15 | 179109653 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133905-821-8365aa5f.json) |
+| outputs/experiments/round14/runs/smoke-recovery-142 | [history](../../../outputs/experiments/round14/history/20261122-133906-988-fb81aecc-smoke-recovery-142) | 15 | 179109332 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133906-988-fb81aecc.json) |
+| outputs/experiments/round14/audits/sources-independent-20261121 | [history](../../../outputs/experiments/round14/history/20261122-133908-003-33b6ee12-sources-independent-20261121) | 3 | 29275 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133908-003-33b6ee12.json) |
+| outputs/experiments/round14/audits/sources-independent-20261121-v2 | [history](../../../outputs/experiments/round14/history/20261122-133908-720-80b4e03c-sources-independent-20261121-v2) | 3 | 5456 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133908-720-80b4e03c.json) |
+| outputs/experiments/round14/audits/sources-independent-20261121-v3 | [history](../../../outputs/experiments/round14/history/20261122-133909-433-55dfa407-sources-independent-20261121-v3) | 3 | 5557 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133909-433-55dfa407.json) |
+| outputs/experiments/round14/audits/spec-review-20261121 | [history](../../../outputs/experiments/round14/history/20261122-133910-110-67dcfdd7-spec-review-20261121) | 2 | 3582 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133910-110-67dcfdd7.json) |
+| outputs/experiments/round14/audits/standards-review-20261121 | [history](../../../outputs/experiments/round14/history/20261122-133910-820-54c49a53-standards-review-20261121) | 2 | 3466 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133910-820-54c49a53.json) |
+| outputs/experiments/round14/audits/pipeline-preflight-20261121 | [history](../../../outputs/experiments/round14/history/20261122-133911-635-633dafde-pipeline-preflight-20261121) | 132 | 1615283 | [凭证](../../../outputs/experiments/round14/history/movement-receipts/20261122-133911-635-633dafde.json) |
+
+[机器可读恢复映射](recovery-map.json) · [结果](results.md) · [复核](review.md)

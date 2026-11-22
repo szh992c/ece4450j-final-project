@@ -1,0 +1,23 @@
+{
+  "schema": "round14-support-recovery-map-v1",
+  "mappings": [
+    {
+      "source": "outputs/experiments/round14/audits/preflight-20261121",
+      "destination": "outputs/experiments/round14/history/20261122-135537-827-ecfc31ab-preflight-20261121",
+      "receipt": "outputs/experiments/round14/history/support-movement-receipts/20261122-135537-827-ecfc31ab.json",
+      "receipt_sha256": "eb903c6dd38f7489289659f36fcc9d2ead5cdfe12ac145ee95dc4230f84afc27",
+      "files": 11,
+      "bytes": 15598
+    },
+    {
+      "source": "outputs/experiments/round14/audits/continuation-20261121",
+      "destination": "outputs/experiments/round14/history/20261122-135539-569-4318a64b-continuation-20261121",
+      "receipt": "outputs/experiments/round14/history/support-movement-receipts/20261122-135539-569-4318a64b.json",
+      "receipt_sha256": "818846d7989e19b7f1288fbd35048ef834e931b3a5c1cbf8e81be51ed6e44f2c",
+      "files": 133,
+      "bytes": 706310
+    }
+  ],
+  "original_formal_map_sha256": "ded6975144d47be2d8cf9c06f056d8b7a8fb635a6dff19cd890582789076feff",
+  "formal_map_and_completed_audits_preserved": true
+}

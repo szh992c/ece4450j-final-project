@@ -1,0 +1,163 @@
+{
+  "stages": {
+    "develop": {
+      "raw_npz_labels_ids_groups_and_predictions_aligned": true,
+      "saved_artifact_receipt_digests_match": true,
+      "R0_raw_features_and_scores_recomputed": true,
+      "routing_uses_R0_and_frozen_development_thresholds_only": true,
+      "actual_call_masks_recomputed": {
+        "C10-43": [
+          4576,
+          6745
+        ],
+        "C10-44": [
+          4576,
+          6745
+        ],
+        "C25-43": [
+          12676,
+          16864
+        ],
+        "C25-44": [
+          12676,
+          16864
+        ],
+        "C40-43": [
+          21407,
+          26983
+        ],
+        "C40-44": [
+          21407,
+          26983
+        ]
+      },
+      "fixed_acceptance_cutoffs_recomputed_from_development_clean_only": {
+        "R0": 0.3557939306105977,
+        "R1-43": 0.5840585558726765,
+        "R1-44": 0.6921502985362387,
+        "MSP": 0.3682089140508299,
+        "C10-43": 0.28873703646869453,
+        "C10-44": 0.2839782451629502,
+        "C25-43": 0.4203033708905899,
+        "C25-44": 0.3787503089033266,
+        "C40-43": 0.5691253459103356,
+        "C40-44": 0.6406504344549133
+      },
+      "offline90_acceptance_uses_scores_and_id_hash_ties_only": true,
+      "accepted_errors_recomputed": {
+        "R0": [
+          15679,
+          20894
+        ],
+        "R1-43": [
+          15395,
+          20736
+        ],
+        "R1-44": [
+          15470,
+          20684
+        ],
+        "MSP": [
+          15783,
+          20965
+        ],
+        "C10-43": [
+          15615,
+          20823
+        ],
+        "C10-44": [
+          15639,
+          20794
+        ],
+        "C25-43": [
+          15407,
+          20669
+        ],
+        "C25-44": [
+          15467,
+          20640
+        ],
+        "C40-43": [
+          15391,
+          20732
+        ],
+        "C40-44": [
+          15448,
+          20681
+        ]
+      },
+      "source_frozen_before_scoring": true,
+      "call_thresholds_recomputed": {
+        "0.1": 0.5384195470144664,
+        "0.25": -0.13683955410712878,
+        "0.4": -1.1114079769406766
+      }
+    },
+    "confirm": {
+      "raw_npz_labels_ids_groups_and_predictions_aligned": true,
+      "saved_artifact_receipt_digests_match": true,
+      "R0_raw_features_and_scores_recomputed": true,
+      "routing_uses_R0_and_frozen_development_thresholds_only": true,
+      "actual_call_masks_recomputed": {
+        "C25-43": [
+          12738,
+          16674
+        ],
+        "C25-44": [
+          12738,
+          16674
+        ]
+      },
+      "fixed_acceptance_cutoffs_recomputed_from_development_clean_only": {
+        "R0": 0.3557939306105977,
+        "R1-43": 0.5840585558726765,
+        "R1-44": 0.6921502985362387,
+        "MSP": 0.3682089140508299,
+        "C25-43": 0.4203033708905899,
+        "C25-44": 0.3787503089033266
+      },
+      "offline90_acceptance_uses_scores_and_id_hash_ties_only": true,
+      "accepted_errors_recomputed": {
+        "R0": [
+          15642,
+          20651
+        ],
+        "R1-43": [
+          15315,
+          20485
+        ],
+        "R1-44": [
+          15346,
+          20375
+        ],
+        "MSP": [
+          15709,
+          20767
+        ],
+        "C25-43": [
+          15306,
+          20460
+        ],
+        "C25-44": [
+          15340,
+          20421
+        ]
+      },
+      "source_frozen_before_scoring": true
+    }
+  },
+  "timeline": {
+    "develop": {
+      "source_frozen": "2026-11-20T21:37:22.259031+08:00",
+      "scoring_started": "2026-11-20T21:37:24.481223+08:00"
+    },
+    "confirm": {
+      "source_frozen": "2026-11-20T22:07:29.897993+08:00",
+      "scoring_started": "2026-11-20T22:07:31.946414+08:00"
+    },
+    "develop_receipt_frozen_before_confirmation_started": true,
+    "development_bound_at": "2026-11-20T21:51:56.258712+08:00",
+    "confirmation_started_at": "2026-11-20T22:03:48.159458+08:00"
+  },
+  "retained_develop_confirm_source_id_overlap": 0
+}

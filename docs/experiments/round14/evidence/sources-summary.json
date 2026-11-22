@@ -1,0 +1,140 @@
+{
+  "kind": "round14-source-preparation-v1",
+  "split_counts": {
+    "train": 38992,
+    "validation": 3901,
+    "fit": 2926,
+    "holdout": 2921
+  },
+  "split_class_counts": {
+    "train": [
+      3806,
+      3951,
+      3978,
+      3954,
+      3781,
+      3958,
+      3734,
+      3929,
+      3966,
+      3935
+    ],
+    "validation": [
+      381,
+      395,
+      398,
+      395,
+      378,
+      396,
+      374,
+      393,
+      397,
+      394
+    ],
+    "fit": [
+      285,
+      297,
+      298,
+      297,
+      284,
+      297,
+      280,
+      295,
+      298,
+      295
+    ],
+    "holdout": [
+      285,
+      296,
+      298,
+      296,
+      283,
+      297,
+      280,
+      294,
+      297,
+      295
+    ]
+  },
+  "training_excluded": 1260,
+  "old_groups": {
+    "originals": 284000,
+    "groups": 273646,
+    "phash_edges": 18470,
+    "cross_class_groups": 74
+  },
+  "combined_groups": {
+    "originals": 291200,
+    "groups": 280798,
+    "phash_edges": 18520,
+    "cross_class_groups": 74
+  },
+  "cinic_source": {
+    "archive_md5": "6ee4d0c996905fe93221de577967a372",
+    "archive_sha256": "31b095acf6d75e25a9e028bae82a07a0f94ff6b00671be2802d34ac4efa81a9e",
+    "verified_ImageNet_pixels": 210000,
+    "discarded_CIFAR_origins": {
+      "test": 20000,
+      "train": 20000,
+      "valid": 20000
+    },
+    "pixels_sha256": "f35f5e023d216614fcdd33708ed6e2176f76c029a37e19dc3f56af167317e1b0"
+  },
+  "historical_selection_bindings": {
+    "outputs\\experiments\\round13\\runs\\conditional-auxiliary-20261120\\develop\\selection\\all-origins.json": "a18be8f5e9ff96e183c4713ad9057050476d37bd8497110b51619e355d80df54",
+    "outputs\\experiments\\round13\\runs\\conditional-auxiliary-20261120\\develop\\selection\\included.json": "2c15e49b0279235a89c0727a82f970f36ebc912013baa2ea11b9c41051ff55f0",
+    "outputs\\experiments\\round13\\runs\\conditional-auxiliary-20261120\\confirm\\selection\\all-origins.json": "cea0d3d7ecb48d5c87d3286676bfa8a59b01be4a79f9e93524bd1fbe4f6eb672",
+    "outputs\\experiments\\round13\\runs\\conditional-auxiliary-20261120\\confirm\\selection\\included.json": "819157177663373ce4f296806ec5896b33a9860f05b9f72816521689af8601d8",
+    "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\select\\included.json": "e05c8673fd04a9eb525f284e126e85454614e81814fb114dec864a89fbbcf447",
+    "outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\select\\excluded.json": "566d98a49943e103cd2c2c00d8b0b9aa5b8ff1b4c74fede1aae67dff713b680e"
+  },
+  "cinic_develop": 67424,
+  "cinic_confirm": 65897,
+  "stl_candidates": 7200,
+  "stl_included": 7172,
+  "stl_excluded": 28,
+  "stl_independent_groups_per_class": {
+    "0": 792,
+    "1": 797,
+    "2": 799,
+    "3": 783,
+    "4": 792,
+    "5": 798,
+    "7": 797,
+    "8": 796,
+    "9": 798
+  },
+  "stl_source_gate_pass": true,
+  "stl_scoring_allowed": true,
+  "stl_source": {
+    "url": "https://ai.stanford.edu/~acoates/stl10/stl10_binary.tar.gz",
+    "official_page": "https://cs.stanford.edu/~acoates/stl10/",
+    "official_md5_verified": true,
+    "files": {
+      "stl10_binary.tar.gz": {
+        "bytes": 2640397119,
+        "md5": "91f7769df0f17e558f3565bffb0c7dfb",
+        "sha256": "f31fd99273a1acb8609c8db427cebb1de3f71de77758cdc0e22956e1289b9866"
+      },
+      "test_X.bin": {
+        "bytes": 221184000,
+        "md5": "7f263ba9f9e0b06b93213547f721ac82",
+        "sha256": "5763f4f98a73b2c85eba7ba4a846299df17a1f602287ab2bf94be020f931ac20"
+      },
+      "test_y.bin": {
+        "bytes": 8000,
+        "md5": "36f9794fa4beb8a2c72628de14fa638e",
+        "sha256": "fb12a5783a605f75bc6f5b9f2724596ce2eb5dd4dd82a14f6863c2d66e52560e"
+      }
+    }
+  },
+  "model_inference": false,
+  "source_sha256": {
+    "scripts\\prepare_pipeline_round14.py": "e3ceb073ab418a5acad53c9e862bd55babaf568c8cdd8f4df29f944893d039bc",
+    "src\\round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+    "docs\\experiments\\round14\\plan.md": "984711ecc7e82aac139ef6f670ab917d955288b363feaa6de6b16d6e60e12315"
+  },
+  "trajectory_events": 89,
+  "seconds": 109.0348681000014,
+  "manifest_sha256": "c72027ed7f3994de3a0748b2f364d102064eb3e0313510ecb041cea76adcc7a7"
+}

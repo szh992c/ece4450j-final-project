@@ -1,0 +1,331 @@
+{
+  "status": "passed",
+  "checked_local_links": 1949,
+  "accessible": 1949,
+  "immutable_snapshot_links_resolved_from_source": [
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "plan.md",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\plan.md",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "../../../outputs/experiments/round10/runs/cross-layer-round10-20261119-003000/summary.json",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\..\\..\\..\\outputs\\experiments\\round10\\runs\\cross-layer-round10-20261119-003000\\summary.json",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "../../../outputs/experiments/round10/audits/cross-layer-round10-audit-20261119-delivery/audit.json",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\..\\..\\..\\outputs\\experiments\\round10\\audits\\cross-layer-round10-audit-20261119-delivery\\audit.json",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "../../../outputs/experiments/round10/analysis/cross-layer-round10-analysis-20261119-delivery/analysis.json",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\..\\..\\..\\outputs\\experiments\\round10\\analysis\\cross-layer-round10-analysis-20261119-delivery\\analysis.json",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "../../../outputs/experiments/round10/audits/cross-layer-round10-verification-20261119/verification.json",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\..\\..\\..\\outputs\\experiments\\round10\\audits\\cross-layer-round10-verification-20261119\\verification.json",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "review.md",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\review.md",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "../../../outputs/experiments/round10/analysis/cross-layer-round10-analysis-20261119-delivery/quality-and-gaps.png",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\..\\..\\..\\outputs\\experiments\\round10\\analysis\\cross-layer-round10-analysis-20261119-delivery\\quality-and-gaps.png",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "../../../outputs/experiments/round10/analysis/cross-layer-round10-analysis-20261119-delivery/inner-learning-curves.png",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\..\\..\\..\\outputs\\experiments\\round10\\analysis\\cross-layer-round10-analysis-20261119-delivery\\inner-learning-curves.png",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "../../../outputs/experiments/round10/history/cross-layer-round10-audit-20261119-initial/failure-record.json",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\..\\..\\..\\outputs\\experiments\\round10\\history\\cross-layer-round10-audit-20261119-initial\\failure-record.json",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round10/results-original.md",
+      "target": "../../../outputs/experiments/round10/history/cross-layer-round10-audit-20261119-initial/retrieved-tool-output.log",
+      "source_document": "docs/experiments/round10/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round10\\..\\..\\..\\outputs\\experiments\\round10\\history\\cross-layer-round10-audit-20261119-initial\\retrieved-tool-output.log",
+      "snapshot_sha256": "131291242d1b8c43c9a83c04160ea862983eaf01ea3684cd25fda18442566ad2"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "plan.md",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\plan.md",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "../../../outputs/experiments/round11/history/independent-model-round11-20261119/summary.json",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\..\\..\\..\\outputs\\experiments\\round11\\history\\independent-model-round11-20261119\\summary.json",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "../../../outputs/experiments/round11/audits/completed-run-20261119/audit.json",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\..\\..\\..\\outputs\\experiments\\round11\\audits\\completed-run-20261119\\audit.json",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "../../../outputs/experiments/round11/audits/cinic-source-failure-20261119/source-failure-audit.json",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\..\\..\\..\\outputs\\experiments\\round11\\audits\\cinic-source-failure-20261119\\source-failure-audit.json",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "../../../outputs/experiments/round11/analysis/final-20261119/analysis.json",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\..\\..\\..\\outputs\\experiments\\round11\\analysis\\final-20261119\\analysis.json",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "review.md",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\review.md",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "../../../outputs/experiments/round11/analysis/final-20261119/fit-quality.png",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\..\\..\\..\\outputs\\experiments\\round11\\analysis\\final-20261119\\fit-quality.png",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "../../../outputs/experiments/round11/runs/independent-model-round11-20261119/check/comparisons.json",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\..\\..\\..\\outputs\\experiments\\round11\\runs\\independent-model-round11-20261119\\check\\comparisons.json",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "../../../outputs/experiments/round11/analysis/final-20261119/stage-quality.png",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\..\\..\\..\\outputs\\experiments\\round11\\analysis\\final-20261119\\stage-quality.png",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round11/results-original.md",
+      "target": "../../../outputs/experiments/shared/audits/round11-verification-20261119/delivery-verification.json",
+      "source_document": "docs/experiments/round11/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round11\\..\\..\\..\\outputs\\experiments\\shared\\audits\\round11-verification-20261119\\delivery-verification.json",
+      "snapshot_sha256": "89fdf8427dbb75760b0d66d95ce18751366d5ef798c4b1176686c457c5bd232f"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "plan.md",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\plan.md",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/runs/independent-confirmation-20261119/summary.json",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\summary.json",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/runs/independent-confirmation-20261119/confirm/metrics.json",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\confirm\\metrics.json",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/runs/independent-confirmation-20261119/confirm/comparisons.json",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\confirm\\comparisons.json",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/runs/independent-confirmation-20261119/selection-audit.json",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\selection-audit.json",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/runs/independent-confirmation-20261119/quality-audit.json",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\quality-audit.json",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/analysis/final-20261119/analysis.json",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\analysis\\final-20261119\\analysis.json",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "review.md",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\review.md",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/analysis/final-20261119/quality-at90.png",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\analysis\\final-20261119\\quality-at90.png",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/analysis/final-20261119/paired-differences.png",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\analysis\\final-20261119\\paired-differences.png",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/analysis/final-20261119/curves-and-calibration.png",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\analysis\\final-20261119\\curves-and-calibration.png",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/analysis/final-20261119/case-sets.json",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\analysis\\final-20261119\\case-sets.json",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/analysis/final-20261119/case-index.json",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\analysis\\final-20261119\\case-index.json",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/analysis/final-20261119/case-preview.png",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\analysis\\final-20261119\\case-preview.png",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/analysis/final-20261119/complete-inference-cost.png",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\analysis\\final-20261119\\complete-inference-cost.png",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "../../../outputs/experiments/round12/runs/independent-confirmation-20261119/cost-audit.json",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\..\\..\\..\\outputs\\experiments\\round12\\runs\\independent-confirmation-20261119\\cost-audit.json",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round12/results-original.md",
+      "target": "review.md",
+      "source_document": "docs/experiments/round12/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round12\\review.md",
+      "snapshot_sha256": "eead4042d4e35c8cc1cb24ed5966e40dc7d7c510d7abe0908722d5e39287db37"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round13/results-original.md",
+      "target": "plan.md",
+      "source_document": "docs/experiments/round13/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round13\\plan.md",
+      "snapshot_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round13/results-original.md",
+      "target": "review.md",
+      "source_document": "docs/experiments/round13/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round13\\review.md",
+      "snapshot_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round13/results-original.md",
+      "target": "README.md",
+      "source_document": "docs/experiments/round13/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round13\\README.md",
+      "snapshot_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round13/results-original.md",
+      "target": "../../../outputs/experiments/round13/analysis/final-20261120/develop-quality-calls.png",
+      "source_document": "docs/experiments/round13/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round13\\..\\..\\..\\outputs\\experiments\\round13\\analysis\\final-20261120\\develop-quality-calls.png",
+      "snapshot_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round13/results-original.md",
+      "target": "../../../outputs/experiments/round13/analysis/final-20261120/confirm-quality-calls.png",
+      "source_document": "docs/experiments/round13/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round13\\..\\..\\..\\outputs\\experiments\\round13\\analysis\\final-20261120\\confirm-quality-calls.png",
+      "snapshot_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round13/results-original.md",
+      "target": "../../../outputs/experiments/round13/analysis/risk-cost-readable-20261121/risk-cost.png",
+      "source_document": "docs/experiments/round13/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round13\\..\\..\\..\\outputs\\experiments\\round13\\analysis\\risk-cost-readable-20261121\\risk-cost.png",
+      "snapshot_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round13/results-original.md",
+      "target": "../../../outputs/experiments/round13/analysis/final-20261120/quality.csv",
+      "source_document": "docs/experiments/round13/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round13\\..\\..\\..\\outputs\\experiments\\round13\\analysis\\final-20261120\\quality.csv",
+      "snapshot_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round13/results-original.md",
+      "target": "../../../outputs/experiments/round13/analysis/final-20261120/cost.csv",
+      "source_document": "docs/experiments/round13/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round13\\..\\..\\..\\outputs\\experiments\\round13\\analysis\\final-20261120\\cost.csv",
+      "snapshot_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b"
+    },
+    {
+      "document": "docs/experiments/publication/evidence/round13/results-original.md",
+      "target": "../../../outputs/experiments/round13/analysis/final-20261120/comparison-intervals.json",
+      "source_document": "docs/experiments/round13/results.md",
+      "resolved_source_target": "D:\\ece4450j-final-project\\docs\\experiments\\round13\\..\\..\\..\\outputs\\experiments\\round13\\analysis\\final-20261120\\comparison-intervals.json",
+      "snapshot_sha256": "2837e51dd5f663f32f1c64b20f349676f996d784e522ff24af5604c344e5bd9b"
+    }
+  ],
+  "missing": [],
+  "raw_physical_check_retained": "links-physical.json"
+}

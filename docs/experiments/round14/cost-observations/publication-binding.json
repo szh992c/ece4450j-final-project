@@ -1,0 +1,15 @@
+{
+  "schema": "round14-cost-observation-publication-v1",
+  "source_script": "scripts/inspect_round14_cost_evidence.py",
+  "source_script_sha256": "a05f7b1c7a260b528f67ef153091bce1a9f6646251212669441c5de4a63f9379",
+  "files": {
+    "README.md": {
+      "sha256": "d23842d506c184652045b6f7cb2e292ddd13f1c806e67cf16878761c64b102e2",
+      "bytes": 2010
+    },
+    "observations.json": {
+      "sha256": "ee454f03e746f99584a9e3d49a955f1e26a60b2b001e8cad2e2c732457c1e3f3",
+      "bytes": 31122
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "round14-observed-training-duration-v1",
+  "seed": 544,
+  "epoch": 186,
+  "epoch_seconds": 4592.083498300002,
+  "official_sum_epoch_seconds": 6685.750189100043,
+  "recorded_long_epoch_preserved": true,
+  "system_power_event_query": "NoMatchingEventsFound for IDs 1/42/107, System, 01:50-03:14 +08:00",
+  "explanation": "unknown; do not infer sleep, hardware fault or pure compute duration from this evidence",
+  "completed_epochs": 200,
+  "same_member_success_exit_code": 0,
+  "history_sha256": "c000d104edbf3db06227f9f8d5df3058cf387d06dfcc1cb042fd6072a002df6b",
+  "member_summary_sha256": "dbc1cbbea39c04173b6f92ee897e5c54e9af8d54b5acaf17fa34cc58411b4bd2",
+  "formal_cost_benchmark_started_during_gap": false,
+  "source_script_sha256": "a4dfdb19a3333c02b75bceb23760bd9dcc9da5b439c1471f738d58227e757330"
+}

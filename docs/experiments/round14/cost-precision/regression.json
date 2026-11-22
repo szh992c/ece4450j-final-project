@@ -1,0 +1,22 @@
+{
+  "schema": "round14-supplemental-cost-precision-regression-v1",
+  "pass": true,
+  "tests_run": 2,
+  "tests_failed": 0,
+  "test_errors": 0,
+  "tests_skipped": 0,
+  "test_log_sha256": "58c9fbeb7950e6739790125588ef26db7bc864bbed3d3c3ddad4f81417a8554e",
+  "formal_source_files_verified_unchanged": 122,
+  "source_sha256": {
+    "scripts/audit_round14_cost_precision.py": "e05a51de6fe0f54d35b9dca2d7a2257926570fa4493810c1a9a9c3d415593e4e",
+    "tests/round14_supplemental/test_cost_precision.py": "ec27bc04c32055d9ac54a9eb99ee611cb85e39ad348306992930008de2bafb4e",
+    "tmp/round14-verification/diagnose_cost_precision.py": "5f582b6a1a4c8e93714fa8a2ede038ef5c0e3a088fdd84ec473916b67d73a624",
+    "tmp/round14-verification/verify_supplemental_precision.py": "f6aec13304f9caca73fe2c43593f376aab938281000ebc013775f6f80a633c9f"
+  },
+  "original_tolerance_failure_reproduced": true,
+  "compensated_roundoff_passed": true,
+  "changed_data_rejected": true,
+  "normal_mean_tolerance_retained": true,
+  "new_training": false,
+  "new_timing": false
+}

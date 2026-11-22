@@ -1,0 +1,49 @@
+{
+  "schema": "round14-repository-maintenance-native-move-verification-v1",
+  "pass": true,
+  "temporary_sources_moved": 25,
+  "temporary_files_moved": 61,
+  "temporary_bytes_moved": 1761966,
+  "files_deleted": 0,
+  "batches": [
+    {
+      "experiment": "round14",
+      "directory": "outputs/experiments/round14/history/repository-move-smoke-20261122",
+      "receipt": "outputs/experiments/round14/history/repository-move-smoke-20261122/movement-receipt.json",
+      "receipt_sha256": "327bbd9ea029b0c75961c75aa5e6f78611745c630605e414248ee1c55b66edd9",
+      "sources": 2,
+      "files": 2,
+      "bytes": 111,
+      "reason": "仓库临时材料归档工具最小核验；模拟文件不计入正式实验"
+    },
+    {
+      "experiment": "round14",
+      "directory": "outputs/experiments/round14/history/repository-temporary-materials-20261122",
+      "receipt": "outputs/experiments/round14/history/repository-temporary-materials-20261122/movement-receipt.json",
+      "receipt_sha256": "83454c61c35b964c1729af1a04b3d035b79dfa6065a5c6e480d34bdb7aac5908",
+      "sources": 5,
+      "files": 41,
+      "bytes": 687646,
+      "reason": "完整实验和公开证据完成；临时诊断、试跑源码与缓存按原字节归档，长期核验入口已进入scripts"
+    },
+    {
+      "experiment": "shared",
+      "directory": "outputs/experiments/shared/history/repository-temporary-materials-20261122",
+      "receipt": "outputs/experiments/shared/history/repository-temporary-materials-20261122/movement-receipt.json",
+      "receipt_sha256": "682690b8dd93b8ec7e8900b27d0bcd1c01b70ee8c26b30dfca554775bad8eb52",
+      "sources": 18,
+      "files": 18,
+      "bytes": 1074209,
+      "reason": "GitHub发布前整理旧泄露审计与第十三轮导出临时材料；正式来源及公开摘要绑定副本保持原字节"
+    }
+  ],
+  "registry_rows": 216,
+  "historical_registry_rows_preserved": 161,
+  "historical_relocations_preserved": 279,
+  "formal_reports_preserved": {
+    "results.md": "2c944cb288418a9fb4ee9bed28cd0e791553cff665bbb94bfbe9f68d252a42dc",
+    "review.md": "083175d6993b10505aa1b5b58e2f36dc6ae2a40dd142045ff887d02385c44e0c"
+  },
+  "maintenance_recovery_map_sha256": "36a100ceb59ad077faea7d6e71f581f98bfc7ec35f5fd2c2dce1fd6f86e0fa3c",
+  "source_script_sha256": "48836fc3fef52250170a555c5f7674348f6af9c0e68f6db7bd01f2459d52474f"
+}

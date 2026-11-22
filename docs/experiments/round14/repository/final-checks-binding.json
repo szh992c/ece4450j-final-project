@@ -1,0 +1,15 @@
+{
+  "schema": "round14-repository-final-checks-copies-v1",
+  "copies": {
+    "final-archive-navigation-verification.json": {
+      "source": "outputs/experiments/round14/audits/repository-verification-final-20261122/summary.json",
+      "sha256": "f4c7dcd66b97b17011c3f63252d77bf2070852382e11d46ff1fb403489a4bc23",
+      "bytes": 5272
+    },
+    "initial-git-publication-check.json": {
+      "source": "outputs/experiments/round14/audits/prepublication-check-20261122.json",
+      "sha256": "a1161f9d5bcc3f8f8a7e4fc2c3d34dfeef4f6a2a86ee1186627595f789aba608",
+      "bytes": 8072
+    }
+  }
+}

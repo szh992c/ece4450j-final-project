@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ece4450j-final-project\scripts\audit_pipeline_cost_round14.py", line 290, in <module>
+    audit(*[getattr(args, name).resolve() for name in ('sources', 'training', 'fitting', 'benchmark', 'output')])
+  File "D:\ece4450j-final-project\scripts\audit_pipeline_cost_round14.py", line 210, in audit
+    np.testing.assert_allclose(means, saved['means'], rtol=0, atol=2e-12)
+  File "D:\Users\ld\anaconda3\envs\ece4450j\Lib\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "D:\Users\ld\anaconda3\envs\ece4450j\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=2e-12
+
+Mismatched elements: 1108 / 100000 (1.11%)
+First 5 mismatches are at indices:
+ [0, 6]: 4362.213005595704 (ACTUAL), 4362.2130055957105 (DESIRED)
+ [1, 6]: 3273.1508435009764 (ACTUAL), 3273.1508435009796 (DESIRED)
+ [2, 6]: 6540.6459055322275 (ACTUAL), 6540.645905532239 (DESIRED)
+ [11, 6]: 3273.2069234814458 (ACTUAL), 3273.206923481448 (DESIRED)
+ [12, 6]: 4362.226505200195 (ACTUAL), 4362.226505200198 (DESIRED)
+Max absolute difference among violations: 2.72848411e-11
+Max relative difference among violations: 3.32269852e-15
+ ACTUAL: array([[2.835283, 2.820564, 2.836824, ..., 6.103034, 4.028195, 4.046259],
+       [2.815593, 2.805496, 2.832161, ..., 6.067988, 3.969563, 3.963079],
+       [2.987744, 2.972647, 3.005229, ..., 6.433727, 4.153897, 4.150382],...
+ DESIRED: array([[2.835283, 2.820564, 2.836824, ..., 6.103034, 4.028195, 4.046259],
+       [2.815593, 2.805496, 2.832161, ..., 6.067988, 3.969563, 3.963079],
+       [2.987744, 2.972647, 3.005229, ..., 6.433727, 4.153897, 4.150382],...

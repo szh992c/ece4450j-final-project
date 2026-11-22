@@ -1,0 +1,68 @@
+{
+  "Schema": "round14-byte-verified-move-v1",
+  "CreatedAt": "2026-11-22T13:55:37+08:00",
+  "Source": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\audits\\preflight-20261121",
+  "Destination": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\history\\20261122-135537-827-ecfc31ab-preflight-20261121",
+  "Reason": "最终报告及交付核验完成；已退出的早期诊断、试跑与失败记录完整保留",
+  "Files": [
+    {
+      "Relative": "float32-kernel-check.json",
+      "Bytes": 1162,
+      "SHA256": "4f49088effbdd4b52ee3a8bf4032ede542f7e14344c04b267c5029948f28a7b5"
+    },
+    {
+      "Relative": "independent-source-audit-v2.log",
+      "Bytes": 745,
+      "SHA256": "bd819e95cc30410b289bc4fdefedc4e91761e910becaec911ea38d01a7e9379e"
+    },
+    {
+      "Relative": "independent-source-audit.log",
+      "Bytes": 1317,
+      "SHA256": "85894b166fcc05c8e994653f2c1c909a50f14901173d1a2bd4a95ee4437b8b7d"
+    },
+    {
+      "Relative": "recovery-verification.json",
+      "Bytes": 441,
+      "SHA256": "9a3bec83e88cd43a0747bdce05d3c75e30343a0165e3086d489746522d7c9315"
+    },
+    {
+      "Relative": "smoke-fixed-first.log",
+      "Bytes": 357,
+      "SHA256": "420dfc4a5739925d691d509b50007238a35264127478383548ebf90b8303f090"
+    },
+    {
+      "Relative": "smoke-fixed-resume.log",
+      "Bytes": 1085,
+      "SHA256": "80e7bf2f0dea70a0fd9fb72e4e3e68fecda5d272fb09cf332a4ba66c7964501e"
+    },
+    {
+      "Relative": "smoke-fixed-uninterrupted.log",
+      "Bytes": 1318,
+      "SHA256": "5b07a2814b47e2a1ba028c0882a5922813a85139b1b86476cb42cd0508512315"
+    },
+    {
+      "Relative": "smoke-recovery-first.log",
+      "Bytes": 355,
+      "SHA256": "b509cb7eb7d45c350a39e02c3291514a4547155460acd5f6487f6b6beca98f6f"
+    },
+    {
+      "Relative": "smoke-recovery-resume.log",
+      "Bytes": 1077,
+      "SHA256": "fa46f35fc2b352a4fa87c30d4a45e26f610292bfc6afa68d1a3a95138c8b36b8"
+    },
+    {
+      "Relative": "source-preparation.log",
+      "Bytes": 7105,
+      "SHA256": "fdbf22ec068995071f888057cd737163b24986876bc5d1c3e2381fc2e3e9d20a"
+    },
+    {
+      "Relative": "training-driver.log",
+      "Bytes": 636,
+      "SHA256": "2c2ed22244fbf87916be511062a575df4fedcfd5b7a0cdf96a8fa05bff8ec8ef"
+    }
+  ],
+  "FileCount": 11,
+  "Bytes": 15598,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-22T13:55:37+08:00"
+}

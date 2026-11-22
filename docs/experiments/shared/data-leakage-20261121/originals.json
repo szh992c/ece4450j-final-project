@@ -1,0 +1,158 @@
+{
+  "originals_checked": 74000,
+  "split_reconstruction_exact": true,
+  "split_counts": {
+    "classifier_train": 40000,
+    "reliability_train": 6000,
+    "validation": 4000
+  },
+  "split_index_intersections": {
+    "classifier_train vs reliability_train": 0,
+    "classifier_train vs validation": 0,
+    "reliability_train vs validation": 0
+  },
+  "exact_duplicate_groups": [],
+  "exact_cross_role_hash_counts": {
+    "CIFAR10.1 vs CIFAR10.2/test": 0,
+    "CIFAR10.1 vs CIFAR10.2/train": 0,
+    "CIFAR10.1 vs classifier_train": 0,
+    "CIFAR10.1 vs official_test": 0,
+    "CIFAR10.1 vs reliability_train": 0,
+    "CIFAR10.1 vs validation": 0,
+    "CIFAR10.2/test vs CIFAR10.2/train": 0,
+    "CIFAR10.2/test vs classifier_train": 0,
+    "CIFAR10.2/test vs official_test": 0,
+    "CIFAR10.2/test vs reliability_train": 0,
+    "CIFAR10.2/test vs validation": 0,
+    "CIFAR10.2/train vs classifier_train": 0,
+    "CIFAR10.2/train vs official_test": 0,
+    "CIFAR10.2/train vs reliability_train": 0,
+    "CIFAR10.2/train vs validation": 0,
+    "classifier_train vs official_test": 0,
+    "classifier_train vs reliability_train": 0,
+    "classifier_train vs validation": 0,
+    "official_test vs reliability_train": 0,
+    "official_test vs validation": 0,
+    "reliability_train vs validation": 0
+  },
+  "pHash_distance_threshold": 4,
+  "pHash_pairs_are_candidates_not_all_verified_source_duplicates": true,
+  "pHash_neighbor_pairs": 491,
+  "pHash_cross_role_pair_counts": {
+    "classifier_train vs reliability_train": 42,
+    "classifier_train vs validation": 28,
+    "reliability_train vs validation": 5,
+    "classifier_train vs official_test": 86,
+    "official_test vs reliability_train": 5,
+    "official_test vs validation": 10,
+    "CIFAR10.1 vs reliability_train": 1,
+    "CIFAR10.1 vs classifier_train": 1,
+    "CIFAR10.2/train vs classifier_train": 6,
+    "CIFAR10.2/train vs official_test": 1,
+    "CIFAR10.2/train vs validation": 1,
+    "CIFAR10.2/test vs CIFAR10.2/train": 39,
+    "CIFAR10.2/test vs official_test": 2
+  },
+  "pHash_cross_role_affected_rows": {
+    "classifier_train vs reliability_train|classifier_train": 42,
+    "classifier_train vs reliability_train|reliability_train": 38,
+    "classifier_train vs validation|validation": 23,
+    "classifier_train vs validation|classifier_train": 26,
+    "reliability_train vs validation|validation": 5,
+    "reliability_train vs validation|reliability_train": 5,
+    "classifier_train vs official_test|classifier_train": 85,
+    "classifier_train vs official_test|official_test": 76,
+    "official_test vs reliability_train|reliability_train": 4,
+    "official_test vs reliability_train|official_test": 5,
+    "official_test vs validation|validation": 10,
+    "official_test vs validation|official_test": 10,
+    "CIFAR10.1 vs reliability_train|reliability_train": 1,
+    "CIFAR10.1 vs reliability_train|CIFAR10.1": 1,
+    "CIFAR10.1 vs classifier_train|classifier_train": 1,
+    "CIFAR10.1 vs classifier_train|CIFAR10.1": 1,
+    "CIFAR10.2/train vs classifier_train|classifier_train": 6,
+    "CIFAR10.2/train vs classifier_train|CIFAR10.2/train": 6,
+    "CIFAR10.2/train vs official_test|official_test": 1,
+    "CIFAR10.2/train vs official_test|CIFAR10.2/train": 1,
+    "CIFAR10.2/train vs validation|validation": 1,
+    "CIFAR10.2/train vs validation|CIFAR10.2/train": 1,
+    "CIFAR10.2/test vs CIFAR10.2/train|CIFAR10.2/train": 37,
+    "CIFAR10.2/test vs CIFAR10.2/train|CIFAR10.2/test": 36,
+    "CIFAR10.2/test vs official_test|official_test": 2,
+    "CIFAR10.2/test vs official_test|CIFAR10.2/test": 2
+  },
+  "current_fit_cross_fold_pairs": [
+    {
+      "left": {
+        "dataset": "CIFAR10/train",
+        "id": 12427,
+        "role": "reliability_train",
+        "class": 9,
+        "phash64": "4ac5313ae89319b7",
+        "source_filename": "wrecker_s_000151.png",
+        "current_partition": "fit",
+        "outer_fold": 1
+      },
+      "right": {
+        "dataset": "CIFAR10/train",
+        "id": 37112,
+        "role": "reliability_train",
+        "class": 9,
+        "phash64": "6b85313ae89219b7",
+        "source_filename": "wrecker_s_001787.png",
+        "current_partition": "fit",
+        "outer_fold": 2
+      },
+      "distance": 4,
+      "RGB_RMSE": 18.09664628517763
+    },
+    {
+      "left": {
+        "dataset": "CIFAR10/train",
+        "id": 38856,
+        "role": "reliability_train",
+        "class": 6,
+        "phash64": "95de6931742133cd",
+        "source_filename": "bufo_bufo_s_000071.png",
+        "current_partition": "fit",
+        "outer_fold": 1
+      },
+      "right": {
+        "dataset": "CIFAR10/train",
+        "id": 48206,
+        "role": "reliability_train",
+        "class": 6,
+        "phash64": "95de6d21742133cd",
+        "source_filename": "bufo_s_001899.png",
+        "current_partition": "fit",
+        "outer_fold": 0
+      },
+      "distance": 2,
+      "RGB_RMSE": 28.032840906173483
+    },
+    {
+      "left": {
+        "dataset": "CIFAR10/train",
+        "id": 68,
+        "role": "reliability_train",
+        "class": 7,
+        "phash64": "d013e6e0cb1b3af8",
+        "source_filename": "saddle_horse_s_000717.png",
+        "current_partition": "fit",
+        "outer_fold": 3
+      },
+      "right": {
+        "dataset": "CIFAR10/train",
+        "id": 49592,
+        "role": "reliability_train",
+        "class": 7,
+        "phash64": "5013e6e0c91b7af8",
+        "source_filename": "saddle_horse_s_000315.png",
+        "current_partition": "fit",
+        "outer_fold": 0
+      },
+      "distance": 3,
+      "RGB_RMSE": 18.412438829384698
+    }
+  ]
+}

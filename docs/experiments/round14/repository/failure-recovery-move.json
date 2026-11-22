@@ -1,0 +1,16 @@
+{
+  "Schema": "repository-verification-recovery-move-v1",
+  "Source": "outputs/experiments/round14/audits/repository-verification-20261122",
+  "Destination": "outputs/experiments/round14/history/repository-verification-failed-20261122",
+  "Files": [
+    {
+      "Relative": "failure.json",
+      "Bytes": 267,
+      "SHA256": "5fd9bbaae34d7e5a78ab51b029900a82a2538c650c755621ab3684ce6caf153c"
+    }
+  ],
+  "FileCount": 1,
+  "Bytes": 267,
+  "Reason": "旧泄露审计公开凭证的tmp来源已归档；新核验入口遗漏维护恢复映射，失败保留后修正",
+  "Status": "verified"
+}

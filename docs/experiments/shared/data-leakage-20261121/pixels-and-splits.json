@@ -1,0 +1,134 @@
+{
+  "split_reconstruction_exact": true,
+  "splits": {
+    "classifier_train": {
+      "count": 40000,
+      "unique": 40000,
+      "per_class": [
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ]
+    },
+    "reliability_train": {
+      "count": 6000,
+      "unique": 6000,
+      "per_class": [
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600
+      ]
+    },
+    "validation": {
+      "count": 4000,
+      "unique": 4000,
+      "per_class": [
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ]
+    }
+  },
+  "index_intersections": {
+    "classifier_train vs reliability_train": 0,
+    "classifier_train vs validation": 0,
+    "reliability_train vs validation": 0
+  },
+  "CIFAR10_exact_duplicates": {
+    "groups": 0,
+    "extra_copies": 0,
+    "cross_role_groups": 0,
+    "label_conflict_groups": 0,
+    "groups_detail": []
+  },
+  "exact_cross_role": {
+    "classifier_train vs reliability_train": {
+      "shared_pixel_hashes": 0,
+      "left_rows": 0,
+      "right_rows": 0
+    },
+    "classifier_train vs validation": {
+      "shared_pixel_hashes": 0,
+      "left_rows": 0,
+      "right_rows": 0
+    },
+    "classifier_train vs official_test": {
+      "shared_pixel_hashes": 0,
+      "left_rows": 0,
+      "right_rows": 0
+    },
+    "reliability_train vs validation": {
+      "shared_pixel_hashes": 0,
+      "left_rows": 0,
+      "right_rows": 0
+    },
+    "reliability_train vs official_test": {
+      "shared_pixel_hashes": 0,
+      "left_rows": 0,
+      "right_rows": 0
+    },
+    "validation vs official_test": {
+      "shared_pixel_hashes": 0,
+      "left_rows": 0,
+      "right_rows": 0
+    }
+  },
+  "external_exact": {
+    "CIFAR10.1": {
+      "count": 2000,
+      "unique_hashes": 2000,
+      "vs_roles": {
+        "classifier_train": 0,
+        "reliability_train": 0,
+        "validation": 0,
+        "official_test": 0
+      }
+    },
+    "CIFAR10.2/train": {
+      "count": 10000,
+      "unique_hashes": 10000,
+      "vs_roles": {
+        "classifier_train": 0,
+        "reliability_train": 0,
+        "validation": 0,
+        "official_test": 0
+      }
+    },
+    "CIFAR10.2/test": {
+      "count": 2000,
+      "unique_hashes": 2000,
+      "vs_roles": {
+        "classifier_train": 0,
+        "reliability_train": 0,
+        "validation": 0,
+        "official_test": 0
+      }
+    }
+  },
+  "external_cross_exact": {
+    "CIFAR10.1 vs CIFAR10.2/train": 0,
+    "CIFAR10.1 vs CIFAR10.2/test": 0,
+    "CIFAR10.2/train vs CIFAR10.2/test": 0
+  }
+}

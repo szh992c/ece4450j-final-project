@@ -1,0 +1,40 @@
+{
+  "schema": "round14-repository-maintenance-recovery-v1",
+  "batches": [
+    {
+      "experiment": "round14",
+      "directory": "outputs/experiments/round14/history/repository-move-smoke-20261122",
+      "receipt": "outputs/experiments/round14/history/repository-move-smoke-20261122/movement-receipt.json",
+      "receipt_sha256": "327bbd9ea029b0c75961c75aa5e6f78611745c630605e414248ee1c55b66edd9",
+      "sources": 2,
+      "files": 2,
+      "bytes": 111,
+      "reason": "仓库临时材料归档工具最小核验；模拟文件不计入正式实验"
+    },
+    {
+      "experiment": "round14",
+      "directory": "outputs/experiments/round14/history/repository-temporary-materials-20261122",
+      "receipt": "outputs/experiments/round14/history/repository-temporary-materials-20261122/movement-receipt.json",
+      "receipt_sha256": "83454c61c35b964c1729af1a04b3d035b79dfa6065a5c6e480d34bdb7aac5908",
+      "sources": 5,
+      "files": 41,
+      "bytes": 687646,
+      "reason": "完整实验和公开证据完成；临时诊断、试跑源码与缓存按原字节归档，长期核验入口已进入scripts"
+    },
+    {
+      "experiment": "shared",
+      "directory": "outputs/experiments/shared/history/repository-temporary-materials-20261122",
+      "receipt": "outputs/experiments/shared/history/repository-temporary-materials-20261122/movement-receipt.json",
+      "receipt_sha256": "682690b8dd93b8ec7e8900b27d0bcd1c01b70ee8c26b30dfca554775bad8eb52",
+      "sources": 18,
+      "files": 18,
+      "bytes": 1074209,
+      "reason": "GitHub发布前整理旧泄露审计与第十三轮导出临时材料；正式来源及公开摘要绑定副本保持原字节"
+    }
+  ],
+  "formal_recovery_map_sha256": "ded6975144d47be2d8cf9c06f056d8b7a8fb635a6dff19cd890582789076feff",
+  "support_recovery_map_sha256": "c80417cf893413603d4970b3b91a82ee438e93dbe56045462a83afbfabad3755",
+  "source_script": "scripts/archive_repository_materials.ps1",
+  "source_script_sha256": "052a314c965ce6bef42b19a1813a9b27f1f324f30c9d366bbc60c8657a8beebd",
+  "files_deleted": 0
+}

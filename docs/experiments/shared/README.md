@@ -4,6 +4,8 @@
 
 原时间戳名、冻结来源和失败状态保留。旧逻辑路径＋预期SHA-256由统一解析器校验，当前位置见下表。
 
+2026-11-21新增[方法盘点、重复实验与数据泄露审计](data-leakage-audit-20261121.md)：74,000张原图／当前CINIC完整来源、训练范围、门控与历史结果敏感性复算。近重复及旧比较模型训练重叠已发现，不能概括为“完全没有泄露”；未启动新训练。
+
 | 运行 | 状态 | 当前实体 |
 | --- | --- | --- |
 | course-materials | 报告采用；已保存材料 | [入口](../../../outputs/course-materials/package-summary.json) |
@@ -16,6 +18,7 @@
 
 补充文档：
 
+- [仓库长期维护与本次临时材料归档](../../guides/maintenance.md)
 - [directory-migration.md](directory-migration.md)
 - [cleanup-20261116.md](history/cleanup-20261116.md)
 - [cleanup-20261117.md](history/cleanup-20261117.md)

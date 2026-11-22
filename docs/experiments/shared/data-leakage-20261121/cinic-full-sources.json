@@ -1,0 +1,88 @@
+{
+  "develop": {
+    "summary_recomputed": {
+      "initial_ImageNet_candidates": 70000,
+      "old_originals_checked": 144000,
+      "old_unique_pixel_hashes": 143132,
+      "included": 67458,
+      "excluded": 2542,
+      "groups": 66646,
+      "cross_class_groups_removed": 3,
+      "exclusion_reasons": {
+        "phash_old_neighbor": 999,
+        "exact_old_pixels": 1537,
+        "near_duplicate_group_crosses_classes": 6
+      },
+      "per_class": {
+        "0": 6568,
+        "1": 6951,
+        "2": 6944,
+        "3": 6863,
+        "4": 6599,
+        "5": 6908,
+        "6": 6046,
+        "7": 6783,
+        "8": 6926,
+        "9": 6870
+      },
+      "model_scores_used_for_selection": false,
+      "phash_distance": 4,
+      "ImageNet": 70000,
+      "CIFAR": 20000,
+      "native_modes": {
+        "RGB": 69895,
+        "L": 105
+      },
+      "partition": "train",
+      "all_old_test_candidates": 70000,
+      "all_old_train_candidates": 0
+    },
+    "elapsed_seconds": 973.9783917,
+    "official_archive_and_saved_image_pixels_checked": true,
+    "old_source_pixels_checked": true,
+    "exclusions_and_near_duplicate_groups_recomputed": true
+  },
+  "confirm": {
+    "summary_recomputed": {
+      "initial_ImageNet_candidates": 70000,
+      "old_originals_checked": 214000,
+      "old_unique_pixel_hashes": 210929,
+      "included": 65904,
+      "excluded": 4096,
+      "groups": 65201,
+      "cross_class_groups_removed": 2,
+      "exclusion_reasons": {
+        "exact_old_pixels": 2805,
+        "phash_old_neighbor": 1287,
+        "near_duplicate_group_crosses_classes": 4
+      },
+      "per_class": {
+        "0": 6251,
+        "1": 6908,
+        "2": 6929,
+        "3": 6774,
+        "4": 6352,
+        "5": 6854,
+        "6": 5484,
+        "7": 6670,
+        "8": 6862,
+        "9": 6820
+      },
+      "model_scores_used_for_selection": false,
+      "phash_distance": 4,
+      "ImageNet": 70000,
+      "CIFAR": 20000,
+      "native_modes": {
+        "RGB": 69894,
+        "L": 106
+      },
+      "partition": "valid",
+      "all_old_test_candidates": 70000,
+      "all_old_train_candidates": 70000
+    },
+    "elapsed_seconds": 575.6710729000001,
+    "official_archive_and_saved_image_pixels_checked": true,
+    "old_source_pixels_checked": true,
+    "exclusions_and_near_duplicate_groups_recomputed": true
+  }
+}

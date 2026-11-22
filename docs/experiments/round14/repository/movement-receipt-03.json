@@ -1,0 +1,283 @@
+{
+  "Schema": "repository-temporary-materials-native-move-v1",
+  "CreatedAt": "2026-11-22T14:13:16+08:00",
+  "Workspace": "D:\\ece4450j-final-project",
+  "Reason": "GitHub发布前整理旧泄露审计与第十三轮导出临时材料；正式来源及公开摘要绑定副本保持原字节",
+  "Moves": [
+    {
+      "Source": "tmp/data-leakage-20261121-final.log",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/data-leakage-20261121-final.log",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 1534,
+          "SHA256": "afa3b23926426fa7779c8909257e8d605a13295b02883ec18cde5336b96736f6"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 1534,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/data-leakage-final-verification-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/data-leakage-final-verification-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 426,
+          "SHA256": "cf9b85b9e5abc6b4c4719531140e5924127c81657c98ec295113644f7bb8f785"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 426,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/data-leakage-related-tests-20261121-final.log",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/data-leakage-related-tests-20261121-final.log",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 7688,
+          "SHA256": "5e43bb6f789d6c834c065c2a2d65b4f90356d89b75ab23b837b883cb09b31728"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 7688,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-cinic-independent-neighbors-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-cinic-independent-neighbors-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 720,
+          "SHA256": "9a902ab19feaf552e0b9bba6811976c7ffa938c3640042f2ed89a872b9ada4e8"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 720,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-cinic-sources-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-cinic-sources-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 2422,
+          "SHA256": "6255935bd8b911507b77c0de02c15cdb18846f840e67f9785e803bd02ff140d0"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 2422,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-current-blindspots-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-current-blindspots-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 1487,
+          "SHA256": "2cc730d64309251ef46fff0de410d383e8d3c89f4ef79426e24cf73ec81e4139"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 1487,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-cv-neighbors-20261121.png",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-cv-neighbors-20261121.png",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 55284,
+          "SHA256": "60012cdf8c6e2cf412483bf0f7ac5aac1ee73548cb1a6b3b95f138b9e92fabeb"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 55284,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-historical-sensitivity-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-historical-sensitivity-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 30088,
+          "SHA256": "50e2a8430daacd9c17b0a7207f25aec1ddfbb7d04554beb3e9ec0ca6f2343062"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 30088,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-md5-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-md5-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 1480,
+          "SHA256": "978184fea5b81c60ffdca0e8996dc490e3c138142c74a77001399c701ad52d06"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 1480,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-near-duplicate-examples-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-near-duplicate-examples-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 7447,
+          "SHA256": "224ccb73c92c80a1552e5c1bfb7da9834b4d7110384b3b18f7a17cb146ce5c4a"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 7447,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-near-duplicate-examples-20261121.png",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-near-duplicate-examples-20261121.png",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 203679,
+          "SHA256": "fe47cef0988ec6f091e58aaa605a2379c8d33d386183a090dba3cc0b452231b0"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 203679,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-near-pixels-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-near-pixels-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 156428,
+          "SHA256": "cacb9b9221d8819844913e618e1ef95eedb8a43fcd0b6ed6267b29bfc0d0808e"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 156428,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-old-phashes-20261121.npz",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-old-phashes-20261121.npz",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 584888,
+          "SHA256": "19ba17ed44ba4d8a703926bb43845730a075f7b746ef7b4e23583a2d144c0b57"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 584888,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-pixels-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-pixels-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 2852,
+          "SHA256": "a21f14811e1ce8a98a3ca99af244c97f5d73c89d4641eeb7190e54c964f0f3b6"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 2852,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-routing-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-routing-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 4104,
+          "SHA256": "634ef7b47099d90486698583d2652709b1b4cd759338f8982a8abed937b0f51e"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 4104,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-test-neighbor-ids-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-test-neighbor-ids-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 2025,
+          "SHA256": "a52607f8f09195f4a008cfed97f7b8dfd47894d1743eca69cc7db8684fa7a7c5"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 2025,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/leakage-training-scope-20261121.json",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/leakage-training-scope-20261121.json",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 1861,
+          "SHA256": "5def684643f850bb3fd27f19c139459f8804b15ee7ccd38f3297ce9908bf8075"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 1861,
+      "Status": "verified"
+    },
+    {
+      "Source": "tmp/publish_round13.py",
+      "Destination": "outputs/experiments/shared/history/repository-temporary-materials-20261122/publish_round13.py",
+      "Kind": "file",
+      "Files": [
+        {
+          "Relative": "",
+          "Bytes": 9796,
+          "SHA256": "8d12a5cde85c73a2e622876c4d3bca96a9cca7d386b64a042e7d2da36c686573"
+        }
+      ],
+      "FileCount": 1,
+      "Bytes": 9796,
+      "Status": "verified"
+    }
+  ],
+  "FileCount": 18,
+  "Bytes": 1074209,
+  "DeletedFiles": 0,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-22T14:13:16+08:00"
+}

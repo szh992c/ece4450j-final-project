@@ -1,0 +1,26 @@
+{
+  "kind": "round14-independent-source-audit-v1",
+  "pass": true,
+  "originals": 291200,
+  "independent_three_band_components_exact": true,
+  "training_boundaries_group_isolated": true,
+  "cinic_development_confirmation_groups_isolated": true,
+  "official_stl_md5_sha256_reverified": true,
+  "stl_independent_groups_per_class": {
+    "0": 792,
+    "1": 797,
+    "2": 799,
+    "3": 783,
+    "4": 792,
+    "5": 798,
+    "7": 797,
+    "8": 796,
+    "9": 798
+  },
+  "stl_official_binary_resize_mapping_recomputed": true,
+  "source_summary_sha256": "50385e6a886d836f010a5d3b9f386c369b5763328866f939295b355a468b0ecd",
+  "auditor_sha256": "92eee68218cafee143c338b4638d62f4caf0f3ddfa55917f04edacb1276bba1c",
+  "trajectory_events": 30,
+  "seconds": 38.714675099996384,
+  "manifest_sha256": "f56541c4a4dc3bd263604e19392114cea5f1f1fea9304f588bbaad33281e1f36"
+}

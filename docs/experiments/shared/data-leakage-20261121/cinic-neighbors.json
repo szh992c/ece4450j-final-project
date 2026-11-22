@@ -1,0 +1,18 @@
+{
+  "develop": {
+    "retained_originals": 67458,
+    "old_originals": 144000,
+    "exact_pixel_neighbors": 0,
+    "pHash_neighbors": 0,
+    "manifest_neighbors_recomputed": true,
+    "official_image_bytes_require_the_separate_full_source_audit": true
+  },
+  "confirm": {
+    "retained_originals": 65904,
+    "old_originals": 214000,
+    "exact_pixel_neighbors": 0,
+    "pHash_neighbors": 0,
+    "manifest_neighbors_recomputed": true,
+    "official_image_bytes_require_the_separate_full_source_audit": true
+  }
+}

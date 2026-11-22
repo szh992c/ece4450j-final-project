@@ -1,0 +1,15 @@
+{
+  "purpose": "Preserve failed attempts without treating them as successful verification.",
+  "test_module_selection": {
+    "result": "First test command selected an absent module; 32 reported tests included one import error. Corrected valid modules reported 41 tests OK. The failed command did not train or alter models."
+  },
+  "temporary_json_serialization": {
+    "result": "First near-neighbor JSON write rejected numpy.int64; conversion to Python int and recomputation completed."
+  },
+  "first_audit_revision": {
+    "script_sha256": "f3eb47e7debf9ac934faf78c588eea6b303a6ebeae6dda9be752880f517f2a41",
+    "path": "outputs/experiments/shared/audits/data-leakage-20261121-reproducible",
+    "change": "Final revision calculates finding counts from audited evidence and verifies frozen input hashes; prior outputs retained."
+  },
+  "limits": "No new training, image model inference, timing or bootstrap; the historical full 243-test run was not repeated."
+}

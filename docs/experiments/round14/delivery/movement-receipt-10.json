@@ -1,0 +1,28 @@
+{
+  "Schema": "round14-byte-verified-move-v1",
+  "CreatedAt": "2026-11-22T13:39:08+08:00",
+  "Source": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\audits\\sources-independent-20261121-v2",
+  "Destination": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\history\\20261122-133908-720-80b4e03c-sources-independent-20261121-v2",
+  "Reason": "最终六阶段审计已完成；早期试跑、失败或被替代验证按原字节归history",
+  "Files": [
+    {
+      "Relative": "manifest.json",
+      "Bytes": 96,
+      "SHA256": "0e20b844fba4dcf11d90234165af55da3db9ce4edb8a5e29a1d341214039ad9d"
+    },
+    {
+      "Relative": "summary.json",
+      "Bytes": 770,
+      "SHA256": "5aaf813786eef5ff5ad5e6c4e42f0fa4cf96bdc96106299b97c9c84ee885ebbf"
+    },
+    {
+      "Relative": "trajectory.jsonl",
+      "Bytes": 4590,
+      "SHA256": "ad56a091fb3af1f1c3f750fd3b995b5281d36efec661c08043e87146ce28cd38"
+    }
+  ],
+  "FileCount": 3,
+  "Bytes": 5456,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-22T13:39:08+08:00"
+}

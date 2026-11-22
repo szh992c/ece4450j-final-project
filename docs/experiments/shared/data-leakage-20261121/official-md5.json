@@ -1,0 +1,41 @@
+{
+  "source": "D:/Users/ld/anaconda3/envs/ece4450j/Lib/site-packages/torchvision/datasets/cifar.py",
+  "source_sha256": "d53ef546096da0d5638d6c63094491042421e817ff3b9d128a6f30ddc380e344",
+  "CIFAR10_files": {
+    "data_batch_1": {
+      "expected_official_md5": "c99cafc152244af753f735de768cd75f",
+      "actual_md5": "c99cafc152244af753f735de768cd75f",
+      "bytes": 31035704
+    },
+    "data_batch_2": {
+      "expected_official_md5": "d4bba439e000b95fd0a9bffe97cbabec",
+      "actual_md5": "d4bba439e000b95fd0a9bffe97cbabec",
+      "bytes": 31035320
+    },
+    "data_batch_3": {
+      "expected_official_md5": "54ebc095f3ab1f0389bbae665268c751",
+      "actual_md5": "54ebc095f3ab1f0389bbae665268c751",
+      "bytes": 31035999
+    },
+    "data_batch_4": {
+      "expected_official_md5": "634d18415352ddfa80567beed471001a",
+      "actual_md5": "634d18415352ddfa80567beed471001a",
+      "bytes": 31035696
+    },
+    "data_batch_5": {
+      "expected_official_md5": "482c414d41f54cd18b22e5b47cb7c3cb",
+      "actual_md5": "482c414d41f54cd18b22e5b47cb7c3cb",
+      "bytes": 31035623
+    },
+    "test_batch": {
+      "expected_official_md5": "40351d587109b95175f43aff81a1287e",
+      "actual_md5": "40351d587109b95175f43aff81a1287e",
+      "bytes": 31035526
+    },
+    "batches.meta": {
+      "expected_official_md5": "5ff9c542aee3614f3951f8cda6e48888",
+      "actual_md5": "5ff9c542aee3614f3951f8cda6e48888",
+      "bytes": 158
+    }
+  }
+}

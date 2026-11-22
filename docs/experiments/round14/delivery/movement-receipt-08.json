@@ -1,0 +1,88 @@
+{
+  "Schema": "round14-byte-verified-move-v1",
+  "CreatedAt": "2026-11-22T13:39:07+08:00",
+  "Source": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\runs\\smoke-recovery-142",
+  "Destination": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\history\\20261122-133906-988-fb81aecc-smoke-recovery-142",
+  "Reason": "最终六阶段审计已完成；早期试跑、失败或被替代验证按原字节归history",
+  "Files": [
+    {
+      "Relative": "best.pt",
+      "Bytes": 44766795,
+      "SHA256": "8fa0c8cee798f8614ad7b58962e6a329472f6877213ae9004d5bd8aec49b57cb"
+    },
+    {
+      "Relative": "config.json",
+      "Bytes": 2468,
+      "SHA256": "a7fd181d744492404661e6b3075c0be4cefb8cc694a7f0b5f424ee7d46bfde17"
+    },
+    {
+      "Relative": "history.json",
+      "Bytes": 633,
+      "SHA256": "4a1ce9b6cd0b9144b94f561f05530551e4a6361729040f69ae2c3fe23295f1d9"
+    },
+    {
+      "Relative": "manifest.json",
+      "Bytes": 1295,
+      "SHA256": "14daac1a7a4b1d0f80bb3744dd0fec409d30cfac98b57c3167f43c80a5e75ff0"
+    },
+    {
+      "Relative": "resume.pt",
+      "Bytes": 134280050,
+      "SHA256": "21f0298bae97ffdafe0810842994baf227dc4a26644af832f0d22a80662beae4"
+    },
+    {
+      "Relative": "summary.json",
+      "Bytes": 788,
+      "SHA256": "8ad799cc248de029981facc5b88ed37012972eb5a14c67bba50964c0144d448a"
+    },
+    {
+      "Relative": "training-ids.npz",
+      "Bytes": 2494,
+      "SHA256": "347956ec880f3bdc785f55d02ed299d7ac60233bc732e70c183e7a461c6bfa7f"
+    },
+    {
+      "Relative": "trajectory.jsonl",
+      "Bytes": 3483,
+      "SHA256": "b464f210ca5bf995997042e84f12cf80cac67d53e9ff205c8cc07e91ef7a661d"
+    },
+    {
+      "Relative": "source\\docs\\experiments\\round14\\plan.md",
+      "Bytes": 5645,
+      "SHA256": "984711ecc7e82aac139ef6f670ab917d955288b363feaa6de6b16d6e60e12315"
+    },
+    {
+      "Relative": "source\\scripts\\train_ensemble_member.py",
+      "Bytes": 10299,
+      "SHA256": "2858892da3607022a3ca8deb4b7061b120210eee116c07e5bf8c128a3633031e"
+    },
+    {
+      "Relative": "source\\scripts\\train_pipeline_member_round14.py",
+      "Bytes": 11935,
+      "SHA256": "6cc90919b6a4f49f4e7eeabbb15063450dd9f6efd356815986c29f25ae1a55b1"
+    },
+    {
+      "Relative": "source\\src\\deep_ensemble.py",
+      "Bytes": 1887,
+      "SHA256": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e"
+    },
+    {
+      "Relative": "source\\src\\experiment_utils.py",
+      "Bytes": 8008,
+      "SHA256": "d7902434984b849be29aa119525696a9093459d6760f27f87a5ad0894b985256"
+    },
+    {
+      "Relative": "source\\src\\models.py",
+      "Bytes": 354,
+      "SHA256": "6538179fb49d5d5438d0e8b9683fde080c08abfaf44bbc9ef1f7568e8f43913e"
+    },
+    {
+      "Relative": "source\\src\\round14_data.py",
+      "Bytes": 13198,
+      "SHA256": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34"
+    }
+  ],
+  "FileCount": 15,
+  "Bytes": 179109332,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-22T13:39:07+08:00"
+}

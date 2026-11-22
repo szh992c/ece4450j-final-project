@@ -1,0 +1,18 @@
+{
+  "Schema": "round14-byte-verified-move-v1",
+  "CreatedAt": "2026-11-21T20:15:50+08:00",
+  "Source": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\audits\\continuation-20261121\\archive-smoke",
+  "Destination": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\history\\20261121-201549-987-11789007-archive-smoke",
+  "Reason": "归档工具最小验证；临时两阶段证据",
+  "Files": [
+    {
+      "Relative": "evidence.txt",
+      "Bytes": 34,
+      "SHA256": "6c8a16721598c3700c93ae91271349f977d25b75c7cd6e4385e149777995f7d8"
+    }
+  ],
+  "FileCount": 1,
+  "Bytes": 34,
+  "Status": "verified",
+  "VerifiedAt": "2026-11-21T20:15:50+08:00"
+}

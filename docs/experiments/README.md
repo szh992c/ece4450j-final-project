@@ -1,10 +1,14 @@
 # 实验与产物索引
 
-最新完成：[第十三轮按需辅助调用](round13/results.md)，开发选25%档位，valid质量／复验与三池成本全通过；主版M比MSP低0.598510pp，单图均值比完整R1节省38.04%／34.63%／29.65%，全部记录和区间独立核验。完整模型、数组及ZIP留在本地。[复核](round13/review.md)保留隔离规格轴额度失败、临时目录和凭证恢复记录，历史运行不改字节。
+第十四轮完整实验已完成：[五组 pipeline 与 STL 确认](round14/README.md)。C25-A 相对 MSP 的五组平均 M 差为 CINIC -0.6689 pp、STL 九类 -0.6305 pp；两域 seed t95 与层次 bootstrap95 区间均低于零，五组全部改善。相对完整 R1 的质量保持目标未通过。 STL 原始单图相对完整 R1-A 平均节省 42.61%，相对 MSP 耗时 1.326 倍。CINIC 原始节省 98.10% 含一条与Windows睡眠对应的 22,303.5 秒请求，STL 原值另含原因未知的46.37秒请求。事后共同去除含超过1秒请求的块后，CINIC／STL 节省点数为 34.69%／38.33%，不替代正式区间或判据。 [独立复核](round14/review.md)与[归档／恢复](round14/archives-support.md)保存全部证据。
+
+第十三轮历史结果：[按需辅助调用](round13/results.md)，开发选25%档位，valid质量／复验与三池成本全通过；主版M比MSP低0.598510pp，单图均值比完整R1节省38.04%／34.63%／29.65%，全部记录和区间独立核验。完整模型、数组及ZIP留在本地。[复核](round13/review.md)保留隔离规格轴额度失败、临时目录和凭证恢复记录，历史运行不改字节。
+
+最新[方法与数据泄露审计](shared/data-leakage-audit-20261121.md)：重读74,000张旧原图与当前CINIC两阶段完整来源，发现旧跨集合近重复、Fit内3对跨CV折近重复和正式RM对旧Policy／Check的训练重叠；当前CINIC排重与路由阈值复核通过。审计、事后敏感性分析和完整pipeline seed建议分别记录，不能把多轮探索当作训练重复。
 
 2026-11-19已[按实验实体分组](shared/directory-migration.md)，文档为`<ID>/README.md、plan.md、results.md、review.md`，输出为`outputs/experiments/<ID>/runs、audits、analysis、history`。时间戳名称／原冻结字节保留；旧路径兼容链接、[逻辑路径解析表](path-map.json)与[当前执行源码修订](execution-sources.json)分别记录。
 
-最新[第十二轮结果](round12/results.md)：复用冻结R1模型与阈值，CINIC排重后69,373原图独立确认及44复验通过；主版M下降0.273880pp，95%差值区间［−0.362036，−0.189855］pp，完整成本与2,000次bootstrap独立复算。没有新增训练或LR拟合。原[第十一轮灰度失败](round11/results.md)及144项登记／279映射保留，本轮追加8项，现152登记／279映射见[runs.json](runs.json)，Demo和课程包未升级。
+历史[第十二轮结果](round12/results.md)：复用冻结R1模型与阈值，CINIC排重后69,373原图独立确认及44复验通过；主版M下降0.273880pp，95%差值区间［−0.362036，−0.189855］pp，完整成本与2,000次bootstrap独立复算。没有新增训练或LR拟合。原[第十一轮灰度失败](round11/results.md)及144项登记／279映射保留，该轮追加8项，当时为152项。当前217项登记与279条历史恢复映射见[runs.json](runs.json)，Demo和课程包沿用历史版本。
 
 | 分组 | 导航 |
 | --- | --- |
@@ -14,13 +18,16 @@
 | 第九至十一轮 | [round09](round09/README.md)、[round10](round10/README.md)、[round11](round11/README.md) |
 | 第十二轮独立确认 | [round12](round12/README.md) |
 | 第十三轮按需辅助调用 | [round13](round13/README.md) |
+| 第十四轮五组训练与STL确认 | [round14](round14/README.md) |
 | Ensemble／诊断／成本／共享 | [b3-ensemble](b3-ensemble/README.md)、[diagnostics](diagnostics/README.md)、[cost](cost/README.md)、[shared](shared/README.md) |
 
 [当前进度](../project-status.md) · [完整目录清单](inventory.md) · [机器可读登记表](runs.json) · [运行指南](../guides/running.md)
 
 最新完成：[第十轮跨层统一评分](round10/results.md)。16维LR未改善M，B2/B3缺完整合格五折，按[批准计划](round10/plan.md)停于Fit；原图分组、训练内选轮、全部曲线及独立审计保留。[运行](../../outputs/experiments/round10/runs/cross-layer-round10-20261119-003000/summary.json)、[审计](../../outputs/experiments/round10/audits/cross-layer-round10-audit-20261119-delivery/audit.json)、[图表](../../outputs/experiments/round10/analysis/cross-layer-round10-analysis-20261119-delivery/analysis.json)。未执行CINIC确认或成本。
 
-最新目录整理：[2026-11-18晚间记录](shared/history/cleanup-20261118-evening.md)。归档1,029个旧课程构建／工具／包文件，删除136个核对一致的副本或缓存，释放175.82 MiB；2,673个保护文件摘要一致。当前一页英文Proposal、两人署名成品和35张检查预览留在course-delivery，旧中文包已归档。[文件夹说明](../guides/folders.md)列用途与恢复方法。较早1.505 GiB清理见[此前记录](shared/history/cleanup-20261118.md)，实际个人贡献仍待补。
+最新仓库整理：[2026-11-22发布前凭证](round14/repository/README.md)记录206个文件的原生移动、临时材料收拢、217项登记与核验入口。[维护指南](../guides/maintenance.md)说明封存边界与发布检查。
+
+历史[2026-11-18晚间整理](shared/history/cleanup-20261118-evening.md)归档1,029个旧课程构建／工具／包文件，删除136个核对一致的副本或缓存，释放175.82 MiB；2,673个保护文件摘要一致。一页英文Proposal、两人署名成品和35张检查预览留在course-delivery，旧中文包已归档。[文件夹说明](../guides/folders.md)列用途与恢复方法。较早1.505 GiB清理见[此前记录](shared/history/cleanup-20261118.md)，实际个人贡献仍待补。
 
 最新课程扩展：[B3三成员Ensemble结果](b3-ensemble/results.md)，seed43／44各200轮、13个历史条件、各方法自己的错误标签及配对区间；质量收益伴随三次前向成本。严格审计、一页Proposal／七分钟成品和两套解包回放见[课程交付](../course/README.md)，[新整理记录](shared/history/cleanup-20261117.md)。B3采用版本、被替代评估、失败审计及交付检查已补入[完整清单](inventory.md)和[runs.json](runs.json)。
 
@@ -32,7 +39,7 @@
 
 最新已完成：[第八轮结果](round08/results.md)，产物见[独立运行目录](../../outputs/experiments/round08/runs/early-exit-round8-20261116-111742-084042/summary.json)。公平优化后E-A在开发／历史输入平均快17.87%／10.13%，未通过完整成本门槛；固定路由换回原A-LR减少历史风险退化，但不是新的独立确认。两版等价实现、失败记录、原始计时与完整bootstrap独立审计均保留。[执行计划](round08/plan.md)
 
-报告采用的输出与依赖保留原来的 `outputs/时间戳目录/`，因为配置、审计及冻结协议引用这些路径。被替代版本、试跑与已结束的失败／未完成目录归入 `outputs/_archive/`；仍被旧审计直接引用的两份输入继续保留原路径。下面列出报告实际采用的版本；“采用”指复现来源，不是性能排名。完整位置见[清单](inventory.md)与[本次整理记录](shared/history/cleanup-20261116.md)。
+正式输出集中在`outputs/experiments/<ID>/`，旧`outputs/时间戳目录/`通过兼容链接和逻辑路径摘要供历史配置访问。试跑、失败与被替代版本归入所属实验history；旧课程／工具归档仍在`outputs/_archive/`。下面列出报告实际采用的版本；“采用”指复现来源，当前路径见[清单](inventory.md)。
 
 已完成[第七轮实现与实验](round07/results.md)，包括六个 SDN 头、退出门控、末层 RM、Check、10,000 张一次性新增确认及独立审计。冻结候选实测加速，但新增确认的 M 风险超限，不升级正式 Demo。执行依据见[批准计划](round07/plan.md)，命令与边界见[方法适配](round07/round7-method-adaptation.md)。
 

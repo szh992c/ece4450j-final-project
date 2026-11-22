@@ -1,8 +1,28 @@
 # 脚本导航
 
+<!-- round14-current -->
+第十四轮完整实验已完成：[接续入口](continue_pipeline_round14.py)核对已有完成manifest；训练、拟合、评分、统计、成本与六阶段独立审计均保留。[固定计划与结果](../docs/experiments/round14/README.md)。
+<!-- /round14-current -->
+
 命令从项目根目录运行。模型、数据与每轮采用的路径见[实验索引](../docs/experiments/README.md)，完整说明见[运行指南](../docs/guides/running.md)。
 
+仓库维护：[归档／登记／链接及完成态复现核验](verify_round14_repository.py)、[实际Git对象和公开证据检查](verify_round14_publication.py)、[PowerShell临时材料逐文件归档](archive_repository_materials.ps1)。常用工具已经放入`scripts/`，早期`tmp`诊断字节归history；[维护指南](../docs/guides/maintenance.md)说明恢复和发布步骤。
+
+| 第十四轮任务 | 入口 |
+| --- | --- |
+| 来源分组、十五成员训练 | [来源准备](prepare_pipeline_round14.py)、[训练调度](train_pipeline_round14.py)、[单成员](train_pipeline_member_round14.py) |
+| 拟合封存、统一评分与接续 | [pipeline](run_pipeline_round14.py)、[接续](continue_pipeline_round14.py) |
+| 来源／训练／拟合／评分独立审计 | [来源与评分](audit_pipeline_round14.py)、[训练](audit_pipeline_training_round14.py) |
+| 统计、成本与完整报告 | [统计](analyze_pipeline_round14.py)、[成本](benchmark_pipeline_round14.py)、[原成本审计](audit_pipeline_cost_round14.py)、[报告](report_pipeline_round14.py)、[交付核验](verify_pipeline_round14.py) |
+| 求和精度恢复、异常解释 | [补充高精度审计](audit_round14_cost_precision.py)、[60秒观察](inspect_round14_cost_evidence.py)、[全部慢请求](inspect_round14_slow_requests.py) |
+| 小型图表／证据导出 | [风险曲线](plot_round14_evidence.py)、[交付凭证](publish_round14_evidence.py)、[精度凭证](publish_round14_precision_evidence.py) |
+| 正式归档及支持材料收尾 | [归档／登记](finalize_pipeline_round14.py)、[支持归档](archive_round14_support.py) |
+
+以上正式输出和公开副本已经生成，不能使用同名完成目录重新测量或覆盖。完整命令与原失败恢复顺序见[执行说明](../docs/experiments/round14/execution.md)。
+
 GitHub发布：[prepare_github_publication.py](prepare_github_publication.py)从已审计产物逐字节复制小型指标／审计和图表，另存只重绑定链接的展示报告；拒绝覆盖已有发布副本，不重训或重评候选。[公开阅读入口](../docs/experiments/publication/README.md)
+
+数据泄露：[audit_data_leakage.py](audit_data_leakage.py)只读核验原始像素／pHash近邻、冻结训练范围、Scaler／LR及当前CINIC清单；`--verify-cinic`额外重读官方CINIC图片与旧排除来源。输出必须是shared/audits下的新目录，不能用精确排重通过声称不存在近重复。[本轮审计与复现](../docs/experiments/shared/data-leakage-audit-20261121.md)
 
 第十三轮：[冻结运行CLI](run_conditional_auxiliary_round13.py)按prepare→develop→confirm→benchmark→finish推进；[独立审计](audit_conditional_auxiliary_round13.py)重新计算来源／路由／质量及成本，不在原评分上调参。[三池计时与不计时决定重放](benchmark_conditional_auxiliary_round13.py)、[图表分析](analyze_conditional_auxiliary_round13.py)、[数据表与报告](report_conditional_auxiliary_round13.py)、[交付核验](verify_conditional_auxiliary_round13.py)保留各阶段独立凭证。新运行必须是round13/runs直接子目录，已封存阶段拒绝覆盖；[固定计划与结果入口](../docs/experiments/round13/README.md)。
 

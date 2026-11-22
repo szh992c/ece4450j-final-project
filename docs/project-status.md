@@ -2,7 +2,7 @@
 
 更新日期：2026-11-22。本页是当前状态入口；各轮原方案、报告、模型和协议保持历史版本。
 
-本次仓库管理已归档旧导航、补充可再生缓存清理入口，并集中说明[early-exit历史结果与后续取舍](research/early-exit-round14-assessment.md)；具体删除数量、逐文件来源及核验状态见[整理记录](experiments/shared/history/maintenance-20261122-followup/README.md)。本次没有启动新的训练或评估。课程包沿用原B3版本，双语演示已同步第十三轮，未同步第十四轮；最新PDF的SVG源图验证与PPTX原生渲染分别解释。
+本次仓库管理已归档旧导航、补充可再生缓存清理入口，并集中说明[early-exit 历史结果与后续取舍](research/early-exit-round14-assessment.md)；删除数量、来源及核验见[整理记录](experiments/shared/history/maintenance-20261122-followup/README.md)。双语演示与课程 presentation 的 PPT／PDF 现已同步第十四轮，8 主讲＋4 隐藏问答，PowerPoint 原生渲染与 12 页 PDF／Poppler 核验通过，见[下载和验证](presentations/current-method-20261120/README.md)。其他课程 PDF／历史 ZIP 保留各自 B3 版本；本次材料修改没有新增实验。
 
 第十四轮已完成十五个主干 3,000 epoch、五组拟合封存、75 项评分、两域统计与 20 进程／100 块成本。C25-A 相对 MSP 的五组平均 M 差为 CINIC -0.6689 pp、STL 九类 -0.6305 pp；两域 seed t95 与层次 bootstrap95 区间均低于零，五组全部改善。相对完整 R1 的质量保持目标未通过。 STL 原始单图相对完整 R1-A 平均节省 42.61%，相对 MSP 耗时 1.326 倍。CINIC 原始节省 98.10% 含一条与Windows睡眠对应的 22,303.5 秒请求，STL 原值另含原因未知的46.37秒请求。事后共同去除含超过1秒请求的块后，CINIC／STL 节省点数为 34.69%／38.33%，不替代正式区间或判据。 [正式结果](experiments/round14/results.md) · [原始数值复核](experiments/round14/delivery/README.md) · [精度恢复](experiments/round14/cost-precision/README.md) · [支持归档](experiments/round14/archives-support.md)。
 

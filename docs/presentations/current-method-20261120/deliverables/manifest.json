@@ -1,258 +1,407 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "schema": "presentation-round14-delivery-manifest-v2",
   "status": "completed",
-  "generated_at": "2026-11-21T00:46:31+08:00",
+  "generated_at": "2026-11-22T19:13:43+08:00",
   "path_base": "repository_root",
-  "design_option": "A：清晰教学",
-  "canvas": "16:9",
-  "audience": "ECE4450J课程老师与同学",
-  "planned_main_talk_seconds": 420,
-  "planned_qa_seconds": 180,
-  "human_rehearsal_measured": false,
-  "static_slides": true,
-  "narration_audio": false,
+  "result_version": "round14",
   "languages": {
     "zh": {
       "pptx": {
         "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
-        "bytes": 88644,
-        "sha256": "cc9751eb13d86824fdc2d575933259c59f236f3f2d00a285d8bcbcf9b7697ab1"
+        "bytes": 87974,
+        "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14"
       },
       "pdf": {
         "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf",
-        "bytes": 19592341,
-        "sha256": "f747487a20c9b78a94a658f4c9950f98dc6a05c844a32a32e178d0ec7ade9676"
+        "bytes": 353954,
+        "sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255"
       },
       "talk_script": {
         "path": "docs/presentations/current-method-20261120/talk-zh.md",
-        "bytes": 5403,
-        "sha256": "21671705ace43be010202c66a1702cf0d9980490220e62d0cb854d6174204b6d"
+        "bytes": 5063,
+        "sha256": "43a8a31c49b4d216e8181568937db0d0655ae34720ed113b210f0c4dd36e9dce"
       },
-      "full_speaker_notes": {
-        "path": "outputs/presentations/current_method_zh_20261120/notes/total.md",
-        "bytes": 14339,
-        "sha256": "a314f31113be9da385a5370d556f035530cf546763eb71943b0f9a91296e9fae"
-      },
-      "slide_count": 11,
+      "slide_count": 12,
       "main_slide_count": 8,
       "hidden_slide_numbers": [
         9,
         10,
-        11
+        11,
+        12
       ],
-      "speaker_note_count": 11,
+      "speaker_note_count": 12,
       "native_chart_count": 2,
-      "native_table_count": 4,
+      "native_table_count": 5,
       "embedded_workbook_count": 2,
       "original_case_image_count": 3,
+      "native_pptx_rendered": true,
+      "visual_source": "Microsoft PowerPoint from final PPTX",
       "source_export": {
-        "path": "outputs/presentations/current_method_zh_20261120/exports/current_method_zh_20261121_002524_native_charts_tables.pptx",
-        "bytes": 88622,
-        "sha256": "05a1e2dae8e1d1fdf27332b898440cce4bde97540ebe9da451f526d1cb48acc2"
+        "path": "outputs/presentations/current_method_zh_20261122/exports/current_method_zh_20261122_20261122_171339_native_charts_tables.pptx",
+        "bytes": 87974,
+        "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14"
       },
-      "delivery_copy_mutation": "仅对第9–11页增加隐藏属性；其余包内内容保留原字节",
-      "pdf_export_receipt": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.export.json",
-        "bytes": 4139,
-        "sha256": "0b2dc598c768986d3317bf771f1104a8451277a10851103a5acb58c0df76b6b4"
+      "delivery_visibility_receipt": {
+        "path": "outputs/presentations/current_method_zh_20261122/validation/delivery-copy-v2.json",
+        "bytes": 722,
+        "sha256": "1e421ed3d01ea483b551e6056d712c2cd7fbf9bc4c22c48a5d8cfa684691dd93"
       },
       "powerpoint_render_receipt": {
-        "path": "outputs/presentations/current_method_zh_20261120/review/svg-round13-results-final/render-receipt.json",
-        "bytes": 4444,
-        "sha256": "94e625a8ba2b7023045d5e307b02c5b1c8a516ee022e73d6639b2a3cae67ca84"
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.render.json",
+        "bytes": 6510,
+        "sha256": "2e7d2514a195568abda2294f569b3d972e13f0d43f1f2214881c20212ccdc02c"
+      },
+      "pdf_export_receipt": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.export.json",
+        "bytes": 1237,
+        "sha256": "cb3cd225734eedff0be47b242bf0fdfa07819053106557ff8d873bc48f83f3d9"
       },
       "svg_quality_receipt": {
-        "path": "outputs/presentations/current_method_zh_20261120/validation/svg_quality_report.json",
-        "bytes": 29286,
-        "sha256": "be2e96e5d30118e849e5a4ae2b0c89a002c321ae9af3e04d93fdf73f35fbaf2d"
+        "path": "outputs/presentations/current_method_zh_20261122/validation/svg_quality_report.json",
+        "bytes": 13933,
+        "sha256": "5fe38a339b189d5603b1c44b1d007181c151eb456399378845c5f8a056a7f28a"
+      },
+      "svg_quality_summary": {
+        "total": 12,
+        "passed": 10,
+        "warnings": 2,
+        "errors": 0
       },
       "material_checks_passed": {
-        "tables_match_svg": true,
-        "chart_and_workbook_match_svg": true,
-        "notes_match_source": true
+        "native_tables_match_authoring_and_evidence": true,
+        "chart_cache_and_workbook_match_evidence": true,
+        "notes_match_source": true,
+        "pdf_numbers_match_pptx": true
       },
-      "native_pptx_rendered": false,
-      "visual_source": "final SVG via MuPDF"
+      "authoring_workspace": "outputs/presentations/current_method_zh_20261122",
+      "composition_receipt": {
+        "path": "outputs/presentations/current_method_zh_20261122/composition-receipt.json",
+        "bytes": 7238,
+        "sha256": "8f5c8b26d1550ab1e6fb2c3b663a12aeea0afd427f326bd7c4790e3b819d8dc5"
+      },
+      "full_speaker_notes": [
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_01.md",
+          "bytes": 471,
+          "sha256": "d54cdfbb4825af2f313496e99ebfd2c11c6a2d193f18e2261f089a9e6490a0df"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_02.md",
+          "bytes": 556,
+          "sha256": "65de092809f5e4c044d30094908e5605b4d545e98204a38f7b2c1232fec689ef"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_03.md",
+          "bytes": 501,
+          "sha256": "b686b59280895a001fdbae3f111823380bbc2436e1e15e794fc3d24b04822522"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_04.md",
+          "bytes": 499,
+          "sha256": "6c0e5ad6d91d11fee7d6cbb95e18d5e89f5a89f63da2b9c59b44a8b624f950c1"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_05.md",
+          "bytes": 813,
+          "sha256": "f96d19807608166150c74d16b70ae5dd58358d6142ad940c23d680891fa6af21"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_06.md",
+          "bytes": 698,
+          "sha256": "5fe54bd2bda922e97ad1394fde66004d96153b31a856b031e1c0a7e491c4d595"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_07.md",
+          "bytes": 734,
+          "sha256": "c55f77b0abf5f959f1ac170e6a83bd5ed643a714520a8be00b360a377aa49ed9"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_08.md",
+          "bytes": 646,
+          "sha256": "934bf1db09ee66bba0495d30241d6829b73447e686234cbec05f26250eeb750f"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_09.md",
+          "bytes": 669,
+          "sha256": "160e9013ecb4d85e730511dc7ba461cd55ca56a0c6aab31829e46d4bdd31515f"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_10.md",
+          "bytes": 955,
+          "sha256": "2ba7662bb25048d2c534b89aa64035efd47a239b1a89b04adeebdf66af666828"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_11.md",
+          "bytes": 1538,
+          "sha256": "c1905e8e326a5c309a0ab4024cb944be030a979930cd2e552a934a75e1411449"
+        },
+        {
+          "path": "outputs/presentations/current_method_zh_20261122/notes/slide_12_early_exit.md",
+          "bytes": 861,
+          "sha256": "475e88efb353251cc14f76b73723696fac25788a57be73a2baa4a335d5fb7196"
+        }
+      ]
     },
     "en": {
       "pptx": {
         "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pptx",
-        "bytes": 85254,
-        "sha256": "b6bf7b8d9add4c5518eedd6b69a9f3af7a5e5a235249ec94428f1144ce50a35d"
+        "bytes": 85045,
+        "sha256": "359f4f5620d90a0c472cf5777cabd644d6717edf8934773c566790f97430b545"
       },
       "pdf": {
         "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pdf",
-        "bytes": 1050491,
-        "sha256": "09bf60df67da4bbc79e7757a75c30692f31982696fcd135b647b8929b1ee6596"
+        "bytes": 169551,
+        "sha256": "55ef236866ef66899d5a664ca962bf727c426703f03d1196dc9d7aa578bdcc9c"
       },
       "talk_script": {
         "path": "docs/presentations/current-method-20261120/talk-en.md",
-        "bytes": 6185,
-        "sha256": "8d1d81c712314df0bb1b4a436775b2b1cf5280b482fd9fda2989694ac5eaf929"
+        "bytes": 5869,
+        "sha256": "1103ec5d43a41df0cc8bf65870a65e0735fd69ebda3b9170486b43185509e652"
       },
-      "full_speaker_notes": {
-        "path": "outputs/presentations/current_method_en_20261120/notes/total.md",
-        "bytes": 15520,
-        "sha256": "57419c5fbaeaeb425f0f1303961306be34820fa5e9027590be2fbb4c9226b97d"
-      },
-      "slide_count": 11,
+      "slide_count": 12,
       "main_slide_count": 8,
       "hidden_slide_numbers": [
         9,
         10,
-        11
+        11,
+        12
       ],
-      "speaker_note_count": 11,
+      "speaker_note_count": 12,
       "native_chart_count": 2,
-      "native_table_count": 4,
+      "native_table_count": 5,
       "embedded_workbook_count": 2,
       "original_case_image_count": 3,
+      "native_pptx_rendered": true,
+      "visual_source": "Microsoft PowerPoint from final PPTX",
       "source_export": {
-        "path": "outputs/presentations/current_method_en_20261120/exports/current_method_en_20261121_002627_native_charts_tables.pptx",
-        "bytes": 85234,
-        "sha256": "a166940c63d86d141ac62d5c63ef20456a08e859c3162dfa995d2f1ddad950ea"
+        "path": "outputs/presentations/current_method_en_20261122/exports/current_method_en_20261122_20261122_171339_native_charts_tables.pptx",
+        "bytes": 85045,
+        "sha256": "359f4f5620d90a0c472cf5777cabd644d6717edf8934773c566790f97430b545"
       },
-      "delivery_copy_mutation": "仅对第9–11页增加隐藏属性；其余包内内容保留原字节",
-      "pdf_export_receipt": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.export.json",
-        "bytes": 4139,
-        "sha256": "d5d752d23607a65533a34e54c8bb8cc4a82ae023e50d28dc97d0a5b7b01b9e9f"
+      "delivery_visibility_receipt": {
+        "path": "outputs/presentations/current_method_en_20261122/validation/delivery-copy-v2.json",
+        "bytes": 722,
+        "sha256": "146392bc4980d68c0f703498bcf49cb3fff270cded4b7f470e516eebb53f0707"
       },
       "powerpoint_render_receipt": {
-        "path": "outputs/presentations/current_method_en_20261120/review/svg-round13-results-final/render-receipt.json",
-        "bytes": 4444,
-        "sha256": "07661b5f2008b075c41ba6df41595c07c9e6b0485dfc5c14088710e5e00d6375"
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.render.json",
+        "bytes": 6510,
+        "sha256": "36fcdbc5c120e48e057f508f1b3eb6d001acaba73e12e4f9e0487bdfaebe37cd"
+      },
+      "pdf_export_receipt": {
+        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.export.json",
+        "bytes": 1237,
+        "sha256": "f10eb6e9aa67d9fd00e900a0482e36ef7c0799c1dc3872790b167059363680b2"
       },
       "svg_quality_receipt": {
-        "path": "outputs/presentations/current_method_en_20261120/validation/svg_quality_report.json",
-        "bytes": 29229,
-        "sha256": "b348f74246ca2b8d85d7430eca5e5619db99b284637ed727e2307f6c5d808c56"
+        "path": "outputs/presentations/current_method_en_20261122/validation/svg_quality_report.json",
+        "bytes": 13914,
+        "sha256": "3fb758d8875ba6b4a92884b8c3026503c3686d9c76cf18d2a609fcfa544ba88f"
+      },
+      "svg_quality_summary": {
+        "total": 12,
+        "passed": 10,
+        "warnings": 2,
+        "errors": 0
       },
       "material_checks_passed": {
-        "tables_match_svg": true,
-        "chart_and_workbook_match_svg": true,
-        "notes_match_source": true
+        "native_tables_match_authoring_and_evidence": true,
+        "chart_cache_and_workbook_match_evidence": true,
+        "notes_match_source": true,
+        "pdf_numbers_match_pptx": true
       },
-      "native_pptx_rendered": false,
-      "visual_source": "final SVG via MuPDF"
+      "authoring_workspace": "outputs/presentations/current_method_en_20261122",
+      "composition_receipt": {
+        "path": "outputs/presentations/current_method_en_20261122/composition-receipt.json",
+        "bytes": 7238,
+        "sha256": "e7d471995c6ef8b784c555878371d4eb4d06821c25360839047e1d0cfe65f478"
+      },
+      "full_speaker_notes": [
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_01.md",
+          "bytes": 548,
+          "sha256": "9061030c331b463a80cdecc318ec00caf50428988c25902e4ffe5d8064a7ab78"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_02.md",
+          "bytes": 676,
+          "sha256": "3f3dfa79439a6ba986093a2125f950ab3a7c2b6ea49335eea497eec80dcd329c"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_03.md",
+          "bytes": 529,
+          "sha256": "f102f5a15db5ea0beb381d58f5f3aabd60beb70e88594dfe4f8594a3ede6c234"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_04.md",
+          "bytes": 578,
+          "sha256": "0b405103981c24ba7ba553662a88f0a59d409ad360596433cbb9c215f2842024"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_05.md",
+          "bytes": 945,
+          "sha256": "66dfd58535fea2e4922242287039b05480aaa96ab67827fa1932c05f2a63034c"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_06.md",
+          "bytes": 744,
+          "sha256": "cfbb0f28ba0656a1ea65557e066ba9f958ec9fc15defada85a490e251993a4dd"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_07.md",
+          "bytes": 871,
+          "sha256": "c6312559b3b108f47a67004a3f7022f4e3849131ed74dd099dfd743517fd0536"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_08.md",
+          "bytes": 719,
+          "sha256": "ce66ebe59cd0c88ff247cfca934a85f96644667fa02b0c5393d9100fd3e3b441"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_09.md",
+          "bytes": 692,
+          "sha256": "6b7412bbb40476be8352875229acaf7d084b552f0e225df2f56ae6ec1af60f79"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_10.md",
+          "bytes": 1068,
+          "sha256": "1a69d5f00884581ae7903971bbac0e9a3af6db0bb7bc9260e4500dbd25f767bc"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_11.md",
+          "bytes": 1563,
+          "sha256": "be268593c970f6aac377729083322161db9e971c4cdb02acab6aaa96638f0c99"
+        },
+        {
+          "path": "outputs/presentations/current_method_en_20261122/notes/slide_12_early_exit.md",
+          "bytes": 997,
+          "sha256": "38928e1210d052f3446838c52fa8ac29f77a29e2711515282c9a2b1fb5a0caef"
+        }
+      ]
     }
   },
   "supporting_documents": {
     "readme": {
       "path": "docs/presentations/current-method-20261120/README.md",
-      "bytes": 4845,
-      "sha256": "e81d35814a4b3ee6f76658942785a750f9cbddd0401878a9cf43de72bb6102d6"
+      "bytes": 4377,
+      "sha256": "ac216632da4db4d37491f4c0ff451b4d1deb33c63f53e351760f44586dce4e7e"
     },
     "verification": {
       "path": "docs/presentations/current-method-20261120/verification.md",
-      "bytes": 6675,
-      "sha256": "6b591265331cc75941058fe9a2fa56924a7b451de7e1bd719499808db3b615c2"
+      "bytes": 5863,
+      "sha256": "c93e215b3d0c367408280972229793fef49efab43b8dce7927ec0bf77d494fcc"
     },
-    "briefing": {
+    "preview_manifest": {
+      "path": "docs/presentations/current-method-20261120/assets/manifest.json",
+      "bytes": 3325,
+      "sha256": "046261ee752b2e4daafb943fa68a2160027f77207c047a7841026cc384490671"
+    },
+    "round14_results": {
+      "path": "docs/presentations/current-method-20261120/deliverables/round14-results.json",
+      "bytes": 89058,
+      "sha256": "627d5a1f040301898b954381227b584f640065fc9a96889ae470b50a8b857aa6"
+    },
+    "independent_verification": {
+      "path": "docs/presentations/current-method-20261120/deliverables/verification-round14.json",
+      "bytes": 2469,
+      "sha256": "10ae26f81a1e89bc35b4904f7ef684f2c2271684f4f54bae40380bd29353e4ac"
+    },
+    "delivery_copy": {
+      "path": "docs/presentations/current-method-20261120/deliverables/delivery-copy-round14.json",
+      "bytes": 3717,
+      "sha256": "d410373253db7c89fe508e8ddc24eca40e8ec7d42f9d1775379055e13bda8fe7"
+    },
+    "prior_version_archive": {
+      "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
+      "bytes": 10007,
+      "sha256": "9caa8889acd52dde655f69cb5ebb2e3f03fda6648ac9e848f37e46cbf353e0fa"
+    },
+    "historical_briefing": {
       "path": "docs/presentations/current-method-20261120/briefing.md",
       "bytes": 5483,
       "sha256": "543c2f03199f8ad06f1d6b85f99d1ad6b1694ac0020e88dfe9cfb162fa5004a1"
     },
-    "confirmed_solution": {
+    "historical_solution": {
       "path": "docs/presentations/current-method-20261120/solution.md",
       "bytes": 10609,
       "sha256": "437fcda83bada66a8513f1ca9c549c1d1b3e6f6a2dab99075c6dc30321feb073"
+    }
+  },
+  "course_presentation": {
+    "pptx": {
+      "path": "docs/course/deliverables/presentation-final.pptx",
+      "bytes": 87974,
+      "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14"
     },
-    "preview_manifest": {
-      "path": "docs/presentations/current-method-20261120/assets/manifest.json",
-      "bytes": 3341,
-      "sha256": "1d44775919ca7315a68f9f28260d4f43c63bf504ab64c85c4c771a8f7c6ad70d"
+    "pdf": {
+      "path": "docs/course/deliverables/presentation.pdf",
+      "bytes": 353954,
+      "sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255"
     },
-    "comparison_deltas": {
+    "script": {
+      "path": "docs/course/presentation.md",
+      "bytes": 5210,
+      "sha256": "40c78621d1d753bb0d4986ecf48a940b269e9cced414f75d220409a14fe36af5"
+    },
+    "manifest": {
+      "path": "docs/course/deliverables/manifest.json",
+      "bytes": 3055,
+      "sha256": "e304d558f360eac092ca93b77d5cedee6adbe89d2ab87f83ac930cabb6e4dda5"
+    },
+    "matches_chinese_deck_bytes": true,
+    "other_six_pdf_bytes_preserved": true
+  },
+  "source_scripts": {
+    "update_presentation_results.py": {
+      "path": "scripts/update_presentation_results.py",
+      "bytes": 51652,
+      "sha256": "3f351efd4841a8e11a9a0d763cbde5e1a6c5ca5226228c19878746fe85fcfea1"
+    },
+    "render_presentation_native.py": {
+      "path": "scripts/render_presentation_native.py",
+      "bytes": 5238,
+      "sha256": "fac0b3d78c060234442f7d5b3778799693daa50efa97628e0fb1c1286cea30e4"
+    },
+    "verify_presentation_results.py": {
+      "path": "scripts/verify_presentation_results.py",
+      "bytes": 18939,
+      "sha256": "175e430f81608ed879ed55fdce2971eb2ec683ba16734100b31c33bdda72dcfd"
+    }
+  },
+  "bilingual_numeric_data_identical": true,
+  "new_training": false,
+  "new_scoring": false,
+  "new_timing": false,
+  "new_bootstrap": false,
+  "previous_version_preserved": {
+    "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
+    "bytes": 10007,
+    "sha256": "9caa8889acd52dde655f69cb5ebb2e3f03fda6648ac9e848f37e46cbf353e0fa"
+  },
+  "retained_local_history": "outputs/presentations/history/round14-update-20261122/",
+  "historical_data_files": {
+    "comparison-deltas.json": {
       "path": "docs/presentations/current-method-20261120/deliverables/comparison-deltas.json",
       "bytes": 3050,
       "sha256": "130f616d7d5513a27f9646fae139845ef2d98339ff600f339cd14c46c2c13ef0"
     },
-    "round13_results": {
+    "msp-comparisons.json": {
+      "path": "docs/presentations/current-method-20261120/deliverables/msp-comparisons.json",
+      "bytes": 1463,
+      "sha256": "eddecb1a95459b1cf05582d2d38c82e05e97dc3a1df0c44d0388a96313e51c45"
+    },
+    "round13-results.json": {
       "path": "docs/presentations/current-method-20261120/deliverables/round13-results.json",
       "bytes": 48205,
       "sha256": "de45f65cd282240c4ec2ecbc425f47321d83fd2ead2d60e6d99588e24b529354"
     }
   },
-  "audit_receipts": {
-    "final_artifacts": {
-      "path": "outputs/presentations/verification-final.json",
-      "bytes": 8679,
-      "sha256": "6d1a53c3c630300656c3ba8c6d563c673825f3eb905764ce7e22b8af27622457"
-    },
-    "pre_export": {
-      "path": "outputs/presentations/verification-pre-export.json",
-      "bytes": 3387,
-      "sha256": "de4236bea64969c5d315175b7d6ae4a834deacd13d4c86cfd1de12afcd914e48"
-    },
-    "delivery_copy": {
-      "path": "outputs/presentations/delivery-copy.json",
-      "bytes": 1544,
-      "sha256": "c5b4a037e249f1f853d11d3fea6e396107a0ec154881f49b9b9a5b20ac6ed1f9"
-    },
-    "original_sources": {
-      "path": "outputs/presentations/current_method_zh_20261120/validation/source-check.json",
-      "bytes": 3011,
-      "sha256": "32794510b96fb95d99bca57dcf344bb7775577b93de960ebf10ae6b6eee787a3"
-    }
-  },
-  "original_source_files": [
-    {
-      "path": "docs/experiments/publication/round12.md",
-      "bytes": 14788,
-      "sha256": "3ff72acdd2a26f4ee32f8ad3e741dee5b8e8b973b869c8253df9eac2e5fc4d41"
-    },
-    {
-      "path": "docs/experiments/publication/round11.md",
-      "bytes": 9157,
-      "sha256": "1676be57c5e08c1273d25133798584e05b71c77bc8a892ca128eac38dfab1457"
-    },
-    {
-      "path": "docs/experiments/round11/plan.md",
-      "bytes": 4061,
-      "sha256": "8d1f0ed3b978720014867ea0a8a11527f4b4bc0d201f44696ff8699103187cec"
-    },
-    {
-      "path": "docs/course/course-metadata.json",
-      "bytes": 2044,
-      "sha256": "b3d121351915e248f7aebc9f09ad1ab2e5a005c833a10267ef3a04661238acff"
-    },
-    {
-      "path": "docs/experiments/publication/evidence/round12/metrics.json",
-      "bytes": 33690,
-      "sha256": "accad832e327a1b0decbf551118fb04984a08e6f82c04bada15440abe17be045"
-    },
-    {
-      "path": "docs/experiments/publication/evidence/round12/comparisons.json",
-      "bytes": 1908,
-      "sha256": "6d9cbfa15d22a3aa48f3e1e49f75356ed9254260f5c09c4a728161deb7567600"
-    },
-    {
-      "path": "docs/experiments/publication/evidence/round12/cost-summary.json",
-      "bytes": 4459,
-      "sha256": "c566a27ea1be10aca8123ae044f898ca9c9e258bac80735ccc706bf19e3ca473"
-    },
-    {
-      "path": "docs/experiments/publication/evidence/round12/explanation-summary.json",
-      "bytes": 1418,
-      "sha256": "138db2434777f82caa0eee80f3aa34c1ba0045b22b27353bfcb9d9bf7963de6f"
-    }
-  ],
-  "bilingual_numeric_data_identical": true,
-  "metric_visual_revision": "R1主版加粗高亮、baseline灰蓝；风险Δ图和成本柱图；风险／排序／成本差值及趋势图标",
-  "previous_version_preserved": {
-    "path": "outputs/presentations/history/round13-results-continuation-20261120/snapshot-manifest.json",
-    "bytes": 21696,
-    "sha256": "8ab3257ac74dac0ff34ef5518d5ba7b2704b9bad1a6a1d845509144071d883b0"
-  },
-  "limitations": [
-    "420秒为主讲分配，尚无团队人工计时排练。",
-    "32×32原始案例保持原字节；SVG检查保留中文8项、英文8项非阻塞建议。",
-    "PPT工具venv的全环境pip check发现继承Anaconda旧包冲突；实际导出、渲染成功，原实验环境pip check通过，详见verification.md。",
-    "课件引用第十二轮原结果与第十三轮已封存并独立审计的结果；材料生成不重复评分或计时。",
-    "新版PowerPoint逐页渲染因本机访问拒绝、自动审批额度错误未执行；PDF与预览来自相同最终SVG，原生PPTX版面尚未经PowerPoint核验。"
-  ],
-  "github_pushed_this_task": false,
-  "old_demo_and_course_packages_upgraded": false,
-  "round13_results_in_main_and_appendix": true
+  "limits": [
+    "420秒为主讲预算，人工排练未执行。",
+    "两个原生图表因数据拓扑变化重建；最终PowerPoint图表和数据均已核对。",
+    "第11页为第十二轮原案例，不代表第十四轮五组样本。",
+    "成本去块点数无新区间，原始异常和正式区间完整保留。",
+    "本轮未运行完整工具依赖检查或原实验测试，无新科学实验。"
+  ]
 }

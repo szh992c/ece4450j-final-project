@@ -1,34 +1,31 @@
-# 当前方法演示：中英文两版
+# 当前方法演示：第十四轮中英文两版
 
-2026-11-21已同步第十三轮结果：第8页展示C25-43在valid的M相对MSP下降0.598510pp及三池单图节省29.65%–38.04%；第10页增加同轮四路径成本、六方法valid质量表、实际调用与P95，备注保留batch128／显存／完整区间。第1–7及9／11页继续解释原方法与第十二轮证据，第7页旧成本明确以同轮RM为参照。[本轮完整数据](deliverables/round13-results.json)绑定实际来源和审计。
+更新日期：2026-11-22。课件已同步固定 C25 配方的五组完整训练与 STL-10 共同九类确认，保留原教学版式。两版均为 **8 页主讲＋4 页隐藏问答**；PDF 包含全部 12 页，主讲计划 7 分钟。
 
-当前PPTX的数据／原生图表与工作簿／四张表格／备注／隐藏页核验通过。新版11页PDF和预览由MuPDF渲染最终SVG制作，与PPTX使用同一源稿；本次PowerPoint原生逐页渲染因本机访问拒绝、自动审批服务额度错误未执行，不能把源图预览称为PowerPoint版面验证。旧PowerPoint核验版及源字节完整保留在本地history，详见[验证说明](verification.md)。
-
-以下原第十二轮说明按对应页与当时版本解释，新版结果以第8／10页和本轮JSON为准。
-
-2026-11-20。按用户确认的A「清晰教学」制作，面向ECE4450J课程老师与同学，16:9、8页主讲＋3页隐藏问答备份。中文与英文页序、数据和图表一一对应，主讲计划7分钟，另留3分钟问答。
-
-| 版本 | 可编辑PPTX | 11页PDF | 排练讲稿 | 全页预览 |
+| 语言 | 可编辑 PPTX | 12 页 PDF | 精简讲稿 | 全页预览 |
 | --- | --- | --- | --- | --- |
-| 中文 | [current-method-zh.pptx](deliverables/current-method-zh.pptx) | [PDF](deliverables/current-method-zh.pdf) | [精简主讲稿](talk-zh.md) | [预览](assets/contact-sheet-zh.png) |
-| English | [current-method-en.pptx](deliverables/current-method-en.pptx) | [PDF](deliverables/current-method-en.pdf) | [Talk script](talk-en.md) | [Preview](assets/contact-sheet-en.png) |
+| 中文 | [current-method-zh.pptx](deliverables/current-method-zh.pptx) | [中文 PDF](deliverables/current-method-zh.pdf) | [中文讲稿](talk-zh.md) | [中文预览](assets/contact-sheet-zh.png) |
+| English | [current-method-en.pptx](deliverables/current-method-en.pptx) | [English PDF](deliverables/current-method-en.pdf) | [English script](talk-en.md) | [English preview](assets/contact-sheet-en.png) |
 
-PPTX每版有2个原生图表、4个原生表格及2份嵌入工作簿，流程图和文字可编辑，11页均带对应语言讲者备注。9–11页在演示播放时隐藏，问答可手动跳转；PDF保留全部11页。讲者备注含详细来源及精确数据，实际排练优先使用精简稿。7分钟是计划分配，尚无团队人工计时。
+[课程 presentation 入口](../../course/presentation.md)及其 PPTX／PDF 已同步为上述中文版。其他课程报告、PDF 和历史 ZIP 仍按各自版本解释。
 
-本次按追加要求强化比较：我们R1-43的行与数值采用青色加粗和浅底，baseline采用灰蓝常规字重，R1-44单独标为复验。第6页在原风险表旁新增Δ水平柱图，第7页强化成本柱图并增加延迟差值；备份表补风险／排序／成本Δ，风险下降与耗时增加用趋势图标提示。每项Δ均为R1-43减正式RM，从原始精度计算后再显示。
+主线为：分类与识错 → C25 按需辅助 → 四个主特征与四个辅助信号 → 五组训练和评分前封存 → 平均风险收益 → 实际成本 → 结论范围。第 9–12 页分别列全部对照、原始成本与统计口径、第十二轮历史案例、early-exit 尝试和后续研究取舍。
 
-| 指标 | 正式RM基线 | **我们R1-43** | **Δ 我们−基线** |
-| --- | ---: | ---: | ---: |
-| 干净risk@90 | 25.509% | **25.131%** | **−0.378 pp** |
-| 受扰risk@90 | 34.011% | **33.841%** | **−0.170 pp** |
-| 平均M | 29.760% | **29.486%** | **−0.274 pp** |
+| C25-A − MSP | CINIC 历史确认集 | STL 共同九类 |
+| --- | ---: | ---: |
+| 五组平均 M 差，pp | −0.668881 | −0.630519 |
+| seed 层标准差，pp | 0.134433 | 0.189783 |
+| 双侧 seed t95，df=4，pp | [−0.835802, −0.501960] | [−0.866166, −0.394872] |
+| 层次配对 bootstrap95，pp | [−0.790833, −0.558442] | [−0.839793, −0.419481] |
 
-M相对降幅为0.92%，与绝对差值0.274个百分点分开标注。两套计时池的单图均值Δ为+3.140／+3.174ms（+75.0%／+75.2%）；范围表示两个池的实测均值，不是置信区间。精确复算数据见[comparison-deltas.json](deliverables/comparison-deltas.json)。
+M 是干净与配对受扰 risk@90 的等权平均；各域分别接受 ceil(0.9N) 张图片。两域各五组全部改善，预定平均收益标准通过。相对完整 R1-A 的平均 M 差为 +0.022594／+0.086754 pp，但**两域的质量保持标准均未通过**；课件列出干净风险和区间边界。Deep Ensemble 的绝对 M 更低，它平均三成员概率并重新确定类别，不能把全部收益归于固定分类答案的识错排序。
 
-演示主线：固定seed42分类答案 → 辅助43提供四信号 → 与主四特征组成8维 → 训练专用Scaler＋固定L2 LR → 错误分数与接受决定。辅助44仅复验。独立确认的同90%接受预算下M由29.760074%降至29.486194%，差值−0.273880pp，配对95%区间［−0.362036，−0.189855］pp；单图完整推理约1.75倍原RM、batch128约1.87倍。课件同时说明净拒错、冻结阈值覆盖迁移和高置信漏错。
+成本主图使用事后共同去除异常块后的点均值：相对完整 R1-A 节省 34.69%／38.33%，相对 MSP 耗时 1.40／1.33 倍，该图没有新区间。原始节省 98.10%／42.61% 包含 Windows 睡眠／原因未知慢请求，全部原数据与预定区间保留在第 10 页和[正式成本说明](../../experiments/round14/cost-events/README.md)。C25 完成整个主模型前向，节省来自少调用辅助；主干 early-exit 的第 7–9 轮尝试未通过当时质量／成本联合要求，新蒸馏方案只是建议。
 
-已完成最新22页PowerPoint实际渲染、原生表格字体／字重／配色及全部数据核验、两类图表与工作簿的数据／坐标复核、备注覆盖、两份PDF文本／页数、案例原字节及来源摘要核对。[验证说明](verification.md)记录范围、修复过程和保留的建议项；[成品摘要](deliverables/manifest.json)与[预览摘要](assets/manifest.json)用于核对文件。初版、改图过程和原始导出保留在本地history／exports，不改写旧实验摘要。
+每版有 **2 个原生图表、5 个原生表格、2 份嵌入工作簿和 12 页讲者备注**。第 9–12 页播放时隐藏，问答可手动跳转。中英文使用一致数据；备注保存精确数值、分母、来源和历史边界，精简稿用于排练。420 秒是时间分配，尚无团队人工计时记录。
 
-两阶段用户确认已完成：“对的，继续”确认演示目标，“按A制作”确认完整方案。原[策划方案](solution.md)及[来源准备](briefing.md)保留制作依据。此次新增课件另存，旧Demo、课程成品和ZIP保持原版本；本次未训练、重评实验或推送GitHub。
+两份最终 PPTX 已由本机 Microsoft PowerPoint 后台只读打开并逐页渲染，PDF 由同一最终 PPTX 原生导出，包含隐藏页；另经 Poppler 全页渲染检查。178 个数值表格单元、16 个图值、24 页备注、图表缓存与工作簿、历史案例原字节及来源摘要核验通过；五组差值、均值／SD 和 t 区间另从原 CSV 复算。详见[验证说明](verification.md)、[小型验证证据](deliverables/verification-round14.json)和[成品清单](deliverables/manifest.json)。
 
-中文制作工程与完整验证位于本地`outputs/presentations/current_method_zh_20261120/`，英文对应`current_method_en_20261120/`；项目包含Design Spec、执行锁、逐页SVG、来源归档、备注和原始导出。原科学结果来自[第十二轮报告](../../experiments/publication/round12.md)及其保存证据，成品检查不等同于本次重新运行实验。
+完整科学结果以[第十四轮报告](../../experiments/round14/results.md)与[独立复核](../../experiments/round14/review.md)为准，课件数据及来源摘要集中在[round14-results.json](deliverables/round14-results.json)。本次没有新训练、评分、计时或 bootstrap。
+
+目录名称记录最初制作日期，当前成品版本由 manifest 标识为 2026-11-22。旧双语成品、课程 presentation、讲稿及入口共 29 份文件已逐字节保存在本地 `outputs/presentations/history/round14-update-20261122/`；制作工程位于 `outputs/presentations/current_method_zh_20261122/` 与英文对应目录。[旧策划](solution.md)、[旧来源准备](briefing.md)以及 deliverables 下第十二／十三轮 JSON 仅作历史记录，不是当前课件的结果依据。

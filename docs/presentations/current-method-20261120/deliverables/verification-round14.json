@@ -1,0 +1,71 @@
+{
+  "schema": "presentation-round14-independent-verification-v1",
+  "status": "passed",
+  "deliverables_checked": true,
+  "languages": {
+    "zh": {
+      "pptx_sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14",
+      "pdf_sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255",
+      "pages": 12,
+      "main_pages": 8,
+      "hidden_pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "notes": 12,
+      "native_tables": 5,
+      "native_charts": 2,
+      "embedded_workbooks": 2,
+      "numeric_table_cells": 89,
+      "native_chart_values": 8,
+      "preserved_master_layout_theme_parts": 6,
+      "unchanged_historical_case_images": 3,
+      "powerpoint_text_overflows": 0,
+      "pdf_renderer": "Microsoft® PowerPoint® 2021",
+      "native_render_pages": 12,
+      "poppler_render_pages": 12
+    },
+    "en": {
+      "pptx_sha256": "359f4f5620d90a0c472cf5777cabd644d6717edf8934773c566790f97430b545",
+      "pdf_sha256": "55ef236866ef66899d5a664ca962bf727c426703f03d1196dc9d7aa578bdcc9c",
+      "pages": 12,
+      "main_pages": 8,
+      "hidden_pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "notes": 12,
+      "native_tables": 5,
+      "native_charts": 2,
+      "embedded_workbooks": 2,
+      "numeric_table_cells": 89,
+      "native_chart_values": 8,
+      "preserved_master_layout_theme_parts": 6,
+      "unchanged_historical_case_images": 3,
+      "powerpoint_text_overflows": 0,
+      "pdf_renderer": "Microsoft® PowerPoint® 2021",
+      "native_render_pages": 12,
+      "poppler_render_pages": 12
+    }
+  },
+  "numeric_table_cells_checked": 178,
+  "chart_values_checked": 16,
+  "notes_checked": 24,
+  "paired_seed_statistics_reconstructed": 24,
+  "source_files_rehashed": 136,
+  "sealed_execution_files_rehashed": 122,
+  "archive_files_rehashed": 29,
+  "bilingual_numbers_identical": true,
+  "hierarchical_intervals": "Copied from retained, previously independently audited 10,000-draw evidence; no new resampling.",
+  "visual_review": "PowerPoint and Poppler contact sheets for all 24 pages inspected; key pages inspected at full size.",
+  "new_training": false,
+  "new_scoring": false,
+  "new_timing": false,
+  "new_bootstrap": false,
+  "source_script": "scripts/verify_presentation_results.py",
+  "source_script_sha256": "175e430f81608ed879ed55fdce2971eb2ec683ba16734100b31c33bdda72dcfd"
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "presentation-native-readonly-render-v1",
+  "status": "passed",
+  "created_at": "2026-11-22T17:20:59+08:00",
+  "renderer": "Microsoft PowerPoint",
+  "version": "16.0",
+  "source": "docs/presentations/current-method-20261120/deliverables/current-method-en.pptx",
+  "source_sha256": "359f4f5620d90a0c472cf5777cabd644d6717edf8934773c566790f97430b545",
+  "source_unchanged": true,
+  "read_only": true,
+  "with_window": false,
+  "print_hidden_slides": true,
+  "pages": 12,
+  "slides": [
+    {
+      "page": 1,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-01.png",
+      "sha256": "8316baa00b997fc30fa16ce1fedaa6adfec5e7cbf882c2ab2dccab6b3fc9b8d7"
+    },
+    {
+      "page": 2,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-02.png",
+      "sha256": "b060233229d20d011d963cb7111227973a2e90096abede08432dc5e917880c96"
+    },
+    {
+      "page": 3,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-03.png",
+      "sha256": "1d3cc470d456074d46fb52140f075e9921150d903c9175b499480cba80bb87f8"
+    },
+    {
+      "page": 4,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-04.png",
+      "sha256": "4e53e9992f5538369a4f820e29f4b0e01d36225ccb153145ed04e61626b385db"
+    },
+    {
+      "page": 5,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-05.png",
+      "sha256": "ae4251d15f46efb8a585bbc652373bc9a367fcf46a1c99cb31012e386cd17934"
+    },
+    {
+      "page": 6,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-06.png",
+      "sha256": "93655f67ff4be4ebcaec244c6d3179bea6d7e9b88bffe14fff572dd5761041db"
+    },
+    {
+      "page": 7,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-07.png",
+      "sha256": "cdfe2ba979904d05751b3f8045741bc5bb0f4aed52cb1b977f16fe7ad74fc8bb"
+    },
+    {
+      "page": 8,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-08.png",
+      "sha256": "e9c5aafc661b28cf43c24a9ade6553ffaa09243581940647722bb0c3649146f4"
+    },
+    {
+      "page": 9,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-09.png",
+      "sha256": "68315e00b2217861d2338e16e3ee4f1e2ec7625eae01ff8120be00b7b53a032e"
+    },
+    {
+      "page": 10,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-10.png",
+      "sha256": "6f0bc5b0891a16527a1794971ec65f3dc63473cd9486bda80e3a1e7ce34d0844"
+    },
+    {
+      "page": 11,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-11.png",
+      "sha256": "9fe59853af5e14d3d890a9b4375afe10aaa871a53c443e5ccdecbfe1213417e5"
+    },
+    {
+      "page": 12,
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/slide-12.png",
+      "sha256": "350f8077f807013b1f924a02f647395cef641eae58432709f97a1c253b4275be"
+    }
+  ],
+  "pdf": "docs/presentations/current-method-20261120/deliverables/current-method-en.pdf",
+  "pdf_sha256": "55ef236866ef66899d5a664ca962bf727c426703f03d1196dc9d7aa578bdcc9c",
+  "original_render_source": "outputs/presentations/current_method_en_20261122/exports/current-method-en-final.pptx",
+  "original_render_receipt": {
+    "path": "outputs/presentations/current_method_en_20261122/review/native-final/render-receipt.json",
+    "bytes": 100457,
+    "sha256": "e672f4fb78bfa00c5e4c52eae7be08d3ab30ae4c9fe377da7dfbcc221763bbc1"
+  },
+  "powerpoint_text_overflows": 0,
+  "native_table_text_overflows": 0,
+  "pdf_secondary_renderer": "Poppler pdftoppm",
+  "pdf_secondary_render_pages": 12,
+  "pdf_secondary_renders": [
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-01.png",
+      "bytes": 122097,
+      "sha256": "426b851e83c33a4ee713d96e895244e69af523542e3da9e05ea141aade5e0839"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-02.png",
+      "bytes": 124040,
+      "sha256": "2cc7625eaa4956ce09e30a882a1f03995dfb89d56dfb93f24ba96d8587aaa880"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-03.png",
+      "bytes": 136472,
+      "sha256": "d1cc86d42f3aa6a2908b864c73c3ec3ab3518049a8e2db2ab57a357ceee1be06"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-04.png",
+      "bytes": 136318,
+      "sha256": "91d923d09774e939fa2864656b5fc80b16087a007bbf21df65c3e24f2586fcbe"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-05.png",
+      "bytes": 164755,
+      "sha256": "77faf1cd370de8c46e74628eb5442e90dcbdd6a6b22f6bbe39a2b7bdc21f6e8d"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-06.png",
+      "bytes": 162637,
+      "sha256": "1babead43ac9355d3e1253c0e5a0ba79495e2f7fada3d96af4a19127ff12c5f8"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-07.png",
+      "bytes": 129114,
+      "sha256": "750e7c31d9c5aefec0c434d751fe027cbedfc2cb02111b20e348ba18d25597bf"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-08.png",
+      "bytes": 161015,
+      "sha256": "6742a6eb8ef7904781296b66649046e266b901769415283a7cf9759101932f3e"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-09.png",
+      "bytes": 190534,
+      "sha256": "cfcccd29b9fcd7d8181f8e30e5540565e1d86cd025facb55435e9dccc0aecfda"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-10.png",
+      "bytes": 217191,
+      "sha256": "3a4b0f69f4821aa54b20d50bdfe1a66ea1f07d96d98aa6741574fca25bcec5e1"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-11.png",
+      "bytes": 193238,
+      "sha256": "a2a526868cc060ce607b0243438463a6e3d48bcc13d8178b0a708ae3d1bc9fce"
+    },
+    {
+      "path": "outputs/presentations/current_method_en_20261122/review/native-final/pdf-12.png",
+      "bytes": 146780,
+      "sha256": "764063601b88e3cdf09e2febc805d28218a6467848b0bbb9324f0e14addc6729"
+    }
+  ]
+}

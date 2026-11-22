@@ -1,89 +1,30 @@
 {
+  "schema": "presentation-round14-native-pdf-export-v1",
   "status": "passed",
-  "renderer": "MuPDF from final SVG",
-  "source_sha256": "cc9751eb13d86824fdc2d575933259c59f236f3f2d00a285d8bcbcf9b7697ab1",
-  "pdf_sha256": "f747487a20c9b78a94a658f4c9950f98dc6a05c844a32a32e178d0ec7ade9676",
-  "pages": 11,
+  "created_at": "2026-11-22T19:13:43+08:00",
+  "renderer": "Microsoft PowerPoint",
+  "source": {
+    "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
+    "bytes": 87974,
+    "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14"
+  },
+  "source_sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14",
+  "pdf": {
+    "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf",
+    "bytes": 353954,
+    "sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255"
+  },
+  "pdf_sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255",
+  "pages": 12,
   "print_hidden_slides": true,
-  "native_pptx_rendered": false,
-  "source_svg_bindings": [
-    {
-      "page": 1,
-      "path": "slide-01.png",
-      "sha256": "e1fa901b8221aa75e0e2b75c1b3931bdae2b311935ed4125f4c473ac8c8dd8d4",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/01_cover.svg",
-      "svg_sha256": "ec93ad27786ac2718dd7e0ba726deb66b753ab80b86ce7c27273a9a9623f063e"
-    },
-    {
-      "page": 2,
-      "path": "slide-02.png",
-      "sha256": "caf9456308da5beab26e0fa62c9cf23e15380e73b2469646f1329c58428daa46",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/02_two_tasks.svg",
-      "svg_sha256": "9fdbc65235e6ec3f124c779a42bed8095db25b8466995353929c31ba6faca1dc"
-    },
-    {
-      "page": 3,
-      "path": "slide-03.png",
-      "sha256": "0d6a7c19338bcfb65dc90598b508a996b27babff46a6344df6e2e569b34d70c2",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/03_method_flow.svg",
-      "svg_sha256": "68569f56339a7bfcec4219c6a501c8a4345e18cbfddfc6683e9ec6cd53abd617"
-    },
-    {
-      "page": 4,
-      "path": "slide-04.png",
-      "sha256": "c19ce6348c980932173c5a239a0215eca2abc1798d5f3d31a90ef57ab84ec194",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/04_eight_features.svg",
-      "svg_sha256": "1f6c8910a624d594d196dc6537496bf41a946f783f3d88cf7ac45e6d1af3ff7b"
-    },
-    {
-      "page": 5,
-      "path": "slide-05.png",
-      "sha256": "14f8252463e4adb1ac1d00f845ec9337451f7e0ece4033beca9b7b77da90ea25",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/05_frozen_confirmation.svg",
-      "svg_sha256": "3584a45cedcc9de0137b552b07264301c82494f16e2e40a0086c240d4ea022a6"
-    },
-    {
-      "page": 6,
-      "path": "slide-06.png",
-      "sha256": "f12b969eb626e4fd4a10f6bf2ee7e641331e1b305a6321b69848a6a7da48d94b",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/06_confirmed_risk.svg",
-      "svg_sha256": "2b244a15fbd4489ae891626a00b980668d17ffa56be85808f217c1c98af5693d"
-    },
-    {
-      "page": 7,
-      "path": "slide-07.png",
-      "sha256": "fcf2aefba958253bbd4cfcf767e508756827bd125a76c7a49f59b59f16973ea0",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/07_inference_cost.svg",
-      "svg_sha256": "ac82d5075869fb54677d7041faf5dbb63dd99d0374a6c95f855a3204b198459e"
-    },
-    {
-      "page": 8,
-      "path": "slide-08.png",
-      "sha256": "c44e0ac9e68559f1030a5635f2f437b4344f21c508064f022eefe312816e64b4",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/08_conclusion.svg",
-      "svg_sha256": "bc95ca0beea532cea6e72e72a278432011d5313f30dac3b31e3e6230e91b0d28"
-    },
-    {
-      "page": 9,
-      "path": "slide-09.png",
-      "sha256": "68f24e63d8cdb75a57a0b462f70244f9ee732e85bd89d7adb9635f75a98b3000",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/09_all_comparators.svg",
-      "svg_sha256": "0eff6507b9001e0f03e282e955474e409e4d5abd2f1c289eafb13cfabfef49df"
-    },
-    {
-      "page": 10,
-      "path": "slide-10.png",
-      "sha256": "45728126f7dfb250cf64c6ec0adcec7e3e3b0ab3f842ed2610d304a5fe04cf2f",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/10_cost_details.svg",
-      "svg_sha256": "c5de4dba264fff808dd00090ff0c47ad1fef8ddca0e2780feb31617253f7e066"
-    },
-    {
-      "page": 11,
-      "path": "slide-11.png",
-      "sha256": "3f5c20a32476f3ff2cdd5adb9e23c45c618e4185b6baaf007ae847ed14d29dc5",
-      "svg": "outputs/presentations/current_method_zh_20261120/svg_final/11_remaining_errors.svg",
-      "svg_sha256": "c2a164812b0fa6635b479ff92ff9963119826e747c9614038232dfd465233872"
-    }
-  ],
-  "limitation": "PPTX native layout was structurally checked; these visuals render the SVG authoring source."
+  "native_pptx_rendered": true,
+  "source_unchanged": true,
+  "powerpoint_render_receipt": {
+    "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.render.json",
+    "bytes": 6510,
+    "sha256": "2e7d2514a195568abda2294f569b3d972e13f0d43f1f2214881c20212ccdc02c"
+  },
+  "read_only": true,
+  "pdf_secondary_renderer": "Poppler pdftoppm",
+  "secondary_render_pages": 12
 }

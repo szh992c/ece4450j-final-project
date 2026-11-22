@@ -1,43 +1,44 @@
-# Seven-minute talk script (English)
+# Seven-minute script: round 14
 
-For slides 1–8 of the [English PPTX](deliverables/current-method-en.pptx). The 420 seconds are a rehearsal allocation, not a measured duration. Full speaker notes in the deck retain precise values, sources and Q&A details.
+Slides 1–8 of the [English deck](deliverables/current-method-en.pptx), updated 2026-11-22. Planned timing: 25/45/65/55/65/75/55/35 seconds, totaling 420 seconds. This is a speaking budget; no timed team rehearsal has been recorded. Speaker notes retain precise values and sources.
 
 ## 1. Same prediction. Fewer missed errors. (25 seconds)
 
-We ask whether a classifier can judge the reliability of an answer it has already produced. Our method adds an independent auxiliary model while keeping the primary class unchanged. At the same 90 percent acceptance budget, mean accepted risk falls from 29.931 to 29.486 percent, a gain of 0.445 percentage points, or 1.49 percent relative. I will explain where the signals come from and how much computation this improvement costs.
+We study how to detect errors after a classifier has already produced an answer. C25 calls an independent auxiliary model on demand and keeps the primary model's predicted class. Across five complete training pipelines, C25-A reduces mean accepted risk relative to MSP by 0.669 percentage points on CINIC and 0.631 points on nine shared STL classes. All five groups improve in both domains.
 
-## 2. Classification and error detection are separate tasks (45 seconds)
+## 2. Classification and error detection (45 seconds)
 
-Classification predicts a category. Error detection estimates whether that prediction is wrong. We fix the seed 42 answer and change only which predictions are accepted. Each domain contains 69,373 images, and every method accepts 62,436, about 90 percent. Risk at 90 percent is accepted errors divided by accepted images. M averages clean and fixed-augmented risk equally. The same acceptance count makes leakage comparable. This offline ranking budget differs from coverage under a frozen deployment threshold.
+Classification predicts a class; the error score chooses which predictions to accept first. Each domain uses the same 90% acceptance budget: 59,308 of 65,897 CINIC images and 6,455 of 7,172 STL images. Risk at 90% is the error fraction within this accepted set. M averages risk on clean and fixed paired-augmented views. This ranking budget is separate from deployment coverage under a frozen cutoff. A three-member ensemble can change the class, so it needs its own error labels.
 
-## 3. The auxiliary model adds evidence about the original prediction (65 seconds)
+## 3. C25 calls the auxiliary on demand (65 seconds)
 
-The same image enters primary 42 and auxiliary 43. The primary sends its label directly to the final output and supplies four reliability features. The auxiliary supplies four more signals about the primary answer. A training-fitted Scaler and logistic regression turn the eight values into an error score. Both ResNet-18 models and their batch-normalization statistics are frozen; inference uses two full forwards. Auxiliary 44 is a fixed replication, not a replacement chosen after confirmation. The B3 ensemble instead averages three class-probability vectors and recomputes its label and errors. R1 retains the primary label, so its measured benefit is error detection on the same prediction.
+Each image first completes the primary forward pass and receives four primary features and an R0 error score. The auxiliary runs only when R0 strictly exceeds the development cutoff: the higher of the two views' 75th-percentile order statistics. Routed images use the eight-feature R1-A score; other images use R0. Both paths keep the primary class. A is the predetermined primary version and B is fixed replication, with separate fitting and calibration in each group. Current C25 always completes the primary model; savings come from fewer auxiliary calls.
 
-## 4. Four primary features plus four auxiliary signals (65 seconds)
+## 4. Four primary features and four auxiliary signals (55 seconds)
 
-The primary features are MSP, entropy, top-one minus top-two logit margin, and the pooled-feature L2 norm. The auxiliary contributes its probability for the primary predicted class, that class's margin over other classes, JS divergence between the two distributions, and prediction agreement. Support probability and margin refer to the primary answer. We use fixed L2 logistic regression with C equal to 0.1, targeting whether the primary is wrong. Scaler is fitted only on training data; each paired view has weight 0.5. Disagreement is one learned input, not an automatic rejection rule.
+The primary features are MSP, entropy, the raw-logit top-two margin and pooled-feature norm. Auxiliary signals measure probability and margin supporting the primary class, JS divergence between distributions and prediction agreement. L2 logistic regression uses C=0.1. Each group's Scaler fits only on its 2,926 Fit originals, with weight 0.5 for each view. RM-Clean uses clean views of the same originals. Disagreement is a learned input; it is insufficient as a rejection rule on its own.
 
-## 5. Freeze the method before independent confirmation (65 seconds)
+## 5. Five pipelines and a frozen evaluation (65 seconds)
 
-The 40,000 classifier-training images have zero overlap with 6,000 Reliability originals. Reliability is split into 3,000 Fit, 1,500 Policy and 1,500 Check images; paired views stay together. Internal screening freezes the candidate, Scaler and clean-Policy threshold. CINIC uses ImageNet-origin test images only. Old-image checks and near-duplicate grouping leave 69,373 originals in 68,303 groups. We use 2,000 class-stratified paired group-bootstrap draws, shared across methods and views. Round 12 performs no new fitting or training. Internal Check had historical use; this was the first candidate scoring on these external images, although source modes were viewed earlier.
+Main/A/B seeds begin at 142/143/144 and increase by 100 for each group: fifteen ResNet-18 models, each trained for 200 epochs. GPU augmentation, float32, SGD and Cosine settings are shared; we choose the earliest best clean-Validation checkpoint. Exact pixels and pHash distance at most four define intact near-duplicate groups. The split has 38,992 Train, 3,901 Validation, 2,926 Fit and 2,921 holdout images. All weights, Scalers, cutoffs and inclusion lists are sealed before scoring. CINIC is historical confirmation. STL is this round's external test, excluding monkey and retaining ten outputs; frog predictions count as errors.
 
-## 6. Risk falls modestly at the same acceptance budget (70 seconds)
+## 6. Mean accepted risk falls across five groups (75 seconds)
 
-MSP has clean and augmented risk of 25.663 and 34.200 percent; R1-43 has 25.131 and 33.841. The chart shows ours minus MSP: −0.532, −0.359 and −0.445 percentage points for clean, augmented and mean M. Negative means lower risk. Relative M reduction is 1.49 percent. The exact M difference, −0.445256 points, has a paired 95 percent interval of [−0.529889, −0.357086]. Against refitted R0, M falls by 0.304312 points. Auxiliary 44 passes replication; 43 remains primary. Net accepted errors fall by 332 clean and 224 augmented, after subtracting refilled errors. The interval covers image sampling, not all training seeds.
+Mean M falls from 31.132% to 30.463% on CINIC and from 20.019% to 19.388% on STL. Paired differences are −0.669 and −0.631 percentage points. The criterion allows individual seed regressions; in this run, all five improve in both domains. Both df=4 seed-t intervals and 10,000-draw hierarchical paired intervals have negative upper bounds. The seed interval addresses training randomness, while the hierarchical interval also samples within-class image groups, sharing weights across methods, seeds and paired views. Full R1-A has slightly lower M than C25-A; all comparators appear in the appendix.
 
-## 7. The gain costs one extra full forward pass (55 seconds)
+## 7. Conditional calls reduce full-R1 latency (55 seconds)
 
-Across two timing pools, RM averages 4.19–4.22 milliseconds per image, while R1 averages 7.33–7.40, about 1.75 times as long. Delta is +3.140–3.174ms, roughly 75 percent more. At batch128 the ratio is about1.87; throughput falls from5,451–5,474 to2,917–2,919 images per second. The gain costs one full auxiliary forward. Timing uses one RTX5070Ti Laptop and includes preparation, transfer, all forwards, scoring and CPU decision from CPU-resident inputs. Decoding, queuing and startup are excluded. Pool ranges are not confidence intervals; comparison uses same-session RM.
+The main chart shows post-hoc point means after jointly removing anomalous blocks. C25-A saves 34.7% and 38.3% versus full R1-A but still takes 1.40 and 1.33 times MSP latency. Original CINIC saving of 98.10% includes Windows sleep; STL's 42.61% includes an unexplained slow request. Original observations, intervals and P95 remain in the appendix. No new intervals were calculated for this chart, so it does not provide fresh confirmation of stable cost. Timing runs from decoded CPU input to CPU decision, including actual auxiliary inference.
 
-## 8. Independent evidence helps, with deployment limits (30 seconds)
+## 8. Stable detection gains with a quality tradeoff (35 seconds)
 
-Round13 calls the auxiliary on demand,keeping the same primary answer. On valid,M improves by0.599points versus MSP,95%CI[-0.684,-0.520],and the full-R1 quality tolerance passes. Calls are19.33% clean and25.30% augmented. Mean latency saves29.6–38.0% versus full R1;all three cost pools pass. Frozen-cutoff coverage is89.73%/86.25%,distinct from offline90% acceptance. Appendix10 retains P95,MSP ratios and batches.
+Five-group evidence supports mean gains over MSP, while quality preservation versus full R1 fails in both domains. CINIC's clean-risk difference interval exceeds +0.10 points; STL exceeds its clean-risk and hierarchical M limits. Scope is this fixed split, five training groups and the tested classes. Earlier rounds attempted actual backbone early exit, but candidates did not pass quality and cost together. A future single-exit distillation study needs a new experiment.
 
-## Q&A preparation
+## Questions and answers
 
-- Slide 9: all comparators, paired intervals, point-estimate criteria and the fixed primary seed.
-- Slide 10: complete inference timing, P95, memory scope, code and local reproduction artifacts.
-- Slide 11: newly rejected versus refilled errors, shared overconfident failures and threshold coverage shift.
+- Slide 9: all eleven methods, mean M and SD; the ensemble uses its own predictions and error labels.
+- Slide 10: original timing, actual call rates, batch 128, P95 and memory; pooled P95 differs from the formal five-seed estimand.
+- Slide 11: historical round-12 cases explaining newly rejected, refilled and confidently shared errors.
+- Slide 12: early-exit rounds 7/8/9, their separate baselines and outcomes, and a proposed study that has not run.
 
-Sources: [fixed method plan](../../experiments/round11/plan.md), [confirmation report](../../experiments/publication/round12.md), [metrics](../../experiments/publication/evidence/round12/metrics.json), [timing data](../../experiments/publication/evidence/round12/cost-summary.json). Codex assisted with implementation, audits and materials; actual team contributions, human verification and rehearsal must be documented by the team.
+Sources: [round-14 results](../../experiments/round14/results.md), [cost events](../../experiments/round14/cost-events/README.md), [early-exit assessment](../../research/early-exit-round14-assessment.md). Codex and ppt-master assisted material preparation; team understanding, contributions, rehearsal and course submission still require human records.

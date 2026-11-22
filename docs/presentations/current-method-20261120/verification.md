@@ -1,38 +1,49 @@
-# 中英文课件交付核验
+# 第十四轮双语课件与 PDF 核验
 
-2026-11-21新增核验：两版各11页、8主讲＋3隐藏备份、2原生图表／4原生表格／2嵌入工作簿，数据／样式／备注／案例字节和双语一致性检查通过。第8／10页已使用第十三轮封存质量与成本，科学数值来自独立重建的确认、250,560请求与三池10,000次bootstrap。旧第十二轮风险和RM成本图保持原参照。
-
-本次PowerPoint COM读取被本机访问权限拒绝，申请后台渲染的自动审核又因服务额度限制未完成，操作未执行。当前11页PDF和22页PNG是MuPDF对最终SVG源稿的渲染；已检查全页预览及新收尾／备份页，但没有验证原生PowerPoint的字体和自动版面。输出PDF元数据及导出／渲染收据明确标为源图PDF，不把它称为PowerPoint PDF。
-
-此前已核验的PPTX／PDF／预览与107项制作源、工具及检查文件，在outputs/presentations/history/round13-results-continuation-20261120/逐字节留档。继承的预览manifest在此前MSP修订后已滞后，本次以实际保存快照核对原字节，不把旧manifest当作新预览。新导出使用源PNG原字节，未训练、评分或重新正式计时。
-
-以下为历史版本的PowerPoint核验记录；它不证明当前新版PPTX已作原生渲染。
-
-2026-11-20。本次按ppt-master普通Generate流程及用户确认A方案制作两版可编辑PPTX；[交付入口](README.md)。以下记录针对最终课件，而非新训练或新评分。
+2026-11-22。最终[双语 PPTX／PDF](README.md)已使用本机 Microsoft PowerPoint 16.0 后台只读渲染和导出，PDF 元数据标识为 Microsoft PowerPoint 2021。当前 PDF 来自最终原生 PPTX，全部 12 页均保留；另用 Poppler 渲染检查中文字体、表格、图表与问答页。
 
 | 检查 | 实际结果 |
 | --- | --- |
-| 双语页序与主讲计划 | 两版各11页，8页主讲＋3页备份，主讲时间分配25／45／65／65／65／70／55／30秒，共420秒 |
-| 原SVG检查 | 两版前5页早期检查、全部11页最终检查均退出0；最终无阻塞错误，无表格／图表原生替换不一致 |
-| 数值与几何 | 最新214个表格数值单元、14个柱图值核对原JSON；成本图0–8ms同尺度，Δ图−0.4..0pp、共同零基线，组距与条长复算一致 |
-| 最终PPTX | 两份均能由Microsoft PowerPoint打开；各11页、11备注、2原生图表、3原生表格、2嵌入工作簿 |
-| 原生数据 | 表格全部文本／数值与SVG对应；318个原生表格单元的背景、颜色和字重逐项核验；图表缓存保留4个原均值＋3个精确Δ，两版一致 |
-| 差值口径 | 风险与M的Δ单位pp，AUROC／AURC为原尺度，成本Δ为同池同batch的均值ms；M相对降幅0.920295%另标0.92%，全部从原始精度计算，未重新抽bootstrap |
-| 可编辑内容 | 原生文字与流程元素，图表／表格非整页截图；正文32px、标题48px，CJK微软雅黑／Latin Arial |
-| 讲者备注 | 22页备注与源稿文本对应；保留精确差值、所有四组区间、指标分母、种子范围、冻结设置及来源 |
-| 隐藏备份 | 最终副本仅对第9–11页增加show=0；其余包内内容逐字节同原生导出，原导出保留 |
-| 渲染与PDF | 最终22张PowerPoint PNG，已查看全页预览及方法／结果／成本／备份关键页；两份PDF均11页，主指标与人数／分母文本可提取 |
-| 图像与来源 | 6份放入工程的案例PNG保留原32×32字节和摘要，最终PPTX嵌入原字节；8份起始来源摘要未变 |
-| 依赖 | 原实验ece4450j环境pip check通过；独立PPT工具venv执行导出成功，但全环境pip check发现继承的Anaconda旧包冲突，见下文 |
+| 页序与播放范围 | 两版各 12 页；第 1–8 页主讲，第 9–12 页隐藏问答；两份 PDF 包含全部页面 |
+| 编辑性 | 每版 2 个原生图表、5 个原生表格、2 份嵌入 XLSX；文字与流程元素可编辑 |
+| 数值与表格 | 共 178 个数值单元；原生表格全部文本与 authoring JSON 一致，主结果／完整对照／原成本另核对科学 JSON 与 CSV |
+| 图表 | 共 16 个图值；缓存、系列、类别及工作簿对应来源，工作簿序列化容差 1e-12；Δ 图轴 −1..0 pp，成本共同轴 0..8 ms |
+| 统计复算 | 从 seed-differences.csv 重建 24 组“域×比较×视图”的五 seed 差值、均值／样本 SD 与 df=4 双侧 t95；M 另核对两视图均值 |
+| 层次区间 | 使用已保存且此前独立审计的 10,000 次层次配对区间，本次没有重新抽样 |
+| 讲者备注 | 两版 24 页与各自源备注全文对应，包含分母、原始精度、共享抽样、成本异常与历史范围 |
+| 原生版面 | 最终 24 页 PowerPoint 全页预览已检查，关键页另全尺寸检查；文字框和每个表格单元无边界超出 |
+| PDF | 两版 24 页 Poppler 渲染与全页预览已检查；数值表格与图标签可提取，原生导出摘要绑定最终 PPTX |
+| 原设计 | 每版原 master／layout／theme 的 6 个包内部件字节一致，三张第十二轮案例 PNG 保留原字节并明示历史版本 |
+| 科学来源 | 重核 136 份来源，其中 122 份第十四轮封存执行源码；科学报告、模型和预测未修改 |
+| 旧版归档 | 29 文件、22,484,786 字节；PowerShell Copy-Item 归档，逐文件大小／SHA-256 一致 |
+| 课程同步 | presentation-final.pptx／presentation.pdf 为核验后中文版精确副本，其他 6 份课程 PDF 原摘要保留 |
 
-全量原始记录在本地`outputs/presentations/verification-pre-export.json`、`verification-final.json`及两语言工程的`validation/`、`review/powerpoint-highlight-delta-final/`。每张最新渲染绑定当前PPTX摘要；完整成品清单见[manifest](deliverables/manifest.json)。初版119个文件逐字节保存于`outputs/presentations/history/highlight-delta-20261120-160600/`，原`review/powerpoint-final/`仅代表初版；中间改图的导出与渲染也保留。旧课程8份成品及8份起始来源再次核验，大小／SHA-256未变。
+自动结果见[verification-round14.json](deliverables/verification-round14.json)。完整原生渲染收据、源码导出和失败保留本地工程；成品与公开证据摘要见[manifest.json](deliverables/manifest.json)。
 
-保留建议项：最新中文SVG报告6项、英文5项，主要是独立短标签被启发式判为段落，以及32×32案例放大为128×128的原始低分辨率提示。标签用于不同事实，保留独立框；案例页明示原像素完整放大，没有改用生成或修复图像。原生图表可能规范化字体／轴间距，已用PowerPoint成品渲染核对。图表缓存保持源浮点值，XLSX序列化到有限位小数后的最大误差5.55×10⁻¹⁷，核验容差1×10⁻¹⁴，不影响显示数值。
+## 科学口径
 
-本次增补的两类图表均为可编辑原生对象：第6页新增R1−RM的风险Δ水平柱图，第7页强化baseline／R1成本柱图及标签。风险表、完整对照表和成本表均高亮R1主版并补差值，复验44单独标注。两个趋势图标与明确文字共同表达风险下降、耗时增加。原生导出前修复了负号格式投影、表行背景继承及标签边界，实际渲染发现英文风险表和双语batch表头换行，已改用简短表头并重新导出；英文N在页内定义为batch size。原生核验脚本按实际chart关系读取工作簿，所有新版数值和样式检查通过。
+主比较 C25-A − MSP。五组 main/A/B 为 142/143/144 起每组加 100，共 15 次、各 200 epoch。五组共用近重复连通组划分，每组重新拟合 Scaler／LR 和校准阈值。STL 剔除 monkey、car 映射 automobile，RGB 用 Pillow bilinear 缩到 32×32，保留十类输出，frog 预测计错。CINIC 是历史确认集，STL 为本轮新增确认；所测数据在本次评分后均不能再用于新的独立调参确认。
 
-本次修复过程保留：最初Python依赖不足，单独建PPT工具venv；初次pip安装遇证书链错误，以Windows系统信任证书正常校验后安装成功。英文实时预览首次端口冲突，明确绑定6061后成功。原生表格首检缺表头粗体投影，补齐并复核；英文长行重排，没有缩小正文锚点。PDF默认SaveAs仅导出8主讲页，另用ExportAsFixedFormat明确打印隐藏页，最终11页PDF通过；失败的COM参数调用与最初8页PDF保留在本地工具／review来源中。
+CINIC／STL 平均 M 差 −0.668881／−0.630519 pp，seed t 与层次区间上界均小于零，两域各 5/5 改善。相对完整 R1-A 的质量保持两域均未通过。第 9 页列 MSP、Margin、DOCTOR-α、Deep Ensemble、RM-Clean、R0、R1-A/B、C25-A/B 和补充 Entropy，Ensemble 用自己的预测／错误标签。完整 AUROC、AURC、风险覆盖曲线、accuracy、分类与识错概率校准在正式来源中分别保存。
 
-独立PPT工具venv通过system-site-packages复用基础Anaconda，pip check报告基础环境已有的requests-mock、fuzzytm、blosc2、cython缺失及clyent、PyYAML、black版本冲突。课件所用python-pptx1.0.2、XlsxWriter3.3.2、Pillow、lxml、win32com实际导出／渲染通过；没有把工具环境称完整依赖检查通过，也没有修改或补装无关基础包。原实验环境依赖检查为“No broken requirements found”。
+第 7 页是共同去除 CINIC 块 3／STL 块 6 后的事后点数描述，全部方法、seed 和视图共同操作，无新计时或新区间，不替代预定判据。第 10 页保留原始均值与 pooled P95；正式 P95 判据用“五 seed 内 P95 均值之比”，不可与 pooled 值混算。备注保留 22,303.5 秒睡眠请求、46.37 秒未知慢请求、完整区间、吞吐与共享显存口径。
 
-科学口径：课件数字来自保存的第十一／十二轮及B3来源，不新拟LR、不训练或重新推理、也不新抽bootstrap。95%区间为固定模型图像抽样，0.20pp要求是点估计，不声称95%保证至少0.20pp改善；冻结阈值覆盖与离线固定90%预算分开。两模型R1保持主类别，B3平均概率重算类别。实际个人贡献／人工排练尚待团队补充；自动制作与审计不代替团队核验。
+第 11 页是第十二轮固定 ID 历史案例。第 12 页逐一标明 early-exit 第 7／8／9 轮的各自参照、负结果及停止阶段；旧出口头 seed 共用主干，不能当作五次完整训练证据。新单出口蒸馏研究尚未执行。
+
+## 制作恢复与边界
+
+首次中文原生导出因删除图例后遗留空组失败，已修正；初始 SVG 诊断、失败导出与 `review/native-v1/` 视觉版本保留。原生初检发现门控标签与连接线相交、成本标题与图标重叠、英文成本表头换行，已在 authoring 修订后重新导出与原生渲染。两个图表因数据拓扑变化各保留 1 条重建提示，最终数据与实际 PowerPoint 版面均已核对。
+
+沙箱内 PowerPoint COM 访问曾被拒绝，经已授权权限提升后完成。PDF 使用现有 Poppler 复核；课件工具环境缺少 fitz／pymupdf，未使用这两个库，也未安装无关依赖。完整工具环境 pip check 本轮未运行，实际导出、PowerPoint／Poppler 渲染成功。
+
+原 native export 保留，另一副本仅对第 9–12 页增加 show=0，其余包内部件逐字节一致。最终文件复制后再核对 SHA-256。原实验测试本轮未重跑，本次核验聚焦材料与来源。7 分钟是讲稿预算，人工排练、实质贡献和平台提交没有因自动制作而完成。
+
+## 复核入口
+
+从仓库根使用已有本地课件工具 Python 环境：
+
+```powershell
+outputs/presentations/tooling/venv/Scripts/python.exe -B scripts/verify_presentation_results.py --deliverables --output outputs/presentations/verification-new.json
+```
+
+命令拒绝覆盖旧报告，需要完整本地 authoring、原生渲染与归档来源。Git 克隆可阅读 PPTX／PDF、公开摘要和清单，完整制作工程仍留本地。`scripts/update_presentation_results.py` 更新新导入工程的数据，`scripts/render_presentation_native.py` 后台只读生成 PNG／PDF；重新制作先用 ppt-master 原生导入、容量检查和 roundtrip 导出流程，并选择新输出路径。

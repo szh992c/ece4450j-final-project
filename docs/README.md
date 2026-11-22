@@ -15,9 +15,9 @@
 | 长期维护、路径用途与发布 | [维护规则](guides/maintenance.md)、[文件夹说明](guides/folders.md)、[GitHub范围](guides/github.md) |
 | 本次归档／缓存删除及验证凭证 | [2026-11-22后续整理](experiments/shared/history/maintenance-20261122-followup/README.md) |
 | 当前课程成品、EDA与案例 | [课程交付](course/README.md)、[EDA与受扰案例](course/eda-and-corruption-cases.md) |
-| 独立另存的中英文演示 | [演示与验证说明](presentations/current-method-20261120/README.md) |
+| 第十四轮中英文 PPT／PDF 与课程 presentation | [演示下载与验证](presentations/current-method-20261120/README.md)、[课程入口](course/presentation.md) |
 | 论文原文与专项历史评审 | [本地论文](references/README.md)、[第八轮评审](reviews/early-exit-round8-review.md)、[第九轮评审](reviews/early-error-round9-review.md)、[第十轮评审](reviews/cross-layer-round10-review.md) |
 
-课程包保持原B3版本；双语演示已同步第十三轮，未同步第十四轮。最新演示PDF使用MuPDF渲染SVG源稿；旧版PowerPoint原生渲染及最新PPTX数据核验分开保留，不把源图预览当作最新PPTX原生版面验证。实际贡献、人工核验排练与平台提交待办见课程入口。
+双语演示和课程 presentation 已同步第十四轮，均为 8 主讲＋4 隐藏问答；两版 PPTX 已由 PowerPoint 原生渲染，12 页 PDF 由同一最终 PPTX 导出并经 Poppler 全页核对。其他课程 PDF 与历史 ZIP 仍按 B3 版本解释。实际贡献、人工排练与平台提交待办见课程入口。
 
 各轮`plan.md／results.md／review.md`保留当时协议和结论。第七、八轮是真实主干提前分类，第九轮是提前拒答，第十轮是完整前向跨层评分；已经完成或按质量门槛停止的历史实验不标作当前“最新完成”。新研究建议与已执行实验分别记录，改变方法或再次使用已评分确认集须另立协议并说明数据使用范围。

@@ -1,74 +1,83 @@
 {
-  "schema": "presentation-native-preview-manifest-v2",
-  "status": "completed",
-  "generated_at": "2026-11-22T19:13:43+08:00",
-  "path_base": "repository_root",
-  "previews": [
+  "schema": "presentation-narrative-preview-manifest-v1",
+  "status": "passed",
+  "created_at": "2026-11-24T00:44:15+08:00",
+  "files": [
     {
       "path": "docs/presentations/current-method-20261120/assets/contact-sheet-zh.png",
-      "bytes": 1360899,
-      "sha256": "19a1209dc2bb93b6f1078a4bf5a1af8454306650f30fcba8e6d08a6642eba7db",
-      "source_pptx": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
-        "bytes": 87974,
-        "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14"
-      },
-      "derived_from": "12 final PowerPoint native PNG renders",
-      "render_receipt": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.render.json",
-        "bytes": 6510,
-        "sha256": "2e7d2514a195568abda2294f569b3d972e13f0d43f1f2214881c20212ccdc02c"
-      }
+      "bytes": 920978,
+      "sha256": "a5d4ee7c1242375a299631268b628889f84145f8850c45dcc3609fd220c67aca",
+      "source_pptx_sha256": "413c666976db411e7e47776f4de1d0af8ca8151d8d328e9f594dbe0d337811a4",
+      "source": "verified final PowerPoint page renders"
     },
     {
       "path": "docs/presentations/current-method-20261120/assets/cover-zh.png",
-      "bytes": 72068,
-      "sha256": "56bdef5a0a9923bd402c4c83e00c521faefca6ddef3caac024e80e50832d2189",
-      "source_pptx": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
-        "bytes": 87974,
-        "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14"
-      },
-      "derived_from": "Final PowerPoint native slide 1",
-      "render_receipt": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.render.json",
-        "bytes": 6510,
-        "sha256": "2e7d2514a195568abda2294f569b3d972e13f0d43f1f2214881c20212ccdc02c"
-      }
+      "bytes": 32871,
+      "sha256": "3a5deba2effb5b609b62a528d83d97984a834ed30b181ea6850cb45d04b0748a",
+      "source_pptx_sha256": "413c666976db411e7e47776f4de1d0af8ca8151d8d328e9f594dbe0d337811a4",
+      "source": "verified final PowerPoint page renders"
+    },
+    {
+      "path": "docs/presentations/current-method-20261120/assets/errors-zh.png",
+      "bytes": 270226,
+      "sha256": "4706ed034e6d8fcc6ada290d60c4828fe25d4deedded4b72f5161c13fc088810",
+      "source_pptx_sha256": "413c666976db411e7e47776f4de1d0af8ca8151d8d328e9f594dbe0d337811a4",
+      "source": "verified final PowerPoint page renders"
     },
     {
       "path": "docs/presentations/current-method-20261120/assets/contact-sheet-en.png",
-      "bytes": 1432768,
-      "sha256": "0b8f6dd5ea62c048747fa89d6c311e0ae7ad877a649eab58cad1933430c2090d",
-      "source_pptx": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pptx",
-        "bytes": 85045,
-        "sha256": "359f4f5620d90a0c472cf5777cabd644d6717edf8934773c566790f97430b545"
-      },
-      "derived_from": "12 final PowerPoint native PNG renders",
-      "render_receipt": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.render.json",
-        "bytes": 6510,
-        "sha256": "36fcdbc5c120e48e057f508f1b3eb6d001acaba73e12e4f9e0487bdfaebe37cd"
-      }
+      "bytes": 906202,
+      "sha256": "42e69bf53454088814a825e4f342702378a0ad146c77088e7ce8e958f5c24356",
+      "source_pptx_sha256": "c5d87492eeddbe94317e317ee8ee1ec1adc10b8a4945d87469e804b70bd6b185",
+      "source": "verified final PowerPoint page renders"
     },
     {
       "path": "docs/presentations/current-method-20261120/assets/cover-en.png",
-      "bytes": 71437,
-      "sha256": "8316baa00b997fc30fa16ce1fedaa6adfec5e7cbf882c2ab2dccab6b3fc9b8d7",
-      "source_pptx": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pptx",
-        "bytes": 85045,
-        "sha256": "359f4f5620d90a0c472cf5777cabd644d6717edf8934773c566790f97430b545"
-      },
-      "derived_from": "Final PowerPoint native slide 1",
-      "render_receipt": {
-        "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.render.json",
-        "bytes": 6510,
-        "sha256": "36fcdbc5c120e48e057f508f1b3eb6d001acaba73e12e4f9e0487bdfaebe37cd"
-      }
+      "bytes": 35003,
+      "sha256": "a62b0cf5905cffd416092754585531a8b79cb0dc37fa630060ea89c6d7c74246",
+      "source_pptx_sha256": "c5d87492eeddbe94317e317ee8ee1ec1adc10b8a4945d87469e804b70bd6b185",
+      "source": "verified final PowerPoint page renders"
+    },
+    {
+      "path": "docs/presentations/current-method-20261120/assets/errors-en.png",
+      "bytes": 240719,
+      "sha256": "6108ce90b6c63aa8c1b73902850053a20d35dde1893af369af69ea0523f2ec7b",
+      "source_pptx_sha256": "c5d87492eeddbe94317e317ee8ee1ec1adc10b8a4945d87469e804b70bd6b185",
+      "source": "verified final PowerPoint page renders"
+    },
+    {
+      "path": "docs/presentations/current-method-20261120/assets/cases/cinic-valid-newly-admitted-3064278.png",
+      "bytes": 2507,
+      "sha256": "2fde3fe139d2f6e86bbf6e9b7bb774f51508ac160b3fd4c525c3fd62eab3dee6",
+      "source": "unaltered round-14 RGB32 source image, matching error-analysis.json"
+    },
+    {
+      "path": "docs/presentations/current-method-20261120/assets/cases/cinic-valid-newly-blocked-3017752.png",
+      "bytes": 2292,
+      "sha256": "cf7831f2cf7807290f3e81a19bc61e7f419e37bc4be26b4cf13f1e1deb1c5d0d",
+      "source": "unaltered round-14 RGB32 source image, matching error-analysis.json"
+    },
+    {
+      "path": "docs/presentations/current-method-20261120/assets/cases/cinic-valid-still-missed-3058460.png",
+      "bytes": 2428,
+      "sha256": "fd60ca09596e4c87ecdf7937dedda0b0073923cb15ad34408cf0bf463c7651eb",
+      "source": "unaltered round-14 RGB32 source image, matching error-analysis.json"
+    },
+    {
+      "path": "docs/presentations/current-method-20261120/assets/cases/stl-still-missed-4003521.png",
+      "bytes": 2573,
+      "sha256": "05c166fd3aeaf3bbafa39fafb6a503cdcd73b9b3fd1f303255f6f191e259febd",
+      "source": "unaltered round-14 RGB32 source image, matching error-analysis.json"
     }
   ],
-  "native_pptx_rendered": true,
-  "page_count_per_language": 12
+  "original_previews_preserved": "outputs/presentations/history/narrative-20261123/prior-public",
+  "slides_per_language": 16,
+  "main_slides": 11,
+  "hidden_slides": [
+    12,
+    13,
+    14,
+    15,
+    16
+  ]
 }

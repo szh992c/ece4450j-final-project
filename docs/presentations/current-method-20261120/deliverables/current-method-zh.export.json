@@ -1,30 +1,25 @@
 {
-  "schema": "presentation-round14-native-pdf-export-v1",
+  "schema": "presentation-narrative-export-finalization-v1",
   "status": "passed",
-  "created_at": "2026-11-22T19:13:43+08:00",
-  "renderer": "Microsoft PowerPoint",
-  "source": {
-    "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
-    "bytes": 87974,
-    "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14"
-  },
-  "source_sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14",
-  "pdf": {
-    "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf",
-    "bytes": 353954,
-    "sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255"
-  },
-  "pdf_sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255",
-  "pages": 12,
-  "print_hidden_slides": true,
-  "native_pptx_rendered": true,
-  "source_unchanged": true,
-  "powerpoint_render_receipt": {
-    "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.render.json",
-    "bytes": 6510,
-    "sha256": "2e7d2514a195568abda2294f569b3d972e13f0d43f1f2214881c20212ccdc02c"
-  },
-  "read_only": true,
-  "pdf_secondary_renderer": "Poppler pdftoppm",
-  "secondary_render_pages": 12
+  "source": "outputs/presentations/risk_guided_auxiliary_zh_20261123/exports/risk_guided_auxiliary_zh_20261123_222722_native_charts_tables.pptx",
+  "source_sha256": "6c2615f4a3b124bd30c154c2797e80292ac15066dc08f96a89cc700df9fb3e20",
+  "final": "outputs/presentations/risk_guided_auxiliary_zh_20261123/deliverables/current-method-zh.pptx",
+  "final_sha256": "413c666976db411e7e47776f4de1d0af8ca8151d8d328e9f594dbe0d337811a4",
+  "slides": 16,
+  "main_slides": 11,
+  "hidden_slides": [
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "changed_parts": [
+    "ppt/slides/slide12.xml",
+    "ppt/slides/slide13.xml",
+    "ppt/slides/slide14.xml",
+    "ppt/slides/slide15.xml",
+    "ppt/slides/slide16.xml"
+  ],
+  "all_other_parts_unchanged": true
 }

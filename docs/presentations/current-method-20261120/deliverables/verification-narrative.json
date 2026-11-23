@@ -1,0 +1,77 @@
+{
+  "schema": "presentation-narrative-independent-verification-v1",
+  "status": "passed",
+  "created_at": "2026-11-24T00:44:23+08:00",
+  "method_name": {
+    "zh": "风险引导的按需辅助错误检测",
+    "en": "Risk-Guided Conditional Auxiliary Error Detection"
+  },
+  "scientific_result_version": "round14",
+  "languages": {
+    "zh": {
+      "pptx": "outputs/presentations/risk_guided_auxiliary_zh_20261123/deliverables/current-method-zh.pptx",
+      "pptx_sha256": "413c666976db411e7e47776f4de1d0af8ca8151d8d328e9f594dbe0d337811a4",
+      "pdf": "outputs/presentations/risk_guided_auxiliary_zh_20261123/native-render-2/presentation.pdf",
+      "pdf_sha256": "f27877c7f224602135c07e3ebc1fcd064f9e03cbea14adaed3d1f8ff43f82285",
+      "slides": 16,
+      "main_slides": 11,
+      "hidden_slides": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "native_charts": 3,
+      "native_tables": 6,
+      "notes": 16,
+      "render_receipt": "outputs/presentations/risk_guided_auxiliary_zh_20261123/native-render-2/render-receipt.json"
+    },
+    "en": {
+      "pptx": "outputs/presentations/risk_guided_auxiliary_en_20261123/deliverables/current-method-en.pptx",
+      "pptx_sha256": "c5d87492eeddbe94317e317ee8ee1ec1adc10b8a4945d87469e804b70bd6b185",
+      "pdf": "outputs/presentations/risk_guided_auxiliary_en_20261123/native-render-3/presentation.pdf",
+      "pdf_sha256": "0ca2df81725ac4d09a8b2a4454e6975bbfea3c94dc9d1453aef1e6d01bfd9611",
+      "slides": 16,
+      "main_slides": 11,
+      "hidden_slides": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "native_charts": 3,
+      "native_tables": 6,
+      "notes": 16,
+      "render_receipt": "outputs/presentations/risk_guided_auxiliary_en_20261123/native-render-3/render-receipt.json"
+    }
+  },
+  "numeric_table_cells_checked": 154,
+  "chart_cache_and_workbook_values_checked": 36,
+  "independent_seed_statistics_checked": 24,
+  "sealed_execution_files_checked": 122,
+  "raw_source_digests_checked": 50,
+  "acceptance_slices_checked": 20,
+  "current_chart_coordinate_objects_checked": 6,
+  "prior_archive_files_checked": 43,
+  "scores_previously_independently_reconstructed": 8037590,
+  "acceptance_booleans_previously_reconstructed": 8037590,
+  "bilingual_data_identical": true,
+  "public_copies_checked": true,
+  "source_sha256": {
+    "docs/experiments/round14/evidence/analysis-summary.json": "34cba724dce4d8afb787f2370bf288f427d5491788eb063f22d58f4c44558090",
+    "outputs/presentations/narrative-20261123/error-analysis/error-analysis.json": "3b733c1b21bd9f3e08b2e58219640e45f3d53bc9e0579fbbbbf5b0c8aa053cdd",
+    "outputs/presentations/narrative-20261123/error-analysis/error-accounting.csv": "4743abe5c858ffd52a4135e223a30ea6dabd05abadad0620fd546455e6a26c69",
+    "scripts/verify_presentation_narrative.py": "5db0419cb5b7f0fe6c96954867298b18a4c5239aaac624d003406cae62cac0a7"
+  },
+  "new_training": false,
+  "new_inference": false,
+  "new_timing": false,
+  "new_bootstrap": false,
+  "limits": [
+    "Actual team timed rehearsal has not been recorded.",
+    "Examples preserve the low resolution of real RGB32 inputs.",
+    "Shared-block timing sensitivity has point estimates only, without new intervals."
+  ]
+}

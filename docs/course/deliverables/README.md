@@ -8,7 +8,7 @@
 - [AI-use Statement](ai-use-statement.pdf)：1页。
 - [个人贡献模板](individual-contributions.pdf)：1页，实际产物与人工核验待填写。
 - [EDA与受扰案例](eda-and-corruption-cases.pdf)：4页。
-- [讲稿](presentation.pdf)：3页。
-- [演示文稿](presentation-final.pptx)：8页主讲和2页隐藏附录，计划7分钟。
+- [当前课件 PDF](presentation.pdf)：16页，与最终中文版 PPTX 同源；[逐页讲稿](../presentation.md)单独提供。
+- [演示文稿](presentation-final.pptx)：风险引导的按需辅助错误检测，11页主讲和5页隐藏问答，计划7分钟；错误分析使用第十四轮真实预测与图像。
 
-所有PDF页与课件页已渲染检查。实际排练与课程平台提交尚未核验。完整权重、预测和ZIP保留在本地，不放入本目录。
+当前双语课件均已用 PowerPoint 原生渲染并经 Poppler 全页检查，课程两份 presentation 是新版中文精确副本；[课件验证](../../presentations/current-method-20261120/verification.md)单列本次证据。其他6份PDF原摘要保留。实际排练与课程平台提交尚未核验。完整权重、预测和ZIP保留在本地，不放入本目录。

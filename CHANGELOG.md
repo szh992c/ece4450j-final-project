@@ -105,3 +105,5 @@
 - GPT-6、思考强度未提供、harness codex | 2026-11-22 15:43 +08:00 | 发布前继续管理仓库并评估early-exit：精简README／文档与实验导航、归档9份旧入口、删除3902个可再生字节码74.01MiB，新增清理脚本与历史复核证据（docs/experiments/shared/history、docs/research）；122封存源码／217登记／279映射及完成态CLI、原8万预测／4策略复算通过，未运行新实验或整套模型测试，首次导航失败3文件保留。；Git对象／1815链接及新增来源摘要核验通过，准备发布维护补充。
 
 - GPT-6、思考强度未提供、harness codex | 2026-11-22 19:48 +08:00 | 修改presentation PPT／PDF：同步第十四轮双语12页与课程入口、五组／STL／成本异常／early-exit、讲稿和摘要，新增制作／原生渲染／复核脚本并保留29旧文件（docs/presentations、docs/course、scripts）；24页PowerPoint及PDF／Poppler、178数值／16图值／24统计、122封存源码／76绑定／1835链接核验通过，其他6课程PDF未变，无新实验；人工排练及完整工具依赖检查未运行。
+
+- GPT-6、思考强度未提供、harness codex | 2026-11-24 01:12 +08:00 | 重构双语PPT／PDF：正式命名风险引导的按需辅助错误检测，11＋5页六部分教学、本轮全量错误分析／真实病例、讲稿／课程同步与43文件归档（docs/presentations、docs/course、scripts）；32页PowerPoint／Poppler、154数值／36图值／24统计、8,037,590接受复算、122封存源／1,874链接及课程副本核验通过，无新实验；人工排练未执行。

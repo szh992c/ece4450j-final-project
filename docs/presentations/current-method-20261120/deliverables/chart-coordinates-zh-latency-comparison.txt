@@ -1,0 +1,37 @@
+
+=== Bar Chart Coordinate Calculation ===
+Category layout: PowerPoint slots, gap_width 100% (bar width derived)
+Canvas: 1280×720
+Chart area: (109.0, 239.0) - (577.0, 439.0)
+Value scale: axis ticks (0.0-8.0)
+
+Index Label         Value       X        Y       Width    Height
+----  ----------  --------  -------  -------  -------  -------
+   1  CINIC            3.0    167.5    363.3    117.0     75.7
+   2  STL              2.8    401.5    368.2    117.0     70.8
+
+
+=== Bar Chart Coordinate Calculation ===
+Category layout: PowerPoint slots, gap_width 100% (bar width derived)
+Canvas: 1280×720
+Chart area: (109.0, 239.0) - (577.0, 439.0)
+Value scale: axis ticks (0.0-8.0)
+
+Index Label         Value       X        Y       Width    Height
+----  ----------  --------  -------  -------  -------  -------
+   1  CINIC            6.5    167.5    276.5    117.0    162.5
+   2  STL              6.1    401.5    286.8    117.0    152.2
+
+
+=== Bar Chart Coordinate Calculation ===
+Category layout: PowerPoint slots, gap_width 100% (bar width derived)
+Canvas: 1280×720
+Chart area: (109.0, 239.0) - (577.0, 439.0)
+Value scale: axis ticks (0.0-8.0)
+
+Index Label         Value       X        Y       Width    Height
+----  ----------  --------  -------  -------  -------  -------
+   1  CINIC            4.2    167.5    332.9    117.0    106.1
+   2  STL              3.8    401.5    345.1    117.0     93.9
+
+Clustered category X and width additionally checked by slot/(series+gap_width/100).

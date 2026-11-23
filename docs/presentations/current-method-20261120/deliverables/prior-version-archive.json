@@ -1,184 +1,313 @@
 {
-  "schema": "presentation-round14-prior-files-archive-v1",
+  "per_file_size_and_sha256_verified": true,
   "status": "passed",
-  "created_at": "2026-11-22T16:14:32.1797663+08:00",
-  "operation": "PowerShell Copy-Item",
-  "file_count": 29,
-  "bytes": 22484786.0,
+  "created_at": "2026-11-23T22:37:09.0046098+08:00",
+  "schema": "presentation-narrative-prior-archive-v1",
+  "count": 43,
   "files": [
     {
-      "path": "docs/course/deliverables/manifest.json",
-      "bytes": 2151,
-      "sha256": "0f0f4049c966ada193bf37974c0592fe8482eb23cc1cc131a818c80a3f38c2b3",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/course/deliverables/manifest.json"
+      "operation": "native-move",
+      "sha256": "bf24d3db1124bd28491cdeff3ff72dea3519e7fa2de7b5c0c983196294c7fd2e",
+      "bytes": 114917,
+      "archive": "outputs/presentations/history/narrative-20261123/superseded-render-1/zh/current-method-zh.pptx",
+      "source": "outputs/presentations/risk_guided_auxiliary_zh_20261123/deliverables/current-method-zh.pptx"
     },
     {
-      "path": "docs/course/deliverables/presentation-final.pptx",
-      "bytes": 69545,
-      "sha256": "28904a3a12f850405befbf088f0c82fb4d0c618551d0b208a6a21a42c29407de",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/course/deliverables/presentation-final.pptx"
+      "operation": "native-move",
+      "sha256": "699cb177bf4030589bf683c3c9acdf8264c3706649b51600e2309fd15eae5b02",
+      "bytes": 850,
+      "archive": "outputs/presentations/history/narrative-20261123/superseded-render-1/zh/current-method-zh.finalization.json",
+      "source": "outputs/presentations/risk_guided_auxiliary_zh_20261123/deliverables/current-method-zh.finalization.json"
     },
     {
-      "path": "docs/course/deliverables/presentation.pdf",
-      "bytes": 119924,
-      "sha256": "cb5050e382bf9935824462c617ff2dedb42cef516e61adfacbe249ddc34da74b",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/course/deliverables/presentation.pdf"
+      "operation": "native-move",
+      "sha256": "5b16f355c1b71eb8f5b08c8b1b9924285dc83bdcabeaeb6b8582c45a16061414",
+      "bytes": 110215,
+      "archive": "outputs/presentations/history/narrative-20261123/superseded-render-1/en/current-method-en.pptx",
+      "source": "outputs/presentations/risk_guided_auxiliary_en_20261123/deliverables/current-method-en.pptx"
     },
     {
-      "path": "docs/course/presentation.md",
-      "bytes": 6135,
-      "sha256": "ca7293394844961e6a5e075b96ee65ca50d6e52a00b7bf51ccf69bea2d78cfd9",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/course/presentation.md"
+      "operation": "native-move",
+      "sha256": "75d1db994a9d6be89011c1f1219d2325257941f18f38357b094016cca51f295d",
+      "bytes": 850,
+      "archive": "outputs/presentations/history/narrative-20261123/superseded-render-1/en/current-method-en.finalization.json",
+      "source": "outputs/presentations/risk_guided_auxiliary_en_20261123/deliverables/current-method-en.finalization.json"
     },
     {
-      "path": "docs/course/README.md",
-      "bytes": 8713,
-      "sha256": "f8f9575a10e2443bc3a189f9c2d74200d7e08764b7d120be138ee829c52fc859",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/course/README.md"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/assets/contact-sheet-en.png",
-      "bytes": 555671,
-      "sha256": "ba55714c9927fc2609384d6db21c40e8b7d36cc14f37540b7cdc3541e2fde78c",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/assets/contact-sheet-en.png"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/assets/contact-sheet-zh.png",
-      "bytes": 562339,
-      "sha256": "192813b901ff36ea5d30c892726a47a9ad4573a29e826098da370f1bce2476d8",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/assets/contact-sheet-zh.png"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/assets/cover-en.png",
-      "bytes": 100736,
-      "sha256": "f9f749dd2b5ff58177d6f4064eeca50527d0fa083a459a881024c43329a7918d",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/assets/cover-en.png"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/assets/cover-zh.png",
-      "bytes": 99226,
-      "sha256": "e1fa901b8221aa75e0e2b75c1b3931bdae2b311935ed4125f4c473ac8c8dd8d4",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/assets/cover-zh.png"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/assets/manifest.json",
-      "bytes": 3341,
-      "sha256": "1d44775919ca7315a68f9f28260d4f43c63bf504ab64c85c4c771a8f7c6ad70d",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/assets/manifest.json"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/briefing.md",
-      "bytes": 5483,
+      "operation": "native-copy",
       "sha256": "543c2f03199f8ad06f1d6b85f99d1ad6b1694ac0020e88dfe9cfb162fa5004a1",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/briefing.md"
+      "bytes": 5483,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/briefing.md",
+      "source": "docs/presentations/current-method-20261120/briefing.md"
     },
     {
-      "path": "docs/presentations/current-method-20261120/deliverables/comparison-deltas.json",
-      "bytes": 3050,
-      "sha256": "130f616d7d5513a27f9646fae139845ef2d98339ff600f339cd14c46c2c13ef0",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/comparison-deltas.json"
+      "operation": "native-copy",
+      "sha256": "ac216632da4db4d37491f4c0ff451b4d1deb33c63f53e351760f44586dce4e7e",
+      "bytes": 4377,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/README.md",
+      "source": "docs/presentations/current-method-20261120/README.md"
     },
     {
-      "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.export.json",
-      "bytes": 4139,
-      "sha256": "d5d752d23607a65533a34e54c8bb8cc4a82ae023e50d28dc97d0a5b7b01b9e9f",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/current-method-en.export.json"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pdf",
-      "bytes": 1050491,
-      "sha256": "09bf60df67da4bbc79e7757a75c30692f31982696fcd135b647b8929b1ee6596",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/current-method-en.pdf"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/deliverables/current-method-en.pptx",
-      "bytes": 85254,
-      "sha256": "b6bf7b8d9add4c5518eedd6b69a9f3af7a5e5a235249ec94428f1144ce50a35d",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/current-method-en.pptx"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.export.json",
-      "bytes": 4139,
-      "sha256": "0b2dc598c768986d3317bf771f1104a8451277a10851103a5acb58c0df76b6b4",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/current-method-zh.export.json"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf",
-      "bytes": 19592341,
-      "sha256": "f747487a20c9b78a94a658f4c9950f98dc6a05c844a32a32e178d0ec7ade9676",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
-      "bytes": 88644,
-      "sha256": "cc9751eb13d86824fdc2d575933259c59f236f3f2d00a285d8bcbcf9b7697ab1",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/deliverables/manifest.json",
-      "bytes": 11054,
-      "sha256": "485a128f00ab99132300dd107487f1d31fa28b10fc66e9a647a575765e27a039",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/manifest.json"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/deliverables/msp-comparisons.json",
-      "bytes": 1463,
-      "sha256": "eddecb1a95459b1cf05582d2d38c82e05e97dc3a1df0c44d0388a96313e51c45",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/msp-comparisons.json"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/deliverables/round13-results.json",
-      "bytes": 48205,
-      "sha256": "de45f65cd282240c4ec2ecbc425f47321d83fd2ead2d60e6d99588e24b529354",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/deliverables/round13-results.json"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/README.md",
-      "bytes": 4845,
-      "sha256": "e81d35814a4b3ee6f76658942785a750f9cbddd0401878a9cf43de72bb6102d6",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/README.md"
-    },
-    {
-      "path": "docs/presentations/current-method-20261120/solution.md",
-      "bytes": 10609,
+      "operation": "native-copy",
       "sha256": "437fcda83bada66a8513f1ca9c549c1d1b3e6f6a2dab99075c6dc30321feb073",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/solution.md"
+      "bytes": 10609,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/solution.md",
+      "source": "docs/presentations/current-method-20261120/solution.md"
     },
     {
-      "path": "docs/presentations/current-method-20261120/talk-en.md",
-      "bytes": 6185,
-      "sha256": "8d1d81c712314df0bb1b4a436775b2b1cf5280b482fd9fda2989694ac5eaf929",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/talk-en.md"
+      "operation": "native-copy",
+      "sha256": "1103ec5d43a41df0cc8bf65870a65e0735fd69ebda3b9170486b43185509e652",
+      "bytes": 5869,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/talk-en.md",
+      "source": "docs/presentations/current-method-20261120/talk-en.md"
     },
     {
-      "path": "docs/presentations/current-method-20261120/talk-zh.md",
-      "bytes": 5403,
-      "sha256": "21671705ace43be010202c66a1702cf0d9980490220e62d0cb854d6174204b6d",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/talk-zh.md"
+      "operation": "native-copy",
+      "sha256": "43a8a31c49b4d216e8181568937db0d0655ae34720ed113b210f0c4dd36e9dce",
+      "bytes": 5063,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/talk-zh.md",
+      "source": "docs/presentations/current-method-20261120/talk-zh.md"
     },
     {
-      "path": "docs/presentations/current-method-20261120/verification.md",
-      "bytes": 6675,
-      "sha256": "6b591265331cc75941058fe9a2fa56924a7b451de7e1bd719499808db3b615c2",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/presentations/current-method-20261120/verification.md"
+      "operation": "native-copy",
+      "sha256": "c93e215b3d0c367408280972229793fef49efab43b8dce7927ec0bf77d494fcc",
+      "bytes": 5863,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/verification.md",
+      "source": "docs/presentations/current-method-20261120/verification.md"
     },
     {
-      "path": "docs/project-status.md",
-      "bytes": 20637,
-      "sha256": "f7327405c461b1595f86df150b2117275b13aeefb26a82d8b707aba653dde2dc",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/project-status.md"
+      "operation": "native-copy",
+      "sha256": "0b8f6dd5ea62c048747fa89d6c311e0ae7ad877a649eab58cad1933430c2090d",
+      "bytes": 1432768,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/assets/contact-sheet-en.png",
+      "source": "docs/presentations/current-method-20261120/assets/contact-sheet-en.png"
     },
     {
-      "path": "docs/README.md",
-      "bytes": 3135,
-      "sha256": "241b63a0bd3cc55df323eb62dccb1aadbdca52571b1e7d76b8ed4f74b5ab5f3f",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/docs/README.md"
+      "operation": "native-copy",
+      "sha256": "19a1209dc2bb93b6f1078a4bf5a1af8454306650f30fcba8e6d08a6642eba7db",
+      "bytes": 1360899,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/assets/contact-sheet-zh.png",
+      "source": "docs/presentations/current-method-20261120/assets/contact-sheet-zh.png"
     },
     {
-      "path": "README.md",
-      "bytes": 5253,
-      "sha256": "51403ba3f1ca2cd94e5cb15a60079f3bf3becfe25a35f90b9c73dcf7d9723c53",
-      "archived_path": "outputs/presentations/history/round14-update-20261122/README.md"
+      "operation": "native-copy",
+      "sha256": "8316baa00b997fc30fa16ce1fedaa6adfec5e7cbf882c2ab2dccab6b3fc9b8d7",
+      "bytes": 71437,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/assets/cover-en.png",
+      "source": "docs/presentations/current-method-20261120/assets/cover-en.png"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "56bdef5a0a9923bd402c4c83e00c521faefca6ddef3caac024e80e50832d2189",
+      "bytes": 72068,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/assets/cover-zh.png",
+      "source": "docs/presentations/current-method-20261120/assets/cover-zh.png"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "046261ee752b2e4daafb943fa68a2160027f77207c047a7841026cc384490671",
+      "bytes": 3325,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/assets/manifest.json",
+      "source": "docs/presentations/current-method-20261120/assets/manifest.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "130f616d7d5513a27f9646fae139845ef2d98339ff600f339cd14c46c2c13ef0",
+      "bytes": 3050,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/comparison-deltas.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/comparison-deltas.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "f10eb6e9aa67d9fd00e900a0482e36ef7c0799c1dc3872790b167059363680b2",
+      "bytes": 1237,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/current-method-en.export.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-en.export.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "55ef236866ef66899d5a664ca962bf727c426703f03d1196dc9d7aa578bdcc9c",
+      "bytes": 169551,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/current-method-en.pdf",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-en.pdf"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "359f4f5620d90a0c472cf5777cabd644d6717edf8934773c566790f97430b545",
+      "bytes": 85045,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/current-method-en.pptx",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-en.pptx"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "36fcdbc5c120e48e057f508f1b3eb6d001acaba73e12e4f9e0487bdfaebe37cd",
+      "bytes": 6510,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/current-method-en.render.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-en.render.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "cb3cd225734eedff0be47b242bf0fdfa07819053106557ff8d873bc48f83f3d9",
+      "bytes": 1237,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/current-method-zh.export.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh.export.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255",
+      "bytes": 353954,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14",
+      "bytes": 87974,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "2e7d2514a195568abda2294f569b3d972e13f0d43f1f2214881c20212ccdc02c",
+      "bytes": 6510,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/current-method-zh.render.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh.render.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "d410373253db7c89fe508e8ddc24eca40e8ec7d42f9d1775379055e13bda8fe7",
+      "bytes": 3717,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/delivery-copy-round14.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/delivery-copy-round14.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "d0672f58cb24bcc2b6210614b8fa66671eee2ee6ae3d0773d00f8ea2d5c5b9a6",
+      "bytes": 17377,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/manifest.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/manifest.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "eddecb1a95459b1cf05582d2d38c82e05e97dc3a1df0c44d0388a96313e51c45",
+      "bytes": 1463,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/msp-comparisons.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/msp-comparisons.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "9caa8889acd52dde655f69cb5ebb2e3f03fda6648ac9e848f37e46cbf353e0fa",
+      "bytes": 10007,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "de45f65cd282240c4ec2ecbc425f47321d83fd2ead2d60e6d99588e24b529354",
+      "bytes": 48205,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/round13-results.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/round13-results.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "627d5a1f040301898b954381227b584f640065fc9a96889ae470b50a8b857aa6",
+      "bytes": 89058,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/round14-results.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/round14-results.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "10ae26f81a1e89bc35b4904f7ef684f2c2271684f4f54bae40380bd29353e4ac",
+      "bytes": 2469,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/deliverables/verification-round14.json",
+      "source": "docs/presentations/current-method-20261120/deliverables/verification-round14.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "e8fc635bf7493ecc076ad233ff074d4dbeb36501da43dcd8bcf25f6c5965696b",
+      "bytes": 5483,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/README.md",
+      "source": "README.md"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "bdbd06d4e8b8b7bf8e05407059661f194f43fa21f15fcd8e7239b0b4aeba38d8",
+      "bytes": 3201,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/README.md",
+      "source": "docs/README.md"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "f7abdb237ad6d79716b7750493f2f769d0cb018eb0e05e976a19d45d8976c3f0",
+      "bytes": 12229,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/scripts/README.md",
+      "source": "scripts/README.md"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "40c78621d1d753bb0d4986ecf48a940b269e9cced414f75d220409a14fe36af5",
+      "bytes": 5210,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/course/presentation.md",
+      "source": "docs/course/presentation.md"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "c6bbeae8a1671cdc5b8cfa06b5bc4ae9b232670269db9a7edb372cbe2a5e7668",
+      "bytes": 9249,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/course/README.md",
+      "source": "docs/course/README.md"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "5240e8849d96cf7de679743dc5c723add6bc5c4c0f8ae574aaf02502224f8420",
+      "bytes": 1014,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/course/deliverables/README.md",
+      "source": "docs/course/deliverables/README.md"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "e304d558f360eac092ca93b77d5cedee6adbe89d2ab87f83ac930cabb6e4dda5",
+      "bytes": 3055,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/course/deliverables/manifest.json",
+      "source": "docs/course/deliverables/manifest.json"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14",
+      "bytes": 87974,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/course/deliverables/presentation-final.pptx",
+      "source": "docs/course/deliverables/presentation-final.pptx"
+    },
+    {
+      "operation": "native-copy",
+      "sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255",
+      "bytes": 353954,
+      "archive": "outputs/presentations/history/narrative-20261123/prior-public/docs/course/deliverables/presentation.pdf",
+      "source": "docs/course/deliverables/presentation.pdf"
+    },
+    {
+      "operation": "native-move",
+      "source": "outputs/presentations/risk_guided_auxiliary_en_20261123/deliverables/current-method-en.pptx",
+      "bytes": 110223,
+      "archive": "outputs/presentations/history/narrative-20261123/superseded-render-2/en/current-method-en.pptx",
+      "sha256": "2b14f568b1e49903382cc980965c4fb610435f7c88cc152e0bff35e47bfa97f5"
+    },
+    {
+      "operation": "native-move",
+      "source": "outputs/presentations/risk_guided_auxiliary_en_20261123/deliverables/current-method-en.finalization.json",
+      "bytes": 850,
+      "archive": "outputs/presentations/history/narrative-20261123/superseded-render-2/en/current-method-en.finalization.json",
+      "sha256": "5da592ef6a10f6d5c8978068cdd0069b7911636ac65664dac6994bb12d6c9b86"
+    },
+    {
+      "operation": "native-copy",
+      "source": "outputs/presentations/risk_guided_auxiliary_en_20261123/svg_output/04_method.svg",
+      "bytes": 3665,
+      "archive": "outputs/presentations/history/narrative-20261123/superseded-render-2/en/04_method.svg",
+      "sha256": "2aed5d3a9da4201512acf4c6ba5cfb3b4671775362a425bb4703f491268dc3e8"
     }
-  ]
+  ],
+  "native_powershell": true,
+  "path_bounds_verified": true,
+  "updated_at": "2026-11-23T23:25:17.8417007+08:00"
 }

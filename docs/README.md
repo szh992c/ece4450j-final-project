@@ -1,6 +1,6 @@
 # 文档索引
 
-[项目首页](../README.md)概述当前方法；[第十四轮入口](experiments/round14/README.md)保存五组训练与两域确认的正式数值。C25-A相对MSP的平均M差为CINIC −0.6689 pp、STL −0.6305 pp，训练重复与层次抽样均支持改善；完整R1质量保持目标未通过。原始成本异常与事后点估计在[成本说明](experiments/round14/cost-events/README.md)中分别解释。
+[项目首页](../README.md)概述风险引导的按需辅助错误检测；[第十四轮入口](experiments/round14/README.md)保存五组训练与两域确认的正式数值。按需辅助A相对MSP的平均M差为CINIC −0.6689 pp、STL −0.6305 pp，训练重复与层次抽样均支持改善；相对完整辅助的质量保持目标未通过。原始成本异常与事后点估计在[成本说明](experiments/round14/cost-events/README.md)中分别解释。
 
 | 内容 | 入口 |
 | --- | --- |
@@ -18,6 +18,6 @@
 | 第十四轮中英文 PPT／PDF 与课程 presentation | [演示下载与验证](presentations/current-method-20261120/README.md)、[课程入口](course/presentation.md) |
 | 论文原文与专项历史评审 | [本地论文](references/README.md)、[第八轮评审](reviews/early-exit-round8-review.md)、[第九轮评审](reviews/early-error-round9-review.md)、[第十轮评审](reviews/cross-layer-round10-review.md) |
 
-双语演示和课程 presentation 已同步第十四轮，均为 8 主讲＋4 隐藏问答；两版 PPTX 已由 PowerPoint 原生渲染，12 页 PDF 由同一最终 PPTX 导出并经 Poppler 全页核对。其他课程 PDF 与历史 ZIP 仍按 B3 版本解释。实际贡献、人工排练与平台提交待办见课程入口。
+双语演示和课程 presentation 采用六部分教学结构，均为 11 主讲＋5 隐藏问答；两版 PPTX 已由 PowerPoint 原生渲染，16 页 PDF 由同一最终 PPTX 导出并经 Poppler 全页核对。[错误分析](presentations/current-method-20261120/error-analysis.md)使用第十四轮完整预测及真实案例。其他课程 PDF 与历史 ZIP 仍按 B3 版本解释。实际贡献、人工排练与平台提交待办见课程入口。
 
 各轮`plan.md／results.md／review.md`保留当时协议和结论。第七、八轮是真实主干提前分类，第九轮是提前拒答，第十轮是完整前向跨层评分；已经完成或按质量门槛停止的历史实验不标作当前“最新完成”。新研究建议与已执行实验分别记录，改变方法或再次使用已评分确认集须另立协议并说明数据使用范围。

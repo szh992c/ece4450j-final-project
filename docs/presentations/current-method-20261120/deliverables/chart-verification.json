@@ -1,0 +1,130 @@
+{
+  "schema": "presentation-chart-geometry-verification-v2",
+  "status": "passed",
+  "created_at": "2026-11-23T23:41:47+08:00",
+  "objects": [
+    {
+      "file": "outputs/presentations/risk_guided_auxiliary_zh_20261123/svg_output/03_acceptance.svg",
+      "object": "acceptance-budget",
+      "type": "bar",
+      "scale": [
+        0,
+        100
+      ],
+      "svg_sha256": "1a3fc8a0199abb723778490987f30c300f81ab9fc7103c466cbccea6ce97fed4",
+      "svg": "unchanged",
+      "geometry_verified": true,
+      "mode": "formula-verify",
+      "calc_calls": 0,
+      "detail": "90/100*1152=1036.8 px and 10/100*1152=115.2 px; both drawn widths match."
+    },
+    {
+      "file": "outputs/presentations/risk_guided_auxiliary_zh_20261123/svg_output/07_seed_evidence.svg",
+      "object": "seed-gains",
+      "type": "column",
+      "scale": [
+        -1,
+        0
+      ],
+      "svg_sha256": "974d04b177115fb1388c6f515fd4c2e2be6d7dc7b6c4a66efa990036760ace44",
+      "svg": "unchanged",
+      "geometry_verified": true,
+      "mode": "decomposable-calc",
+      "calc_calls": 2,
+      "plot_area": {
+        "x": 140,
+        "y": 227,
+        "width": 1040,
+        "height": 245
+      },
+      "coordinate_receipt": "outputs/presentations/risk_guided_auxiliary_zh_20261123/validation/seed-gains-coordinates-v2.txt",
+      "coordinate_receipt_sha256": "171472c414ecb145a2634e429d5a8f2f9b57e502fa2d41f655de06b0580a47d5",
+      "detail": "Calculator verifies each value far edge at declared axis scale (0.051px rounded-output tolerance). Clustered X positions and widths independently match category-slot formula within 0.004px."
+    },
+    {
+      "file": "outputs/presentations/risk_guided_auxiliary_zh_20261123/svg_output/10_limitations.svg",
+      "object": "latency-comparison",
+      "type": "column",
+      "scale": [
+        0,
+        8
+      ],
+      "svg_sha256": "4b7d7ac97a1959c87a723681e553b9a50297f18b60bc3a089ee291f54627a298",
+      "svg": "unchanged",
+      "geometry_verified": true,
+      "mode": "decomposable-calc",
+      "calc_calls": 3,
+      "plot_area": {
+        "x": 109,
+        "y": 239,
+        "width": 468,
+        "height": 200
+      },
+      "coordinate_receipt": "outputs/presentations/risk_guided_auxiliary_zh_20261123/validation/latency-comparison-coordinates-v2.txt",
+      "coordinate_receipt_sha256": "d2e007d46357091dbcdbf456375017e18c1c82a26e71b0ac0d4ced2e881c2592",
+      "detail": "Calculator verifies each value far edge at declared axis scale (0.051px rounded-output tolerance). Clustered X positions and widths independently match category-slot formula within 0.004px."
+    },
+    {
+      "file": "outputs/presentations/risk_guided_auxiliary_en_20261123/svg_output/03_acceptance.svg",
+      "object": "acceptance-budget",
+      "type": "bar",
+      "scale": [
+        0,
+        100
+      ],
+      "svg_sha256": "f54e58008739c75c664d7adbdceed0390965a82a23f8c6b4350e9f08afb5fad9",
+      "svg": "unchanged",
+      "geometry_verified": true,
+      "mode": "formula-verify",
+      "calc_calls": 0,
+      "detail": "90/100*1152=1036.8 px and 10/100*1152=115.2 px; both drawn widths match."
+    },
+    {
+      "file": "outputs/presentations/risk_guided_auxiliary_en_20261123/svg_output/07_seed_evidence.svg",
+      "object": "seed-gains",
+      "type": "column",
+      "scale": [
+        -1,
+        0
+      ],
+      "svg_sha256": "e6f116f5bf9ce0329ed71d59f741e207137055da47edbc05fc90f3ab0bad97f7",
+      "svg": "unchanged",
+      "geometry_verified": true,
+      "mode": "decomposable-calc",
+      "calc_calls": 2,
+      "plot_area": {
+        "x": 140,
+        "y": 227,
+        "width": 1040,
+        "height": 245
+      },
+      "coordinate_receipt": "outputs/presentations/risk_guided_auxiliary_en_20261123/validation/seed-gains-coordinates-v2.txt",
+      "coordinate_receipt_sha256": "171472c414ecb145a2634e429d5a8f2f9b57e502fa2d41f655de06b0580a47d5",
+      "detail": "Calculator verifies each value far edge at declared axis scale (0.051px rounded-output tolerance). Clustered X positions and widths independently match category-slot formula within 0.004px."
+    },
+    {
+      "file": "outputs/presentations/risk_guided_auxiliary_en_20261123/svg_output/10_limitations.svg",
+      "object": "latency-comparison",
+      "type": "column",
+      "scale": [
+        0,
+        8
+      ],
+      "svg_sha256": "782acc0b8b8c221828a98536b9bf3e61ae44c8762a36e3a49ef0c8a73ce75d44",
+      "svg": "unchanged",
+      "geometry_verified": true,
+      "mode": "decomposable-calc",
+      "calc_calls": 3,
+      "plot_area": {
+        "x": 109,
+        "y": 239,
+        "width": 468,
+        "height": 200
+      },
+      "coordinate_receipt": "outputs/presentations/risk_guided_auxiliary_en_20261123/validation/latency-comparison-coordinates-v2.txt",
+      "coordinate_receipt_sha256": "d2e007d46357091dbcdbf456375017e18c1c82a26e71b0ac0d4ced2e881c2592",
+      "detail": "Calculator verifies each value far edge at declared axis scale (0.051px rounded-output tolerance). Clustered X positions and widths independently match category-slot formula within 0.004px."
+    }
+  ],
+  "objects_verified": 6
+}

@@ -1,49 +1,39 @@
-# 第十四轮双语课件与 PDF 核验
+# 本次双语课件与 PDF 核验
 
-2026-11-22。最终[双语 PPTX／PDF](README.md)已使用本机 Microsoft PowerPoint 16.0 后台只读渲染和导出，PDF 元数据标识为 Microsoft PowerPoint 2021。当前 PDF 来自最终原生 PPTX，全部 12 页均保留；另用 Poppler 渲染检查中文字体、表格、图表与问答页。
+2026-11-24 完成同步。两版最终[课件](README.md)分别通过 Microsoft PowerPoint 16.0 后台只读逐页渲染及 PDF 原生导出。中文最终渲染保存在制作工程的 `native-render-2/`，英文修正流程框后为 `native-render-3/`。两份 PDF 均保留全部 16 页，包括隐藏问答；Poppler 又渲染全部 PDF 页检查字体、图表与案例。
 
-| 检查 | 实际结果 |
+| 检查 | 本次实际结果 |
 | --- | --- |
-| 页序与播放范围 | 两版各 12 页；第 1–8 页主讲，第 9–12 页隐藏问答；两份 PDF 包含全部页面 |
-| 编辑性 | 每版 2 个原生图表、5 个原生表格、2 份嵌入 XLSX；文字与流程元素可编辑 |
-| 数值与表格 | 共 178 个数值单元；原生表格全部文本与 authoring JSON 一致，主结果／完整对照／原成本另核对科学 JSON 与 CSV |
-| 图表 | 共 16 个图值；缓存、系列、类别及工作簿对应来源，工作簿序列化容差 1e-12；Δ 图轴 −1..0 pp，成本共同轴 0..8 ms |
-| 统计复算 | 从 seed-differences.csv 重建 24 组“域×比较×视图”的五 seed 差值、均值／样本 SD 与 df=4 双侧 t95；M 另核对两视图均值 |
-| 层次区间 | 使用已保存且此前独立审计的 10,000 次层次配对区间，本次没有重新抽样 |
-| 讲者备注 | 两版 24 页与各自源备注全文对应，包含分母、原始精度、共享抽样、成本异常与历史范围 |
-| 原生版面 | 最终 24 页 PowerPoint 全页预览已检查，关键页另全尺寸检查；文字框和每个表格单元无边界超出 |
-| PDF | 两版 24 页 Poppler 渲染与全页预览已检查；数值表格与图标签可提取，原生导出摘要绑定最终 PPTX |
-| 原设计 | 每版原 master／layout／theme 的 6 个包内部件字节一致，三张第十二轮案例 PNG 保留原字节并明示历史版本 |
-| 科学来源 | 重核 136 份来源，其中 122 份第十四轮封存执行源码；科学报告、模型和预测未修改 |
-| 旧版归档 | 29 文件、22,484,786 字节；PowerShell Copy-Item 归档，逐文件大小／SHA-256 一致 |
-| 课程同步 | presentation-final.pptx／presentation.pdf 为核验后中文版精确副本，其他 6 份课程 PDF 原摘要保留 |
+| 结构与播放范围 | 两版各 16 页；1–11 页主讲，12–16 页隐藏；两份 PDF 均含 16 页 |
+| 编辑性 | 每版 3 个原生图表、6 个原生表格、3 份嵌入 XLSX，文字、流程可编辑 |
+| 正式名称与叙事 | 封面含正式全称；正文／备注不使用实验简称；分析病例均来自第十四轮 |
+| 数值表格 | 154 个数值单元逐一对上保存科学证据与 authoring JSON，PDF 数值一致 |
+| 图表与工作簿 | 36 个图值与缓存／XLSX 对上来源，包括教学预算图；双语图数据一致 |
+| 图表坐标 | 两版共 6 个对象，10 次坐标工具调用；按最终 SVG 轴尺度和 plot area 核对柱端，聚类柱位置／宽度另按类别槽公式检查 |
+| seed 统计 | 从原始 CSV 独立重建 24 组“域×比较×视图”的五组差、均值、样本 SD 和 df=4 双侧 t95；M 对上两视图均值 |
+| 层次区间 | 使用此前独立审计的 10,000 次保存区间，本次没有重新抽样 |
+| 接受变化 | 20 切片，8,037,590 分数与同数量接受布尔值独立重建，净少漏错对上正式风险差 |
+| 真实病例 | 4 张展示图的 PNG 原字节、RGB32 像素、原图 ID、实际调用与正式数组一致；包含组合对象中的图片 |
+| 备注 | 双语共 32 页，逐页与源 Markdown 相同；公开完整备注从同一源复制 |
+| 视觉 | 最终 PowerPoint 页面与两版全部 PDF 页检查，关键页单独查看；英文流程文字挤框和负柱类别标签位置已修正 |
+| 来源 | 122 份封存执行源码和错误分析的 50 份原始来源摘要一致；正式模型、预测和统计未修改 |
+| 旧版与失败 | 43 份旧公开文件及内部被替代文件经原生 PowerShell 归档，逐文件数量／大小／SHA-256 核对；历史渲染及失败保留 |
+| 课程同步 | presentation-final.pptx／presentation.pdf 与新版中文逐字节一致；其他 6 份课程 PDF 摘要保持原值 |
 
-自动结果见[verification-round14.json](deliverables/verification-round14.json)。完整原生渲染收据、源码导出和失败保留本地工程；成品与公开证据摘要见[manifest.json](deliverables/manifest.json)。
+自动结果见[verification-narrative.json](deliverables/verification-narrative.json)。[chart-verification.json](deliverables/chart-verification.json)绑定最终 SVG，替代本地先前坐标清单；旧清单留作制作历史。[成品 manifest](deliverables/manifest.json)记录成品、来源证据和验证摘要，课程与预览分别有对应清单。
 
-## 科学口径
+主比较的 CINIC／STL 平均 M 差为 −0.668881／−0.630519 pp，两域各 5／5 改善，t 与层次区间上界均小于零；相对始终调用辅助 A 的质量保持标准两域均未通过。成本主图是共同去除异常块后的事后点估计，无新区间；原始成本和预定区间完整保留，不能用去块点数替代预定成本判据。三成员集成使用自己的预测及错误标签，分类概率与识错概率的校准分别统计。
 
-主比较 C25-A − MSP。五组 main/A/B 为 142/143/144 起每组加 100，共 15 次、各 200 epoch。五组共用近重复连通组划分，每组重新拟合 Scaler／LR 和校准阈值。STL 剔除 monkey、car 映射 automobile，RGB 用 Pillow bilinear 缩到 32×32，保留十类输出，frog 预测计错。CINIC 是历史确认集，STL 为本轮新增确认；所测数据在本次评分后均不能再用于新的独立调参确认。
+最初负柱图把 seed 标签放在零轴附近，已在 SVG 源设定类别标签 low，并调整 plot 左边界，再导出渲染。英文流程主模型文本挤框，已在源稿缩短措辞并调整字号，最新原生页和 PDF 重新查看。图片读取初次未递归检查组合对象，已修正核验后通过。失败与被替代版本保留本地，不改历史证据来宣称通过。
 
-CINIC／STL 平均 M 差 −0.668881／−0.630519 pp，seed t 与层次区间上界均小于零，两域各 5/5 改善。相对完整 R1-A 的质量保持两域均未通过。第 9 页列 MSP、Margin、DOCTOR-α、Deep Ensemble、RM-Clean、R0、R1-A/B、C25-A/B 和补充 Entropy，Ensemble 用自己的预测／错误标签。完整 AUROC、AURC、风险覆盖曲线、accuracy、分类与识错概率校准在正式来源中分别保存。
+最终导出先生成可编辑原生包，另一个新副本只给第 12–16 页设置 show=0，其他 ZIP 部件逐字节不变。渲染源只读且无可见窗口，导出后再次验证源摘要未改变。真实输入只有32×32，放大模糊如实保留；最终 SVG 检查零阻塞，另有7条非阻塞提示（原图片放大及冗余字号）。
 
-第 7 页是共同去除 CINIC 块 3／STL 块 6 后的事后点数描述，全部方法、seed 和视图共同操作，无新计时或新区间，不替代预定判据。第 10 页保留原始均值与 pooled P95；正式 P95 判据用“五 seed 内 P95 均值之比”，不可与 pooled 值混算。备注保留 22,303.5 秒睡眠请求、46.37 秒未知慢请求、完整区间、吞吐与共享显存口径。
-
-第 11 页是第十二轮固定 ID 历史案例。第 12 页逐一标明 early-exit 第 7／8／9 轮的各自参照、负结果及停止阶段；旧出口头 seed 共用主干，不能当作五次完整训练证据。新单出口蒸馏研究尚未执行。
-
-## 制作恢复与边界
-
-首次中文原生导出因删除图例后遗留空组失败，已修正；初始 SVG 诊断、失败导出与 `review/native-v1/` 视觉版本保留。原生初检发现门控标签与连接线相交、成本标题与图标重叠、英文成本表头换行，已在 authoring 修订后重新导出与原生渲染。两个图表因数据拓扑变化各保留 1 条重建提示，最终数据与实际 PowerPoint 版面均已核对。
-
-沙箱内 PowerPoint COM 访问曾被拒绝，经已授权权限提升后完成。PDF 使用现有 Poppler 复核；课件工具环境缺少 fitz／pymupdf，未使用这两个库，也未安装无关依赖。完整工具环境 pip check 本轮未运行，实际导出、PowerPoint／Poppler 渲染成功。
-
-原 native export 保留，另一副本仅对第 9–12 页增加 show=0，其余包内部件逐字节一致。最终文件复制后再核对 SHA-256。原实验测试本轮未重跑，本次核验聚焦材料与来源。7 分钟是讲稿预算，人工排练、实质贡献和平台提交没有因自动制作而完成。
-
-## 复核入口
-
-从仓库根使用已有本地课件工具 Python 环境：
+在完整本地制作工作区，用已有课件 Python 环境复核：
 
 ```powershell
-outputs/presentations/tooling/venv/Scripts/python.exe -B scripts/verify_presentation_results.py --deliverables --output outputs/presentations/verification-new.json
+outputs/presentations/tooling/venv/Scripts/python.exe -B -m scripts.verify_presentation_narrative --render-dir native-render-2 --render-dir-en native-render-3 --deliverables --output outputs/presentations/narrative-verification-new.json
 ```
 
-命令拒绝覆盖旧报告，需要完整本地 authoring、原生渲染与归档来源。Git 克隆可阅读 PPTX／PDF、公开摘要和清单，完整制作工程仍留本地。`scripts/update_presentation_results.py` 更新新导入工程的数据，`scripts/render_presentation_native.py` 后台只读生成 PNG／PDF；重新制作先用 ppt-master 原生导入、容量检查和 roundtrip 导出流程，并选择新输出路径。
+命令拒绝覆盖旧报告，读取最终 PPTX／PDF、SVG、备注、工作簿、错误账、来源和归档，不运行模型实验。[analyze_presentation_errors.py](../../../scripts/analyze_presentation_errors.py)复算保存预测并提取真实图像；[prepare_presentation_narrative.py](../../../scripts/prepare_presentation_narrative.py)只填命名证据对象及设定问答页隐藏；[render_presentation_native.py](../../../scripts/render_presentation_native.py)后台只读生成新 PNG／PDF。旧课件更新与核验脚本仍对应其历史工程。
+
+本次没有新训练、模型推理、计时或 bootstrap。完整工具环境依赖检查和模型测试未重跑；实际导出、PowerPoint、Poppler 及独立核验成功。420 秒是讲稿预算，人工排练、团队实质贡献和课程平台提交须另有记录。

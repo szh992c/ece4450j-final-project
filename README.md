@@ -1,12 +1,12 @@
 # ECE4450J Final Project
 
-图像分类错误检测与低可靠性拒答项目。当前实验方法 C25 先完成 ResNet-18 主模型推理，用 R0 评分决定是否调用辅助模型，再给出可靠性与接受决定。主模型的类别预测保持不变。
+图像分类错误检测与低可靠性拒答项目。当前方法正式名称为**风险引导的按需辅助错误检测（Risk-Guided Conditional Auxiliary Error Detection）**：先完成 ResNet-18 主模型推理，用初始错误评分决定是否调用辅助模型，再给出可靠性与接受决定。主模型的类别预测保持不变。
 
-**第十四轮五组完整 pipeline 与 STL-10 九类确认已完成。** C25-A 相对 MSP 的平均风险 M 在 CINIC 降低 **0.6689 pp**、STL 降低 **0.6305 pp**；五组均改善，两域的 seed t95 与层次 bootstrap95 区间均低于零。相对完整 R1 的预定质量保持目标未通过，三成员 Deep Ensemble 的绝对风险最低。M 为干净与配对受扰 risk@90 的平均值，越低越好。完整数值见[正式结果与证据](docs/experiments/round14/README.md)。
+**第十四轮五组完整 pipeline 与 STL-10 九类确认已完成。** 按需辅助 A 相对 MSP 的平均风险 M 在 CINIC 降低 **0.6689 pp**、STL 降低 **0.6305 pp**；五组均改善，两域的 seed t95 与层次 bootstrap95 区间均低于零。相对始终调用辅助的预定质量保持目标未通过，三成员 Deep Ensemble 的绝对风险最低。M 为干净与配对受扰 risk@90 的平均值，越低越好。完整数值见[正式结果与证据](docs/experiments/round14/README.md)，原实验键保留在协议与来源数据中用于复现。
 
-C25-A 单图耗时约为 MSP 的 **1.40／1.33 倍**。相对完整 R1 的原始节省 **98.10%／42.61%** 分别受到系统睡眠和原因未知慢请求影响；事后共同去除对应块后的节省点数为 **34.69%／38.33%**，没有新增区间，不替代正式判据。[成本异常及来源](docs/experiments/round14/cost-events/README.md)保留全部原值。
+按需辅助 A 单图耗时约为 MSP 的 **1.40／1.33 倍**。相对始终调用辅助的原始节省 **98.10%／42.61%** 分别受到系统睡眠和原因未知慢请求影响；事后共同去除对应块后的节省点数为 **34.69%／38.33%**，没有新增区间，不替代正式判据。[成本异常及来源](docs/experiments/round14/cost-events/README.md)保留全部原值。
 
-**Early-exit 已探索。** 第七轮真实主干提前分类有加速，但确认集风险超限；第八轮公平计时未通过完整成本门槛；第九轮提前拒答停于 Policy，第十轮跨层评分停于 Fit。C25 只跳过辅助模型，与主干 early-exit 分别记录。[历史证据与下一步判断](docs/research/early-exit-round14-assessment.md)说明哪些结果已测、哪些方案仍是建议。
+**Early-exit 已探索。** 第七轮真实主干提前分类有加速，但确认集风险超限；第八轮公平计时未通过完整成本门槛；第九轮提前拒答停于 Policy，第十轮跨层评分停于 Fit。当前方法只跳过辅助模型，与主干 early-exit 分别记录。[历史证据与下一步判断](docs/research/early-exit-round14-assessment.md)说明哪些结果已测、哪些方案仍是建议。
 
 ## 从这里进入
 
@@ -24,7 +24,7 @@ C25-A 单图耗时约为 MSP 的 **1.40／1.33 倍**。相对完整 R1 的原始
 
 第十四轮共15个模型、3,000 epoch，五组共用近重复组隔离划分，每组重新拟合可靠性模型与阈值；当前通过的审计和来源字节保留。早期各轮数据被反复使用，2026-11-21审计还发现旧跨集合近重复和正式 RM 对旧 Policy／Check 的训练重叠；它们按历史范围解释，不合并为本轮训练重复证据。
 
-**中英文演示及课程 presentation 的 PPT／PDF 已同步第十四轮**：8 页主讲＋4 页隐藏问答，包含五组收益、STL 九类、全部对照、成本异常与 early-exit 历史结论。两版已用 PowerPoint 原生逐页渲染，12 页 PDF 另经 Poppler 复核，见[课件与下载](docs/presentations/current-method-20261120/README.md)。正式 Demo、其他课程 PDF 与历史 ZIP 沿用各自封存版本。团队为 Duo Lin（524370910195）和Ziheng Shao（524370910255）；实际贡献、人工排练和平台提交以[课程入口](docs/course/README.md)为准。
+**中英文演示及课程 presentation 的 PPT／PDF 已重构为六部分教学结构**：11 页主讲＋5 页隐藏问答，按 Motivation、Method、Result / comparison、Analysis、Limitation、Conclusion 解释概念、五组结果与第十四轮真实错误案例。两版已用 PowerPoint 原生逐页渲染，16 页 PDF 另经 Poppler 复核，见[课件与下载](docs/presentations/current-method-20261120/README.md)及[错误分析](docs/presentations/current-method-20261120/error-analysis.md)。正式 Demo、其他课程 PDF 与历史 ZIP 沿用各自封存版本。团队为 Duo Lin（524370910195）和Ziheng Shao（524370910255）；实际贡献、人工排练和平台提交以[课程入口](docs/course/README.md)为准。
 
 ## 文件夹与运行
 

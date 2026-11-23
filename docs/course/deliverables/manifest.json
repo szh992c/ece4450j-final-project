@@ -34,11 +34,19 @@
     {
       "file": "presentation.pdf",
       "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf",
-      "sha256": "39122db74e0295ced74d9c0b2be40e294c080c537ea824456bf060fbb6024255",
-      "bytes": 353954,
-      "version": "round14-20261122",
+      "sha256": "f27877c7f224602135c07e3ebc1fcd064f9e03cbea14adaed3d1f8ff43f82285",
+      "bytes": 426724,
+      "version": "risk-guided-auxiliary-20261123",
       "language": "zh",
-      "pages": 12
+      "pages": 16,
+      "main_slides": 11,
+      "hidden_slides": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
     },
     {
       "file": "proposal.pdf",
@@ -49,25 +57,37 @@
     {
       "file": "presentation-final.pptx",
       "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
-      "sha256": "1b799dbf53c2a2ffbb4299e0bf878de2d7b56acb13c2b69326515e9b45b66b14",
-      "bytes": 87974,
-      "version": "round14-20261122",
+      "sha256": "413c666976db411e7e47776f4de1d0af8ca8151d8d328e9f594dbe0d337811a4",
+      "bytes": 114938,
+      "version": "risk-guided-auxiliary-20261123",
       "language": "zh",
-      "pages": 12
+      "pages": 16,
+      "main_slides": 11,
+      "hidden_slides": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-11-22T19:13:43+08:00",
-  "presentation_version": "round14-20261122",
+  "updated_at": "2026-11-24T00:52:33+08:00",
+  "presentation_version": "risk-guided-auxiliary-20261123",
   "other_pdf_versions_preserved": "B3 course PDFs verified 2026-11-18",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
-    "bytes": 10007,
-    "sha256": "9caa8889acd52dde655f69cb5ebb2e3f03fda6648ac9e848f37e46cbf353e0fa"
+    "bytes": 16843,
+    "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "docs/presentations/current-method-20261120/deliverables/verification-round14.json",
-    "bytes": 2469,
-    "sha256": "10ae26f81a1e89bc35b4904f7ef684f2c2271684f4f54bae40380bd29353e4ac"
+    "path": "docs/presentations/current-method-20261120/deliverables/verification-narrative.json",
+    "bytes": 3312,
+    "sha256": "1caeb7b7e22c1a4acbff222f37af32909785f61ab0659d94eb14da9b0bc766a9"
+  },
+  "presentation_method_name": {
+    "zh": "风险引导的按需辅助错误检测",
+    "en": "Risk-Guided Conditional Auxiliary Error Detection"
   }
 }

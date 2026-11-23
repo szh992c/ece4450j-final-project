@@ -8,7 +8,7 @@
 
 命令从项目根目录运行。模型、数据与每轮采用的路径见[实验索引](../docs/experiments/README.md)，完整说明见[运行指南](../docs/guides/running.md)。
 
-最新双语课件：[update_presentation_results.py](update_presentation_results.py)从保存证据更新新导入的 authoring 工程，[render_presentation_native.py](render_presentation_native.py)后台只读 PowerPoint 渲染与 PDF 导出，[verify_presentation_results.py](verify_presentation_results.py)核对原生表格／图表／工作簿、五 seed 统计、PDF 和旧版归档。需要本地课件工具环境与完整制作工程；使用新输出路径，不运行模型实验。成品与具体流程见[第十四轮 presentation](../docs/presentations/current-method-20261120/README.md)。
+最新双语课件：[analyze_presentation_errors.py](analyze_presentation_errors.py)从本轮保存 logits／标签独立重建接受变化并提取真实 RGB32 病例，[prepare_presentation_narrative.py](prepare_presentation_narrative.py)只填手工 SVG 中的命名图表／表格及设定隐藏页，[render_presentation_native.py](render_presentation_native.py)后台只读 PowerPoint 渲染与 PDF 导出，[verify_presentation_narrative.py](verify_presentation_narrative.py)核对16页原生对象、工作簿、五 seed 统计、病例像素、PDF、课程副本和旧版归档。需要完整本地实验／制作工程；输出用新路径，不运行模型实验。成品与环境见[双语 presentation](../docs/presentations/current-method-20261120/README.md)及[核验入口](../docs/presentations/current-method-20261120/verification.md)。原[update_presentation_results.py](update_presentation_results.py)与[verify_presentation_results.py](verify_presentation_results.py)仍用于上一版历史工程。
 
 仓库维护：[归档／登记／链接及完成态复现核验](verify_round14_repository.py)、[实际Git对象和公开证据检查](verify_round14_publication.py)、[PowerShell临时材料逐文件归档](archive_repository_materials.ps1)。常用工具已经放入`scripts/`，早期`tmp`诊断字节归history；[维护指南](../docs/guides/maintenance.md)说明恢复和发布步骤。
 

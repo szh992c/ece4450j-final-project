@@ -1,0 +1,11 @@
+{
+  "kind": "round15-real-weight-replay-audit-v1",
+  "pass": true,
+  "requests": 500,
+  "maximum_score_delta": 2.9577676175396306e-05,
+  "actual_auxiliary_subset_and_CPU_decisions_verified": true,
+  "small_real_inputs_only": true,
+  "trajectory_events": 26,
+  "seconds": 55.88754619999963,
+  "manifest_sha256": "740e03238159b0e542c1af2b6e594ba3e7a5f979959a8088b1eb850899723836"
+}

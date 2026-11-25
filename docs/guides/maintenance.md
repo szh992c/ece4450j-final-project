@@ -1,6 +1,6 @@
 # 仓库维护指南
 
-项目首页概述当前结论，完整数值从[第十四轮入口](../experiments/round14/README.md)进入；课程交付、双语演示和各轮历史报告分别保留自己的版本与证据。[运行登记表](../experiments/runs.json)记录当前实体路径，[文件夹说明](folders.md)说明目录用途。
+项目首页概述当前结论，[第十五轮比较](../experiments/round15/comparison.md)说明为何继续保留[第十四轮方法](../experiments/round14/README.md)；课程交付、双语演示和各轮历史报告分别保留自己的版本与证据。[运行登记表](../experiments/runs.json)记录当前实体路径，[文件夹说明](folders.md)说明目录用途。
 
 | 位置 | 维护方式 |
 | --- | --- |
@@ -15,7 +15,11 @@
 
 第十四轮已经封存122份正式执行源码，自动生成的`results.md`和`review.md`也绑定原字节。维护导航、解释异常和新增归档检查可以单独更新；改变方法、阈值、训练设置、纳入清单或判据，应另立实验并保存新协议。后续说明不能重写旧报告的摘要来替代历史结果。
 
-先核对原程序的命令、PID、近期日志和完成摘要，再处理产物。Windows待机事件506／507已解释本轮两次长暂停；正式成本保留原值，超过1秒请求的共同去块点数单独标为事后描述。长时间训练或计时期间，需确认系统不会在空闲时睡眠，测量结束后释放临时保持唤醒程序。[原始异常证据](../experiments/round14/cost-events/README.md)与[精度恢复](../experiments/round14/cost-precision/README.md)保留算术及来源核验。
+第十五轮全部正式阶段已完成，训练、评分、统计、失败与24份冻结源码在独立目录保存。267项完整测试另有源码绑定凭证；两份后处理比较／发布工具在后续审查记录中单独绑定。报告 `results.md` 保持自动交付receipt摘要，易懂指标比较、导航和后处理核验另外保存。最终文件清单为 `outputs/experiments/round15/analysis/archive-20261124/inventory.json`，由[交付核验](../../scripts/verify_round15_delivery.py)执行两遍不使用摘要缓存的逐文件核对；清单与核验凭证自身在同目录排除，避免循环摘要。此前217项登记与279条映射保留，新增238项后共455项。[执行与恢复](../experiments/round15/execution.md) · [实现边界](../experiments/round15/implementation.md)。
+
+原五组主模型和辅助 A/B 保持原摘要。第十四轮完成态复现使用[只读兼容入口](../../scripts/verify_completed_round14.py)，避免后续新增模块进入原动态发现列表后改变旧运行配置；[仓库核验](../../scripts/verify_round14_repository.py)允许追加后续轮登记，原登记字段与恢复映射继续逐项保留。
+
+先核对原程序的命令、PID、近期日志和完成摘要，再处理产物。Windows待机事件506／507解释了第十四轮的两次长暂停；原正式成本保留，超过1秒请求的共同去块点数单独标为事后描述。第十五轮100个正式计时块均有效，系统事件查询完整，没有因休眠或CUDA故障作废重测。长时间训练或计时期间临时保持系统唤醒，结束后释放。[原始异常证据](../experiments/round14/cost-events/README.md)、[精度恢复](../experiments/round14/cost-precision/README.md)与[第十五轮成本审计](../experiments/round15/evidence/cost-audit.json)各自保存来源和判据。
 
 归档前确认写入进程已退出，解析绝对路径并检查工作区边界，以PowerShell原生命令移动；移动后逐文件核对数量、大小和SHA-256。旧junction／hardlink用于历史协议兼容，不能当作垃圾目录递归删除。本轮临时材料使用[归档工具](../../scripts/archive_repository_materials.ps1)保存逐文件凭证；[正式映射](../experiments/round14/recovery-map.json)、[支持映射](../experiments/round14/recovery-map-support.json)与[维护映射](../experiments/round14/recovery-map-maintenance.json)分别保留，按旧来源前缀找到对应保留位置。新增登记只追加本次实体；旧161项字段和279条恢复映射保持原内容。
 
@@ -31,11 +35,13 @@ python -X utf8 -u -m scripts.verify_round14_repository --output outputs/experime
 Git只上传代码、中文文档、小型图表、结果表和摘要绑定证据。数据、权重、完整预测、抽样、逐请求计时、环境与大型归档留本地。显式暂存[授权范围](github.md)后，用下面的入口核对实际Git对象、摘要、公开链接及排除规则：
 
 ```powershell
-python -X utf8 -u -m scripts.verify_round14_publication --output outputs/experiments/round14/audits/prepublication-check-new.json
+python -X utf8 -u -m scripts.verify_auxiliary_publication --suffix 20261124 --output outputs/experiments/round15/analysis/archive-20261124/prepublication-check-new.json
 git diff --cached --stat
 git diff --cached --check
 ```
 
 通过后正常提交、推送并核对远端提交。远端领先时先保留本地提交并调查差异，不强推或改写历史。每次实际修改在根`CHANGELOG.md`合并为一条简短中文记录，写明实际验证结果；第十四轮的详细[整理凭证](../experiments/round14/repository/README.md)另存。
+
+原第十四轮发布检查仍按当时的维护源码／指南摘要核对，不能用于直接批准后续更新。当前第十五轮入口保留原公开文件及正式源码，维护脚本／指南的明确更新还需核对原Git对象、当前测试源码及实际兼容检查，不通过改写旧摘要处理版本差异。
 
 [项目首页](../../README.md) · [文件夹说明](folders.md) · [GitHub范围](github.md) · [执行与恢复](../experiments/round14/execution.md)

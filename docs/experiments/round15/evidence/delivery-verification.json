@@ -1,0 +1,39 @@
+{
+  "schema": "round15-final-delivery-verification-v1",
+  "pass": true,
+  "verified_at": "2026-11-25T10:42:24.768480+08:00",
+  "terminal": "completed",
+  "selected": "original/risk/average",
+  "formal_writers_exited": true,
+  "report_sha256": "d515285492e8990e733f2e66182a5a37796cda94091ad8c767653e0d5cea62b4",
+  "metrics": {
+    "rows": 1827,
+    "fields_verified": 157122,
+    "actual_answer_acceptance_integers_verified": true
+  },
+  "completed_manifests_verified": 238,
+  "small_evidence_copies_verified": 20,
+  "prior_registry_rows_preserved": 217,
+  "registry_rows_verified": 455,
+  "prior_relocations_preserved": 279,
+  "original_round14": {
+    "pass": true,
+    "original_sources": 122,
+    "members": 15,
+    "manifest_sha256": "0db115799cf4043ca86dcc2b8f3ca54c1e916173f4bb703b6caf9cb6dd28f615",
+    "new_training": false,
+    "new_scoring": false,
+    "new_timing": false
+  },
+  "full_tests": 267,
+  "test_evidence_sha256": "72151058cd6d64e3b1567fccc2963943b53199c45cbe61df27120bbefb4a2b36",
+  "file_count": 6899,
+  "bytes": 19714739506,
+  "two_uncached_SHA256_passes": true,
+  "inventory_sha256": "04fb87637b18e54b63fbebbdbb51c2a18e172a8260de3a9eaf19071faaee9fa8",
+  "source_script_sha256": "3322125ba3b09bc069a4b66249135059ea779d0bd04239b861afc7cfed80273a",
+  "new_training": false,
+  "new_scoring": false,
+  "new_timing": false,
+  "new_bootstrap": false
+}

@@ -4,7 +4,7 @@
 
 第十四轮完整实验、六阶段独立审计、原始数值复核和逐文件归档已完成。C25-A 相对 MSP 的五组平均 M 差为 CINIC -0.6689 pp、STL 九类 -0.6305 pp；两域 seed t95 与层次 bootstrap95 区间均低于零，五组全部改善。相对完整 R1 的质量保持目标未通过。 STL 原始单图相对完整 R1-A 平均节省 42.61%，相对 MSP 耗时 1.326 倍。CINIC 原始节省 98.10% 含一条与Windows睡眠对应的 22,303.5 秒请求，STL 原值另含原因未知的46.37秒请求。事后共同去除含超过1秒请求的块后，CINIC／STL 节省点数为 34.69%／38.33%，不替代正式区间或判据。 [本轮入口](../experiments/round14/README.md)、[交付凭证](../experiments/round14/delivery/README.md)和[成本精度恢复](../experiments/round14/cost-precision/README.md)保存真实验证范围。
 
-本次授权范围涵盖第十四轮代码、中文文档、小型图表／证据和此前已核验的泄露审计；完整数据、权重、预测、抽样和逐请求计时留在本地。第十三轮及双语课件按历史结果保留。GitHub读者先看[最新结论与历史公开证据](../experiments/publication/README.md)。
+第十五轮全部正式阶段和独立审计已完成：两种新辅助未胜，原辅助参与概率平均的分类纠错及单图成本通过，保留质量未稳定改善，继续采用第十四轮现行方案。按此前授权发布新增代码、中文报告、图表和小型证据；完整数据、权重、预测、抽样和逐请求计时留本地。读者先看[第十五轮指标比较](../experiments/round15/comparison.md)和[全部正式结果](../experiments/round15/results.md)，历史公开证据从[原入口](../experiments/publication/README.md)进入。双语课件仍使用已核验的第十四轮结果。
 
 ## 随代码上传
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | `README.md`、`requirements.txt`、`CHANGELOG.md` | 项目入口、固定直接依赖和逐次变更记录 |
 | `.gitignore`、`.gitattributes` | 排除本地数据／缓存，固定文本LF换行，PDF／PPTX／图片按二进制处理 |
-| `src/`、`scripts/`、`tests/` | 训练、评估、复现、材料生成及测试；包括第十至十四轮和迁移兼容入口 |
+| `src/`、`scripts/`、`tests/` | 训练、评估、复现、材料生成及测试；包括第十至十五轮和迁移兼容入口 |
 | `docs/course/*.md`、`course-metadata.json` | 当前英文Proposal、报告、AI用途和两人贡献记录 |
 | `docs/course/deliverables/` | 当前7份PDF与PPTX的小型展示副本；Proposal实测一页 |
 | `docs/course/assets/` | 当前Markdown使用的图表与少量案例图，保证GitHub可显示 |
@@ -20,6 +20,7 @@
 | 其他`docs/` | 研究、实验设计、报告和历史结论，实际运行目录按原路径记录 |
 | `docs/experiments/publication/` | 第十至十三轮的展示报告、图表、小型指标／区间／审计和原报告字节副本；manifest绑定来源摘要 |
 | `docs/experiments/round14/` | 固定计划、五组结果与风险曲线、独立审计、原始数值复核、成本观察及逐文件移动凭证；完整本地产物另存 |
+| `docs/experiments/round15/` | 固定计划、开发辅助比较、五组正式全指标／成本、易懂结论与四幅图、小型审计副本及摘要绑定；18.49MB完整 `evidence/final-summary.json` 留本地，用紧凑 `comparison-summary.json` 公开统计证据 |
 | `docs/guides/maintenance.md`及仓库维护脚本 | 封存边界、临时材料归档、登记／链接／完成态复现与实际Git对象核验 |
 | `docs/experiments/shared/data-leakage-20261121/` | 旧数据与模型训练边界的只读审计证据，保留来源摘要和失败记录 |
 | `docs/presentations/current-method-20261120/` | 同步最新结果的中英文PPTX／PDF、讲稿、预览及来源摘要；保留实际渲染验证范围 |
@@ -40,7 +41,7 @@
 
 当前`.gitignore`不会从Git历史删除已经跟踪的文件。本次检查未发现已跟踪的模型权重、原始数据或ZIP；已有课件、三篇论文PDF与作者许可证保留。当前最大Git对象是`docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf`，19,592,341字节（18.68 MiB）；最大新增本轮证据是`evaluation-summary.json`，1,868,087字节（1.78 MiB），其余数据、权重和大型归档未暂存。
 
-`.gitattributes`将通常文本统一为LF，PDF／PPTX／图片按二进制处理；已冻结的清单、源码快照、公开证据副本、第十三轮原报告、第十四轮正式源码／文档及当前演示文件使用`-text`保留原字节和SHA-256。暂存前逐一核对第十四轮122份正式源码与执行封存的摘要。Windows暂存时通常文本的换行提示表示应用该约定，不能因此改写历史快照。原有`.gitkeep`状态按Git实际差异保留。
+`.gitattributes`将通常文本统一为LF，PDF／PPTX／图片按二进制处理；已冻结的清单、源码快照、公开证据副本、第十三轮原报告、第十四／十五轮正式源码／文档及当前演示文件使用`-text`保留原字节和SHA-256。暂存前逐一核对第十四轮122份、第十五轮24份正式源码与执行封存的摘要，两份新后处理工具另有来源绑定。Windows暂存时通常文本的换行提示表示应用该约定，不能因此改写历史快照。原有`.gitkeep`状态按Git实际差异保留。
 
 原始CIFAR／CINIC／STL数据、`best.pt`、ZIP、`.venv/`、`.deja/`、课程源稿归档和根目录课程要求PDF均被忽略；当前英文Proposal PDF与目录入口文件可收录。第十四轮图表、公开表与凭证位于`docs/experiments/round14/`，旧轮图表位于`docs/experiments/publication/assets/`，课程图表与成品仍在`docs/course/`。原历史报告中的完整`outputs/`链接需要本地产物或复现包；第十四轮正式归档页的本地history链接由公开移动凭证补充。正式结果／复核文本按报告绑定保留，成本异常另由独立补充页解释。
 
@@ -67,10 +68,16 @@ git diff --cached --check
 
 检查输出应包含代码、Markdown、少量图表／结果表／PDF／PPTX和明确允许的小型快照；不应包含完整数据、模型、ZIP、`.deja`、缓存或`outputs/_archive/`。然后创建提交并推送：
 
-第十四轮收尾另需核对实际暂存对象与正式封存摘要。使用未存在的新输出文件：
+第十四轮原发布检查对应当时的维护脚本与指南摘要，原入口及凭证保留：
 
 ```powershell
 python -X utf8 -u -m scripts.verify_round14_publication --output outputs/experiments/round14/audits/prepublication-check-new.json
+```
+
+第十五轮发布要求最终交付核验通过，再使用下面的当前检查入口核对实际暂存代码、原／公开副本、完整诊断排除及克隆后链接。它同时检查第十四轮公开文件与正式源码不变；维护指南、仓库核验脚本的更新另要求旧字节保留在Git历史，并核对本轮脚本的完整测试来源及实际兼容核验。旧入口按11月22日维护摘要拒绝新版本的失败记录保留，原凭证不改写。输出使用新文件，保留在最终清单之外的同一自描述凭证目录：
+
+```powershell
+python -X utf8 -u -m scripts.verify_auxiliary_publication --suffix 20261124 --output outputs/experiments/round15/analysis/archive-20261124/prepublication-check-new.json
 ```
 
 已完成的[仓库归档／链接与复现核验](../experiments/round14/repository/README.md)保存逐文件移动凭证，日常收尾见[维护指南](maintenance.md)。核验通过后执行提交／推送：

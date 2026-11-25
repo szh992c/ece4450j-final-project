@@ -1,0 +1,12 @@
+{
+  "kind": "round15-independent-evaluation-audit-v1",
+  "pass": true,
+  "score_fields": 7146520,
+  "method_groups": 106,
+  "accepted_error_identities": 212,
+  "maximum_formula_score_delta": 3.552713678800501e-15,
+  "actual_predictions_and_error_labels_verified": true,
+  "trajectory_events": 3,
+  "seconds": 141.23629859999346,
+  "manifest_sha256": "b60050efe8488450d923d4253a04fa9446af6fc8d989de1721e7762a8e51f217"
+}

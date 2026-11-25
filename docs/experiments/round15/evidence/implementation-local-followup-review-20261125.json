@@ -1,0 +1,74 @@
+{
+  "kind": "round15-implementation-review-local-followup-v1",
+  "reviewed_at": "2026-11-25T00:39:56.231096+08:00",
+  "git_base": "babc0200db9a8b14b51db07e9af9b9873d133961",
+  "source_snapshot_sha256": "54a78baec8367650cd2dbe9128492dd9c0abe80639010c6027b2c47b091104da",
+  "review_axes": {
+    "standards": {
+      "files": [
+        "src/round15_execution.py",
+        "src/round15_delivery.py",
+        "scripts/run_pipeline_round15.py",
+        "scripts/verify_round15_delivery.py",
+        "scripts/verify_completed_round14.py",
+        "scripts/verify_round14_repository.py"
+      ],
+      "checked": [
+        "independent output paths bounded to round15 without junctions",
+        "same-setting recovery config, RNG state and source binding",
+        "original round14122 source and36 manifests/weights verified",
+        "new command attempts retain stdout/stderr/exit",
+        "pre-existing registry rows and relocation maps preserved",
+        "formal scoring requires all-five seal",
+        "final verifier rejects active formal workers and stale lock",
+        "two final uncached full SHA256 passes"
+      ],
+      "material_findings": []
+    },
+    "spec": {
+      "files": [
+        "src/round15_data.py",
+        "src/round15_training.py",
+        "src/round15_reliability.py",
+        "src/round15_runtime.py",
+        "src/round15_metrics.py",
+        "src/round15_statistics.py",
+        "src/round15_timing.py",
+        "scripts/fit_pipeline_round15.py",
+        "scripts/evaluate_pipeline_round15.py",
+        "scripts/select_pipeline_round15.py",
+        "scripts/prepare_sources_round15.py",
+        "scripts/audit_pipeline_round15.py",
+        "scripts/audit_cost_round15.py"
+      ],
+      "checked": [
+        "same approved38992/3901/2926/2921 groups",
+        "three-fold teachers exclude held-out groups and fixed last200",
+        "true-label per-class top20percent weights3to1 class mean1",
+        "R0/main/average actual-output error targets, Fit-onlyScaler",
+        "Train-only prototype; main-only strict gates",
+        "two-view conservative quotas, risk fill, random and offline controls",
+        "all12 fixed combos and point-estimate screening gates",
+        "source qualification against291200 all candidates with independent grouping",
+        "ceil90percent risk denominators and fixed ID ties",
+        "actual-class changes and acceptance identity",
+        "paired shared10000 seed/class-component draws,df4t",
+        "whole-request batch128 cost, sequential fresh processes, explicit sleep/CUDA-only retries"
+      ],
+      "material_findings": []
+    }
+  },
+  "local_review_completed": true,
+  "isolated_subagent_review_completed": false,
+  "isolated_review_limitation": "Spawn API requests rejected before agent creation: Provide either message or items, but not both. Local code review plus independent executable audits used; isolated review is not claimed.",
+  "full_test_evidence": "outputs/experiments/round15/audits/complete-verification-with-delivery-entry-20261124.json",
+  "completed_evidence": {
+    "training-screening": "b3a512a001b397dadfb475282898cb1fdae833b4ac15742decf5d23d9c4b09f6",
+    "fit-screening": "1a4e5f6116d296edd6de8fefda3b77f4e16fbe91c0eef1a4e5586ceb98be2678",
+    "screening": "a37daad7abfba9a41d5a7a897fad512d8d8ab64b128a371867305705a66d4717",
+    "replay-screening": "ad6511242e3ae71c1c857c559986e2cf4c4d0f7560566d2c3e99da5da7a31118"
+  },
+  "formal_confirmation_statistics_and_cost_not_yet_verified": true,
+  "findings_scope": "No material findings in inspected implementation scope at this time. Formal outputs must still pass independent scoring/statistics/cost audit and final delivery verification.",
+  "no_source_changes": true
+}

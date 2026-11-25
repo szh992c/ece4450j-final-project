@@ -9,7 +9,7 @@ import sys
 
 from scripts.finalize_pipeline_round14 import movement_map
 from scripts.verify_conditional_auxiliary_round13 import verified_navigation
-from src.round14_execution import ROOT, execution_sources, verify_completed
+from src.round14_execution import ROOT, verify_sources, verify_completed
 
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -39,7 +39,7 @@ try:
     assert complete['kind'] == 'round14-complete-audited-pipelines-v1'
     assert complete['complete_members'] == 15
     assert read(continuation / 'status.json')['status'] == 'complete'
-    assert complete['source_sha256'] == execution_sources()
+    verify_sources(complete['source_sha256'])
     finalization = base / 'audits/finalization-20261121'
     formal_archive = verify_completed(finalization)
     support_audit = base / 'audits/support-archive-20261121'
@@ -117,11 +117,13 @@ try:
     assert registry['relocations'] == before['relocations']
     assert len(before['runs']) == 161 and len(before['relocations']) == 279
     rows = registry['runs'][len(before['runs']):]
-    assert all(row['experiment_id'] == 'round14' for row in rows)
+    round14_rows = [row for row in rows if row['experiment_id'] == 'round14']
+    assert all(row['experiment_id'] == 'round14' or row['current_path'].startswith(
+        'outputs/experiments/' + row['experiment_id'] + '/') for row in rows)
     for row in registry['runs']:
         assert (ROOT / row['current_path']).exists(), row['name']
         assert (ROOT / row['current_entry']).exists(), row['name']
-    by_path = {row['current_path']: row for row in rows}
+    by_path = {row['current_path']: row for row in round14_rows}
     for path in (continuation, base / 'audits/delivery-20261121', support_audit):
         row = by_path[path.relative_to(ROOT).as_posix()]
         assert row['current_entry'].endswith('/summary.json'), row
@@ -130,9 +132,7 @@ try:
     assert not verified_navigation(output)
     cli = {}
     commands = {
-        'continue-completed': ['-m', 'scripts.continue_pipeline_round14',
-            '--sources', 'outputs/experiments/round14/runs/sources-20261121',
-            '--training', 'outputs/experiments/round14/runs/pipelines-20261121',
+        'continue-completed': ['-m', 'scripts.verify_completed_round14',
             '--output', 'outputs/experiments/round14/runs/continuation-20261121'],
         'cost-observations-help': ['-m', 'scripts.inspect_round14_cost_evidence', '--help'],
         'slow-requests-help': ['-m', 'scripts.inspect_round14_slow_requests', '--help'],
@@ -157,7 +157,7 @@ try:
     assert preserved == {name: digest(continuation / name) for name in preserved}
     report = {
         'schema': 'round14-final-archive-navigation-reproduction-verification-v1', 'pass': True,
-        'formal_sources_verified': len(execution_sources()),
+        'formal_sources_verified': len(complete['source_sha256']),
         'continuation_summary_sha256': digest(continuation / 'summary.json'),
         'formal_archive_summary_sha256': digest(finalization / 'summary.json'),
         'support_archive_summary_sha256': digest(support_audit / 'summary.json'),

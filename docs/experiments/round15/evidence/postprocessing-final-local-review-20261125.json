@@ -1,0 +1,98 @@
+{
+  "schema": "round15-postprocessing-two-axis-final-local-review-v1",
+  "pass": true,
+  "reviewed_at": "2026-11-25T10:36:18.913443+08:00",
+  "files_sha256": {
+    "scripts/describe_auxiliary_comparison.py": "b5f9968332bc8c6a118b37abdd2cea6b02e00f654b14230c33ec328758214052",
+    "scripts/verify_auxiliary_publication.py": "ce5232bf0e39a4a66d3975ad43cc013c9824c11a1448ddb8f42010fdfb295a06"
+  },
+  "syntax_checked": true,
+  "standards": {
+    "checked": [
+      "read only audited formal results; no model training or re-scoring",
+      "archive output paths checked before writing",
+      "actual Git object hashes and public links checked",
+      "full diagnostics excluded from Git",
+      "formal report receipt and frozen source bytes preserved"
+    ],
+    "material_findings": []
+  },
+  "spec": {
+    "checked": [
+      "negative auxiliary comparison limited to two development seeds",
+      "five-seed chosen recipe; accuracy and retained risk separately reported",
+      "actual final answers and correction/acceptance integers independently reconstructed",
+      "seed t and paired hierarchical bootstrap intervals retain source values",
+      "single-request cost verdict separate from batch128 P95 interval",
+      "all requested baselines and repeated original-image scope retained"
+    ],
+    "material_findings": []
+  },
+  "independent_recalculation": {
+    "mean_rows": 84,
+    "mean_fields": 6384,
+    "raw_prediction_events": 775270,
+    "correction_totals": [
+      {
+        "domain": "stl-new",
+        "corrected": 1072,
+        "spoiled": 681,
+        "common_corrected": 45,
+        "common_spoiled": 46,
+        "exiting_errors": 216,
+        "entering_errors": 221,
+        "old_accepted_errors": 7482,
+        "new_accepted_errors": 7488,
+        "net_correction": 391,
+        "accepted_error_decrease": -6
+      },
+      {
+        "domain": "cinic-valid",
+        "corrected": 19037,
+        "spoiled": 12284,
+        "common_corrected": 1946,
+        "common_spoiled": 1745,
+        "exiting_errors": 4214,
+        "entering_errors": 4077,
+        "old_accepted_errors": 180668,
+        "new_accepted_errors": 180330,
+        "net_correction": 6753,
+        "accepted_error_decrease": 338
+      },
+      {
+        "domain": "stl",
+        "corrected": 1746,
+        "spoiled": 1115,
+        "common_corrected": 94,
+        "common_spoiled": 81,
+        "exiting_errors": 370,
+        "entering_errors": 408,
+        "old_accepted_errors": 12515,
+        "new_accepted_errors": 12540,
+        "net_correction": 631,
+        "accepted_error_decrease": -25
+      }
+    ],
+    "compact_statistical_fields_match_formal_source": true,
+    "all_four_figures_visually_checked": true
+  },
+  "isolated_subagent_review_completed": false,
+  "isolated_review_limitation": "Earlier dispatches rejected before agent creation: Provide either message or items, but not both. This record is a local review, not an isolated agent report.",
+  "earlier_local_recalculation_attempts": {
+    "failed_checks": [
+      "Selected-always alias had no CSV rows",
+      "Main-answer alias had no CSV rows"
+    ],
+    "corrected_mapping": {
+      "Selected": "original/risk/average",
+      "Selected-always": "original/all/average",
+      "Main-answer": "MSP"
+    },
+    "experiment_or_report_bug": false
+  },
+  "formal_source_modified": false,
+  "new_training": false,
+  "new_scoring": false,
+  "new_timing": false,
+  "new_bootstrap": false
+}

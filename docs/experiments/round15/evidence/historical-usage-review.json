@@ -1,0 +1,60 @@
+{
+  "kind": "round15-historical-STL-train-usage-evidence-review-v1",
+  "reviewed_at": "2026-11-25T00:23:58.384146+08:00",
+  "matches_sha256": "1b4a81d20815cb02317a04d177cf8c354954cc90b7da739a695f2577707a4d2b",
+  "git_matches_sha256": "a9a3df0ed41fe58417ba49e3095b4a93603677a108f3909f8e3758edb8f16961",
+  "git_diffs_sha256": "45d7cbbadaf2e419081ce4772b652c23d3d311271a8d6285c83f6e073a99308d",
+  "existing_old_train_binaries": [],
+  "no_prior_model_use_verified": true,
+  "reviewed_matches": [
+    {
+      "match": "D:\\ece4450j-final-project\\scripts\\update_presentation_results.py:441:    settext(8, 16, L('\u9002\u7528\u8303\u56f4\uff1a\u672c\u6b21\u56fa\u5b9a\u5212\u5206\u3001\u4e94\u7ec4\u8bad\u7ec3\u548cSTL\u5171\u540c\u4e5d\u7c7b', 'Scope: this fixed split, five training groups and nine shared STL classes'), width=1136)",
+      "classification": "presentation_text_false_positive",
+      "reason": "The broad regex matches stl in the next bilingual scope string and split/training elsewhere on this long code line. The line updates a slide text shape describing five training groups; it performs no data read or model training."
+    },
+    {
+      "match": "D:\\ece4450j-final-project\\outputs\\presentations\\history\\narrative-20261123\\prior-public\\docs\\presentations\\current-method-20261120\\talk-en.md:35:Five-group evidence supports mean gains over MSP, while quality preservation versus full R1 fails in both domains. CINIC's clean-risk difference interval exceeds +0.10 points; STL exceeds its clean-risk and hierarchical M limits. Scope is this fixed split, five training groups and the tested classes. Earlier rounds attempted actual backbone early exit, but candidates did not pass quality and cost together. A future single-exit distillation study needs a new experiment.",
+      "classification": "archived_presentation_text_false_positive",
+      "reason": "The long speaker-note sentence describes five CIFAR-trained groups and tested STL classes. It does not say STL train is a dataset used by a model."
+    },
+    {
+      "commits": [
+        "babc0200db9a8b14b51db07e9af9b9873d133961",
+        "defdb6f078682a7f0f954c77b89472d070844b29"
+      ],
+      "matched_files": [
+        "docs/presentations/current-method-20261120/talk-en.md",
+        "scripts/update_presentation_results.py"
+      ],
+      "matched_diff_lines": [
+        {
+          "line": 42,
+          "text": "-Five-group evidence supports mean gains over MSP, while quality preservation versus full R1 fails in both domains. CINIC's clean-risk difference interval exceeds +0.10 points; STL exceeds its clean-risk and hierarchical M limits. Scope is this fixed split, five training groups and the tested classes. Earlier rounds attempted actual backbone early exit, but candidates did not pass quality and cost together. A future single-exit distillation study needs a new experiment."
+        },
+        {
+          "line": 139,
+          "text": "+Five-group evidence supports mean gains over MSP, while quality preservation versus full R1 fails in both domains. CINIC's clean-risk difference interval exceeds +0.10 points; STL exceeds its clean-risk and hierarchical M limits. Scope is this fixed split, five training groups and the tested classes. Earlier rounds attempted actual backbone early exit, but candidates did not pass quality and cost together. A future single-exit distillation study needs a new experiment."
+        },
+        {
+          "line": 600,
+          "text": "+    settext(8, 16, L('\u9002\u7528\u8303\u56f4\uff1a\u672c\u6b21\u56fa\u5b9a\u5212\u5206\u3001\u4e94\u7ec4\u8bad\u7ec3\u548cSTL\u5171\u540c\u4e5d\u7c7b', 'Scope: this fixed split, five training groups and nine shared STL classes'), width=1136)"
+        }
+      ],
+      "classification": "presentation_history_false_positive",
+      "reason": "All three matching added/removed lines describe evaluation scope and five training groups. All affected files are slide text/notes authoring sources. No STL train binary read, STL train dataset construction, training input, or sample prediction appears in the matching diffs."
+    }
+  ],
+  "supporting_bindings": {
+    "data/stl10/source.json": "dc9fb9d5f3fcd83f8009c62e1aaa3e9eaa807c429180e5fec53ec701a85d33d4",
+    "src/round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+    "scripts/train_pipeline_member_round14.py": "5b4bf4dbe2a37c54039504c0c5753995744a2e4ac20d125e64df72850f51673d",
+    "src/round15_training.py": "1cb58ff2e67537ede2d0667d598d6dfb48a38d7beae9e18c2a9095712b7ab3ca",
+    "scripts/update_presentation_results.py": "3f351efd4841a8e11a9a0d763cbde5e1a6c5ca5226228c19878746fe85fcfea1",
+    "outputs/presentations/history/narrative-20261123/prior-public/docs/presentations/current-method-20261120/talk-en.md": "1103ec5d43a41df0cc8bf65870a65e0735fd69ebda3b9170486b43185509e652"
+  },
+  "evidence_scope": "All repository text, hidden archived artifacts/failures and all Git revisions searched by the recorded command; current original STL directory and published binary source manifest also reviewed.",
+  "reason": "The only current and historical matches are presentation scope text about five CIFAR training groups and STL test classes. Original STL extraction contains test_X/test_y only and its source manifest records test only. Round14 and round15 training code read CIFAR10(train=True). No prior STL train model use was found within the complete recorded historical scan. The source qualification can proceed without changing any acceptance or sample-count gate.",
+  "new_samples_scored": false,
+  "official_train_MD5_check_pending": true,
+  "full_connected_group_check_pending": true
+}

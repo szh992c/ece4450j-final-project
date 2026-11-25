@@ -1,13 +1,16 @@
 # 实验与产物索引
 
-最新正式实验是[第十四轮五组pipeline与STL确认](round14/README.md)。C25-A相对MSP的平均M差为CINIC **−0.6689 pp**、STL **−0.6305 pp**，五组均改善，seed t95与层次bootstrap95均低于零；相对完整R1质量保持未通过。原始成本含睡眠及慢请求，事后共同去块节省点数为**34.69%／38.33%**，不替代正式区间。[正式结果](round14/results.md) · [独立复核](round14/review.md) · [成本异常](round14/cost-events/README.md)。
+第十五轮10次训练、两组开发筛选、五组正式评价、统计及成本审计已完成。新加权／轻量辅助未胜，入选原辅助、现行风险调用与按需概率平均。新增STL干净准确率提高0.7716 pp，但M增加0.0150 pp；分类纠错及单图成本通过，主要质量与质量保持未通过，继续保留现行方案。CINIC／STL单图相对原全量辅助节省36.36%／39.10%。见[前后指标与全部baseline](round15/comparison.md)、[自动正式报告](round15/results.md)、[开发结果](round15/development.md)、[审计](round15/review.md)和[归档核验／恢复](round15/execution.md)。
 
-当前[运行登记](runs.json)有217项，原161项与279条历史恢复映射保留。各轮实体路径见[完整清单](inventory.md)，代码修订与历史快照见[执行源码记录](execution-sources.json)。本次仅新增维护与研究文档，不产生新实验或补写旧运行状态；[整理凭证](shared/history/maintenance-20261122-followup/README.md)保存旧导航快照和缓存删除证据。
+当前采用的方法来自[第十四轮五组pipeline与STL确认](round14/README.md)。C25-A相对MSP的平均M差为CINIC **−0.6689 pp**、STL **−0.6305 pp**，五组均改善，seed t95与层次bootstrap95均低于零；相对完整R1质量保持未通过。原始成本含睡眠及慢请求，事后共同去块节省点数为**34.69%／38.33%**，不替代正式区间。[正式结果](round14/results.md) · [独立复核](round14/review.md) · [成本异常](round14/cost-events/README.md)。
+
+第十五轮追加238项已完成目录登记，[运行登记](runs.json)现有455项；此前217项及279条历史恢复映射保持原内容。各轮实体路径见[完整清单](inventory.md)，代码修订与历史快照见[执行源码记录](execution-sources.json)。此前[整理凭证](shared/history/maintenance-20261122-followup/README.md)保存旧导航快照和缓存删除证据。
 
 ## 按实验查看
 
 | 实验 | 已完成范围与结论 | 入口 |
 | --- | --- | --- |
+| 第十五轮 | 全部正式阶段完成；分类纠错及单图成本通过，质量未通过，保留现行方案 | [指标比较](round15/comparison.md)、[全部结果](round15/results.md)、[审计](round15/review.md) |
 | 基础与原正式实验 | 主模型、RM-Clean／RM-Augmented、13条件与Demo；历史协议 | [baseline](baseline/README.md)、[main](main/README.md) |
 | 第一轮 | 原型与kNN；原型有排序线索 | [round01](round01/README.md) |
 | 第二轮 | 距离与稳定性；开发期受扰风险有改善 | [round02](round02/README.md) |

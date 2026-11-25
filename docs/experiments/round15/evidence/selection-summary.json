@@ -1,0 +1,171 @@
+{
+  "selected": "original/risk/average",
+  "near_tied": [
+    "original/risk/average",
+    "original/probe/average"
+  ],
+  "candidates": {
+    "original/risk/main": {
+      "per_group_delta_M": [
+        0.0,
+        0.0
+      ],
+      "mean_delta_M": 0.0,
+      "mean_M": 0.30697287319951216,
+      "mean_delta_clean_risk": 0.0,
+      "mean_delta_clean_accuracy": 0.0,
+      "mean_net_correction_rate": 0.0,
+      "eligible": false
+    },
+    "original/risk/average": {
+      "per_group_delta_M": [
+        -0.0011206697649889241,
+        -0.0013513958930749248
+      ],
+      "mean_delta_M": -0.0012360328290319245,
+      "mean_M": 0.3057368403704802,
+      "mean_delta_clean_risk": -0.0006592175088170338,
+      "mean_delta_clean_accuracy": 0.012577870068229025,
+      "mean_net_correction_rate": 0.013571640462770691,
+      "eligible": true
+    },
+    "original/probe/main": {
+      "per_group_delta_M": [
+        3.296087544091275e-05,
+        3.296087544085724e-05
+      ],
+      "mean_delta_M": 3.2960875440884996e-05,
+      "mean_M": 0.3070058340749531,
+      "mean_delta_clean_risk": 0.0,
+      "mean_delta_clean_accuracy": 0.0,
+      "mean_net_correction_rate": 0.0,
+      "eligible": false
+    },
+    "original/probe/average": {
+      "per_group_delta_M": [
+        -0.0010877088895480669,
+        -0.0014832393948382983
+      ],
+      "mean_delta_M": -0.0012854741421931826,
+      "mean_M": 0.305687399057319,
+      "mean_delta_clean_risk": -0.000692178384257891,
+      "mean_delta_clean_accuracy": 0.012622367250074151,
+      "mean_net_correction_rate": 0.013623553841590032,
+      "eligible": true
+    },
+    "light/risk/main": {
+      "per_group_delta_M": [
+        0.003279607106364768,
+        0.004433237746794549
+      ],
+      "mean_delta_M": 0.0038564224265796587,
+      "mean_M": 0.31082929562609185,
+      "mean_delta_clean_risk": 0.0034773723590098282,
+      "mean_delta_clean_accuracy": 0.0,
+      "mean_net_correction_rate": 0.0,
+      "eligible": false
+    },
+    "light/risk/average": {
+      "per_group_delta_M": [
+        0.002636870035268135,
+        0.004894690002966495
+      ],
+      "mean_delta_M": 0.003765780019117315,
+      "mean_M": 0.3107386532186295,
+      "mean_delta_clean_risk": 0.0038729028643000596,
+      "mean_delta_clean_accuracy": 0.003693266093147407,
+      "mean_net_correction_rate": 0.003240878077721745,
+      "eligible": false
+    },
+    "light/probe/main": {
+      "per_group_delta_M": [
+        0.003279607106364768,
+        0.004532120373117121
+      ],
+      "mean_delta_M": 0.0039058637397409446,
+      "mean_M": 0.3108787369392531,
+      "mean_delta_clean_risk": 0.0035103332344506855,
+      "mean_delta_clean_accuracy": 0.0,
+      "mean_net_correction_rate": 0.0,
+      "eligible": false
+    },
+    "light/probe/average": {
+      "per_group_delta_M": [
+        0.002669830910709048,
+        0.004812287814364324
+      ],
+      "mean_delta_M": 0.003741059362536686,
+      "mean_M": 0.3107139325620488,
+      "mean_delta_clean_risk": 0.0038729028643000596,
+      "mean_delta_clean_accuracy": 0.0035746069415603654,
+      "mean_net_correction_rate": 0.003181548501928211,
+      "eligible": false
+    },
+    "weighted/risk/main": {
+      "per_group_delta_M": [
+        0.001697485085203898,
+        0.0027522330993111632
+      ],
+      "mean_delta_M": 0.0022248590922575306,
+      "mean_M": 0.3091977322917697,
+      "mean_delta_clean_risk": 0.0016480437720425845,
+      "mean_delta_clean_accuracy": 0.0,
+      "mean_net_correction_rate": 0.0,
+      "eligible": false
+    },
+    "weighted/risk/average": {
+      "per_group_delta_M": [
+        0.00024720656580645706,
+        0.0018128481492468707
+      ],
+      "mean_delta_M": 0.0010300273575266639,
+      "mean_M": 0.30800290055703883,
+      "mean_delta_clean_risk": 0.0008405023237417208,
+      "mean_delta_clean_accuracy": 0.00832097300504303,
+      "mean_net_correction_rate": 0.007772174428952833,
+      "eligible": false
+    },
+    "weighted/probe/main": {
+      "per_group_delta_M": [
+        0.0016810046474834417,
+        0.002785193974751965
+      ],
+      "mean_delta_M": 0.0022330993111177033,
+      "mean_M": 0.30920597251062987,
+      "mean_delta_clean_risk": 0.0017139655229242712,
+      "mean_delta_clean_accuracy": 0.0,
+      "mean_net_correction_rate": 0.0,
+      "eligible": false
+    },
+    "weighted/probe/average": {
+      "per_group_delta_M": [
+        0.00024720656580645706,
+        0.001763406836085557
+      ],
+      "mean_delta_M": 0.001005306700946007,
+      "mean_M": 0.30797817990045817,
+      "mean_delta_clean_risk": 0.000889943636902979,
+      "mean_delta_clean_accuracy": 0.008231978641352722,
+      "mean_net_correction_rate": 0.007764758231978641,
+      "eligible": false
+    }
+  },
+  "point_estimates_only": true,
+  "selection_rule": "minimum mean M; within 0.05pp choose lower measured batch1 mean latency",
+  "additional_search_allowed": false,
+  "tie_break_mean_ms": {
+    "original/risk/average": 3.396892317708333,
+    "original/probe/average": 3.472484375
+  },
+  "kind": "round15-two-group-screening-v1",
+  "seeds": [
+    142,
+    242
+  ],
+  "selection_samples": 33710,
+  "statistical_significance_claimed": false,
+  "final_evaluation_seen": false,
+  "trajectory_events": 2,
+  "seconds": 14.853132599993842,
+  "manifest_sha256": "e43e8c97c19518d6cd884c45fe2bb5f8ef3ea8dcb3b759cc330425c97cd1cf52"
+}

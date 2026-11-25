@@ -1,0 +1,28 @@
+[
+  {
+    "architecture": "ResNet-18",
+    "parameters": 11173962,
+    "convolution_linear_MACs_per_image": 555422720,
+    "float32_state_mib": 42.66205596923828,
+    "input_shape": [
+      1,
+      3,
+      32,
+      32
+    ],
+    "MAC_scope": "conv and linear multiply-adds; excludes BN, activation, pooling, LR and prototype reductions"
+  },
+  {
+    "architecture": "CIFAR-ResNet-20",
+    "parameters": 272474,
+    "convolution_linear_MACs_per_image": 40813184,
+    "float32_state_mib": 1.0455474853515625,
+    "input_shape": [
+      1,
+      3,
+      32,
+      32
+    ],
+    "MAC_scope": "conv and linear multiply-adds; excludes BN, activation, pooling, LR and prototype reductions"
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "schema": "round15-comparison-publication-binding-v1",
+  "created_at": "2026-11-25T10:21:45.402950+08:00",
+  "source_sha256": {
+    "scripts/describe_auxiliary_comparison.py": "b5f9968332bc8c6a118b37abdd2cea6b02e00f654b14230c33ec328758214052",
+    "outputs/experiments/round15/analysis/final-20261124/summary.json": "e6a040085458d010cceadfdddbe734d56358af93c2fb592cec89ecbe988651ac",
+    "outputs/experiments/round15/analysis/final-20261124/manifest.json": "a20b589c205b11af71dadbfababc49fe796ed237c1ba1b1123067be26f643173",
+    "outputs/experiments/round15/runs/cost-20261124/summary.json": "ea48c8034df2f9b8ec14ed0b6386feec8d15a6148da4a15c71f0514e9687b2ca",
+    "outputs/experiments/round15/runs/cost-20261124/manifest.json": "ce23fdb1792da591f8be7c3107a2c81bff1effcdbdc3d51dac5d7cd4d948b891",
+    "docs/experiments/round15/results.md": "d515285492e8990e733f2e66182a5a37796cda94091ad8c767653e0d5cea62b4",
+    "outputs/experiments/round15/audits/formal-20261124/confirmation/summary.json": "5a949163331d472e5084cf165e3eb61e0f9bd2a4738d3165967db9ac453dae25",
+    "outputs/experiments/round15/audits/formal-20261124/statistics/summary.json": "20601dff36e49fd2362ea5f3a9ba2709ad3615b3c35018b9b73e94ffc10d73f6",
+    "outputs/experiments/round15/audits/formal-20261124/cost/summary.json": "102299765067c655b1d9139a7d0787e41969b59b456e2ac509290ceaf4750dea",
+    "outputs/experiments/round15/audits/formal-20261124/real-replay/summary.json": "23e1dbee73217b4c568f7e2c4a5b180a4c83417279718c17c1cc3130c9f6adfa",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-1/MSP-risk-coverage.npz": "be4141432197c88b4853f6137a5dfe2d7ceaf4a7202efe7bcb9bbd15b763edd3",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-2/MSP-risk-coverage.npz": "73af18e8d3041db67665bfe9c406386789b6f69fdcc6ce282aaf3091144eb16d",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-3/MSP-risk-coverage.npz": "122b3b685ac9dcc86a415ab137cf4c5054d82d3f6af1941e5f7bbb36167ca1e7",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-4/MSP-risk-coverage.npz": "66b6f40453b49ca134f16d47bd47d150118859c338b643dae145541ee29ee4ab",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-5/MSP-risk-coverage.npz": "67a1b377f8ea84af7a9ee9d0a62e37814ea9c04bbd250833aa4c38bc52a345ed",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-1/Current-risk-coverage.npz": "ed66d128585675637bf67bca960cc1cd17356e6c9ed39c3afb3a36051f0cc08b",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-2/Current-risk-coverage.npz": "7949c752ebfeb8938e15cd694d25bfb1f686e14a579c8620b670bfb97efaa75c",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-3/Current-risk-coverage.npz": "fdc87d84283453c0015e15b4e154fcd0bc8b278a4478724e73d54ba8edf691f2",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-4/Current-risk-coverage.npz": "1f5d5ed3effe6f40613bc4e3cd3b075e8256afc410c0567b3dc42be6e6007041",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-5/Current-risk-coverage.npz": "c3e0253883c1752304cc87ac86a857e6106d3dbbd903352076db1912a7441592",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-1/original__risk__average-risk-coverage.npz": "08605caac1ec6ec84b2037044950febe2124727e95c7e9ac0e11d3339eb7bcf7",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-2/original__risk__average-risk-coverage.npz": "67a31742b317eeb2af12e6d11fceeb24bf29824a609359ba1cc05e538085aa6c",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-3/original__risk__average-risk-coverage.npz": "b3712d4f15666079b24d8ae0bacbc1397fcd962337ea1f2a787a55cb4a7112ac",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-4/original__risk__average-risk-coverage.npz": "798707d74188cdf40fe48004d3ea3d12eda15932367b8c8a001f16f0c7efbd5c",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-5/original__risk__average-risk-coverage.npz": "03c72ad746dbfb12e091d4c273afe52bfcd12a1b96fef37b1e270a0a5ad8c7e2",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-1/Deep Ensemble-risk-coverage.npz": "f0e1b5522b54a798cb6e16197d726ddd930204312067d3f18ec01dac8462e057",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-2/Deep Ensemble-risk-coverage.npz": "cb4a22ad15f6960661ccdfd4211b23353af9dc4a38102aad8b8649726fc52aba",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-3/Deep Ensemble-risk-coverage.npz": "99505caf4e65d85f27e19111a3e44d83993489b2657923336a9d8bfd8a3ef957",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-4/Deep Ensemble-risk-coverage.npz": "e0b54a144957849ced0bc3bc62333f7fcfae6c778280228780c98eb70de55960",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-5/Deep Ensemble-risk-coverage.npz": "632b393b8349f4da9ceeb11f91d331863716e5ffc2cf41b21f678a0ca7d2dc23",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-1/MSP-risk-coverage.npz": "821e5e0e9a1ea9653a34b596a55843e0df0209c2607ba511088775f8715c5b23",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-2/MSP-risk-coverage.npz": "725534099802d2bbd8e810045d4fc8041696702eefd53f43478f8a73cee61763",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-3/MSP-risk-coverage.npz": "6fb0c2dee45237f26ad35426278f7317de315d90ea3823293ec5f5274ea99910",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-4/MSP-risk-coverage.npz": "1b5417ce4ab820317de6cf19904c536af4342f4940f2d14da501c0420f63d323",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-5/MSP-risk-coverage.npz": "d28a1724afb27ee9dee2295c75da02936e548f0275ab3a15fdfb0bd35c41531a",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-1/Current-risk-coverage.npz": "3babece00765067ddd0df145da63e1549088e29408e64398f0a1652574bfa8c4",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-2/Current-risk-coverage.npz": "e1749c24282a975a1d243a73d0668d5496b00eeb2fbc84107cbefdc500b21a73",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-3/Current-risk-coverage.npz": "1816c5963047b985c807d9a88d8e12b24416f9dceec754491e2b4935b0be7881",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-4/Current-risk-coverage.npz": "6cec2661015f7fd95ac9fbd0ccc3666c3f8b396099d3e7193dbb1ad80ac6ad06",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-5/Current-risk-coverage.npz": "8ae83d1a476be5a91c1547cd0b12381447c5899cf0df7a7d396504c69279501d",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-1/original__risk__average-risk-coverage.npz": "5de447b71b7216a23d6ebf078990478727af3173b383566b83aa4dfd2ee1fece",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-2/original__risk__average-risk-coverage.npz": "fb7f405492cd9791c70132a8de2f06957e9718beadf119b4b4db791d8ea6977c",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-3/original__risk__average-risk-coverage.npz": "094aeaf616720e336b2e3e5a5dc8131ec11de75cc84900aa0b2c81a0e2aa5b52",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-4/original__risk__average-risk-coverage.npz": "41dcede80610a7953f1c4e394ccb251721c819268a8925d6ae2be7c6c7633e4c",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-5/original__risk__average-risk-coverage.npz": "af484563892f924c744cf4310d8cc240594f27e75e74629113050665645ff6db",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-1/Deep Ensemble-risk-coverage.npz": "f95d9ab262f76a9faa05a075f9008f08969bb9dd6a4a254c51c90a38471a412d",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-2/Deep Ensemble-risk-coverage.npz": "00bd0019e99fdee6ae480bb7567bd2fb49af02c6e6bfd427dcc015fe52070f58",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-3/Deep Ensemble-risk-coverage.npz": "073b14bf374d3d5eaabede7269d7751ceb29b50fccb974a3e1cce711d067bfeb",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-4/Deep Ensemble-risk-coverage.npz": "b311686db92af7d826c4dacfc2bd06b63609d7a859c7553d906d83815ffebf8b",
+    "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-5/Deep Ensemble-risk-coverage.npz": "14259fdb699a8c461e66590893777cfa331a9d37f9a2eb3180c997f3ad44c3fc",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-1/MSP-risk-coverage.npz": "2c2b5e7429639767ae07c741dd05a0ed06899cd9c9a79030e493274119bc78fb",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-2/MSP-risk-coverage.npz": "d59b627ea3c965b95b794ad03ec5f02dce0120f23c3f3bd81f5b1601439afc30",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-3/MSP-risk-coverage.npz": "dcccaebe2e79077d0ad09dc23bb44f3eb4deac2518fb8fdad25238fa35861d42",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-4/MSP-risk-coverage.npz": "96f4b6a73f30e19df67ca54cbaebe5fb78f0533ce889e339e187c2ccba8e6d88",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-5/MSP-risk-coverage.npz": "af3dc70657fc1e2489f34e2b52d698264836e9f55a04d6a7e78364cc87ce8cde",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-1/Current-risk-coverage.npz": "4cc275e4eddc0e1bf008828c7c9552d070f5cca6e350332a7c6d709c3a1c79f9",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-2/Current-risk-coverage.npz": "d39e6f575cca2875a0b9ecf3857538890a06d4ecaf6bdc72a68f50801b45bb25",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-3/Current-risk-coverage.npz": "22e0c775f7bb7e7b4d0d234ba3b8f92c5a64101192ad7c6ce49eb31a26123fb3",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-4/Current-risk-coverage.npz": "fa1f01f14adcf01136899650492e50bc8aea05b67efb1de5177cb8687e55871a",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-5/Current-risk-coverage.npz": "a4733325919aea3a6646f952bef3bf1f982d6de68cef4bb59df67fd606d39ac3",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-1/original__risk__average-risk-coverage.npz": "13333bc36c0102acfdd7b1b240f7496080e61b151416d9cf36e9b8b89f01e3bc",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-2/original__risk__average-risk-coverage.npz": "4557f3c8a3379394744861146caa387eae253349e4c3dc4fdb352d77759df237",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-3/original__risk__average-risk-coverage.npz": "70af71ad7fef20ffa1d044aa86d045cf99158bfb2e2978997d1b935ca42c1f2d",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-4/original__risk__average-risk-coverage.npz": "3c08c1c027a092446390c772a4a7029816d6062acf7a7468ddd50e7c392775ee",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-5/original__risk__average-risk-coverage.npz": "683a00d5790d933c64b5c921d9fb3c206aa0172c318571e1d594e604766434b4",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-1/Deep Ensemble-risk-coverage.npz": "1e18b09764aaecc8820dc4c76fb920b1e98dbd6f332d124d675cf7c2c38e0fc2",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-2/Deep Ensemble-risk-coverage.npz": "a4c4b834669aa611c4ea896332a23475d2126aff6ede21fbc54ac1b6ef49aa1f",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-3/Deep Ensemble-risk-coverage.npz": "3c71e1ccd5273d8a133d59fb9c89f86f80ea0c6e9b6fac49a9e56b3232ede216",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-4/Deep Ensemble-risk-coverage.npz": "ad8e32d0e283430f28f05dfe64d12e4f41a3a38c0503b11def51be6dabddbcd1",
+    "outputs/experiments/round15/runs/evaluation-20261124/stl/group-5/Deep Ensemble-risk-coverage.npz": "a9c4353d455cb6f6d838e8a5303628b8430bb1ee4c1d116a8b889c1d05236ec6"
+  },
+  "files": {
+    "comparison.md": {
+      "bytes": 13436,
+      "sha256": "e5982a741bbf06ac9525ea7932e1ecdda4418c071a2f160deed0d3fb647af46f"
+    },
+    "evidence/method-means.csv": {
+      "bytes": 68423,
+      "sha256": "a77e09bb3e3b7069bd94990580f409199e26140167a97282f46267cddac48ddd"
+    },
+    "evidence/comparison-summary.json": {
+      "bytes": 295601,
+      "sha256": "6dff0b1a96036e2a145ed27a0aed3e03be15b2f7b4fa86777bb5d2948c51c2c2"
+    },
+    "assets/quality-and-accuracy.png": {
+      "bytes": 77025,
+      "sha256": "d1e667c18ff6b8faf2148537c1d0dc82b4df8e7df80d5552343446cbaf29edee"
+    },
+    "assets/formal-risk-coverage.png": {
+      "bytes": 170466,
+      "sha256": "ee17bccbe4a5aea223b83338cdf5a4705e322d331b5621faae96168073fc6699"
+    },
+    "assets/accepted-error-changes.png": {
+      "bytes": 43115,
+      "sha256": "1e1d89d93957f1458dbcf826ca8a6c5e5c23e321cb31f527326287e5774cb5eb"
+    },
+    "assets/formal-single-request-cost.png": {
+      "bytes": 47944,
+      "sha256": "b754c119b1583a79ff05490d4da31c90f8629c7157dbe3ed7e6a58a27838facb"
+    }
+  },
+  "report_matches_actual_output_labels": true,
+  "accepted_error_identity_reconciled": true,
+  "formal_results_unchanged": true,
+  "new_training": false,
+  "new_scoring": false,
+  "new_timing": false,
+  "new_bootstrap": false
+}

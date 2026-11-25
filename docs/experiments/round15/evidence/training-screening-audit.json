@@ -1,0 +1,92 @@
+{
+  "kind": "round15-independent-training-audit-v1",
+  "pass": true,
+  "members": [
+    {
+      "group": 1,
+      "role": "light",
+      "seed": 143,
+      "selected_epoch": 200,
+      "training_seconds": 774.3383199999371,
+      "checkpoint_sha256": "6306580ea0798ef85b2975ca5fe4d7f044df68e07a961a0cfae1d5e4339b0fc0"
+    },
+    {
+      "group": 1,
+      "role": "teacher",
+      "seed": 10142,
+      "selected_epoch": 200,
+      "training_seconds": 1335.6592878999363,
+      "checkpoint_sha256": "2d3ad0bd795bc340a84e5dd2960e0b55132ee2dcc9b2fbd83ec59860eacbb823"
+    },
+    {
+      "group": 1,
+      "role": "teacher",
+      "seed": 10242,
+      "selected_epoch": 200,
+      "training_seconds": 1338.6872025999764,
+      "checkpoint_sha256": "faacdf5282ec1cc9f4ac977cfda621c09432ad5d5ba6e4b742ed0afb212783d8"
+    },
+    {
+      "group": 1,
+      "role": "teacher",
+      "seed": 10342,
+      "selected_epoch": 200,
+      "training_seconds": 1340.8395538998739,
+      "checkpoint_sha256": "7763da6357790cd7825923c85cc98c2379efe76d05cde063a7065e8deded463e"
+    },
+    {
+      "group": 1,
+      "role": "weighted",
+      "seed": 143,
+      "selected_epoch": 198,
+      "training_seconds": 2051.143789400041,
+      "checkpoint_sha256": "e64fea4c1ab8307a6788472a816a91696b258681658ad92f818f4f75512200b1"
+    },
+    {
+      "group": 2,
+      "role": "light",
+      "seed": 243,
+      "selected_epoch": 184,
+      "training_seconds": 752.4826656999358,
+      "checkpoint_sha256": "8a8620767f078259b5b73cb3d9afca252b81c28bcd39a2dd414dcdaecc965e6e"
+    },
+    {
+      "group": 2,
+      "role": "teacher",
+      "seed": 20142,
+      "selected_epoch": 200,
+      "training_seconds": 1381.852682299941,
+      "checkpoint_sha256": "59ca323e9fc5f699346f83983c842a78ac906838007d115a5d970d6aaabebeca"
+    },
+    {
+      "group": 2,
+      "role": "teacher",
+      "seed": 20242,
+      "selected_epoch": 200,
+      "training_seconds": 1342.8196508999972,
+      "checkpoint_sha256": "78bc5b1eaa7624f53c2e24e4cbf7bffee582abc9e5c2aff9f82bba6558d9366e"
+    },
+    {
+      "group": 2,
+      "role": "teacher",
+      "seed": 20342,
+      "selected_epoch": 200,
+      "training_seconds": 1331.0913854999235,
+      "checkpoint_sha256": "e8be597398f9608eae2bc807a3f57a2d1ba1538af40341f8ac3db255569541ea"
+    },
+    {
+      "group": 2,
+      "role": "weighted",
+      "seed": 243,
+      "selected_epoch": 181,
+      "training_seconds": 2043.427863200137,
+      "checkpoint_sha256": "0ea19ebf91ef27562efdb47a25d990bd435e99f3938b3ad55dd63cead7e46dc0"
+    }
+  ],
+  "training_count": 10,
+  "all_200_epochs": true,
+  "OOF_weights_independently_recomputed": true,
+  "trajectory_events": 1,
+  "seconds": 1.92773959999613,
+  "manifest_sha256": "189f668c7e69c748dd2c9707a59f780f9c8ab141ad0b350236daba6d98a75f18"
+}

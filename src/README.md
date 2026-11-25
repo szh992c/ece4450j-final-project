@@ -1,5 +1,9 @@
 # 源码导航
 
+第十五轮：[Train 三折／校准筛选与困难权重](round15_data.py)、[教师和辅助训练](round15_training.py)、[答案专属 LR 与主模型门控](round15_reliability.py)、[真实按需辅助及概率平均](round15_runtime.py)、[最终答案指标与接受集合迁移](round15_metrics.py)、[共享五组层次统计](round15_statistics.py)、[真实请求成本](round15_timing.py)及[阶段恢复](round15_execution.py)组成独立实验；[证据导出与登记](round15_delivery.py)用于完成态交付。[固定计划](../docs/experiments/round15/plan.md) · [执行与恢复](../docs/experiments/round15/execution.md) · [实现边界](../docs/experiments/round15/implementation.md)。
+
+本轮全部正式阶段与独立审计已结束：新加权／轻量辅助未通过两组开发筛选；原辅助参与概率平均的分类纠错与单图成本通过，但主要保留质量未稳定改善，继续保留现行方案。[前后指标及证据范围](../docs/experiments/round15/comparison.md)。
+
 第十四轮：[完整连通组与共同划分](round14_data.py)、[阶段封存／恢复](round14_execution.py)、[成员绑定和真实条件推理](round14_pipeline.py)、[拟合／阈值与可靠性特征](round14_reliability.py)、[五seed及类别内组统计](round14_statistics.py)提供新协议的五组完整pipeline。122份正式执行源码按摘要保留，原模块导入路径继续使用。[结果与证据](../docs/experiments/round14/README.md) · [脚本入口](../scripts/README.md) · [维护约定](../docs/guides/maintenance.md)。
 
 第十三轮：[conditional_auxiliary.py](conditional_auxiliary.py)定义固定三档调用、整数风险门槛与分组配对bootstrap；[conditional_auxiliary_runtime.py](conditional_auxiliary_runtime.py)让辅助只处理实际被调用行，最终类别仍来自seed42；[cinic_partitions.py](cinic_partitions.py)提取官方train／valid ImageNet来源并排除旧图与近重复；[conditional_auxiliary_evidence.py](conditional_auxiliary_evidence.py)核验冻结摘要、阶段、独立审计和工程修订。见[实验索引](../docs/experiments/round13/README.md)。

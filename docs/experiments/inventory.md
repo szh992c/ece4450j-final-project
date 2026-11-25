@@ -1,5 +1,16 @@
 # 实验产物完整清单
 
+第十五轮追加238项已完成目录，机器可读[登记表](runs.json)现有455项；此前217项及279条历史恢复映射保持原内容。所有权重、教师预测、样本难度／权重、完整评分与统计数组留在本地。原第十四轮清单及历史说明保留如下。
+
+| 第十五轮产物 | 内容与入口 |
+| --- | --- |
+| 正式训练与教师预测 | 10次训练、2,000 epoch；`outputs/experiments/round15/runs/training-20261124/` |
+| 拟合、预评分封存与统一评价 | 五组LR／Scaler／阈值、全部baseline；`runs/fitting-20261124/`、`runs/evaluation-20261124/` |
+| 正式统计与成本 | 三域各10,000次层次抽样、20进程／100块计时；`analysis/final-20261124/`、`runs/cost-20261124/` |
+| 审计与历史证据 | `audits/formal-20261124/`保存完成审计，`history/`保留试跑／中断恢复／来源失败 |
+| 最终完整清单 | `analysis/archive-20261124/inventory.json`；两遍逐文件SHA-256与执行命令见[归档核验／恢复](round15/execution.md) |
+| GitHub阅读与小型证据 | [指标比较](round15/comparison.md)、[全指标表](round15/evidence/all-metrics.csv)、[成本明细](round15/evidence/all-costs.csv)、[恢复映射](round15/recovery-map.json) |
+
 <!-- round14-inventory -->
 第十四轮及其维护新增56项登记；共217项。原161项字段及279条历史恢复映射逐项保留。
 

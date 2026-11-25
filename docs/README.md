@@ -4,9 +4,10 @@
 
 | 内容 | 入口 |
 | --- | --- |
+| 第十五轮完成：分类纠错及单图成本通过，质量未通过，保留现行方案 | [前后指标](experiments/round15/comparison.md)、[完整结果](experiments/round15/results.md)、[审计](experiments/round15/review.md)、[执行与恢复](experiments/round15/execution.md) |
 | 当前结论、证据范围与待办 | [进度总览](project-status.md) |
 | 全部历史实验、运行来源与恢复 | [实验索引](experiments/README.md)、[登记表](experiments/runs.json)、[产物清单](experiments/inventory.md) |
-| 最新五组方法／baseline／风险曲线 | [第十四轮](experiments/round14/README.md)、[曲线](experiments/round14/curves/README.md) |
+| 当前五组方法／baseline／风险曲线 | [第十四轮](experiments/round14/README.md)、[曲线](experiments/round14/curves/README.md) |
 | 第十至十三轮公开展示及小型证据 | [历史公开报告](experiments/publication/README.md) |
 | Early-exit尝试、结果与后续取舍 | [第十四轮后的评估](research/early-exit-round14-assessment.md)、[原文与作者代码核查](research/early-exit-and-low-cost-rm.md) |
 | 置信度头、剪枝与选择性风险 | [置信度头研究](research/confidence-heads-and-related-work.md)、[剪枝研究](research/pruning-and-selective-quality.md)、[成本与先例](research/rm-cost-and-prior-art.md) |

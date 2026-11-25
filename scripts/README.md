@@ -1,5 +1,22 @@
 # 脚本导航
 
+第十五轮训练、五组评价、统计与成本审计已完成，[指标比较](../docs/experiments/round15/comparison.md)建议保留现行方案。[独立阶段入口](run_pipeline_round15.py)保存完整协议流程；同一已完成suffix不重开实验，复查使用[交付核验](verify_round15_delivery.py)及[执行说明](../docs/experiments/round15/execution.md)。
+
+| 第十五轮任务 | 入口 |
+| --- | --- |
+| 教师／加权／轻量辅助训练与交叉预测 | [串行调度](train_pipeline_round15.py)、[单成员](train_member_round15.py) |
+| 真实输入与恢复最小冒烟 | [smoke_pipeline_round15.py](smoke_pipeline_round15.py) |
+| 答案专属识错 LR、原型及校准 | [fit_pipeline_round15.py](fit_pipeline_round15.py) |
+| 全组合评分、固定筛选和 STL train 来源核验 | [评分](evaluate_pipeline_round15.py)、[筛选](select_pipeline_round15.py)、[来源](prepare_sources_round15.py) |
+| 五组统计与真实按需计时 | [统计](analyze_pipeline_round15.py)、[成本](benchmark_pipeline_round15.py) |
+| 原始预测独立复算与权重重放 | [质量审计](audit_pipeline_round15.py)、[成本审计](audit_cost_round15.py) |
+| 报告、小型证据与追加登记 | [report_pipeline_round15.py](report_pipeline_round15.py) |
+| 全部正式进程退出后的指标、来源及完整归档核验 | [verify_round15_delivery.py](verify_round15_delivery.py) |
+| 已审计结果的易懂比较、均值表与图 | [describe_auxiliary_comparison.py](describe_auxiliary_comparison.py) |
+| 实际暂存源码、公开副本及克隆后链接核验 | [verify_auxiliary_publication.py](verify_auxiliary_publication.py) |
+
+第十四轮完成态只读兼容核验使用[verify_completed_round14.py](verify_completed_round14.py)，按原始源码清单复查封存结果，不重新训练、评分或计时。后续轮新增模块后，原封存接续的动态发现列表与当时清单可能不同；使用此入口保留原摘要。
+
 后续维护新增[clean_reproducible_caches.ps1](clean_reproducible_caches.ps1)：默认只盘点当前源码和本地工具环境的`__pycache__`，`-Apply`才删除；必须核对源码副本、Git跟踪状态、路径及SHA-256，历史实验和归档排除。调用与实际凭证见[本次整理](../docs/experiments/shared/history/maintenance-20261122-followup/README.md)。
 
 <!-- round14-current -->

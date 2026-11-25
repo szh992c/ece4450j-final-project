@@ -22,6 +22,14 @@ docs/experiments/round12/results.md -text whitespace=cr-at-eol
 docs/experiments/round13/results.md -text whitespace=cr-at-eol
 docs/experiments/round13/report-binding.json -text whitespace=cr-at-eol
 docs/experiments/round14/** -text whitespace=cr-at-eol
+# Round15 implementation and copied evidence are bound to their original bytes.
+docs/experiments/round15/** -text whitespace=cr-at-eol
+scripts/*round15.py -text whitespace=cr-at-eol
+scripts/verify_round15_delivery.py -text whitespace=cr-at-eol
+scripts/describe_auxiliary_comparison.py -text whitespace=cr-at-eol
+scripts/verify_auxiliary_publication.py -text whitespace=cr-at-eol
+src/round15*.py -text whitespace=cr-at-eol
+tests/test_round15_pipeline.py -text whitespace=cr-at-eol
 # The original failure traceback contains a trailing space bound by SHA-256.
 docs/experiments/round14/cost-precision/original-audit-failure.txt -text whitespace=cr-at-eol,-blank-at-eol
 scripts/*round14.py -text whitespace=cr-at-eol

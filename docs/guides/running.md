@@ -1,5 +1,9 @@
 # 运行与复现指南
 
+第十五轮 `20261124` 已完成全部正式阶段并退出，结论见[指标比较](../experiments/round15/comparison.md)。本地复查使用 `python -X utf8 -u -m scripts.verify_round15_delivery --suffix 20261124 --output outputs/experiments/round15/analysis/archive-20261124 --test-evidence outputs/experiments/round15/audits/complete-verification-with-delivery-entry-20261124.json`，核对原始接受整数、源码、登记与两遍全文件SHA-256；不重复启动训练或计时。完整阶段命令、同设置恢复和已完成状态的边界见[执行说明](../experiments/round15/execution.md)与[实现边界](../experiments/round15/implementation.md)。
+
+第十四轮原完成态使用 `python -X utf8 -u -m scripts.verify_completed_round14` 只读复查。当新增实验文件使原动态源码清单变化时，不修改旧封存清单或重开实验。
+
 第十四轮采用显式 seed／group／main、aux-A、aux-B 角色与整组隔离 manifest，十五个成员各 200 epoch，完整实验及六阶段独立审计已完成。[结果](../experiments/round14/results.md)、[执行与恢复](../experiments/round14/execution.md)与[补充成本精度证据](../experiments/round14/cost-precision/README.md)记录正式源码及同数据审计恢复；254 项正式完整测试与 2 项补充核心回归分别保存。
 
 第十二轮冻结候选确认已完成，见[指标／成本与复核](../experiments/round12/results.md)。原运行目录不可覆盖；新审计使用`python -m scripts.audit_independent_confirmation_round12 selection|quality|cost --run outputs/experiments/round12/runs/independent-confirmation-20261119 --output outputs/experiments/round12/audits/YOUR_NEW_AUDIT`，只复算保存产物，不重新训练或计时，已封存运行不追加审计指针。原第十一轮失败目录保持原字节，Demo和课程提交包未自动升级。
@@ -104,8 +108,8 @@ python -m src.demo --image outputs/final-analysis-20261115-002450-037160/case-2-
 
 ## 课程提交与解压复现
 
-- [课程材料包](../../outputs/course-materials/course-materials.zip)：PDF、PPTX、来源稿和图片。
-- [完整复现包](../../outputs/course-materials/reproduction-package.zip)：另含代码、模型、冻结协议和完整最终预测记录。
+- 课程材料包：本地 `outputs/course-materials/course-materials.zip`，包含PDF、PPTX、来源稿和图片。
+- 完整复现包：本地 `outputs/course-materials/reproduction-package.zip`，另含代码、模型、冻结协议和完整最终预测记录；大型ZIP不随Git仓库上传。
 - [课程材料索引、运行命令与待补信息](../course/README.md)。
 
 解压完整复现包并安装项目依赖后，从解压根目录运行 `python -m scripts.replay_submission`，无需下载图片即可重算全部 13 条件、8 种方法的指标并生成核心图表。运行 Demo 前用 `python -m scripts.relocate_protocol` 生成本地路径的协议副本，再通过 `--protocol outputs/final-protocol-local.json` 传入；原协议和资产摘要保留不变。

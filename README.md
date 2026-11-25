@@ -2,6 +2,8 @@
 
 图像分类错误检测与低可靠性拒答项目。当前方法正式名称为**风险引导的按需辅助错误检测（Risk-Guided Conditional Auxiliary Error Detection）**：先完成 ResNet-18 主模型推理，用初始错误评分决定是否调用辅助模型，再给出可靠性与接受决定。主模型的类别预测保持不变。
 
+**第十五轮训练、五组正式评价、统计和成本审计已完成，继续保留现行方案。** 加权／轻量辅助均未通过两组开发筛选；入选方案使用原 ResNet-18 辅助，调用时等权平均两个分类概率。4,458张STL同来源新样本的干净准确率从82.2746%提高到83.0462%，但保留90%结果的平均风险M从18.6444%变为18.6594%，没有稳定改善。分类纠错及单图成本通过，主要质量与质量保持未通过；相对原全量辅助，CINIC／STL单图平均节省36.36%／39.10%。见[前后指标与结论](docs/experiments/round15/comparison.md)、[开发比较](docs/experiments/round15/development.md)、[正式全结果](docs/experiments/round15/results.md)和[执行与恢复](docs/experiments/round15/execution.md)。
+
 **第十四轮五组完整 pipeline 与 STL-10 九类确认已完成。** 按需辅助 A 相对 MSP 的平均风险 M 在 CINIC 降低 **0.6689 pp**、STL 降低 **0.6305 pp**；五组均改善，两域的 seed t95 与层次 bootstrap95 区间均低于零。相对始终调用辅助的预定质量保持目标未通过，三成员 Deep Ensemble 的绝对风险最低。M 为干净与配对受扰 risk@90 的平均值，越低越好。完整数值见[正式结果与证据](docs/experiments/round14/README.md)，原实验键保留在协议与来源数据中用于复现。
 
 按需辅助 A 单图耗时约为 MSP 的 **1.40／1.33 倍**。相对始终调用辅助的原始节省 **98.10%／42.61%** 分别受到系统睡眠和原因未知慢请求影响；事后共同去除对应块后的节省点数为 **34.69%／38.33%**，没有新增区间，不替代正式判据。[成本异常及来源](docs/experiments/round14/cost-events/README.md)保留全部原值。
@@ -12,6 +14,7 @@
 
 | 要看什么 | 入口 |
 | --- | --- |
+| 第十五轮辅助差异化、按需纠错与新样本结果 | [指标比较](docs/experiments/round15/comparison.md)、[完整结果](docs/experiments/round15/results.md)、[阶段与归档核验](docs/experiments/round15/execution.md) |
 | 当前五组实验、全部 baseline 与统计区间 | [第十四轮](docs/experiments/round14/README.md)、[风险—覆盖率曲线](docs/experiments/round14/curves/README.md) |
 | 已试方法及每轮停止原因 | [实验索引](docs/experiments/README.md)、[当前状态](docs/project-status.md) |
 | Early-exit 是否值得继续 | [本次评估](docs/research/early-exit-round14-assessment.md)、[原文与作者代码核查](docs/research/early-exit-and-low-cost-rm.md) |

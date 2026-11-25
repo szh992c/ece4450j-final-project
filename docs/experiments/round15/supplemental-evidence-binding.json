@@ -1,0 +1,53 @@
+{
+  "schema": "round15-supplemental-small-evidence-bindings-v1",
+  "copies": {
+    "evidence/auxiliary-differentiation-development-reconciliation-20261125.json": {
+      "source": "outputs/experiments/round15/audits/auxiliary-differentiation-development-reconciliation-20261125.json",
+      "bytes": 20001,
+      "sha256": "f248957d791adfd38788896a08b97e2b6bfdc9c0ccc37e5ae70f9fdc1f8e962c"
+    },
+    "evidence/completed-screening-training-reconciliation-20261124.json": {
+      "source": "outputs/experiments/round15/audits/completed-screening-training-reconciliation-20261124.json",
+      "bytes": 12494,
+      "sha256": "8f3a94e6e3d18a0cc9a65634c2dd170ab147892bfbdea4feb45ad55b3f86901c"
+    },
+    "evidence/three-domain-raw-prediction-reconciliation-20261125.json": {
+      "source": "outputs/experiments/round15/audits/three-domain-raw-prediction-reconciliation-20261125.json",
+      "bytes": 83976,
+      "sha256": "e31d8a505f7ff63018ec97846a83d23dd06265fc2434da502cfa43aed4dcfab2"
+    },
+    "evidence/CIFAR-single-view-raw-reconciliation-20261125.json": {
+      "source": "outputs/experiments/round15/audits/CIFAR-single-view-raw-reconciliation-20261125.json",
+      "bytes": 147241,
+      "sha256": "8fe0cfcd9fc20d4ee341c07e33c91902ed9320005130fe1f60957b90e720aea5"
+    },
+    "evidence/complete-verification-with-delivery-entry-20261124.json": {
+      "source": "outputs/experiments/round15/audits/complete-verification-with-delivery-entry-20261124.json",
+      "bytes": 1130,
+      "sha256": "72151058cd6d64e3b1567fccc2963943b53199c45cbe61df27120bbefb4a2b36"
+    },
+    "evidence/implementation-local-followup-review-20261125.json": {
+      "source": "outputs/experiments/round15/audits/implementation-local-followup-review-20261125.json",
+      "bytes": 3795,
+      "sha256": "afa652c61896fe7d5c4d90a6534507af80aa790814899fb7ae5d5ef401eac208"
+    },
+    "evidence/postprocessing-final-local-review-20261125.json": {
+      "source": "outputs/experiments/round15/audits/postprocessing-final-local-review-20261125.json",
+      "bytes": 3540,
+      "sha256": "d4840b2957ad3ff901cc60ffe720efb66d1c359e4c55574915c33848c185e41a"
+    },
+    "evidence/delivery-verification.json": {
+      "source": "outputs/experiments/round15/analysis/archive-20261124/delivery-verification.json",
+      "bytes": 1409,
+      "sha256": "f0c154e39e28502e11f25216928b1b1e136009fef6100d13c05f0b376b1e45db"
+    },
+    "evidence/publication-compatibility-local-review-20261125.json": {
+      "source": "outputs/experiments/round15/analysis/archive-20261124/publication-compatibility-local-review-20261125.json",
+      "bytes": 1705,
+      "sha256": "e02a32b567b1b5fa0011293138c7ea858a188bc8c27e2ade70afe0087e47bbc0"
+    }
+  },
+  "formal_audits_still_required": true,
+  "isolated_subagent_review_completed": false,
+  "original_records_unchanged": true
+}

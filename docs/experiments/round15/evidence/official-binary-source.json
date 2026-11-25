@@ -1,0 +1,23 @@
+{
+  "files": {
+    "stl10_binary.tar.gz": {
+      "bytes": 2640397119,
+      "md5": "91f7769df0f17e558f3565bffb0c7dfb",
+      "sha256": "f31fd99273a1acb8609c8db427cebb1de3f71de77758cdc0e22956e1289b9866"
+    },
+    "train_X.bin": {
+      "bytes": 138240000,
+      "md5": "918c2871b30a85fa023e0c44e0bee87f",
+      "sha256": "fd6ff6b82df7f3bdb4c3a506888012a65a9a1e7fdf5efc0078570737bfa39d82"
+    },
+    "train_y.bin": {
+      "bytes": 5000,
+      "md5": "5a34089d4802c674881badbb80307741",
+      "sha256": "0cd44363fdaae70fdc79bc8a500aef0436bf2476db3292726814afed629d40dc"
+    }
+  },
+  "official_md5_verified": true,
+  "official_page": "https://cs.stanford.edu/~acoates/stl10/",
+  "decoder": "RGB; Pillow bilinear to32; ten class probabilities",
+  "package_previous_source_sha256": "dc9fb9d5f3fcd83f8009c62e1aaa3e9eaa807c429180e5fec53ec701a85d33d4"
+}

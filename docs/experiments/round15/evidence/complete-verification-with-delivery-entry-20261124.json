@@ -1,0 +1,16 @@
+{
+  "kind": "round15-full-verification-with-delivery-entry-v1",
+  "pass": true,
+  "verified_at": "2026-11-24T22:11:33.885546+08:00",
+  "test_count": 267,
+  "python_source_files": 243,
+  "includes_final_delivery_verifier": true,
+  "command_record": "outputs/experiments/round15/audits/commands/complete-verification-with-delivery-entry/attempt-001-command.json",
+  "stdout": "outputs/experiments/round15/audits/commands/complete-verification-with-delivery-entry/attempt-001-stdout.txt",
+  "stderr": "outputs/experiments/round15/audits/commands/complete-verification-with-delivery-entry/attempt-001-stderr.txt",
+  "source_manifest": "outputs/experiments/round15/audits/commands/complete-verification-with-delivery-entry/verified-source-sha256.json",
+  "command_record_sha256": "ad2ea119e159e75d4e25e648f52b7040519b4313ad163b8ed545866cb2a5f380",
+  "stdout_sha256": "df6b9ed960120f98535d06b369726ed8f997a17bc5cb46db56c08a94c00d3786",
+  "stderr_sha256": "ec299805a07f7a151296899323c5b6ab3ab9de744d5388d0b72e1b86a7d7d762",
+  "source_manifest_sha256": "829631a5d0a9198d8621e296692a7e65250b8911fa7346b31b93364b75d2a9ba"
+}

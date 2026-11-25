@@ -1,8 +1,10 @@
 # 实验进度总览
 
-更新日期：2026-11-22。本页是当前状态入口；各轮原方案、报告、模型和协议保持历史版本。
+更新日期：2026-11-25。本页是当前状态入口；各轮原方案、报告、模型和协议保持历史版本。
 
-本次仓库管理已归档旧导航、补充可再生缓存清理入口，并集中说明[early-exit 历史结果与后续取舍](research/early-exit-round14-assessment.md)；删除数量、来源及核验见[整理记录](experiments/shared/history/maintenance-20261122-followup/README.md)。双语演示与课程 presentation 的 PPT／PDF 现已同步第十四轮，8 主讲＋4 隐藏问答，PowerPoint 原生渲染与 12 页 PDF／Poppler 核验通过，见[下载和验证](presentations/current-method-20261120/README.md)。其他课程 PDF／历史 ZIP 保留各自 B3 版本；本次材料修改没有新增实验。
+第十五轮全部正式阶段已完成：10次训练、2,000 epoch累计3.8034小时，两组开发筛选后固定原辅助、现行风险调用与按需概率平均；加权和轻量辅助均未入选。新增STL纳入4,458张同来源新样本、4,451独立组，五组封存后统一评价。干净准确率82.2746%→83.0462%，M为18.6444%→18.6594%；分类纠错通过，主要质量、历史平均不退化及质量保持未通过，继续保留第十四轮现行方案。正式20个先后新进程、100个计时块与成本独立复算完成；CINIC／STL单图相对原全量辅助节省36.36%／39.10%，预定单图成本通过。267项完整测试、35,279,590分数字段、三域各10,000次统计、1,032,000计时请求及真实权重重放通过。三折为13,000／12,998／12,994张，CINIC校准／筛选为33,714／33,710张。详见[指标比较](experiments/round15/comparison.md)、[完整结果](experiments/round15/results.md)、[开发比较](experiments/round15/development.md)、[审计](experiments/round15/review.md)及[归档核验与恢复](experiments/round15/execution.md)。
+
+此前仓库管理已归档旧导航、补充可再生缓存清理入口，并集中说明[early-exit 历史结果与后续取舍](research/early-exit-round14-assessment.md)；删除数量、来源及核验见[整理记录](experiments/shared/history/maintenance-20261122-followup/README.md)。双语演示与课程 presentation 已重构为11主讲＋5隐藏问答，使用第十四轮结果与错误案例，PowerPoint原生渲染和16页PDF／Poppler核验已完成，见[下载和验证](presentations/current-method-20261120/README.md)。其他课程PDF／历史ZIP保留各自B3版本；本轮实验尚未同步课件。
 
 第十四轮已完成十五个主干 3,000 epoch、五组拟合封存、75 项评分、两域统计与 20 进程／100 块成本。C25-A 相对 MSP 的五组平均 M 差为 CINIC -0.6689 pp、STL 九类 -0.6305 pp；两域 seed t95 与层次 bootstrap95 区间均低于零，五组全部改善。相对完整 R1 的质量保持目标未通过。 STL 原始单图相对完整 R1-A 平均节省 42.61%，相对 MSP 耗时 1.326 倍。CINIC 原始节省 98.10% 含一条与Windows睡眠对应的 22,303.5 秒请求，STL 原值另含原因未知的46.37秒请求。事后共同去除含超过1秒请求的块后，CINIC／STL 节省点数为 34.69%／38.33%，不替代正式区间或判据。 [正式结果](experiments/round14/results.md) · [原始数值复核](experiments/round14/delivery/README.md) · [精度恢复](experiments/round14/cost-precision/README.md) · [支持归档](experiments/round14/archives-support.md)。
 
@@ -12,6 +14,7 @@
 
 | 阶段 | 状态 | 已完成内容与主要结论 | 详细记录 |
 | --- | --- | --- | --- |
+| 第十五轮：辅助差异化与按需纠错 | 训练、五组评价、统计、成本及审计完成 | 新辅助未胜；原辅助概率平均提高准确率，单图成本通过，保留质量未稳定改善，继续保留现行方案 | [前后指标](experiments/round15/comparison.md)、[全结果](experiments/round15/results.md)、[审计](experiments/round15/review.md) |
 | 第十四轮：五组完整pipeline与STL确认 | 完整实验／六阶段审计／归档完成 | 15成员3000epoch；C25-A主收益两域通过，完整R1质量保持未通过，完整成本含保留异常 | [结果](experiments/round14/results.md)、[成本观察](experiments/round14/cost-events/README.md)、[归档](experiments/round14/archives-support.md) |
 | 第十三轮：按需调用辅助模型 | 完成，质量、复验与三池成本通过 | 25%开发档位；valid主版M相对MSP下降0.598510pp，实际调用19.33%／25.30%；三池单图节省29.65%–38.04% | [结果](experiments/round13/results.md)、[复核](experiments/round13/review.md) |
 | 第十二轮：冻结R1独立确认 | 完成，质量及复验通过，成本已测 | CINIC同预算M下降0.273880pp，配对区间支持正收益；两次前向单图约为同轮正式RM的1.75倍，高置信漏错仍多 | [结果](experiments/round12/results.md)、[计划](experiments/round12/plan.md)、[复核](experiments/round12/review.md) |
@@ -41,15 +44,15 @@
 | --- | --- | --- | --- |
 | C25-A／B，第十四轮 | 完整main前向后按R0阈值调用对应辅助；输出main类别 | 当前固定五组方法；A为正式版，B为预定复验 | [五组拟合／封存入口](experiments/round14/execution.md) |
 | R0／R1-A／B，第十四轮 | 每组用相同Fit重新拟合；R1全量调用对应辅助 | 本轮完整质量与成本对照 | [正式结果与全部baseline](experiments/round14/results.md) |
-| 历史主 ResNet-18 | 冻结的十分类器 | 第十三轮及以前与Demo；第十四轮另按新分组重训五组main/A/B | [best.pt](../outputs/experiments/baseline/runs/train-20261114-154340-749171/best.pt) |
-| RM-Clean | 最初的四特征 LR（包含 Feature Norm） | 正式主实验与 Demo 默认方法 | [冻结协议](../outputs/experiments/main/runs/final-protocol-v1.json) |
-| C／C-Clean／C-LR | 三个输出摘要＋原型差＋两个稳定性信号，共六列 | 历史结果参照，后续取消其多次变换新实验；三个名字指同一方案 | [第二轮模型包中的 C](../outputs/experiments/round02/runs/reliability-round2-20261115-135444-151748/models.joblib) |
-| A-LR | 三个输出摘要＋原型差，共四列；一次主干 | 后续低成本完整推理参照；内部开发比较时按当前 Fit 重拟合 | [第二轮模型包中的 A](../outputs/experiments/round02/runs/reliability-round2-20261115-135444-151748/models.joblib) |
-| D／D-Clean／D-LR | C 再加两列连续距离，共八列 | 保留对照，存在域间取舍 | [第二轮模型包中的 D](../outputs/experiments/round02/runs/reliability-round2-20261115-135444-151748/models.joblib) |
-| C-HGB、Aux-LR、Aux-HGB | 树融合或独立辅助模型的分歧特征 | 第四轮已评估候选，未升级为正式主模型 | [第四轮融合模型包](../outputs/experiments/round04/runs/reliability-round4-finish-20261115-153056-846355/models.joblib) |
-| 辅助 ResNet-20 | 272,474 参数、独立初始化、固定 120 轮 | 只为第四轮提供额外信号；不修改主预测类别 | [last.pt](../outputs/experiments/round04/runs/reliability-round4-auxiliary-20261115-152324-474409/last.pt) |
-| Linear-BCE／MLP-BCE／MLP-TCP | 完整 512 维表示上的三个头家族，各三个 seed | 第五轮已评估；未替换 C-LR 或正式方法 | [九个头及训练折 scaler](../outputs/experiments/round05/runs/reliability-round5-development-20261115-172552-446143/heads.pt) |
-| ConfidNet-Head／ConfidNet-FT20 | 原版 400 宽深头及独立置信度编码器流程的 ResNet-18 适配，seed=42 | 第六轮已评估；最佳头 epoch102，微调选回 epoch0，两个选优版本分数相同 | [权重与训练记录](../outputs/experiments/round06/runs/confidnet-r18-train-20261115-203353-588203) |
+| 历史主 ResNet-18 | 冻结的十分类器 | 第十三轮及以前与Demo；第十四轮另按新分组重训五组main/A/B | [训练与本地权重说明](experiments/baseline/classifier-training.md) |
+| RM-Clean | 最初的四特征 LR（包含 Feature Norm） | 正式主实验与 Demo 默认方法 | [冻结协议与复现说明](experiments/main/results.md) |
+| C／C-Clean／C-LR | 三个输出摘要＋原型差＋两个稳定性信号，共六列 | 历史结果参照，后续取消其多次变换新实验；三个名字指同一方案 | [第二轮模型包中的 C](experiments/round02/results.md) |
+| A-LR | 三个输出摘要＋原型差，共四列；一次主干 | 后续低成本完整推理参照；内部开发比较时按当前 Fit 重拟合 | [第二轮模型包中的 A](experiments/round02/results.md) |
+| D／D-Clean／D-LR | C 再加两列连续距离，共八列 | 保留对照，存在域间取舍 | [第二轮模型包中的 D](experiments/round02/results.md) |
+| C-HGB、Aux-LR、Aux-HGB | 树融合或独立辅助模型的分歧特征 | 第四轮已评估候选，未升级为正式主模型 | [第四轮融合模型包与恢复](experiments/round04/results.md) |
+| 辅助 ResNet-20 | 272,474 参数、独立初始化、固定 120 轮 | 只为第四轮提供额外信号；不修改主预测类别 | [第四轮辅助训练与权重](experiments/round04/results.md) |
+| Linear-BCE／MLP-BCE／MLP-TCP | 完整 512 维表示上的三个头家族，各三个 seed | 第五轮已评估；未替换 C-LR 或正式方法 | [九个头及训练折 scaler](experiments/round05/results.md) |
+| ConfidNet-Head／ConfidNet-FT20 | 原版 400 宽深头及独立置信度编码器流程的 ResNet-18 适配，seed=42 | 第六轮已评估；最佳头 epoch102，微调选回 epoch0，两个选优版本分数相同 | [权重与训练记录](experiments/round06/results.md) |
 
 “正式 RM-Clean”与“探索 C-Clean／C-LR”不是同一个模型，不能因名字相近混用。风险、覆盖率和 AUROC 也分别回答不同问题。
 
@@ -90,20 +93,22 @@ Aux-LR 的干净 AUROC 相比 C-LR 增加约 0.0052，配对区间支持小幅�
 
 第十四轮另按近重复连通组划分Train 38,992／Validation 3,901／Fit 2,926／开发留出2,921，共用同一划分；CINIC train开发67,424、历史确认65,897、STL九类7,172。所有模型和阈值在确认评分前封存。上述CINIC确认与STL现在均已评分，后续调参复用只能作历史比较。[本轮来源与隔离](experiments/round14/results.md)
 
+第十五轮沿用上述划分，将CINIC开发按完整组拆为校准33,714／筛选33,710张。新增确认使用来源审计通过的STL官方train九类4,458张／4,451组，属于同来源新样本，已在配方冻结后评分；后续使用也应标为历史数据。[辅助训练比较](experiments/round15/development.md) · [本轮完整指标](experiments/round15/results.md)
+
 后续可用已有数据继续开发诊断，但不能把反复选模后的同一批结果重新称为独立新验证。
 
 ## 5. 尚未做的事情
 
 1. **新增开发需要新的有界计划**：第九轮保留停止状态，第十二轮固定候选独立确认已完成；进一步改变特征、覆盖预算、辅助seed或路线后，需要未使用的确认数据。完整重训作者VGG、ConfidNet多训练种子与其他微调配方未执行；本次未自动升级Demo或课程材料。
-2. **团队人工核验与排练**：技术材料已整合两个原实验和ensemble，8页主讲预算420秒；尚无真实团队排练时长记录，需各成员解释完整流程与问答。MC dropout未做，温度缩放仍为可选项，无课程要求继续剪枝。
+2. **团队人工核验与排练**：当前双语课件为11页主讲＋5页隐藏问答，使用第十四轮方法与错误案例；尚无真实团队排练时长记录，需各成员解释完整流程与问答。MC dropout未做，温度缩放仍为可选项，无课程要求继续剪枝。
 3. **团队贡献与提交证据**：两位成员的姓名／学号已填写，实质贡献表与人工核验记录待补，平台提交和最新Canvas安排尚未核验。课程PDF的日期、7＋3分钟时长与AI允许范围已记录，报告页数和幻灯片数量没有规定上限。
-4. **版本提交**：第十四轮正式实验已于`a77060c`发布；本次维护与early-exit研究说明单独提交，实际远端状态以Git历史和本次最终回复为准。数据、权重和大型输出继续留本地。
+4. **版本提交与材料同步**：第十四轮正式实验已于`a77060c`发布；第十五轮代码、中文报告与小型证据通过当前暂存检查后正常发布，实际远端状态以Git历史和最终交付凭证为准。第十五轮结果尚未同步课件，数据、权重和大型输出继续留本地。
 
 ## 6. 证据与当前限制
 
 第十四轮254项完整测试、2项补充精度回归与六阶段审计已通过；从logits／标签复算22,337,590个分数、统计重建2,200,000个风险字段、成本重建2,088,000个请求并有真实权重重放。睡眠／慢请求和原精度失败保留；隔离子agent评审未完成。[实际凭证](experiments/round14/delivery/README.md)
 
-历史第十二轮：217项完整测试与pip check通过，来源、585指标字段／2,000配对bootstrap、125,280成本调用／84统计字段独立复算；49,267原图视图案例及历史摘要保护的最终核验见[交付清单](../outputs/experiments/round12/audits/delivery-20261119/delivery-verification.json)。prepare遗漏的间接源码绑定以评分后工程修订保存，不能称起跑时已有完整冻结；高置信错误和固定阈值覆盖迁移完整报告。
+历史第十二轮：217项完整测试与pip check通过，来源、585指标字段／2,000配对bootstrap、125,280成本调用／84统计字段独立复算；49,267原图视图案例及历史摘要保护的最终核验见[交付与复核说明](experiments/round12/review.md)，完整本地凭证为 `outputs/experiments/round12/audits/delivery-20261119/delivery-verification.json`。prepare遗漏的间接源码绑定以评分后工程修订保存，不能称起跑时已有完整冻结；高置信错误和固定阈值覆盖迁移完整报告。
 
 历史B3：686个指标字段独立复算、全部保存比较区间／540行计时复算、45组显式bootstrap核对与1,152个预测重推，最大logit差0。来源关联回归测试防止混用评估和审计；当前完整测试、成品／ZIP与解包回放检查见课程交付记录。原始数据不打包，恢复训练状态保留但未断电演练。
 

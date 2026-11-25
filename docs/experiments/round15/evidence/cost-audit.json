@@ -1,0 +1,135 @@
+{
+  "kind": "round15-independent-cost-audit-v1",
+  "pass": true,
+  "cost_manifest_sha256": "ce23fdb1792da591f8be7c3107a2c81bff1effcdbdc3d51dac5d7cd4d948b891",
+  "raw_requests_reconstructed": 1032000,
+  "fresh_workers": [
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "process": 0,
+      "pid": 245664
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 1,
+      "process": 1,
+      "pid": 241724
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "process": 0,
+      "pid": 248448
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 2,
+      "process": 1,
+      "pid": 249864
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "process": 0,
+      "pid": 250112
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 3,
+      "process": 1,
+      "pid": 231168
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "process": 0,
+      "pid": 239188
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 4,
+      "process": 1,
+      "pid": 249924
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "process": 0,
+      "pid": 240512
+    },
+    {
+      "domain": "cinic-valid",
+      "group": 5,
+      "process": 1,
+      "pid": 249132
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "process": 0,
+      "pid": 251952
+    },
+    {
+      "domain": "stl",
+      "group": 1,
+      "process": 1,
+      "pid": 245984
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "process": 0,
+      "pid": 226668
+    },
+    {
+      "domain": "stl",
+      "group": 2,
+      "process": 1,
+      "pid": 244224
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "process": 0,
+      "pid": 229420
+    },
+    {
+      "domain": "stl",
+      "group": 3,
+      "process": 1,
+      "pid": 250732
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "process": 0,
+      "pid": 253736
+    },
+    {
+      "domain": "stl",
+      "group": 4,
+      "process": 1,
+      "pid": 253728
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "process": 0,
+      "pid": 257936
+    },
+    {
+      "domain": "stl",
+      "group": 5,
+      "process": 1,
+      "pid": 167864
+    }
+  ],
+  "all_10000_paired_draws_regenerated": true,
+  "batch128_unit": "whole request",
+  "real_weight_replay_requests": 190,
+  "unknown_slow_requests_retained": true,
+  "trajectory_events": 3,
+  "seconds": 65.1135765999934,
+  "manifest_sha256": "443a7f14e5bd207030d787f3e4b08ba737b4e717cedcc52d072822d8848c435d"
+}

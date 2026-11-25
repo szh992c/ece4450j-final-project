@@ -1,0 +1,120 @@
+{
+  "kind": "round15-independent-fit-audit-v1",
+  "pass": true,
+  "LR_gradients": [
+    {
+      "group": 1,
+      "auxiliary": "original",
+      "answer": "R0",
+      "gradient_max": 4.055378585610548e-07
+    },
+    {
+      "group": 1,
+      "auxiliary": "original",
+      "answer": "main",
+      "gradient_max": 6.192416535748518e-07
+    },
+    {
+      "group": 1,
+      "auxiliary": "original",
+      "answer": "average",
+      "gradient_max": 9.685516921400595e-07
+    },
+    {
+      "group": 1,
+      "auxiliary": "light",
+      "answer": "R0",
+      "gradient_max": 4.055378585610548e-07
+    },
+    {
+      "group": 1,
+      "auxiliary": "light",
+      "answer": "main",
+      "gradient_max": 2.50577236464173e-07
+    },
+    {
+      "group": 1,
+      "auxiliary": "light",
+      "answer": "average",
+      "gradient_max": 7.805687050096554e-07
+    },
+    {
+      "group": 1,
+      "auxiliary": "weighted",
+      "answer": "R0",
+      "gradient_max": 4.055378585610548e-07
+    },
+    {
+      "group": 1,
+      "auxiliary": "weighted",
+      "answer": "main",
+      "gradient_max": 8.362645393538998e-07
+    },
+    {
+      "group": 1,
+      "auxiliary": "weighted",
+      "answer": "average",
+      "gradient_max": 8.754557033362865e-07
+    },
+    {
+      "group": 2,
+      "auxiliary": "original",
+      "answer": "R0",
+      "gradient_max": 2.147290384120048e-07
+    },
+    {
+      "group": 2,
+      "auxiliary": "original",
+      "answer": "main",
+      "gradient_max": 9.083637105943964e-07
+    },
+    {
+      "group": 2,
+      "auxiliary": "original",
+      "answer": "average",
+      "gradient_max": 1.4151508823155926e-07
+    },
+    {
+      "group": 2,
+      "auxiliary": "light",
+      "answer": "R0",
+      "gradient_max": 2.147290384120048e-07
+    },
+    {
+      "group": 2,
+      "auxiliary": "light",
+      "answer": "main",
+      "gradient_max": 9.264432257018521e-07
+    },
+    {
+      "group": 2,
+      "auxiliary": "light",
+      "answer": "average",
+      "gradient_max": 5.458092533278851e-07
+    },
+    {
+      "group": 2,
+      "auxiliary": "weighted",
+      "answer": "R0",
+      "gradient_max": 2.147290384120048e-07
+    },
+    {
+      "group": 2,
+      "auxiliary": "weighted",
+      "answer": "main",
+      "gradient_max": 5.723417755747542e-07
+    },
+    {
+      "group": 2,
+      "auxiliary": "weighted",
+      "answer": "average",
+      "gradient_max": 5.99139640461736e-07
+    }
+  ],
+  "Train_only_prototypes_verified": true,
+  "actual_answer_labels_verified": true,
+  "calibration_gates_and_clean_cutoffs_independently_recomputed": 106,
+  "trajectory_events": 3,
+  "seconds": 166.95105439999315,
+  "manifest_sha256": "9080717734712215f7fa5214c218a05fa03fda3e493918e75e4a1ded814cc89f"
+}

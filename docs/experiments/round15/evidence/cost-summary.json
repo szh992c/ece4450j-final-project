@@ -1,0 +1,363 @@
+{
+  "kind": "round15-formal-cost-v1",
+  "recipe": "original/risk/average",
+  "domains": {
+    "cinic-valid": {
+      "methods": {
+        "MSP": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 2.73782033203125,
+            "pooled_p95_ms": 3.908204999999999,
+            "mean_seed_p95_ms": 3.901998999999999,
+            "throughput_images_s": 365.2540629859658,
+            "call_rate": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 18.845136375000003,
+            "pooled_p95_ms": 20.084905,
+            "mean_seed_p95_ms": 20.041866,
+            "throughput_images_s": 6792.203433974883,
+            "call_rate": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        },
+        "Current": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.77519776953125,
+            "pooled_p95_ms": 6.661704999999999,
+            "mean_seed_p95_ms": 6.626436999999998,
+            "throughput_images_s": 264.88678502375933,
+            "call_rate": 0.2208984375,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 25.47187825,
+            "pooled_p95_ms": 29.23387,
+            "mean_seed_p95_ms": 29.042989999999996,
+            "throughput_images_s": 5025.149647140764,
+            "call_rate": 0.2208984375,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        },
+        "Original-always": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 5.840585131835938,
+            "pooled_p95_ms": 8.005204999999998,
+            "mean_seed_p95_ms": 8.029876999999999,
+            "throughput_images_s": 171.21572195723797,
+            "call_rate": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 37.451928875,
+            "pooled_p95_ms": 39.668,
+            "mean_seed_p95_ms": 39.593004,
+            "throughput_images_s": 3417.7144901458696,
+            "call_rate": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        },
+        "Selected": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.7171672861328124,
+            "pooled_p95_ms": 6.591409999999998,
+            "mean_seed_p95_ms": 6.565417999999999,
+            "throughput_images_s": 269.02205981704924,
+            "call_rate": 0.2208984375,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 24.95504925,
+            "pooled_p95_ms": 28.593844999999998,
+            "mean_seed_p95_ms": 28.783858999999996,
+            "throughput_images_s": 5129.222495924348,
+            "call_rate": 0.2208984375,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        },
+        "Selected-always": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 5.878142724609375,
+            "pooled_p95_ms": 8.033914999999995,
+            "mean_seed_p95_ms": 8.061063,
+            "throughput_images_s": 170.12176240862777,
+            "call_rate": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 37.225541625,
+            "pooled_p95_ms": 39.319715,
+            "mean_seed_p95_ms": 39.268676,
+            "throughput_images_s": 3438.4993317071717,
+            "call_rate": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        }
+      },
+      "comparisons": {
+        "1": {
+          "relative_current_mean_increase": -0.015371508180786808,
+          "relative_current_p95_increase": -0.009208417736409347,
+          "relative_current_mean_increase95": [
+            -0.018423829331744992,
+            -0.012334568970776092
+          ],
+          "relative_current_p95_increase95": [
+            -0.01898425050020693,
+            0.002109312212289221
+          ],
+          "relative_original_mean_saving": 0.3635625194689436,
+          "relative_original_mean_saving95": [
+            0.3540473516941236,
+            0.3727913940491753
+          ],
+          "relative_original_p95_increase": -0.1823762680300084,
+          "relative_original_p95_increase95": [
+            -0.2001248999704739,
+            -0.165792714824197
+          ],
+          "relative_MSP_mean": 1.3577104540585259,
+          "relative_MSP_mean95": [
+            1.3383417426317459,
+            1.3779096582471106
+          ],
+          "cost_pass": true
+        },
+        "128": {
+          "relative_current_mean_increase": -0.02029018021079787,
+          "relative_current_p95_increase": -0.008922325146274557,
+          "relative_current_mean_increase95": [
+            -0.041635824087666584,
+            -0.00046387116201941343
+          ],
+          "relative_current_p95_increase95": [
+            -0.09948198913648247,
+            0.06672374141354813
+          ],
+          "relative_original_mean_saving": 0.33367786387477494,
+          "relative_original_mean_saving95": [
+            0.3221268578535208,
+            0.34317949454636765
+          ],
+          "relative_original_p95_increase": -0.273006438208124,
+          "relative_original_p95_increase95": [
+            -0.3099350050102086,
+            -0.2195201554976766
+          ],
+          "relative_MSP_mean": 1.3242169625848619,
+          "relative_MSP_mean95": [
+            1.3045465374299157,
+            1.3473967947678132
+          ],
+          "cost_pass": false
+        }
+      },
+      "cost_pass": true,
+      "raw_requests": 516000,
+      "valid_blocks": 50
+    },
+    "stl": {
+      "methods": {
+        "MSP": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 2.58163633203125,
+            "pooled_p95_ms": 3.6472,
+            "mean_seed_p95_ms": 3.641467,
+            "throughput_images_s": 387.35122665909836,
+            "call_rate": 0.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 18.692548875,
+            "pooled_p95_ms": 19.81225,
+            "mean_seed_p95_ms": 19.79655,
+            "throughput_images_s": 6847.648271830451,
+            "call_rate": 0.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        },
+        "Current": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.3961109033203125,
+            "pooled_p95_ms": 5.871109999999998,
+            "mean_seed_p95_ms": 5.850387,
+            "throughput_images_s": 294.454459370664,
+            "call_rate": 0.17001953125,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 24.805379875,
+            "pooled_p95_ms": 28.343674999999994,
+            "mean_seed_p95_ms": 28.437891999999994,
+            "throughput_images_s": 5160.170924413227,
+            "call_rate": 0.17001953125,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        },
+        "Original-always": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 5.49684475,
+            "pooled_p95_ms": 7.5334,
+            "mean_seed_p95_ms": 7.5278469999999995,
+            "throughput_images_s": 181.9225474759861,
+            "call_rate": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 37.141386874999995,
+            "pooled_p95_ms": 39.187265,
+            "mean_seed_p95_ms": 39.10770599999999,
+            "throughput_images_s": 3446.290264571603,
+            "call_rate": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        },
+        "Selected": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 3.347792676757813,
+            "pooled_p95_ms": 5.838014999999997,
+            "mean_seed_p95_ms": 5.831287,
+            "throughput_images_s": 298.704279671361,
+            "call_rate": 0.17001953125,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 24.406684125,
+            "pooled_p95_ms": 28.07517,
+            "mean_seed_p95_ms": 28.040273000000003,
+            "throughput_images_s": 5244.464972973873,
+            "call_rate": 0.17001953125,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        },
+        "Selected-always": {
+          "1": {
+            "requests": 102400,
+            "mean_ms": 5.544521326171876,
+            "pooled_p95_ms": 7.6093,
+            "mean_seed_p95_ms": 7.607214999999999,
+            "throughput_images_s": 180.35822051575255,
+            "call_rate": 1.0,
+            "peak_allocated_mib": 201.32470703125,
+            "shared_resident_mib": 130.65673828125
+          },
+          "128": {
+            "requests": 800,
+            "mean_ms": 36.925432625,
+            "pooled_p95_ms": 38.978155,
+            "mean_seed_p95_ms": 38.952380000000005,
+            "throughput_images_s": 3466.445506540629,
+            "call_rate": 1.0,
+            "peak_allocated_mib": 482.65673828125,
+            "shared_resident_mib": 130.65673828125
+          }
+        }
+      },
+      "comparisons": {
+        "1": {
+          "relative_current_mean_increase": -0.0142275172802101,
+          "relative_current_p95_increase": -0.0032647412897642836,
+          "relative_current_mean_increase95": [
+            -0.01713702947319109,
+            -0.011347352734489858
+          ],
+          "relative_current_p95_increase95": [
+            -0.014244190151941135,
+            0.004947417543464692
+          ],
+          "relative_original_mean_saving": 0.3909610278227682,
+          "relative_original_mean_saving95": [
+            0.3815518071657593,
+            0.39998801319757243
+          ],
+          "relative_original_p95_increase": -0.22537121171564722,
+          "relative_original_p95_increase95": [
+            -0.23733493203387965,
+            -0.20892110515604806
+          ],
+          "relative_MSP_mean": 1.2967715999424851,
+          "relative_MSP_mean95": [
+            1.2775470018968018,
+            1.3161460183006173
+          ],
+          "cost_pass": true
+        },
+        "128": {
+          "relative_current_mean_increase": -0.01607295481903992,
+          "relative_current_p95_increase": -0.013982013856723041,
+          "relative_current_mean_increase95": [
+            -0.03651052240106813,
+            0.000407549953820078
+          ],
+          "relative_current_p95_increase95": [
+            -0.1252718396199436,
+            0.03311591770045407
+          ],
+          "relative_original_mean_saving": 0.34287095398076717,
+          "relative_original_mean_saving95": [
+            0.33370004673089676,
+            0.3511009913249508
+          ],
+          "relative_original_p95_increase": -0.2829987777856362,
+          "relative_original_p95_increase95": [
+            -0.3121358644201232,
+            -0.26542591057551446
+          ],
+          "relative_MSP_mean": 1.3056905341380312,
+          "relative_MSP_mean95": [
+            1.2885513378690223,
+            1.324171116026793
+          ],
+          "cost_pass": true
+        }
+      },
+      "cost_pass": true,
+      "raw_requests": 516000,
+      "valid_blocks": 50
+    }
+  },
+  "cost_pass": true,
+  "processes_sequential": true,
+  "draws": 10000,
+  "unknown_slow_requests_retained": true,
+  "trajectory_events": 3,
+  "seconds": 5102.926340199992,
+  "manifest_sha256": "ce23fdb1792da591f8be7c3107a2c81bff1effcdbdc3d51dac5d7cd4d948b891"
+}

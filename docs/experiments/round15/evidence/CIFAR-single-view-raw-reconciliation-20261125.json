@@ -1,0 +1,3015 @@
+{
+  "schema": "round15-CIFAR-single-view-raw-reconciliation-v1",
+  "verified_at": "2026-11-25T02:07:28.389601+08:00",
+  "domains": {
+    "cifar-clean": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.02,
+            "accuracy": 0.9437,
+            "accepted_errors": 180,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.019555555555555555,
+            "accuracy": 0.9437,
+            "accepted_errors": 176,
+            "call_rate": 0.0484
+          },
+          "original/risk/average": {
+            "risk90": 0.019777777777777776,
+            "accuracy": 0.9513,
+            "accepted_errors": 178,
+            "call_rate": 0.0484
+          },
+          "original/all/average": {
+            "risk90": 0.014777777777777779,
+            "accuracy": 0.9523,
+            "accepted_errors": 133,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.012222222222222223,
+            "accuracy": 0.9547,
+            "accepted_errors": 110,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.015666666666666666,
+            "accuracy": 0.9501,
+            "accepted_errors": 141,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.015666666666666666,
+            "accuracy": 0.9501,
+            "accepted_errors": 141,
+            "call_rate": 0.0403
+          },
+          "original/risk/average": {
+            "risk90": 0.015666666666666666,
+            "accuracy": 0.9538,
+            "accepted_errors": 141,
+            "call_rate": 0.0403
+          },
+          "original/all/average": {
+            "risk90": 0.012666666666666666,
+            "accuracy": 0.9549,
+            "accepted_errors": 114,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.011888888888888888,
+            "accuracy": 0.9562,
+            "accepted_errors": 107,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.017,
+            "accuracy": 0.9483,
+            "accepted_errors": 153,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.017333333333333333,
+            "accuracy": 0.9483,
+            "accepted_errors": 156,
+            "call_rate": 0.0454
+          },
+          "original/risk/average": {
+            "risk90": 0.017444444444444443,
+            "accuracy": 0.9525,
+            "accepted_errors": 157,
+            "call_rate": 0.0454
+          },
+          "original/all/average": {
+            "risk90": 0.013444444444444445,
+            "accuracy": 0.9538,
+            "accepted_errors": 121,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.011777777777777778,
+            "accuracy": 0.9559,
+            "accepted_errors": 106,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.017555555555555557,
+            "accuracy": 0.9464,
+            "accepted_errors": 158,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.017666666666666667,
+            "accuracy": 0.9464,
+            "accepted_errors": 159,
+            "call_rate": 0.0453
+          },
+          "original/risk/average": {
+            "risk90": 0.017666666666666667,
+            "accuracy": 0.9512,
+            "accepted_errors": 159,
+            "call_rate": 0.0453
+          },
+          "original/all/average": {
+            "risk90": 0.014222222222222223,
+            "accuracy": 0.9532,
+            "accepted_errors": 128,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.01211111111111111,
+            "accuracy": 0.9551,
+            "accepted_errors": 109,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.015666666666666666,
+            "accuracy": 0.9479,
+            "accepted_errors": 141,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.01588888888888889,
+            "accuracy": 0.9479,
+            "accepted_errors": 143,
+            "call_rate": 0.0496
+          },
+          "original/risk/average": {
+            "risk90": 0.01588888888888889,
+            "accuracy": 0.9541,
+            "accepted_errors": 143,
+            "call_rate": 0.0496
+          },
+          "original/all/average": {
+            "risk90": 0.012888888888888889,
+            "accuracy": 0.9554,
+            "accepted_errors": 116,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.012333333333333333,
+            "accuracy": 0.9555,
+            "accepted_errors": 111,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.017177777777777778,
+          "accuracy": 0.9472799999999999,
+          "accepted_errors": 154.6,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.017222222222222222,
+          "accuracy": 0.9472799999999999,
+          "accepted_errors": 155.0,
+          "call_rate": 0.0458
+        },
+        "original/risk/average": {
+          "risk90": 0.01728888888888889,
+          "accuracy": 0.95258,
+          "accepted_errors": 155.6,
+          "call_rate": 0.0458
+        },
+        "original/all/average": {
+          "risk90": 0.013600000000000001,
+          "accuracy": 0.9539199999999999,
+          "accepted_errors": 122.4,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.012066666666666667,
+          "accuracy": 0.95548,
+          "accepted_errors": 108.6,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": 6.666666666666626e-05,
+      "delta_accuracy": 0.005300000000000016
+    },
+    "gaussian_noise-1": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.159,
+            "accuracy": 0.7962,
+            "accepted_errors": 1431,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.14844444444444443,
+            "accuracy": 0.7962,
+            "accepted_errors": 1336,
+            "call_rate": 0.1632
+          },
+          "original/risk/average": {
+            "risk90": 0.1491111111111111,
+            "accuracy": 0.8091,
+            "accepted_errors": 1342,
+            "call_rate": 0.1632
+          },
+          "original/all/average": {
+            "risk90": 0.14766666666666667,
+            "accuracy": 0.8109,
+            "accepted_errors": 1329,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.14244444444444446,
+            "accuracy": 0.8103,
+            "accepted_errors": 1282,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.16833333333333333,
+            "accuracy": 0.7852,
+            "accepted_errors": 1515,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.15722222222222224,
+            "accuracy": 0.7852,
+            "accepted_errors": 1415,
+            "call_rate": 0.1693
+          },
+          "original/risk/average": {
+            "risk90": 0.15766666666666668,
+            "accuracy": 0.8004,
+            "accepted_errors": 1419,
+            "call_rate": 0.1693
+          },
+          "original/all/average": {
+            "risk90": 0.15466666666666667,
+            "accuracy": 0.8057,
+            "accepted_errors": 1392,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.13544444444444445,
+            "accuracy": 0.8136,
+            "accepted_errors": 1219,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.14622222222222223,
+            "accuracy": 0.8069,
+            "accepted_errors": 1316,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.13855555555555554,
+            "accuracy": 0.8069,
+            "accepted_errors": 1247,
+            "call_rate": 0.1638
+          },
+          "original/risk/average": {
+            "risk90": 0.13844444444444445,
+            "accuracy": 0.8173,
+            "accepted_errors": 1246,
+            "call_rate": 0.1638
+          },
+          "original/all/average": {
+            "risk90": 0.13944444444444445,
+            "accuracy": 0.8187,
+            "accepted_errors": 1255,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.1361111111111111,
+            "accuracy": 0.8148,
+            "accepted_errors": 1225,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.15622222222222223,
+            "accuracy": 0.7975,
+            "accepted_errors": 1406,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.14933333333333335,
+            "accuracy": 0.7975,
+            "accepted_errors": 1344,
+            "call_rate": 0.1677
+          },
+          "original/risk/average": {
+            "risk90": 0.15,
+            "accuracy": 0.807,
+            "accepted_errors": 1350,
+            "call_rate": 0.1677
+          },
+          "original/all/average": {
+            "risk90": 0.15133333333333332,
+            "accuracy": 0.8072,
+            "accepted_errors": 1362,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.1408888888888889,
+            "accuracy": 0.8118,
+            "accepted_errors": 1268,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.14933333333333335,
+            "accuracy": 0.8056,
+            "accepted_errors": 1344,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.14322222222222222,
+            "accuracy": 0.8056,
+            "accepted_errors": 1289,
+            "call_rate": 0.1632
+          },
+          "original/risk/average": {
+            "risk90": 0.14366666666666666,
+            "accuracy": 0.8091,
+            "accepted_errors": 1293,
+            "call_rate": 0.1632
+          },
+          "original/all/average": {
+            "risk90": 0.14455555555555555,
+            "accuracy": 0.8068,
+            "accepted_errors": 1301,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.14955555555555555,
+            "accuracy": 0.8025,
+            "accepted_errors": 1346,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.15582222222222225,
+          "accuracy": 0.79828,
+          "accepted_errors": 1402.4,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.14735555555555555,
+          "accuracy": 0.79828,
+          "accepted_errors": 1326.2,
+          "call_rate": 0.16544
+        },
+        "original/risk/average": {
+          "risk90": 0.14777777777777779,
+          "accuracy": 0.8085800000000001,
+          "accepted_errors": 1330.0,
+          "call_rate": 0.16544
+        },
+        "original/all/average": {
+          "risk90": 0.14753333333333335,
+          "accuracy": 0.8098599999999999,
+          "accepted_errors": 1327.8,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.1408888888888889,
+          "accuracy": 0.8106,
+          "accepted_errors": 1268.0,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": 0.00042222222222222384,
+      "delta_accuracy": 0.010300000000000042
+    },
+    "gaussian_noise-3": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.5996666666666667,
+            "accuracy": 0.3791,
+            "accepted_errors": 5397,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.604,
+            "accuracy": 0.3791,
+            "accepted_errors": 5436,
+            "call_rate": 0.3567
+          },
+          "original/risk/average": {
+            "risk90": 0.6065555555555555,
+            "accuracy": 0.3753,
+            "accepted_errors": 5459,
+            "call_rate": 0.3567
+          },
+          "original/all/average": {
+            "risk90": 0.6108888888888889,
+            "accuracy": 0.372,
+            "accepted_errors": 5498,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.6132222222222222,
+            "accuracy": 0.3697,
+            "accepted_errors": 5519,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.6383333333333333,
+            "accuracy": 0.3477,
+            "accepted_errors": 5745,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.6238888888888889,
+            "accuracy": 0.3477,
+            "accepted_errors": 5615,
+            "call_rate": 0.3638
+          },
+          "original/risk/average": {
+            "risk90": 0.6153333333333333,
+            "accuracy": 0.3904,
+            "accepted_errors": 5538,
+            "call_rate": 0.3638
+          },
+          "original/all/average": {
+            "risk90": 0.6021111111111112,
+            "accuracy": 0.4065,
+            "accepted_errors": 5419,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.586,
+            "accuracy": 0.3952,
+            "accepted_errors": 5274,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.589,
+            "accuracy": 0.3946,
+            "accepted_errors": 5301,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.5907777777777777,
+            "accuracy": 0.3946,
+            "accepted_errors": 5317,
+            "call_rate": 0.3169
+          },
+          "original/risk/average": {
+            "risk90": 0.592,
+            "accuracy": 0.3953,
+            "accepted_errors": 5328,
+            "call_rate": 0.3169
+          },
+          "original/all/average": {
+            "risk90": 0.5943333333333334,
+            "accuracy": 0.3941,
+            "accepted_errors": 5349,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.5885555555555556,
+            "accuracy": 0.3947,
+            "accepted_errors": 5297,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.6076666666666667,
+            "accuracy": 0.3749,
+            "accepted_errors": 5469,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.6073333333333333,
+            "accuracy": 0.3749,
+            "accepted_errors": 5466,
+            "call_rate": 0.3276
+          },
+          "original/risk/average": {
+            "risk90": 0.6067777777777777,
+            "accuracy": 0.3805,
+            "accepted_errors": 5461,
+            "call_rate": 0.3276
+          },
+          "original/all/average": {
+            "risk90": 0.6075555555555555,
+            "accuracy": 0.3808,
+            "accepted_errors": 5468,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.5961111111111111,
+            "accuracy": 0.3883,
+            "accepted_errors": 5365,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.5543333333333333,
+            "accuracy": 0.4248,
+            "accepted_errors": 4989,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.555,
+            "accuracy": 0.4248,
+            "accepted_errors": 4995,
+            "call_rate": 0.3283
+          },
+          "original/risk/average": {
+            "risk90": 0.556,
+            "accuracy": 0.4255,
+            "accepted_errors": 5004,
+            "call_rate": 0.3283
+          },
+          "original/all/average": {
+            "risk90": 0.5561111111111111,
+            "accuracy": 0.4261,
+            "accepted_errors": 5005,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.5612222222222222,
+            "accuracy": 0.4189,
+            "accepted_errors": 5051,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.5978,
+          "accuracy": 0.38422,
+          "accepted_errors": 5380.2,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.5962000000000001,
+          "accuracy": 0.38422,
+          "accepted_errors": 5365.8,
+          "call_rate": 0.33866000000000007
+        },
+        "original/risk/average": {
+          "risk90": 0.5953333333333333,
+          "accuracy": 0.3934,
+          "accepted_errors": 5358.0,
+          "call_rate": 0.33866000000000007
+        },
+        "original/all/average": {
+          "risk90": 0.5942000000000001,
+          "accuracy": 0.39590000000000003,
+          "accepted_errors": 5347.8,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.5890222222222222,
+          "accuracy": 0.39336,
+          "accepted_errors": 5301.2,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": -0.0008666666666666822,
+      "delta_accuracy": 0.009179999999999999
+    },
+    "gaussian_noise-5": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.7353333333333333,
+            "accuracy": 0.2521,
+            "accepted_errors": 6618,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.7395555555555555,
+            "accuracy": 0.2521,
+            "accepted_errors": 6656,
+            "call_rate": 0.3974
+          },
+          "original/risk/average": {
+            "risk90": 0.7391111111111112,
+            "accuracy": 0.2518,
+            "accepted_errors": 6652,
+            "call_rate": 0.3974
+          },
+          "original/all/average": {
+            "risk90": 0.7398888888888889,
+            "accuracy": 0.2518,
+            "accepted_errors": 6659,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.7484444444444445,
+            "accuracy": 0.2441,
+            "accepted_errors": 6736,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.7595555555555555,
+            "accuracy": 0.2334,
+            "accepted_errors": 6836,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.7492222222222222,
+            "accuracy": 0.2334,
+            "accepted_errors": 6743,
+            "call_rate": 0.4202
+          },
+          "original/risk/average": {
+            "risk90": 0.7404444444444445,
+            "accuracy": 0.2662,
+            "accepted_errors": 6664,
+            "call_rate": 0.4202
+          },
+          "original/all/average": {
+            "risk90": 0.7344444444444445,
+            "accuracy": 0.2748,
+            "accepted_errors": 6610,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.7316666666666667,
+            "accuracy": 0.259,
+            "accepted_errors": 6585,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.729,
+            "accuracy": 0.2646,
+            "accepted_errors": 6561,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.7325555555555555,
+            "accuracy": 0.2646,
+            "accepted_errors": 6593,
+            "call_rate": 0.3223
+          },
+          "original/risk/average": {
+            "risk90": 0.7343333333333333,
+            "accuracy": 0.2593,
+            "accepted_errors": 6609,
+            "call_rate": 0.3223
+          },
+          "original/all/average": {
+            "risk90": 0.7387777777777778,
+            "accuracy": 0.255,
+            "accepted_errors": 6649,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.7296666666666667,
+            "accuracy": 0.2633,
+            "accepted_errors": 6567,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.7351111111111112,
+            "accuracy": 0.2573,
+            "accepted_errors": 6616,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.7357777777777778,
+            "accuracy": 0.2573,
+            "accepted_errors": 6622,
+            "call_rate": 0.3795
+          },
+          "original/risk/average": {
+            "risk90": 0.7348888888888889,
+            "accuracy": 0.2556,
+            "accepted_errors": 6614,
+            "call_rate": 0.3795
+          },
+          "original/all/average": {
+            "risk90": 0.7365555555555555,
+            "accuracy": 0.2556,
+            "accepted_errors": 6629,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.7292222222222222,
+            "accuracy": 0.2631,
+            "accepted_errors": 6563,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.6918888888888889,
+            "accuracy": 0.2983,
+            "accepted_errors": 6227,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.6948888888888889,
+            "accuracy": 0.2983,
+            "accepted_errors": 6254,
+            "call_rate": 0.3586
+          },
+          "original/risk/average": {
+            "risk90": 0.6933333333333334,
+            "accuracy": 0.2974,
+            "accepted_errors": 6240,
+            "call_rate": 0.3586
+          },
+          "original/all/average": {
+            "risk90": 0.6921111111111111,
+            "accuracy": 0.2991,
+            "accepted_errors": 6229,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.702,
+            "accuracy": 0.2892,
+            "accepted_errors": 6318,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.7301777777777778,
+          "accuracy": 0.26114000000000004,
+          "accepted_errors": 6571.6,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.7304,
+          "accuracy": 0.26114000000000004,
+          "accepted_errors": 6573.6,
+          "call_rate": 0.3756
+        },
+        "original/risk/average": {
+          "risk90": 0.7284222222222223,
+          "accuracy": 0.26605999999999996,
+          "accepted_errors": 6555.8,
+          "call_rate": 0.3756
+        },
+        "original/all/average": {
+          "risk90": 0.7283555555555555,
+          "accuracy": 0.26725999999999994,
+          "accepted_errors": 6555.2,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.7282,
+          "accuracy": 0.26374000000000003,
+          "accepted_errors": 6553.8,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": -0.001977777777777745,
+      "delta_accuracy": 0.0049200000000000025
+    },
+    "motion_blur-1": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.05644444444444444,
+            "accuracy": 0.9009,
+            "accepted_errors": 508,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.05433333333333333,
+            "accuracy": 0.9009,
+            "accepted_errors": 489,
+            "call_rate": 0.0867
+          },
+          "original/risk/average": {
+            "risk90": 0.05433333333333333,
+            "accuracy": 0.9091,
+            "accepted_errors": 489,
+            "call_rate": 0.0867
+          },
+          "original/all/average": {
+            "risk90": 0.04766666666666667,
+            "accuracy": 0.9113,
+            "accepted_errors": 429,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.04122222222222222,
+            "accuracy": 0.9159,
+            "accepted_errors": 371,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.04777777777777778,
+            "accuracy": 0.9087,
+            "accepted_errors": 430,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.04655555555555556,
+            "accuracy": 0.9087,
+            "accepted_errors": 419,
+            "call_rate": 0.0798
+          },
+          "original/risk/average": {
+            "risk90": 0.047,
+            "accuracy": 0.9148,
+            "accepted_errors": 423,
+            "call_rate": 0.0798
+          },
+          "original/all/average": {
+            "risk90": 0.042555555555555555,
+            "accuracy": 0.9172,
+            "accepted_errors": 383,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.03788888888888889,
+            "accuracy": 0.9183,
+            "accepted_errors": 341,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.052444444444444446,
+            "accuracy": 0.9028,
+            "accepted_errors": 472,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.050222222222222224,
+            "accuracy": 0.9028,
+            "accepted_errors": 452,
+            "call_rate": 0.089
+          },
+          "original/risk/average": {
+            "risk90": 0.050555555555555555,
+            "accuracy": 0.912,
+            "accepted_errors": 455,
+            "call_rate": 0.089
+          },
+          "original/all/average": {
+            "risk90": 0.04577777777777778,
+            "accuracy": 0.9145,
+            "accepted_errors": 412,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.03977777777777778,
+            "accuracy": 0.9175,
+            "accepted_errors": 358,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.051111111111111114,
+            "accuracy": 0.9061,
+            "accepted_errors": 460,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.048666666666666664,
+            "accuracy": 0.9061,
+            "accepted_errors": 438,
+            "call_rate": 0.0831
+          },
+          "original/risk/average": {
+            "risk90": 0.049,
+            "accuracy": 0.9133,
+            "accepted_errors": 441,
+            "call_rate": 0.0831
+          },
+          "original/all/average": {
+            "risk90": 0.041555555555555554,
+            "accuracy": 0.9159,
+            "accepted_errors": 374,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.04,
+            "accuracy": 0.918,
+            "accepted_errors": 360,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.058777777777777776,
+            "accuracy": 0.8979,
+            "accepted_errors": 529,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.05566666666666667,
+            "accuracy": 0.8979,
+            "accepted_errors": 501,
+            "call_rate": 0.0939
+          },
+          "original/risk/average": {
+            "risk90": 0.05544444444444444,
+            "accuracy": 0.9085,
+            "accepted_errors": 499,
+            "call_rate": 0.0939
+          },
+          "original/all/average": {
+            "risk90": 0.04611111111111111,
+            "accuracy": 0.9117,
+            "accepted_errors": 415,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.03911111111111111,
+            "accuracy": 0.915,
+            "accepted_errors": 352,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.05331111111111111,
+          "accuracy": 0.90328,
+          "accepted_errors": 479.8,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.05108888888888889,
+          "accuracy": 0.90328,
+          "accepted_errors": 459.8,
+          "call_rate": 0.0865
+        },
+        "original/risk/average": {
+          "risk90": 0.05126666666666667,
+          "accuracy": 0.9115399999999999,
+          "accepted_errors": 461.4,
+          "call_rate": 0.0865
+        },
+        "original/all/average": {
+          "risk90": 0.04473333333333333,
+          "accuracy": 0.9141199999999999,
+          "accepted_errors": 402.6,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.0396,
+          "accuracy": 0.91694,
+          "accepted_errors": 356.4,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": 0.0001777777777777767,
+      "delta_accuracy": 0.00825999999999998
+    },
+    "motion_blur-3": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.22211111111111112,
+            "accuracy": 0.7356,
+            "accepted_errors": 1999,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.21666666666666667,
+            "accuracy": 0.7356,
+            "accepted_errors": 1950,
+            "call_rate": 0.2008
+          },
+          "original/risk/average": {
+            "risk90": 0.21666666666666667,
+            "accuracy": 0.741,
+            "accepted_errors": 1950,
+            "call_rate": 0.2008
+          },
+          "original/all/average": {
+            "risk90": 0.21888888888888888,
+            "accuracy": 0.7404,
+            "accepted_errors": 1970,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.2018888888888889,
+            "accuracy": 0.7514,
+            "accepted_errors": 1817,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.20033333333333334,
+            "accuracy": 0.7552,
+            "accepted_errors": 1803,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.19266666666666668,
+            "accuracy": 0.7552,
+            "accepted_errors": 1734,
+            "call_rate": 0.2
+          },
+          "original/risk/average": {
+            "risk90": 0.19444444444444445,
+            "accuracy": 0.765,
+            "accepted_errors": 1750,
+            "call_rate": 0.2
+          },
+          "original/all/average": {
+            "risk90": 0.19177777777777777,
+            "accuracy": 0.7674,
+            "accepted_errors": 1726,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.18455555555555556,
+            "accuracy": 0.7669,
+            "accepted_errors": 1661,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.21788888888888888,
+            "accuracy": 0.7381,
+            "accepted_errors": 1961,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.21022222222222223,
+            "accuracy": 0.7381,
+            "accepted_errors": 1892,
+            "call_rate": 0.2218
+          },
+          "original/risk/average": {
+            "risk90": 0.20922222222222223,
+            "accuracy": 0.7505,
+            "accepted_errors": 1883,
+            "call_rate": 0.2218
+          },
+          "original/all/average": {
+            "risk90": 0.20733333333333334,
+            "accuracy": 0.7513,
+            "accepted_errors": 1866,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.19166666666666668,
+            "accuracy": 0.7645,
+            "accepted_errors": 1725,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.21344444444444444,
+            "accuracy": 0.7427,
+            "accepted_errors": 1921,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.20255555555555554,
+            "accuracy": 0.7427,
+            "accepted_errors": 1823,
+            "call_rate": 0.2152
+          },
+          "original/risk/average": {
+            "risk90": 0.20355555555555555,
+            "accuracy": 0.7579,
+            "accepted_errors": 1832,
+            "call_rate": 0.2152
+          },
+          "original/all/average": {
+            "risk90": 0.20377777777777778,
+            "accuracy": 0.7607,
+            "accepted_errors": 1834,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.19355555555555556,
+            "accuracy": 0.7585,
+            "accepted_errors": 1742,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.22744444444444445,
+            "accuracy": 0.7278,
+            "accepted_errors": 2047,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.2141111111111111,
+            "accuracy": 0.7278,
+            "accepted_errors": 1927,
+            "call_rate": 0.218
+          },
+          "original/risk/average": {
+            "risk90": 0.21488888888888888,
+            "accuracy": 0.7509,
+            "accepted_errors": 1934,
+            "call_rate": 0.218
+          },
+          "original/all/average": {
+            "risk90": 0.2121111111111111,
+            "accuracy": 0.7559,
+            "accepted_errors": 1909,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.19077777777777777,
+            "accuracy": 0.7631,
+            "accepted_errors": 1717,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.21624444444444446,
+          "accuracy": 0.7398800000000001,
+          "accepted_errors": 1946.2,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.20724444444444443,
+          "accuracy": 0.7398800000000001,
+          "accepted_errors": 1865.2,
+          "call_rate": 0.21116000000000001
+        },
+        "original/risk/average": {
+          "risk90": 0.20775555555555555,
+          "accuracy": 0.7530600000000001,
+          "accepted_errors": 1869.8,
+          "call_rate": 0.21116000000000001
+        },
+        "original/all/average": {
+          "risk90": 0.20677777777777778,
+          "accuracy": 0.75514,
+          "accepted_errors": 1861.0,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.19248888888888888,
+          "accuracy": 0.76088,
+          "accepted_errors": 1732.4,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": 0.0005111111111111066,
+      "delta_accuracy": 0.013179999999999992
+    },
+    "motion_blur-5": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.3207777777777778,
+            "accuracy": 0.6404,
+            "accepted_errors": 2887,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.3171111111111111,
+            "accuracy": 0.6404,
+            "accepted_errors": 2854,
+            "call_rate": 0.2532
+          },
+          "original/risk/average": {
+            "risk90": 0.31777777777777777,
+            "accuracy": 0.6461,
+            "accepted_errors": 2860,
+            "call_rate": 0.2532
+          },
+          "original/all/average": {
+            "risk90": 0.31977777777777777,
+            "accuracy": 0.645,
+            "accepted_errors": 2878,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.3075555555555556,
+            "accuracy": 0.6545,
+            "accepted_errors": 2768,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.2931111111111111,
+            "accuracy": 0.6697,
+            "accepted_errors": 2638,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.28455555555555556,
+            "accuracy": 0.6697,
+            "accepted_errors": 2561,
+            "call_rate": 0.2638
+          },
+          "original/risk/average": {
+            "risk90": 0.2856666666666667,
+            "accuracy": 0.6798,
+            "accepted_errors": 2571,
+            "call_rate": 0.2638
+          },
+          "original/all/average": {
+            "risk90": 0.28244444444444444,
+            "accuracy": 0.6838,
+            "accepted_errors": 2542,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.2768888888888889,
+            "accuracy": 0.6822,
+            "accepted_errors": 2492,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.321,
+            "accuracy": 0.6388,
+            "accepted_errors": 2889,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.31666666666666665,
+            "accuracy": 0.6388,
+            "accepted_errors": 2850,
+            "call_rate": 0.2937
+          },
+          "original/risk/average": {
+            "risk90": 0.31455555555555553,
+            "accuracy": 0.656,
+            "accepted_errors": 2831,
+            "call_rate": 0.2937
+          },
+          "original/all/average": {
+            "risk90": 0.3121111111111111,
+            "accuracy": 0.6595,
+            "accepted_errors": 2809,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.28844444444444445,
+            "accuracy": 0.67,
+            "accepted_errors": 2596,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.30977777777777776,
+            "accuracy": 0.6516,
+            "accepted_errors": 2788,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.29977777777777775,
+            "accuracy": 0.6516,
+            "accepted_errors": 2698,
+            "call_rate": 0.2827
+          },
+          "original/risk/average": {
+            "risk90": 0.29744444444444446,
+            "accuracy": 0.6691,
+            "accepted_errors": 2677,
+            "call_rate": 0.2827
+          },
+          "original/all/average": {
+            "risk90": 0.29588888888888887,
+            "accuracy": 0.6725,
+            "accepted_errors": 2663,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.29055555555555557,
+            "accuracy": 0.6667,
+            "accepted_errors": 2615,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.315,
+            "accuracy": 0.6456,
+            "accepted_errors": 2835,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.30822222222222223,
+            "accuracy": 0.6456,
+            "accepted_errors": 2774,
+            "call_rate": 0.2725
+          },
+          "original/risk/average": {
+            "risk90": 0.30722222222222223,
+            "accuracy": 0.6647,
+            "accepted_errors": 2765,
+            "call_rate": 0.2725
+          },
+          "original/all/average": {
+            "risk90": 0.30333333333333334,
+            "accuracy": 0.6699,
+            "accepted_errors": 2730,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.2832222222222222,
+            "accuracy": 0.6762,
+            "accepted_errors": 2549,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.3119333333333333,
+          "accuracy": 0.6492199999999999,
+          "accepted_errors": 2807.4,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.3052666666666667,
+          "accuracy": 0.6492199999999999,
+          "accepted_errors": 2747.4,
+          "call_rate": 0.27318
+        },
+        "original/risk/average": {
+          "risk90": 0.3045333333333333,
+          "accuracy": 0.66314,
+          "accepted_errors": 2740.8,
+          "call_rate": 0.27318
+        },
+        "original/all/average": {
+          "risk90": 0.3027111111111111,
+          "accuracy": 0.6661400000000001,
+          "accepted_errors": 2724.4,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.28933333333333333,
+          "accuracy": 0.6699200000000001,
+          "accepted_errors": 2604.0,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": -0.0007333333333333303,
+      "delta_accuracy": 0.013920000000000021
+    },
+    "fog-1": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.021777777777777778,
+            "accuracy": 0.9395,
+            "accepted_errors": 196,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.021333333333333333,
+            "accuracy": 0.9395,
+            "accepted_errors": 192,
+            "call_rate": 0.0486
+          },
+          "original/risk/average": {
+            "risk90": 0.021333333333333333,
+            "accuracy": 0.9462,
+            "accepted_errors": 192,
+            "call_rate": 0.0486
+          },
+          "original/all/average": {
+            "risk90": 0.017,
+            "accuracy": 0.9475,
+            "accepted_errors": 153,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.014444444444444444,
+            "accuracy": 0.9503,
+            "accepted_errors": 130,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.017333333333333333,
+            "accuracy": 0.9484,
+            "accepted_errors": 156,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.017222222222222222,
+            "accuracy": 0.9484,
+            "accepted_errors": 155,
+            "call_rate": 0.0464
+          },
+          "original/risk/average": {
+            "risk90": 0.017333333333333333,
+            "accuracy": 0.9517,
+            "accepted_errors": 156,
+            "call_rate": 0.0464
+          },
+          "original/all/average": {
+            "risk90": 0.013888888888888888,
+            "accuracy": 0.9527,
+            "accepted_errors": 125,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.012777777777777779,
+            "accuracy": 0.9529,
+            "accepted_errors": 115,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.01877777777777778,
+            "accuracy": 0.9451,
+            "accepted_errors": 169,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.01911111111111111,
+            "accuracy": 0.9451,
+            "accepted_errors": 172,
+            "call_rate": 0.0478
+          },
+          "original/risk/average": {
+            "risk90": 0.01911111111111111,
+            "accuracy": 0.9512,
+            "accepted_errors": 172,
+            "call_rate": 0.0478
+          },
+          "original/all/average": {
+            "risk90": 0.014888888888888889,
+            "accuracy": 0.9522,
+            "accepted_errors": 134,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.012777777777777779,
+            "accuracy": 0.953,
+            "accepted_errors": 115,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.017777777777777778,
+            "accuracy": 0.9434,
+            "accepted_errors": 160,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.018,
+            "accuracy": 0.9434,
+            "accepted_errors": 162,
+            "call_rate": 0.0479
+          },
+          "original/risk/average": {
+            "risk90": 0.018,
+            "accuracy": 0.9484,
+            "accepted_errors": 162,
+            "call_rate": 0.0479
+          },
+          "original/all/average": {
+            "risk90": 0.01577777777777778,
+            "accuracy": 0.9506,
+            "accepted_errors": 142,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.013777777777777778,
+            "accuracy": 0.9525,
+            "accepted_errors": 124,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.018,
+            "accuracy": 0.9455,
+            "accepted_errors": 162,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.018333333333333333,
+            "accuracy": 0.9455,
+            "accepted_errors": 165,
+            "call_rate": 0.0503
+          },
+          "original/risk/average": {
+            "risk90": 0.018222222222222223,
+            "accuracy": 0.9521,
+            "accepted_errors": 164,
+            "call_rate": 0.0503
+          },
+          "original/all/average": {
+            "risk90": 0.014333333333333333,
+            "accuracy": 0.9537,
+            "accepted_errors": 129,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.013666666666666667,
+            "accuracy": 0.9539,
+            "accepted_errors": 123,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.018733333333333334,
+          "accuracy": 0.94438,
+          "accepted_errors": 168.6,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.0188,
+          "accuracy": 0.94438,
+          "accepted_errors": 169.2,
+          "call_rate": 0.0482
+        },
+        "original/risk/average": {
+          "risk90": 0.0188,
+          "accuracy": 0.94992,
+          "accepted_errors": 169.2,
+          "call_rate": 0.0482
+        },
+        "original/all/average": {
+          "risk90": 0.01517777777777778,
+          "accuracy": 0.9513400000000001,
+          "accepted_errors": 136.6,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.013488888888888889,
+          "accuracy": 0.95252,
+          "accepted_errors": 121.4,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": 0.0,
+      "delta_accuracy": 0.005539999999999989
+    },
+    "fog-3": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.049444444444444444,
+            "accuracy": 0.9074,
+            "accepted_errors": 445,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.04788888888888889,
+            "accuracy": 0.9074,
+            "accepted_errors": 431,
+            "call_rate": 0.0774
+          },
+          "original/risk/average": {
+            "risk90": 0.04788888888888889,
+            "accuracy": 0.9177,
+            "accepted_errors": 431,
+            "call_rate": 0.0774
+          },
+          "original/all/average": {
+            "risk90": 0.03988888888888889,
+            "accuracy": 0.9211,
+            "accepted_errors": 359,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.03588888888888889,
+            "accuracy": 0.927,
+            "accepted_errors": 323,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.03722222222222222,
+            "accuracy": 0.9222,
+            "accepted_errors": 335,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.03711111111111111,
+            "accuracy": 0.9222,
+            "accepted_errors": 334,
+            "call_rate": 0.0681
+          },
+          "original/risk/average": {
+            "risk90": 0.037333333333333336,
+            "accuracy": 0.9273,
+            "accepted_errors": 336,
+            "call_rate": 0.0681
+          },
+          "original/all/average": {
+            "risk90": 0.03277777777777778,
+            "accuracy": 0.9278,
+            "accepted_errors": 295,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.03255555555555555,
+            "accuracy": 0.929,
+            "accepted_errors": 293,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.04055555555555555,
+            "accuracy": 0.9179,
+            "accepted_errors": 365,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.04033333333333333,
+            "accuracy": 0.9179,
+            "accepted_errors": 363,
+            "call_rate": 0.0723
+          },
+          "original/risk/average": {
+            "risk90": 0.04055555555555555,
+            "accuracy": 0.9233,
+            "accepted_errors": 365,
+            "call_rate": 0.0723
+          },
+          "original/all/average": {
+            "risk90": 0.035111111111111114,
+            "accuracy": 0.9252,
+            "accepted_errors": 316,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.03255555555555555,
+            "accuracy": 0.9296,
+            "accepted_errors": 293,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.03977777777777778,
+            "accuracy": 0.9196,
+            "accepted_errors": 358,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.03833333333333333,
+            "accuracy": 0.9196,
+            "accepted_errors": 345,
+            "call_rate": 0.0743
+          },
+          "original/risk/average": {
+            "risk90": 0.03788888888888889,
+            "accuracy": 0.9271,
+            "accepted_errors": 341,
+            "call_rate": 0.0743
+          },
+          "original/all/average": {
+            "risk90": 0.034,
+            "accuracy": 0.9288,
+            "accepted_errors": 306,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.033555555555555554,
+            "accuracy": 0.9323,
+            "accepted_errors": 302,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.03955555555555555,
+            "accuracy": 0.9163,
+            "accepted_errors": 356,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.03766666666666667,
+            "accuracy": 0.9163,
+            "accepted_errors": 339,
+            "call_rate": 0.0757
+          },
+          "original/risk/average": {
+            "risk90": 0.03744444444444445,
+            "accuracy": 0.9242,
+            "accepted_errors": 337,
+            "call_rate": 0.0757
+          },
+          "original/all/average": {
+            "risk90": 0.03411111111111111,
+            "accuracy": 0.9268,
+            "accepted_errors": 307,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.03177777777777778,
+            "accuracy": 0.9298,
+            "accepted_errors": 286,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.04131111111111111,
+          "accuracy": 0.91668,
+          "accepted_errors": 371.8,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.04026666666666666,
+          "accuracy": 0.91668,
+          "accepted_errors": 362.4,
+          "call_rate": 0.07356
+        },
+        "original/risk/average": {
+          "risk90": 0.04022222222222222,
+          "accuracy": 0.9239200000000001,
+          "accepted_errors": 362.0,
+          "call_rate": 0.07356
+        },
+        "original/all/average": {
+          "risk90": 0.03517777777777778,
+          "accuracy": 0.92594,
+          "accepted_errors": 316.6,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.03326666666666667,
+          "accuracy": 0.92954,
+          "accepted_errors": 299.4,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": -4.4444444444442786e-05,
+      "delta_accuracy": 0.007240000000000002
+    },
+    "fog-5": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.2703333333333333,
+            "accuracy": 0.6915,
+            "accepted_errors": 2433,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.25577777777777777,
+            "accuracy": 0.6915,
+            "accepted_errors": 2302,
+            "call_rate": 0.1844
+          },
+          "original/risk/average": {
+            "risk90": 0.25466666666666665,
+            "accuracy": 0.719,
+            "accepted_errors": 2292,
+            "call_rate": 0.1844
+          },
+          "original/all/average": {
+            "risk90": 0.24266666666666667,
+            "accuracy": 0.7325,
+            "accepted_errors": 2184,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.21088888888888888,
+            "accuracy": 0.7452,
+            "accepted_errors": 1898,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.20555555555555555,
+            "accuracy": 0.7517,
+            "accepted_errors": 1850,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.1978888888888889,
+            "accuracy": 0.7517,
+            "accepted_errors": 1781,
+            "call_rate": 0.2024
+          },
+          "original/risk/average": {
+            "risk90": 0.19777777777777777,
+            "accuracy": 0.7618,
+            "accepted_errors": 1780,
+            "call_rate": 0.2024
+          },
+          "original/all/average": {
+            "risk90": 0.19544444444444445,
+            "accuracy": 0.764,
+            "accepted_errors": 1759,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.1928888888888889,
+            "accuracy": 0.7629,
+            "accepted_errors": 1736,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.20544444444444446,
+            "accuracy": 0.7516,
+            "accepted_errors": 1849,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.2031111111111111,
+            "accuracy": 0.7516,
+            "accepted_errors": 1828,
+            "call_rate": 0.209
+          },
+          "original/risk/average": {
+            "risk90": 0.2028888888888889,
+            "accuracy": 0.753,
+            "accepted_errors": 1826,
+            "call_rate": 0.209
+          },
+          "original/all/average": {
+            "risk90": 0.20366666666666666,
+            "accuracy": 0.7515,
+            "accepted_errors": 1833,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.20155555555555554,
+            "accuracy": 0.7554,
+            "accepted_errors": 1814,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.20733333333333334,
+            "accuracy": 0.7483,
+            "accepted_errors": 1866,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.19777777777777777,
+            "accuracy": 0.7483,
+            "accepted_errors": 1780,
+            "call_rate": 0.2198
+          },
+          "original/risk/average": {
+            "risk90": 0.19533333333333333,
+            "accuracy": 0.7639,
+            "accepted_errors": 1758,
+            "call_rate": 0.2198
+          },
+          "original/all/average": {
+            "risk90": 0.19433333333333333,
+            "accuracy": 0.7671,
+            "accepted_errors": 1749,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.188,
+            "accuracy": 0.7665,
+            "accepted_errors": 1692,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.2028888888888889,
+            "accuracy": 0.7542,
+            "accepted_errors": 1826,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.20044444444444445,
+            "accuracy": 0.7542,
+            "accepted_errors": 1804,
+            "call_rate": 0.1979
+          },
+          "original/risk/average": {
+            "risk90": 0.20044444444444445,
+            "accuracy": 0.7563,
+            "accepted_errors": 1804,
+            "call_rate": 0.1979
+          },
+          "original/all/average": {
+            "risk90": 0.2041111111111111,
+            "accuracy": 0.7526,
+            "accepted_errors": 1837,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.21466666666666667,
+            "accuracy": 0.7437,
+            "accepted_errors": 1932,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.21831111111111112,
+          "accuracy": 0.73946,
+          "accepted_errors": 1964.8,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.211,
+          "accuracy": 0.73946,
+          "accepted_errors": 1899.0,
+          "call_rate": 0.20270000000000002
+        },
+        "original/risk/average": {
+          "risk90": 0.21022222222222223,
+          "accuracy": 0.7508,
+          "accepted_errors": 1892.0,
+          "call_rate": 0.20270000000000002
+        },
+        "original/all/average": {
+          "risk90": 0.20804444444444442,
+          "accuracy": 0.7535400000000001,
+          "accepted_errors": 1872.4,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.2016,
+          "accuracy": 0.7547400000000001,
+          "accepted_errors": 1814.4,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": -0.0007777777777777772,
+      "delta_accuracy": 0.011339999999999994
+    },
+    "jpeg_compression-1": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.09233333333333334,
+            "accuracy": 0.8626,
+            "accepted_errors": 831,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.08655555555555555,
+            "accuracy": 0.8626,
+            "accepted_errors": 779,
+            "call_rate": 0.1177
+          },
+          "original/risk/average": {
+            "risk90": 0.08644444444444445,
+            "accuracy": 0.8742,
+            "accepted_errors": 778,
+            "call_rate": 0.1177
+          },
+          "original/all/average": {
+            "risk90": 0.07922222222222222,
+            "accuracy": 0.8786,
+            "accepted_errors": 713,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.07022222222222223,
+            "accuracy": 0.8858,
+            "accepted_errors": 632,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.08155555555555556,
+            "accuracy": 0.8726,
+            "accepted_errors": 734,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.07788888888888888,
+            "accuracy": 0.8726,
+            "accepted_errors": 701,
+            "call_rate": 0.1087
+          },
+          "original/risk/average": {
+            "risk90": 0.07822222222222222,
+            "accuracy": 0.8837,
+            "accepted_errors": 704,
+            "call_rate": 0.1087
+          },
+          "original/all/average": {
+            "risk90": 0.07344444444444445,
+            "accuracy": 0.8839,
+            "accepted_errors": 661,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.06966666666666667,
+            "accuracy": 0.8842,
+            "accepted_errors": 627,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.08455555555555555,
+            "accuracy": 0.8699,
+            "accepted_errors": 761,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.0801111111111111,
+            "accuracy": 0.8699,
+            "accepted_errors": 721,
+            "call_rate": 0.1156
+          },
+          "original/risk/average": {
+            "risk90": 0.08033333333333334,
+            "accuracy": 0.8782,
+            "accepted_errors": 723,
+            "call_rate": 0.1156
+          },
+          "original/all/average": {
+            "risk90": 0.07677777777777778,
+            "accuracy": 0.8789,
+            "accepted_errors": 691,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.07177777777777777,
+            "accuracy": 0.8825,
+            "accepted_errors": 646,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.08455555555555555,
+            "accuracy": 0.8663,
+            "accepted_errors": 761,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.08233333333333333,
+            "accuracy": 0.8663,
+            "accepted_errors": 741,
+            "call_rate": 0.1113
+          },
+          "original/risk/average": {
+            "risk90": 0.083,
+            "accuracy": 0.8781,
+            "accepted_errors": 747,
+            "call_rate": 0.1113
+          },
+          "original/all/average": {
+            "risk90": 0.078,
+            "accuracy": 0.8788,
+            "accepted_errors": 702,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.07,
+            "accuracy": 0.8842,
+            "accepted_errors": 630,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.08322222222222223,
+            "accuracy": 0.8685,
+            "accepted_errors": 749,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.07922222222222222,
+            "accuracy": 0.8685,
+            "accepted_errors": 713,
+            "call_rate": 0.1127
+          },
+          "original/risk/average": {
+            "risk90": 0.07888888888888888,
+            "accuracy": 0.8773,
+            "accepted_errors": 710,
+            "call_rate": 0.1127
+          },
+          "original/all/average": {
+            "risk90": 0.07577777777777778,
+            "accuracy": 0.8785,
+            "accepted_errors": 682,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.07,
+            "accuracy": 0.8843,
+            "accepted_errors": 630,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.08524444444444446,
+          "accuracy": 0.86798,
+          "accepted_errors": 767.2,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.08122222222222222,
+          "accuracy": 0.86798,
+          "accepted_errors": 731.0,
+          "call_rate": 0.1132
+        },
+        "original/risk/average": {
+          "risk90": 0.08137777777777778,
+          "accuracy": 0.8783,
+          "accepted_errors": 732.4,
+          "call_rate": 0.1132
+        },
+        "original/all/average": {
+          "risk90": 0.07664444444444445,
+          "accuracy": 0.87974,
+          "accepted_errors": 689.8,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.07033333333333333,
+          "accuracy": 0.8841999999999999,
+          "accepted_errors": 633.0,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": 0.00015555555555556155,
+      "delta_accuracy": 0.010319999999999973
+    },
+    "jpeg_compression-3": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.17066666666666666,
+            "accuracy": 0.7841,
+            "accepted_errors": 1536,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.15855555555555556,
+            "accuracy": 0.7841,
+            "accepted_errors": 1427,
+            "call_rate": 0.1807
+          },
+          "original/risk/average": {
+            "risk90": 0.15955555555555556,
+            "accuracy": 0.8014,
+            "accepted_errors": 1436,
+            "call_rate": 0.1807
+          },
+          "original/all/average": {
+            "risk90": 0.15844444444444444,
+            "accuracy": 0.8043,
+            "accepted_errors": 1426,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.13955555555555554,
+            "accuracy": 0.8137,
+            "accepted_errors": 1256,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.161,
+            "accuracy": 0.7933,
+            "accepted_errors": 1449,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.15055555555555555,
+            "accuracy": 0.7933,
+            "accepted_errors": 1355,
+            "call_rate": 0.18
+          },
+          "original/risk/average": {
+            "risk90": 0.15044444444444444,
+            "accuracy": 0.8088,
+            "accepted_errors": 1354,
+            "call_rate": 0.18
+          },
+          "original/all/average": {
+            "risk90": 0.15122222222222223,
+            "accuracy": 0.8099,
+            "accepted_errors": 1361,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.13655555555555557,
+            "accuracy": 0.8168,
+            "accepted_errors": 1229,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.163,
+            "accuracy": 0.7931,
+            "accepted_errors": 1467,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.1521111111111111,
+            "accuracy": 0.7931,
+            "accepted_errors": 1369,
+            "call_rate": 0.1803
+          },
+          "original/risk/average": {
+            "risk90": 0.154,
+            "accuracy": 0.8049,
+            "accepted_errors": 1386,
+            "call_rate": 0.1803
+          },
+          "original/all/average": {
+            "risk90": 0.1507777777777778,
+            "accuracy": 0.8087,
+            "accepted_errors": 1357,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.13977777777777778,
+            "accuracy": 0.8136,
+            "accepted_errors": 1258,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.15677777777777777,
+            "accuracy": 0.7971,
+            "accepted_errors": 1411,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.14944444444444444,
+            "accuracy": 0.7971,
+            "accepted_errors": 1345,
+            "call_rate": 0.184
+          },
+          "original/risk/average": {
+            "risk90": 0.1487777777777778,
+            "accuracy": 0.8083,
+            "accepted_errors": 1339,
+            "call_rate": 0.184
+          },
+          "original/all/average": {
+            "risk90": 0.14666666666666667,
+            "accuracy": 0.8123,
+            "accepted_errors": 1320,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.13666666666666666,
+            "accuracy": 0.8185,
+            "accepted_errors": 1230,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.16966666666666666,
+            "accuracy": 0.7839,
+            "accepted_errors": 1527,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.15811111111111112,
+            "accuracy": 0.7839,
+            "accepted_errors": 1423,
+            "call_rate": 0.1861
+          },
+          "original/risk/average": {
+            "risk90": 0.15811111111111112,
+            "accuracy": 0.8028,
+            "accepted_errors": 1423,
+            "call_rate": 0.1861
+          },
+          "original/all/average": {
+            "risk90": 0.15544444444444444,
+            "accuracy": 0.8074,
+            "accepted_errors": 1399,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.1391111111111111,
+            "accuracy": 0.812,
+            "accepted_errors": 1252,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.16422222222222221,
+          "accuracy": 0.7903,
+          "accepted_errors": 1478.0,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.15375555555555556,
+          "accuracy": 0.7903,
+          "accepted_errors": 1383.8,
+          "call_rate": 0.18222
+        },
+        "original/risk/average": {
+          "risk90": 0.15417777777777777,
+          "accuracy": 0.8052399999999998,
+          "accepted_errors": 1387.6,
+          "call_rate": 0.18222
+        },
+        "original/all/average": {
+          "risk90": 0.15251111111111113,
+          "accuracy": 0.80852,
+          "accepted_errors": 1372.6,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.1383333333333333,
+          "accuracy": 0.8149200000000001,
+          "accepted_errors": 1245.0,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": 0.00042222222222222384,
+      "delta_accuracy": 0.014939999999999953
+    },
+    "jpeg_compression-5": {
+      "samples": 10000,
+      "accepted": 9000,
+      "views_reported": 1,
+      "points": [
+        {
+          "MSP": {
+            "risk90": 0.247,
+            "accuracy": 0.7113,
+            "accepted_errors": 2223,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.23544444444444446,
+            "accuracy": 0.7113,
+            "accepted_errors": 2119,
+            "call_rate": 0.2341
+          },
+          "original/risk/average": {
+            "risk90": 0.234,
+            "accuracy": 0.7304,
+            "accepted_errors": 2106,
+            "call_rate": 0.2341
+          },
+          "original/all/average": {
+            "risk90": 0.231,
+            "accuracy": 0.7349,
+            "accepted_errors": 2079,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.2111111111111111,
+            "accuracy": 0.7434,
+            "accepted_errors": 1900,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.22977777777777778,
+            "accuracy": 0.7272,
+            "accepted_errors": 2068,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.22144444444444444,
+            "accuracy": 0.7272,
+            "accepted_errors": 1993,
+            "call_rate": 0.237
+          },
+          "original/risk/average": {
+            "risk90": 0.22055555555555556,
+            "accuracy": 0.7456,
+            "accepted_errors": 1985,
+            "call_rate": 0.237
+          },
+          "original/all/average": {
+            "risk90": 0.21833333333333332,
+            "accuracy": 0.7487,
+            "accepted_errors": 1965,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.20177777777777778,
+            "accuracy": 0.7517,
+            "accepted_errors": 1816,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.2351111111111111,
+            "accuracy": 0.7222,
+            "accepted_errors": 2116,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.22644444444444445,
+            "accuracy": 0.7222,
+            "accepted_errors": 2038,
+            "call_rate": 0.2302
+          },
+          "original/risk/average": {
+            "risk90": 0.2268888888888889,
+            "accuracy": 0.7368,
+            "accepted_errors": 2042,
+            "call_rate": 0.2302
+          },
+          "original/all/average": {
+            "risk90": 0.22455555555555556,
+            "accuracy": 0.7413,
+            "accepted_errors": 2021,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.20755555555555555,
+            "accuracy": 0.7465,
+            "accepted_errors": 1868,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.23166666666666666,
+            "accuracy": 0.7268,
+            "accepted_errors": 2085,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.22044444444444444,
+            "accuracy": 0.7268,
+            "accepted_errors": 1984,
+            "call_rate": 0.2416
+          },
+          "original/risk/average": {
+            "risk90": 0.21966666666666668,
+            "accuracy": 0.7457,
+            "accepted_errors": 1977,
+            "call_rate": 0.2416
+          },
+          "original/all/average": {
+            "risk90": 0.21755555555555556,
+            "accuracy": 0.7478,
+            "accepted_errors": 1958,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.2031111111111111,
+            "accuracy": 0.7529,
+            "accepted_errors": 1828,
+            "call_rate": 1.0
+          }
+        },
+        {
+          "MSP": {
+            "risk90": 0.24422222222222223,
+            "accuracy": 0.7136,
+            "accepted_errors": 2198,
+            "call_rate": 0.0
+          },
+          "Current": {
+            "risk90": 0.23366666666666666,
+            "accuracy": 0.7136,
+            "accepted_errors": 2103,
+            "call_rate": 0.2324
+          },
+          "original/risk/average": {
+            "risk90": 0.23344444444444445,
+            "accuracy": 0.7357,
+            "accepted_errors": 2101,
+            "call_rate": 0.2324
+          },
+          "original/all/average": {
+            "risk90": 0.23066666666666666,
+            "accuracy": 0.7419,
+            "accepted_errors": 2076,
+            "call_rate": 1.0
+          },
+          "Deep Ensemble": {
+            "risk90": 0.20733333333333334,
+            "accuracy": 0.7476,
+            "accepted_errors": 1866,
+            "call_rate": 1.0
+          }
+        }
+      ],
+      "mean": {
+        "MSP": {
+          "risk90": 0.23755555555555558,
+          "accuracy": 0.72022,
+          "accepted_errors": 2138.0,
+          "call_rate": 0.0
+        },
+        "Current": {
+          "risk90": 0.2274888888888889,
+          "accuracy": 0.72022,
+          "accepted_errors": 2047.4,
+          "call_rate": 0.23506
+        },
+        "original/risk/average": {
+          "risk90": 0.22691111111111112,
+          "accuracy": 0.7388399999999999,
+          "accepted_errors": 2042.2,
+          "call_rate": 0.23506
+        },
+        "original/all/average": {
+          "risk90": 0.22442222222222222,
+          "accuracy": 0.74292,
+          "accepted_errors": 2019.8,
+          "call_rate": 1.0
+        },
+        "Deep Ensemble": {
+          "risk90": 0.20617777777777774,
+          "accuracy": 0.74842,
+          "accepted_errors": 1855.6,
+          "call_rate": 1.0
+        }
+      },
+      "delta_risk90": -0.0005777777777777715,
+      "delta_accuracy": 0.018620000000000036
+    }
+  },
+  "source_sha256": {
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-1/summary.json": "c9b12c091b31fd9301eac74b494eae296fb6bbce544c9761b619da295e599c91",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-1/MSP-decisions.npz": "c490ed30cb2fee64912ca89ff63c7882bd4eef076c238a831292b04169731f13",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-1/Current-decisions.npz": "f23f37ad501bfe89026411ce3c91adf7d3cc764db1eda968bb9e3e1735e07d50",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-1/original__risk__average-decisions.npz": "c94738c40dc2ef9497fe4b8aed28f654a9b1b33dfe46bc0868df2cb2e45fe139",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-1/original__all__average-decisions.npz": "9f69fb64255a9e5397ce3143b96ec807841c9b015701e8ad7dea8f78d13920bb",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-1/Deep Ensemble-decisions.npz": "2cd1546e1c552988121bbd81af253ef7729f5437e0cf63be5bb93c4a4801f53e",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-2/summary.json": "23fcc977bcb9b9da4e532ba256dd4072d5392643665a41fcf726f7af2559206f",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-2/MSP-decisions.npz": "48d9911e070b9a3b7fd604313675016b1e87a33110656b156f58945174ccc900",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-2/Current-decisions.npz": "b3bff01cf7f52ecb6c3c3041f8ec39e124cc4be45b0e2cb33bac250cdea4eb07",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-2/original__risk__average-decisions.npz": "0c67d99c9a4461401bf02f63c717af1d2eb5602cc7b50154d186be86edacfc25",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-2/original__all__average-decisions.npz": "9c69c2ac15cc4d3cf10f6d94ebb4a91f3ac505655ebd97b8ecc0808b384016b3",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-2/Deep Ensemble-decisions.npz": "c49c4b718e8e1ee5483e02c3108b524592d5c5e41b63de2e56c4cf5245a464aa",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-3/summary.json": "27f9428570cf3de6b857c463f966d8262393bc4e36dadb27865934bdfb3803f6",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-3/MSP-decisions.npz": "77124664c78063528aa93a687a57b99516001b5f5d37e8015591cea8985e8391",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-3/Current-decisions.npz": "dd191df0ce7ec9cb9dfe141f21a4ef914f3859ac8a4968d3458744cefe95b839",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-3/original__risk__average-decisions.npz": "abcdeeed6f0c53a93d72d6462e893c10c451db4e751f68815dfa45c273011632",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-3/original__all__average-decisions.npz": "b0c0a29416376be81c5002e655ef236227be0e1a602d67cf2ee6aabcbdef7752",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-3/Deep Ensemble-decisions.npz": "305f83efdacf2c2a9608245fed648ab395551085b17591254a7224a962f8dd32",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-4/summary.json": "76b02c16228a259b1f98626c30679c93c46b3eb6de430af5eb9ae0e53989e2c0",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-4/MSP-decisions.npz": "5d18ed86f73c850cfeb7dc9604435f9d1a1ebbb416c0b0ff24817d5d3851b4cb",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-4/Current-decisions.npz": "384caa0ecea6b24efc970e68ecaa87d5523a34799d7834163eb691150f335873",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-4/original__risk__average-decisions.npz": "2e41b36e08083428f6e4d4333dfdeb97e5978a40af7211b748123fa7d40e8815",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-4/original__all__average-decisions.npz": "b2bdccbea1b839dfe9e3e1b4823cb1656fc91d344f9a57f55ab03de7ce7a10f6",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-4/Deep Ensemble-decisions.npz": "d61e6f32ca5aab1496ca0ebc5e76a9985792cf4c3f322a693052cab7d42dbb9c",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-5/summary.json": "a2ba583832be8552669f1daf96b64e80e4e00c1ef8568f343bb92004704ee1e1",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-5/MSP-decisions.npz": "292b5c625d0d0a7f29c115582d870fd0b4b42f4d02e38dbe372138a181adba7b",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-5/Current-decisions.npz": "ef76f04023913fa52b3020caf028ce84e0f480cc338a91e3b373f1d37d0e9503",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-5/original__risk__average-decisions.npz": "c21b17c5655a83263d3bbdfbf8ab568cd6576930fe967bb723fe4a5024852542",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-5/original__all__average-decisions.npz": "5052dbec7d99d375a09694aa3c6762622ca0f85e79c80322cd5706dcaf5d8eae",
+    "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-5/Deep Ensemble-decisions.npz": "55a9cac51a419620bc9cc4d62565381db6f9f600b4e1a57deb120b36b715f03c",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-1/summary.json": "9b0c8295a06c55181886acc1b3b5ce1b763c062b03987d7a5f4976056feb3e59",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-1/MSP-decisions.npz": "023c65f79926ee38c22732ce3c7e198a0e29958f9ad8495b9a74c4f806228470",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-1/Current-decisions.npz": "59c840bfeaac12b1a817405ba9e0bc6732634333590df4bae2aa20bf3f29365a",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-1/original__risk__average-decisions.npz": "42452e5caeebef371c89a7312d29c478f58a5e85113026baf0ab1eb81e79fc35",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-1/original__all__average-decisions.npz": "d5e0e8944c4075fccdaa8c2577b45bfe45e0cefa445586e14038d863171221db",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-1/Deep Ensemble-decisions.npz": "8f1676ccbca4aad970df0ebd8f5bfdb7cfd3967767cf0617d85b85a9c335a778",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-2/summary.json": "627b3f5a2d7aa6729351108f1a52f36eb85e2c1429ba2b61b59f05a0de6dd99b",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-2/MSP-decisions.npz": "fdd5ddffe5a294b4f897b1814334bd4e5fff7ea6fa8ea38d2a616d2281803ae1",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-2/Current-decisions.npz": "833d92d268bd28d3963576a1cb829a1e8d14d90a83620cdce48ee91339d0ab98",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-2/original__risk__average-decisions.npz": "244a33a62807ed969de07210f753dd618d49487cc5d68c94d5818e8b206c8c63",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-2/original__all__average-decisions.npz": "bdf606c93c5ea0c7c7948b7781de675dd73c5b4429817d3573525775541ab617",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-2/Deep Ensemble-decisions.npz": "0e7c2a42c035500559f245b54b9662368f4b96e71c63cf62f368a6449c48bcad",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-3/summary.json": "8f5ecb7e59469c61d8d8216d9d813705c2b3bf900f8c3725d0a28425a253f53d",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-3/MSP-decisions.npz": "a62b5dda2f78abd1b1c328567f99f8be51dbba7a20180b1a98ac920feb15fa68",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-3/Current-decisions.npz": "292db4c4cbba16c9f7ef19bb720973756d35f232fcc55b0695d43b69494a9507",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-3/original__risk__average-decisions.npz": "7a4c43d4e59d93941ba8e3668cae6fe14656d3f0ff2adf8eb04d8598541b0777",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-3/original__all__average-decisions.npz": "c718cc339941820c4d5b6924deed7cfb6bdb6ceb500364a4a090cf17d55ae2f2",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-3/Deep Ensemble-decisions.npz": "9b825ca7e4f1bd473855a9d3cb969a7ddc07435a88a88a8f8667d86656e76ba8",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-4/summary.json": "15f78de8f45b363a16603219bd3d7e8725ce2b5b0e3c5353afe90635e16c89df",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-4/MSP-decisions.npz": "5ea50092d533f3c5cdc8080cb56f79fb813a98076b1cda870cfacc9132d9bde4",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-4/Current-decisions.npz": "bf2808552c1f4579b0156b2dc4b8ad6f1b75fdfd1157e941e7f2b470bbaa42ac",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-4/original__risk__average-decisions.npz": "1841a7da00c6c8043f11300b726e181fc44c59b3394926c12f473038ece62198",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-4/original__all__average-decisions.npz": "ad78e69cb6d5362005cda3c799c0b2d494f4831d9d8b6a3c549ca35f42ac63c7",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-4/Deep Ensemble-decisions.npz": "89b73745d1cbf0af47a92bcefa9846300e88b2f0f7822778ef70495b7ec008ce",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-5/summary.json": "1e7394b950351f516ba0fc4c2e03d4bdc6fe0b5c9462d2a1b9732b6c46061de3",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-5/MSP-decisions.npz": "8b0a208bc638f6b13c2e0f5c8aae2c6f75c4b4ba7e5a24a4fed8eec2bb24720a",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-5/Current-decisions.npz": "663aec33a942cc2eca2e57f296b7a52cb15b289e35748b02f331b0dbc81d5498",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-5/original__risk__average-decisions.npz": "e6da41d37a76b6f46f0402bfa66299428b5a00852d3fe2ed3578301cdaab6a0a",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-5/original__all__average-decisions.npz": "891e00b630fcf0e26c064eae30b0908802d5d1fd284c0642452c501b72d481db",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-5/Deep Ensemble-decisions.npz": "2a1061989f219cda17e5cdb5e589ddb41979a46da96886285d36ba5ab49de215",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-1/summary.json": "4b82b2d31e142085142c31b935e6189a995f7772889e228cddbd779aee131458",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-1/MSP-decisions.npz": "6bd4f13a7c7abab1c08dbdeae15dd662cf51f12d2766d170384d93f7bc69b66d",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-1/Current-decisions.npz": "07a2d76f684dbe592a4ac3b825d2189eec0f96502acb49acc1b79cfc7ccac9c8",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-1/original__risk__average-decisions.npz": "7581fa139cc8103811b44bb89ccb68a422c5a496e0d9c667f5291e2e014b387f",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-1/original__all__average-decisions.npz": "747d671d7f995692a7c9469f331571790f41be35de77882d049404e83710f9f2",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-1/Deep Ensemble-decisions.npz": "8ab44ab2206468737f566a4b93f46424f947d9191d318785cd305fa0720a4450",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-2/summary.json": "ab3e37a8b62c9d1c31cbf58c3c887b33d473cbc78daaa1873ec80098f73e59a7",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-2/MSP-decisions.npz": "fbe678732a742b1686168a29ea6926708d63b8c12912db8e5772bb1282f540b2",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-2/Current-decisions.npz": "fc8b7d7a79571cb5c33cd7dccf6649c978204e2fa7ab94887bf8adb972650a0d",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-2/original__risk__average-decisions.npz": "0de7604985a73696f6a4244f35813585119dbda5f70f2c6882f153e409cb1767",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-2/original__all__average-decisions.npz": "dc0953fe14c1cdc1afc753115419a7237f647408b38cc08585470dbc80217c7c",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-2/Deep Ensemble-decisions.npz": "7e37ee8ca6bebc2247577a92ce51edcbcf3be41ceebf8fb9cc5fa8de5cdd0624",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-3/summary.json": "e307c25ed9f30f6ca70a47f2a60e851bfeba987844816c820d8e67c60a25a597",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-3/MSP-decisions.npz": "ec56354952c9bbbd1ab691bd77a2576da743ea7c00e0000ab46ca5e978eb1e2f",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-3/Current-decisions.npz": "f338594b1a066578c75da0da79e7672e83047cc071f8bf5cc842dc78c5344bf2",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-3/original__risk__average-decisions.npz": "a4e3e403f8afecc3d2d5e7e4c2493dd64cebdf79f944508182811027045bdf90",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-3/original__all__average-decisions.npz": "091baa025ebf98a0465f000bab462b92538fd5e94b6a1efb2fc07d44d282eb10",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-3/Deep Ensemble-decisions.npz": "1e2e99695a01887843e2dc5762e557cf08354c08296d52678ad8b3f94e99651b",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-4/summary.json": "6e34257d04c203f4829d94bdbcff569b96d562dd78899c4c132382b491c62557",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-4/MSP-decisions.npz": "81b83664f0ff8a76241efa8e6ebfb983ef72f98760254fbfc92aae5b579b3771",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-4/Current-decisions.npz": "f6ec501d714fd4052b2e293816f615c9532cb40c6252774d7a5b610d7c4caf58",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-4/original__risk__average-decisions.npz": "f1859774d18d79e09e6fc7fa4cc2a23d23633b3ed66b57bb8c1d444ab6d47c62",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-4/original__all__average-decisions.npz": "67829daec23ae65433aa4786961bc5ecbc21d964a55f130bcbb97ef8894fc244",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-4/Deep Ensemble-decisions.npz": "a8edb906fb1e4fe1c50bff1fc7309b0d2a410f63ec9eb1015b924e4f7578c7be",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-5/summary.json": "cac04d9bb3469b30995c4e96ec482dd83c4e47876f5731c6ef09943bf92dcb83",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-5/MSP-decisions.npz": "bd1972ff883efde22a18615022f0217d0055b9c4bb6ed0345b02fb31c28285f2",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-5/Current-decisions.npz": "78272fc00e3d4b15ff4512ec9428c706c71b7d414acfea2c5c66321122ccb0d8",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-5/original__risk__average-decisions.npz": "e683059f9f34b5211c5353d2d31622281d7d884e1541cc41810ffb6876c0dfcf",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-5/original__all__average-decisions.npz": "64130a30d76cec810f97d162474eb23fe8969b32140c8513040553dc28f12be2",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-5/Deep Ensemble-decisions.npz": "1ddfcad9edc66ce5a990975dd44da8fd4460cddd4eb41b0495cd70d608430d00",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-1/summary.json": "d7766c8a80be2b1b57d0eba95aa2517c2220367eba3b0ed90454725f5384c3eb",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-1/MSP-decisions.npz": "0d07a1080577b6f03eb21e21216d29e4bf08a1484bce57161f02bcfeaa424a5f",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-1/Current-decisions.npz": "cfbec90c8feb1edc5109159f3a11d51f584d1fafb02af5984a62423801306b3e",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-1/original__risk__average-decisions.npz": "94e7ce626a95b4cc0bb8cbe5e3071d5656ee9d719fb0a3849b938b96f40dd000",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-1/original__all__average-decisions.npz": "9b90f2af65637ce5fd3608191afbf91d278a6db29982b70ff00b0c6e819f4710",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-1/Deep Ensemble-decisions.npz": "d9beaeab847ccef37144d59f26f2fae0dab1b1c6a899c02e86466a86b89d9704",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-2/summary.json": "abd0a5a9c114b4a6a70b1d6852399d070c31a0d69844903070fceeff2fcf1b25",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-2/MSP-decisions.npz": "b30a961a7d00e8b383c30b97eac2664dbef23d3f41ba21eed3645694c9c483b9",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-2/Current-decisions.npz": "da92d80462e71fff23f7aabc320dcd4ed64e4a4769d7bfa2969d8bac5e270042",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-2/original__risk__average-decisions.npz": "d7f4f549f2be7c4ba845a04e29e6c3b6426b6ca3b78c0b8c227c4624709533ce",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-2/original__all__average-decisions.npz": "d86ed33a102da941139edc84d35080385d159cad8b22beb45b897e31f93badf2",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-2/Deep Ensemble-decisions.npz": "e733713acf89122c242b3d6db01ad2a85732e7df1f16282df48402f53edd617a",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-3/summary.json": "5402396de8c56ed65f7ae00226c3e0957ed3050b662443c3b0c566bedeba47e2",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-3/MSP-decisions.npz": "f8d5701e616d9a40f969cfffbf8dd2ee3177822b9d7df00ae38b456bfbea6998",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-3/Current-decisions.npz": "0aa71ce5e4e77a6d04cdaa96f4761d7e7b480be496e574c69716b19b72bf1dcd",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-3/original__risk__average-decisions.npz": "52b995e1bc7529621f0b82006d382f62e7111576bae4aba0b5deb12daccb542b",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-3/original__all__average-decisions.npz": "95d199e54d1b17e5b7e81bfdd286cbc46f232645ec810877ac9f4aa444ef1e43",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-3/Deep Ensemble-decisions.npz": "7578fb1d2bcddcb1d74a180ae27e2ab1f80cf37b34fc2071c2b5f3ecb57d4f94",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-4/summary.json": "dcb0181fc7abb754ec779d44eabe7b2c4578c41c1124dd96e5ba965ef205c2aa",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-4/MSP-decisions.npz": "223f83af22b503b1d3265b3541f59354d8dea988c1b0e46ec00e15c9b2d8a302",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-4/Current-decisions.npz": "a4d9cb41dc4c7610e706b853480f08f310da11d2a5726cb95ba6818667b70ca0",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-4/original__risk__average-decisions.npz": "0b3ff36f47cc4231c8450146fb37cb3829f592b356c1533d7086f4b9923c20c9",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-4/original__all__average-decisions.npz": "5980dcd4468480de30855d08aff2553bb906b8ec5216cbafde9dc10e9ac11f15",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-4/Deep Ensemble-decisions.npz": "96d7b109abe5be31dad7caa36760f5cc4f94a12a32d6676806ba4f1334637eb8",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-5/summary.json": "0da80ed91d77c1face4b0560a70d78ab062ba87198793c3c7fd5ce3a0e95685b",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-5/MSP-decisions.npz": "57e8f1e87cf12feb4a9254e0fde096172cc3d07178483c7f18d57f7d44872a18",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-5/Current-decisions.npz": "9ee4313af613ecb1c060809655043c6685cc25853aa514689e130d01633a6651",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-5/original__risk__average-decisions.npz": "da97be81f2bd0ab1e657b1f9954b90e2f6b667dce12711f6c6303512ae8683a5",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-5/original__all__average-decisions.npz": "41d600e3992f85f3a7490637e542fa886eb3b188fd55b0fe41ac5cf88492a7d8",
+    "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-5/Deep Ensemble-decisions.npz": "eec115a80fdbaa1b7f55dacdeb9cabd0aa0de7dabef3b78051fc9075c2183956",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-1/summary.json": "6779a02c641048779ba8a5d5ae645acfea880621e976c052091dd6d7f0834021",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-1/MSP-decisions.npz": "7a5683280491e54eb9192dd3ae81e622549ba4855ace4310bd88bc690fe2cdde",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-1/Current-decisions.npz": "d6a1cb7e154aeb1b4d64afe5e4054c14ecde2de73dcead455c10542995abfd05",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-1/original__risk__average-decisions.npz": "dcace70bd641b097b7f44fb3b0b2dfeb5a6c70a461f578e2af65ed0fc0fb59a4",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-1/original__all__average-decisions.npz": "e628dcf97b037bdc6a8ad4cd4226a22166d6b76aecd9e815df2dfa82f493a3dc",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-1/Deep Ensemble-decisions.npz": "d2d68a558f232a46b50707c48eea456313abc55943820319a0a57fea1e4799bb",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-2/summary.json": "e585235ef1d15828068245660111fe6c5333f33b7552d839debe88065984e6ea",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-2/MSP-decisions.npz": "d9d35a4e71c5113f026f82a1af914e6e930418f573c2922b83592ec16a7e6289",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-2/Current-decisions.npz": "9afd9c99eaf9af72111ca979e0575919f2203b06cfaafe0cbcb404aa2d391f0b",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-2/original__risk__average-decisions.npz": "95a8179180d396183f993f891d7b8af81812b43e4b128c4f646036095b3b5e51",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-2/original__all__average-decisions.npz": "7ad52d64a17c23b5bc9d01d29de680da4311496f3e7d955cdf84bdf8e9cf2f04",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-2/Deep Ensemble-decisions.npz": "84561e950e870d3870d4db3969f23848550f9ff5ca5d4763c9691662ee029024",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-3/summary.json": "f5a4eab760bad1106c52707fca94f2322d68899b7d96e4b773b04729838e4163",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-3/MSP-decisions.npz": "e2512a692bc2fb3b35775e719dea6877868cf783c9a3c8acc8e45d77c7990a3c",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-3/Current-decisions.npz": "b68a128fe69d9e41f15a0c1aba1d0a22bcbda4a9b045ef35844251dc56b3f8e0",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-3/original__risk__average-decisions.npz": "a3b5c50c1c580f8f93dc26bb7d91187b3cce1f9629744b1f2fb55da010237545",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-3/original__all__average-decisions.npz": "43954eebf5ed4d5d7588efcc54c45801170b7fe807b517e0129f8b3eb4a71527",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-3/Deep Ensemble-decisions.npz": "93f2a0a089690f13ef1d15553a51062098abd4a19d73abca781b9fec13c87ef1",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-4/summary.json": "5e060dd39fa018852149e0a451b7273b114648de0ac661c607bcce5f1b8af231",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-4/MSP-decisions.npz": "cf83c5c929e8f8158b4e60585f14c7b87d14d56637ef16a1a412d9c3900b1693",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-4/Current-decisions.npz": "f75f8400c8a895e1da3af8436bfe304389e9433a184fbd34cfbaa25c98d54f4a",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-4/original__risk__average-decisions.npz": "6ee4b842d7260b2300a9827eed686599ac9e5837e881af84411027e43c0f6546",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-4/original__all__average-decisions.npz": "e5f2054f846cd8ad1097b935fa36173a74f788ae149d41564f39a51ea27b116c",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-4/Deep Ensemble-decisions.npz": "884027148eb22cd7293f12848fc79da8e59add93224f91f83896823a5ced82ce",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-5/summary.json": "2bde8c6fd97be4056832f7189bb7663699995a182524fc8fb0bc0dc7c44ecd96",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-5/MSP-decisions.npz": "0fe1905552ce417b8748b4c00e27fa954b8b255c0f838c0991475d57879264b1",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-5/Current-decisions.npz": "4e2cf5ef24122a6ff7ebdfc3867e59747d1b266b16f71dcaccb9a0dc6b7d9a27",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-5/original__risk__average-decisions.npz": "92ece0da05199a6fc1e8111042c8e4649c4d46c547aab9ea20338267f8d73e6f",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-5/original__all__average-decisions.npz": "1d958f514324e89b4a6d30130349693564d454c6b1dfe6d0f4d739cca3bb01aa",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-5/Deep Ensemble-decisions.npz": "a3cae794abb63ce6365c4f2540d3b862b9040ddf4d7829a0893a871e74c86356",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-1/summary.json": "bfbf99214efefbee24b146552511195e11c6f23494d1ab433e46110d4a96fb94",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-1/MSP-decisions.npz": "7d89cbc894680f04f7b1a48fee634e21035a66d96db18f22c93c29693f27b7de",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-1/Current-decisions.npz": "5a90c023627c61e46ab7f30714473c218f8999369266b8ccc9c8dc6e03096dec",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-1/original__risk__average-decisions.npz": "ae478e870eb3dc47c3a14d788a75a8c4dca40ace905a5b93e60047aa7891ce0e",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-1/original__all__average-decisions.npz": "79971b734f81cc4e4c7cd8a9b4e2d9a5635ba9fc665db2a3ec832f2b7796a948",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-1/Deep Ensemble-decisions.npz": "2a8c504fed648b162d39c6419884a1da0c1457872df2966fe4e31b6cebcd13ee",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-2/summary.json": "8cb641f6b8a71858323938e9444f02d5f7fad73143c47682e75a250ec9d77f51",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-2/MSP-decisions.npz": "ff223b8da890ef7cccd2279e0b0dcfa819a0cc91d159aca9bae4215905d0ffb2",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-2/Current-decisions.npz": "76e54c226f1e8580babb2c9f3fb3b71e5e9c049bc9ccff55bffdf90d6ddae9bc",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-2/original__risk__average-decisions.npz": "273e780cdb43b738e446f72a72533d87ec764852f5278bfbb6c87344ab25831b",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-2/original__all__average-decisions.npz": "ec7b3fce861900557243bff231481cb91e3741e69e549de34ab1e8d514aeb409",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-2/Deep Ensemble-decisions.npz": "a3f27be7caff3045cff166c1395d2238e27fb735a036d1d7154d05a912052550",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-3/summary.json": "d24c855dc2e90296ce158de0e49663b932281a624ea385b70207cae32b51f13c",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-3/MSP-decisions.npz": "e1c588e9e3ba1b85bcf6411a3817d9223e82159595eaa72b0ddd7b92c4653576",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-3/Current-decisions.npz": "25eb39485857c68b2c776bf970eb8ac59f1f85f55b564343ce7f4b9fcddfd367",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-3/original__risk__average-decisions.npz": "9d08dca8ad743440abcfac0095fac56375acaca950bfcfedb4a222b43b5b7c54",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-3/original__all__average-decisions.npz": "d20b99234aa4d84e232d5f6fe8a2b540a42379f12a2582239d02c51e011ce3f7",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-3/Deep Ensemble-decisions.npz": "ce431ce424ae8138cf3e34678b238bcadec167aaa25dee71ed2a001008fdcf88",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-4/summary.json": "819d8049f9d8fc650074a08cdb2d805b2840cf81fb90ae0074f8eaa74ced8557",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-4/MSP-decisions.npz": "3b620f5b5818fc5cc6830e5f0e1e7dd953c93c4aeb76aec88cdc7c7a9596bdf3",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-4/Current-decisions.npz": "f554fa5262cad2d89d41893030fcfe0135edc493aab1d26be367679df0c857bb",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-4/original__risk__average-decisions.npz": "7c7404247f68cf1edde2d09b49f3cd82657fbaf0fb912d636e67aaecb7f5c4fa",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-4/original__all__average-decisions.npz": "420f08f3c4d8c9eb7e88071e9eee97b55d645f6d88ba1f7b87e9a3ed00aa0b61",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-4/Deep Ensemble-decisions.npz": "f04c8da6bcb6a804d0c4ad9aa4a0488254611c9c44191b92324880b59ec04d7d",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-5/summary.json": "1ca3946edf7af8250f62805c541e0e4af879484ad47f5e933f95fe2289956f81",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-5/MSP-decisions.npz": "53a80c05f74f8865f53d380adc249eae68734ca49fc973a599ced00a338243db",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-5/Current-decisions.npz": "c5067bee1caf4013da8f221fc7dddac42fdf4a35e74012eb5b0a8e5cbc0c8725",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-5/original__risk__average-decisions.npz": "eff3ad0cd7593fdca5181b8f3ee6403f7a171491e86ac8679095f6968919f8cd",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-5/original__all__average-decisions.npz": "552e7b86d3eff150ab852b58d2e0535144cfa9f6cb08eb61b9577f8bc463b41c",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-5/Deep Ensemble-decisions.npz": "ce0a65c890ae24d86430af1482890ef4f90dbcc8669796d3f014eee330e7522a",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-1/summary.json": "49caa50d462ff2b6cf30ff43aa4ab8aa25f961ae1668379b10f7a4902fe2bfe4",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-1/MSP-decisions.npz": "db86795a93b8dc9203465b98065602de173a41121edaf51d276ba6f8a5980785",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-1/Current-decisions.npz": "0ca53953461dd8ed7e03eedcc7c86e4d72c15880962d9d6336740f31c598fab9",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-1/original__risk__average-decisions.npz": "01d7ca4a42697edf5505665afc67712fbb6f09ec58bf8a6fafe7d960f30c703f",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-1/original__all__average-decisions.npz": "5821960294da0c13d914ddf62a8c9c08fb1bad9cf90a2eb29ace55e3ed2e5e22",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-1/Deep Ensemble-decisions.npz": "149c871f4609977b2dea805b40f61e903da6d3cb92cbe5978b22895ce03515ca",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-2/summary.json": "71db03b81a23221c9b69898a117a74811803f65307ca0c8211568b8a045e9411",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-2/MSP-decisions.npz": "439ad8e54d3f17f37376cb017857435698f089d13dda80ba990b43af7ff849f2",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-2/Current-decisions.npz": "dd48dd5cfa3abf5408219381d90c59d8c4d584d87b3cf53b2da49dcd930b2bde",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-2/original__risk__average-decisions.npz": "9df532a46f22145184773106214cbfb295beac69f3bc5037274a8e66300cde15",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-2/original__all__average-decisions.npz": "391aae1aa14ede1530454e9828bb68e46e0270a4230c92af65ed0991a50749b8",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-2/Deep Ensemble-decisions.npz": "b76157c3e5c8ba8e8e0842822c8497aafbb65d44f2b2e737568d5b9e0ad88529",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-3/summary.json": "0d5b67e8fc50a4b4b95fabd893a137b5a8a7446c3fb82bcf3f5d0ecd7ef450d8",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-3/MSP-decisions.npz": "ed4dfb000c7c050406452d02df9494befa9eb388c58830f9bb99b14769ddc346",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-3/Current-decisions.npz": "61db9ab846252c93ed67f90a178aafb106e01d127291729a60045ba2b73898df",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-3/original__risk__average-decisions.npz": "a7f30d513f2d4035be5636a1223c115feb4c6d84852ca5a34c1a8d460108bca0",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-3/original__all__average-decisions.npz": "dca41de13ed5944c75afe99d1ae55f92265e1cdf071df22c4ea44817aacaed07",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-3/Deep Ensemble-decisions.npz": "00d02e0c267f1141c8be1925ce4c88a2e16efe4cc2d6e59e31d9503768ea5ea4",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-4/summary.json": "6337cb75cf0aabfc02a96d9de6a6da8345c5e2024b772cc8210f68636ee38891",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-4/MSP-decisions.npz": "dd9c067df0bcb689d8acd56185bdd3adb3c23680f92c4d94117dcc03a7bce7ac",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-4/Current-decisions.npz": "436e601a784eab69d00a78bff759391689bb47e9e130d3a02523a2ac0418846d",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-4/original__risk__average-decisions.npz": "0796416fe0aa033cc2a1628d1e730357b902e6f0de3c55413183ce08a33e983b",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-4/original__all__average-decisions.npz": "fb292ab925ca3aa6b5482296bba727b6559f55920a9ae9dfe74a63250383519f",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-4/Deep Ensemble-decisions.npz": "4ec3e094e5cd21488d335696e1270c0c47e0cc61236fef7d788fb04fe0c3da54",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-5/summary.json": "0a573c28ab0af53ea194af5d9571bec111e7dbac832689efb7b389f1d7653021",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-5/MSP-decisions.npz": "51c672362e97bd9e7e1b63449fecca84164e8939dbcca33bf524fe6f3b595aea",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-5/Current-decisions.npz": "e1e64b6e884ba0586d194cc1234437d86604619fa6076a5a80ece28a09723b2f",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-5/original__risk__average-decisions.npz": "6557620a14a0883c8d9b01dff5f69379233d1a4739c9ef70691e855a3f6240fa",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-5/original__all__average-decisions.npz": "598fa1733a3e9f01c39b8e6346d60a7ccbfcdb59bf365a782a7d0ac2e10a7dce",
+    "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-5/Deep Ensemble-decisions.npz": "7d961d61b770fa29d3f5fdf3f65d1229803b5260aaaff158caf6221afed47235",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-1/summary.json": "a8c4e5d29b9e2b4185146be2159eb6ad3d74e1336a22a655ce278e458d4451d5",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-1/MSP-decisions.npz": "bd8f277c700396156d859a7891aed0c3afce6be8ac18aa9b306f040a2388a2d8",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-1/Current-decisions.npz": "5e470a9cc3232fe08f7e2d935f7773301ccd19abb4d95b6f31ee7b0e075f2dda",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-1/original__risk__average-decisions.npz": "d820846e19fb06887396034347146e59c6dd3e9ca327297c913a4b3a69f3d352",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-1/original__all__average-decisions.npz": "49b4b6206cbd5b9f43d364918e7a90d1dc40c296fb5a9fa0c89363f58f8f3648",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-1/Deep Ensemble-decisions.npz": "c48155a8ffa41e9459ed30dd33d7f2992f19c326b6757342223f07b32a303eca",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-2/summary.json": "23920496941d51bd7c8270febbc92cc561d55344709dbd37eecf86d5bf24f9d2",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-2/MSP-decisions.npz": "eb2cb2e38c8bda801982120eabc4e4c71df962c8252af0a9dbd509ba9ddde383",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-2/Current-decisions.npz": "d02264b09eaa73d6b6b775f9df855ead4e235d0306fdeafb45a909d93d973ee9",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-2/original__risk__average-decisions.npz": "ba251da0acd29927b14bd197725f001059859136171223f83ef4c9e99b9aab2e",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-2/original__all__average-decisions.npz": "d404ba1cd779dac716cd75ec82c274269df7543b6b8041b8ff033fdecf3b828d",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-2/Deep Ensemble-decisions.npz": "7ccabc2a2f148d022d7fbaca7ad6b0c8ca9e57bff40501ea6417de3a823b95c4",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-3/summary.json": "8df855f5791566a922042f904a18346ca93ec201af35f372c127e7a2aa146d70",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-3/MSP-decisions.npz": "153a6c99113e4242f45f32edfe43c5888875b0d3186e92a41aee2a9fa4d0d015",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-3/Current-decisions.npz": "f759a4d55584d59b5a57f3afdbe35fe27f2de5dd6cac9bf3b10f3df109b1abc2",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-3/original__risk__average-decisions.npz": "bb11757334707e0fa847efd5fd74f92dfc998dd4fd6018961f810b44ef82b86c",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-3/original__all__average-decisions.npz": "ae202cbdc6dd7275a8d6c849f0da0b6c8fed524d355f4a52a6e6e00d9f85a91d",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-3/Deep Ensemble-decisions.npz": "2048d6ecc929ad9fbf9ecaa7e06a19fe45780426a327b51e3c2fbb73f09f6442",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-4/summary.json": "9992021b85601563d1b463ff6b593948da886826485930f72938bd0dde0df8c8",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-4/MSP-decisions.npz": "2884a664f1039fac02d4eaf302496c6da4e48dd53f593a9c6b5b288200774664",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-4/Current-decisions.npz": "6c7ef01991bffaf27e476e589daf8033c478a26c00fa0d503c0eebd6d510eeb2",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-4/original__risk__average-decisions.npz": "b939c69e9050f60dd4e9c8f59eba23a8caf01d605a3ff4e201c5acaaf7d43fa2",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-4/original__all__average-decisions.npz": "09444e8cd967ff13690d1100353b38e04c184022ad554545dc4248587baca28f",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-4/Deep Ensemble-decisions.npz": "dbcd46c2a6c2e70cf5a125b0c66fdccce1b471d33971d2e8409a5b82401be113",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-5/summary.json": "40c6c58e38164dcb170eedab4964f9e5bdcafb96fa80ad0deda4677d924d0341",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-5/MSP-decisions.npz": "a45330218f6989f6dcfb01fe16a8407242d05ed9810e6b1c503b5c44d235f5de",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-5/Current-decisions.npz": "c05c4f7cdae9de1533e6587b3d7d7c500e506afa401b0405612eaa132f9aa22a",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-5/original__risk__average-decisions.npz": "b0057eb3aff7707e07d04028c05d42495a5c1f673bec99d26b23a9a09e358bbf",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-5/original__all__average-decisions.npz": "4a3f2af5622abb63e5b144bf0f56efb8a6a73cde9ee4becb10074bb1be728e7a",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-5/Deep Ensemble-decisions.npz": "cb32da951e75adbddc8f3271416699920344591c5082311d6fe75740562196bc",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-1/summary.json": "bf700ea3c9d00e151550406bc62e298580abb13b2a48192001ea3077110417cf",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-1/MSP-decisions.npz": "b801622ed087aa5334f50e08e03699c15f225534c1dd4617ab9b613fbb0bce2d",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-1/Current-decisions.npz": "ecd15aa1474d2cc59f3cb7fcbe36f3361d3fb261bc0c98ccfd8153641cf46c98",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-1/original__risk__average-decisions.npz": "2859fe325142bc380148273b3d58c8e5825644d21018176a294a5a9a3edf0e9a",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-1/original__all__average-decisions.npz": "46cb40544e954e2d75019e7e7e423955f3a3f432e4218eb409a266a8155138a1",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-1/Deep Ensemble-decisions.npz": "f46a30a9a8070a8adad99d47bd970bca33bda78fec50f718eac84045f8c5b7ef",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-2/summary.json": "ec2c02268d141a8ee1510fddb680f8ef8b714c8c413963e71db576d8699ceb65",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-2/MSP-decisions.npz": "6fb43e3ace533f141b063936ce29df75c460f8a46d4ecfe06231d0df5c2f8911",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-2/Current-decisions.npz": "7265914178bdac4ef8fec1babd18efabcf31c8e131452b056c854f8fde9675c4",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-2/original__risk__average-decisions.npz": "3a171b00a423ba730bcb2cbbf2f032f94247c0b000d618ddfb822699d5a1351b",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-2/original__all__average-decisions.npz": "fc18bbf58871dde0f39cd215ebac9aa1ffd2e4c83c94d19228b98d4bdc8fa1c9",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-2/Deep Ensemble-decisions.npz": "88029ed7943dfb628f193a601dfca7a6363d392dec2ac7ddd4ddc3f6e0770de7",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-3/summary.json": "c64eab3154c910f1e8772df4aa9e67f9cff33d9a03c94416bc9cb936c580fa7c",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-3/MSP-decisions.npz": "e677adc486ec943e5b3331ed18bb2a27581fa29a19c0e13ee744ded498e66fd7",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-3/Current-decisions.npz": "0c84eae754a002207c61ab2a2711eb1b30af327cf20112f107f49b46fd67a680",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-3/original__risk__average-decisions.npz": "be52ca94410851cf74454fcb3c0a208f15a24d97c1d7ea4eb7966f7e0e6f8f2c",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-3/original__all__average-decisions.npz": "3f150e888935f51b004306f646c6cdc50cfacb77a5b79fb5ce1f39a234c644ee",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-3/Deep Ensemble-decisions.npz": "1edf672ae8c8fc52f9dd27abd7db9f784605011583e5d2b1c5eb9a7693dfc405",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-4/summary.json": "8e462e8d68d1b1f1220bf9d5cc6590a0c53cfcb2ee9555451e41cee754c256a2",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-4/MSP-decisions.npz": "54483b038fabe7d3fb4d5ee7e101cdc79ab123defe41bcde7df4f18f581508f6",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-4/Current-decisions.npz": "f2b0bd64d5052d90e4c2b90d9a0f7826bf9b2ed99a720a2e809780516e693a92",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-4/original__risk__average-decisions.npz": "2ba91ff8f06dd6a7c638045f242ea6825358863319da6b9f7dbf5ae1f1200919",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-4/original__all__average-decisions.npz": "794206927f4642b432376b34f40b10f9e184a9a453ef0105e100bdf62667358c",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-4/Deep Ensemble-decisions.npz": "2dc1b5da18ce5b15e813539da12192f174c2e20aa6ceae8db2938499116407c8",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-5/summary.json": "3ece774163b8be70559dd9991e599dea2afa1ec4d8ac337c4d300ebbfed05c38",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-5/MSP-decisions.npz": "459fc7e149d0487b017891df632dd49df08d965e5d33829a04c913b9b667ac55",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-5/Current-decisions.npz": "68e4757ed15ffa3b33bd34c0ca02ad27205ddf02ddb73b1a3bd3c85c29eb7e2a",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-5/original__risk__average-decisions.npz": "9ccd5ba4a680bdbe070bf7e53f5ecd5d474cc6059bf66a778a872de23dc278eb",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-5/original__all__average-decisions.npz": "89142fcc74962b782743f696d88f0ac3cc300c036aaf89d7a8cbf14fba5e8552",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-5/Deep Ensemble-decisions.npz": "17f17a3d12918fcfe6531a0985045ef5a51fff46580d56e5146e20e1d2f4dfbd",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-1/summary.json": "68ed1dd67b4aa26fcb09e51631cf9df338b978070731b03665dd33d8d1985029",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-1/MSP-decisions.npz": "75419290a7d84deb3887d43b1040d72dd9426ebd6f262ddb9f58c0d449ab578b",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-1/Current-decisions.npz": "755a05199526d950ee81b5b8f0243b24fdb191a1152d63b57387b91325b5ca1a",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-1/original__risk__average-decisions.npz": "26b84b5b6d73155a9865e0f31ea70a645e6d3ceadb420c41b5b644f573b65c6d",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-1/original__all__average-decisions.npz": "d03ec0a1924dc9fcafe9c81b889b9da4a6550f20df35f1220a08bbdb589fcdf6",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-1/Deep Ensemble-decisions.npz": "e4f4bf38bf6e921ec8284b9afc475eeee19be00a524b4bad1504fac70f1866a4",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-2/summary.json": "dc833b7037b48d592a7e989b45df686d164c91a7db01a9232c77a9d3037adb40",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-2/MSP-decisions.npz": "c901f018ccabae38d356652c96a6195f1beb29454216040fe6b00da0133b0e1a",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-2/Current-decisions.npz": "6a6bd254eb6640f5d946d0cd05e5e2d8ffebbe11a25ad099c88e6582dd35e7d2",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-2/original__risk__average-decisions.npz": "7ea1b23f270550f84a934c7d29d1805899b3f12bc7ccb0ef65ea581e1d9a83aa",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-2/original__all__average-decisions.npz": "d6add514724872474fa0725f7a3102fcf41a6227435587ca2bdf63822aa87967",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-2/Deep Ensemble-decisions.npz": "bf2164f3d6f450c6289c328ee9b712c59c30319041cded95eec19fdb96974002",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-3/summary.json": "c1772035880ce216a94c4080cd7908a2374098bfe852e08e6c84b91664c475f6",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-3/MSP-decisions.npz": "cfc19f7515334a842a4a5518be3629384d397de737d3fb2b0750011c1fdec447",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-3/Current-decisions.npz": "de0a3835869f11f2ba8271062f416adfbf8a4dcc22ddcc941326a3e0c5b3b3d3",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-3/original__risk__average-decisions.npz": "92b642048794515a8001176798afbda4aedc0af7ea003b4240daae173860f482",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-3/original__all__average-decisions.npz": "0453962bb4913dfa2c87c6188b7b0823cdd2cc2b4b84afe8dd53b6db189e9518",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-3/Deep Ensemble-decisions.npz": "a7c1c548d9fb458a7a33b42b2b8bdeb814cf2b24659268d07787d2544425fcfd",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-4/summary.json": "302e09cc1a3628a17928ee56942393bec37ce0ce82118ebdfb219c99628d8715",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-4/MSP-decisions.npz": "1164f9bbda2ddde348684f8b4a8479ef70b56b71d30307dce5f8eae714a212f7",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-4/Current-decisions.npz": "2e410305c665d39312cddba64fe21f31a1fe52a8bcee04027a899eade21e5966",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-4/original__risk__average-decisions.npz": "74621906a5f3ca3de7158690ff899e1d713eaff6f083b7e06aac93d6b54f2b93",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-4/original__all__average-decisions.npz": "59811ffd6dee94a0cd0d2b80f17833e1710fbc888ee37cc842a0fa89c45e538d",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-4/Deep Ensemble-decisions.npz": "6aff6dfbac8db208a5ee8b63a3fb6c9014fff75023d75b1061c4f7e51a55a28b",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-5/summary.json": "a25ed7a6298d7779b88e1b68a401f02185b1e4181d53c8bd969c8834128cbe0f",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-5/MSP-decisions.npz": "b8fc0f5a4536369c76d44c0c76ca0794701f0ad836af53ff73421a553f84a85d",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-5/Current-decisions.npz": "a0490de27d6980c725f34ff8d273ea149dd37c693626e89220595aba98b47f72",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-5/original__risk__average-decisions.npz": "96470397e12fcf5eb3d0d369eadcc83feaba4a9817b8bb5a16dc50e7023f81d1",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-5/original__all__average-decisions.npz": "16c42cf42c005da7b16b66e4fbf26fbdd6fcd663f2310ccd8f7ba71b0f0bbd59",
+    "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-5/Deep Ensemble-decisions.npz": "acb672c0026ee2f7f9c10240a0e88bd82b5ba5c25da7a9721d3e06f8e329fc75",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-1/summary.json": "e6a01ea9591ee670262bd2613aa2b613de7156022b25b81e871ed150e93c2db6",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-1/MSP-decisions.npz": "a3a0eee0b4f5ab8493a4138b8b0d072e507f9ac3c0fc6158136ea56d0ddc3f39",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-1/Current-decisions.npz": "61f37a07d9c0f531576d804e278e080b4df39374e14f8194853f679090d934f2",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-1/original__risk__average-decisions.npz": "f98b3ef82cadad73f20dfe9be50e1c1d28dfe9c263226dcf9521985ed4a87df3",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-1/original__all__average-decisions.npz": "6cd3aab1bb6a5de86e182a94c19a1465cc2e8f9a2f1059262432bcc1d7ae570a",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-1/Deep Ensemble-decisions.npz": "43074c52de104e008f183ee6490b3e729ac2aeae6586dda1bd4fe0c3c96e39bf",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-2/summary.json": "66500ab9866bb0b67216e5ced59993a0d8c94f271f2311868a8d8ed027a4adc0",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-2/MSP-decisions.npz": "eead5b323b787113569a9054e8fdbbb15c88c5142a4144e25e3f0cd861f27ea8",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-2/Current-decisions.npz": "22316c2f8c8bdf9aa9223959ec17173b3043f4c98ccd600726c6c961f9821d39",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-2/original__risk__average-decisions.npz": "448e44b3437b8e3aa42266309ae71e32be0988782a3b6c38bff16153be4e485b",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-2/original__all__average-decisions.npz": "8539d3eac8aafdd5472e8546db2ae70e23e2ea38e48fa005efc5b6a37aaf47f2",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-2/Deep Ensemble-decisions.npz": "924f856afc8c603017ed868564b77a2bc2fba6f2450cd4ef9807066002c22fc1",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-3/summary.json": "81a71f054ea8f8808dc3e202413bd431c8e0190172c005c9aac474dea08fbbce",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-3/MSP-decisions.npz": "a17ce435dc5fac508b336da3a0b3d7dac510b988cdf2087650a3f0f2de9df92a",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-3/Current-decisions.npz": "d01213870cf77ed51d5eb948158d509b456cb82fa787229ca9cae98b56b29a5f",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-3/original__risk__average-decisions.npz": "e71a775da0250178f2f67ee5ca8fbab67d3c012e87f3f679a1a4655dae73e9ca",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-3/original__all__average-decisions.npz": "c05e24fec7abbc7b0ecf69690a5eafe56119842f4f85f0e8f417378dd4ea0733",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-3/Deep Ensemble-decisions.npz": "9e40a117f7ea69909dfbecd4f84ecd4a1356fda4e706983604e2917353bdf22d",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-4/summary.json": "577fe84bbeed67804fa3df48938838c86be7210632d0eb5262ee451cc0d36176",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-4/MSP-decisions.npz": "ea24da7c0df1768f04ca6aeee6d036203a0588403f446161a025b1cba9ce37fd",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-4/Current-decisions.npz": "ac2b8f57cfda21e5edc32a09b332936486b8d14c40a0a05f6f1c6557602aba01",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-4/original__risk__average-decisions.npz": "decd9e5253e5b54e9fbb60af8ac1993c8606cfa8340b7f9911c4925589328d22",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-4/original__all__average-decisions.npz": "872c5d9c321653f666d910464a82d4157b96f21a42efba6c63a1484e5d21bf4a",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-4/Deep Ensemble-decisions.npz": "b835aa3f45bfc1c9817388e2a8a6b7594f17ac7a8ae19c5c9aff02473b6fb3ff",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-5/summary.json": "b91b4139406138b2cd3438354df859928d1732dd80a8c0d013c06b423c2791b9",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-5/MSP-decisions.npz": "8e47f6b170fbb2d4d387b556acdf9f17a54be540283a73c158cbc271d2bc8729",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-5/Current-decisions.npz": "12747d7e73b338ef68064521e0865fbc2fdcda1b36479f8d12bb274692a0c22f",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-5/original__risk__average-decisions.npz": "c5ed3c9470366e342eed334934f748d992115cf204238b92a9decf8a744e4324",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-5/original__all__average-decisions.npz": "d31c315f688c9c88ce11191f00f285b910bfd155379c332e017ca7c90edd85b5",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-5/Deep Ensemble-decisions.npz": "dbad04b97b2a75b064f0256e68b9ab1c62d87e93cb6d330d6d64b7ad812028bc",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-1/summary.json": "3af409495b823a7afafe1e764c4ccdc5e75ba8369bf3754231b17290eaee9c53",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-1/MSP-decisions.npz": "d1a51052e2d1d6ecc090e84d371d981379905ac0e2e551dc8bd94f8cca4c4456",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-1/Current-decisions.npz": "e3a771a9e055cbaca6ecd4e1351c52d24612b3e892c73ccee66391fbba0918df",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-1/original__risk__average-decisions.npz": "57fb4482e01c65fb7ae3f4a3c3c92650482254b6f0a69348fea50cfd2ddc62f2",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-1/original__all__average-decisions.npz": "b793191ea668d6498a6967ab5b12b30c95cb4493421ecb89ac822111f4f25b65",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-1/Deep Ensemble-decisions.npz": "56e9bf44db59f4a6ef739edb81b16c69aa05803b3a6c038df8a4ef24d85246cc",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-2/summary.json": "398cb468905c9bf2ea25fbb280acb9c7716cbcc0888bc18613af19a9be457177",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-2/MSP-decisions.npz": "a2798a02db1a746d6fe75494d11f6d7bdbf738350ec091869fc5e091ee06facd",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-2/Current-decisions.npz": "e41b68fecf4b2142a82bd4a814a3003901fb5da7dab3e27793f73fab474cd753",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-2/original__risk__average-decisions.npz": "9d0f632ff0b3398173676a2957fea8c400c25cb55894d8712af15edee84d2ca5",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-2/original__all__average-decisions.npz": "03c037c92acb7a82ed53abd5b9b2545371432375e58f2d4a7be5d712c6999c13",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-2/Deep Ensemble-decisions.npz": "93c3f99e351402ee1839f3bdf598f9a82b71e15e2e78c0b0d92614d4f54a5d7c",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-3/summary.json": "083daf8bda7da6a041a9bc386033053bf6ccd3b2cc7b1b181056350d7082a49e",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-3/MSP-decisions.npz": "7fe4918811a6ce7fcc0b0c1d880495c6c725b4303d2ddd51034b5aa7e520d3ba",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-3/Current-decisions.npz": "b30d981b72848fb661750c8e061ef480230c9f13a81b2e0f913efa3d8c352f3e",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-3/original__risk__average-decisions.npz": "70c4a027a404cc10ac25e0a01185c6288c2635653a206e94399d2a46d5333199",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-3/original__all__average-decisions.npz": "b246d1c42fa5b77c0416abe70de7427ad43d29dab0d81f8268d2058a86f25b4e",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-3/Deep Ensemble-decisions.npz": "906963c2aae4dd71ef895374275d1baedb1a0a79433f91aa0c4bb847fe37c5f8",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-4/summary.json": "cf0990d43733d52d840ccb640bbb732e00a9d7821e762040dffd8ac8bab04da3",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-4/MSP-decisions.npz": "a8361d14ae642490a4edada200cd9633f1ae289dd17f438ca635d94ae33e75ba",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-4/Current-decisions.npz": "c09ef53f5f4314e939859c67e7c76491fd9fb2359106993f1e7a79471d97cd6b",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-4/original__risk__average-decisions.npz": "64100fbd1ebca38adda8886fa3eaf2240f9a5b7debc54b50516cb2387397a47b",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-4/original__all__average-decisions.npz": "d8aeac6883aa71415c271484f2202cbbe8f79410d8fa4de85b56bff76ae174ac",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-4/Deep Ensemble-decisions.npz": "b979e26b558a4a8ece43a0675534f8ae988f917681e63e13bf0d49c4496a1186",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-5/summary.json": "35165e766f850211a31da48bc3a6a16650b21bb8c4c172f1b6d06a5f0215a07f",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-5/MSP-decisions.npz": "08710f0a418dd5ca0931d7489e39365ace1f4cf1555436e6aa6d62210602fe8f",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-5/Current-decisions.npz": "bdf6c8c5765d5215faced13fe9420280818a8374ad240a2b306858ded6c9a66b",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-5/original__risk__average-decisions.npz": "e72bca64756ee511a0a8f643b4639ebc66afd833952dfd6309253c263de048bf",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-5/original__all__average-decisions.npz": "cb44cdf97dc4db7436905da76836f2e5a81d0e90029b905d4a2398f5055855f5",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-5/Deep Ensemble-decisions.npz": "5086e73f176b6c163e35e9f62fb7aee397fe3b8c01b47a3a34437a7c15c6ca0b",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-1/summary.json": "bb8d96eaf5b4e9c91011370c7a34503e20ebf4e220e4e51ade76e5b6ed6b2acb",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-1/MSP-decisions.npz": "26329b56592d54593a079961ed4bc7794dd02a832b9b499b34defadc02c40780",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-1/Current-decisions.npz": "fb5527503f46583181d46f73fd628c46150eef288d4158d6937917e4c8136e8e",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-1/original__risk__average-decisions.npz": "14a361c109af309ab4f98d874c617615b155636ce3a1fffcc32f218773606923",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-1/original__all__average-decisions.npz": "9fe716253a2055aaf7bb77b9e5cecdd64c0bdd891958c8019d67e91a5709174d",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-1/Deep Ensemble-decisions.npz": "9d0f72dc5836563307e97fb7812f773e53b8878c66761c0e39d138d5d2a4f90b",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-2/summary.json": "3c368448b46463a35e330964abf81cfe6aa95fa29e32937bb346b2463d1d5e73",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-2/MSP-decisions.npz": "9d0790878009164b22bfb86d8761a65e092dfa4ffbf7ff3611bf4d5b0f05b3c4",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-2/Current-decisions.npz": "9407262040451d9b3ec0c159a5b76642594adee3c8f109352be8dba6afa199ae",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-2/original__risk__average-decisions.npz": "04158bed3a51aa8c8cb51a376e61b65d1f087d3c56d8916662b05d2a3cc690eb",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-2/original__all__average-decisions.npz": "845290deac50c0a3d7b6d6e70515d65fc0ed27ab58c4884a9e585d01f6cc109e",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-2/Deep Ensemble-decisions.npz": "786a92e2db96aec61ae64fc3dbc454b616275b7eb9d80a07d69a44de86db2120",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-3/summary.json": "6797516aa06e7ee9b76d6179c8d61df111bfe4ac9e649114a46aec08a6d4d8ab",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-3/MSP-decisions.npz": "076fa44d8f5baf0b3a872e163cf55dfdedea3488d792cc8304acade299ee662b",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-3/Current-decisions.npz": "8d1ac114021e45be7519cc55b6141d2e513c40c4151d8a01502746a4bcbddd1c",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-3/original__risk__average-decisions.npz": "e0b4f4fb57d5fcccdf4b52cf0f55055b685938a67c77af7bdc8a9fbad1d7a90e",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-3/original__all__average-decisions.npz": "0e14adfe690ea6f3eecbcce7a950c9245ea0d1aa3a65ec6a103751232533a955",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-3/Deep Ensemble-decisions.npz": "d5790639e94f29eef65b8b6d578a737ac2370b0a8abe7111bd322f114d6e6d34",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-4/summary.json": "4b9dd26402ba70cc5172295c44cb028dcb6264155b7b48c344b54fbb06d95b59",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-4/MSP-decisions.npz": "41084f164bcc1457881f7f8e31e59f031b3b7e71b204331059165e776c4f49f5",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-4/Current-decisions.npz": "e9567f5ceb460aef2fee0ba24df633bce3b0fbdb186bc8743fd982d75b5f8e79",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-4/original__risk__average-decisions.npz": "77d8cef12cd87907e2056f280fc39867e795df635e46f062d6d94b2b28a87f2a",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-4/original__all__average-decisions.npz": "235969fe078fd45341543298cd4dcc608288378a62c98b7e8fd7bd5f78986554",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-4/Deep Ensemble-decisions.npz": "943b02473174b997ac173543f5f0ca8fb3b8a34d70270377be85fc2b2950372a",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-5/summary.json": "5716de19553b685fedcc64156d78ae178d70b8f959bb5007c35faf89dd56e9ac",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-5/MSP-decisions.npz": "a035930651f267eb748856564e3337824095f3ceee13ee48dbc0f6067ea0ae22",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-5/Current-decisions.npz": "f95aea6ca666b1dc611b57098e2dca8ebb1adc18ce6ca91cf26e251b8f4b4085",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-5/original__risk__average-decisions.npz": "950bb00790bae09f2c924b56db05028e6ae4b8b59fd8d2b5a1bfc5506e0f3911",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-5/original__all__average-decisions.npz": "e7681fccfd07759f37aa95c694c562a045b22d48695eb2a93203105a42a92a3d",
+    "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-5/Deep Ensemble-decisions.npz": "9668794655a605e522ebbf4c7ad6579273b3c06bc771167fd730ac5ddefc902c"
+  },
+  "official_corruptions_reported_once": true,
+  "shared_CIFAR_originals_not_independent_120000_samples": true,
+  "all_actual_error_labels_and_accepted_integers_verified": true,
+  "does_not_replace_formal_full_formula_audit": true
+}

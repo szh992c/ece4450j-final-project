@@ -1,9 +1,11 @@
 # 本地实验输出
 
-GitHub保留本页及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。数据、模型、预测数组、日志、计时及ZIP按忽略规则留本地。最新[第十四轮五组完整pipeline](../docs/experiments/round14/README.md)产物位于`experiments/round14/`；小型结果和证据在对应`docs/`中，[公开结果目录](../docs/experiments/publication/README.md)继续保留历史报告。
+GitHub保留本页及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。数据、模型、预测数组、日志、计时及ZIP按忽略规则留本地。最新[第十五轮已完成结果](../docs/experiments/round15/comparison.md)位于`experiments/round15/`；[第十四轮五组完整pipeline](../docs/experiments/round14/README.md)保持原摘要。小型结果和证据在对应`docs/`中，[公开结果目录](../docs/experiments/publication/README.md)继续保留历史报告。
 
 | 当前目录 | 内容 |
 | --- | --- |
+| `experiments/round15/runs/` | 已完成分组、教师预测／权重、10次训练、五组拟合／评分、20新进程成本及退出状态 |
+| `experiments/round15/audits/`、`analysis/`、`history/` | 完整测试、独立公式复算、筛选／统计／最终文件清单、烟测／恢复／来源失败；见[执行说明](../docs/experiments/round15/execution.md) |
 | `experiments/round14/runs/` | 来源与分组、十五成员权重、五组拟合／阈值封存、75项评分、100块成本、完成态接续 |
 | `experiments/round14/audits/`、`analysis/` | 六阶段独立审计、交付／归档核验与两域10,000次层次bootstrap |
 | `experiments/round14/history/` | 试跑、失败、被替代审计、已退出的早期日志及临时核验；原字节与移动凭证同存 |

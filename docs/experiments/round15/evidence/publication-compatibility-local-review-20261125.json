@@ -1,0 +1,38 @@
+{
+  "schema": "round15-publication-compatibility-followup-local-review-v1",
+  "reviewed_at": "2026-11-25T10:55:14.364385+08:00",
+  "publication_verifier_sha256": "2d7aa9ed58518b53a3f81b240785b3161cc789ed8dd8f51c2776035ab453bd74",
+  "syntax_checked": true,
+  "standards": {
+    "checked": [
+      "output is new round15 archive receipt",
+      "original round14 publication verifier and receipts retained",
+      "old maintenance versions must match ancestor Git object",
+      "only two explicit maintenance revisions allowed",
+      "current round14 checker must match tested source and actual check",
+      "current staged helper must match executed bytes",
+      "large diagnostics and model files excluded"
+    ],
+    "material_findings": []
+  },
+  "spec": {
+    "checked": [
+      "both round14 and round15 frozen sources exact",
+      "round14 public files unchanged from HEAD and working tree",
+      "supplemental and compact comparisons match original hashes",
+      "all current navigation and round14/round15 links checked",
+      "existing local archive references explicitly recorded"
+    ],
+    "material_findings": []
+  },
+  "earlier_prepublication_failures_preserved": [
+    "legacy-publication-verifier-failure.json",
+    "prepublication-final-command.json",
+    "prepublication-final-stderr.txt"
+  ],
+  "public_link_fix": "Running guide ZIPs explicitly marked local; status model links point to public source reports. Original local artifacts retained.",
+  "local_review_only": true,
+  "isolated_subagent_review_completed": false,
+  "runtime_publication_verification": "required next, not yet claimed",
+  "frozen_execution_source_modified": false
+}

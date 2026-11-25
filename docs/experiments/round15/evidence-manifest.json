@@ -1,0 +1,108 @@
+{
+  "schema": "round15-small-evidence-bindings-v1",
+  "copied_files": {
+    "evidence/preparation-summary.json": {
+      "source": "outputs/experiments/round15/runs/preparation-20261124/summary.json",
+      "bytes": 664,
+      "sha256": "0cd140f749824c46f22f6e98eed42ce6ebe427a834a1cb2b05ca21ddbfef853a"
+    },
+    "evidence/selection-summary.json": {
+      "source": "outputs/experiments/round15/analysis/selection-20261124/summary.json",
+      "bytes": 5523,
+      "sha256": "96101eebbbd39cce4f5d6b2e4512274951ca81f487cf4fcd1fee1059f82801bb"
+    },
+    "evidence/training-screening-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/training-screening/summary.json",
+      "bytes": 2870,
+      "sha256": "b3a512a001b397dadfb475282898cb1fdae833b4ac15742decf5d23d9c4b09f6"
+    },
+    "evidence/fit-screening-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/fit-screening/summary.json",
+      "bytes": 2838,
+      "sha256": "1a4e5f6116d296edd6de8fefda3b77f4e16fbe91c0eef1a4e5586ceb98be2678"
+    },
+    "evidence/screening-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/screening/summary.json",
+      "bytes": 431,
+      "sha256": "a37daad7abfba9a41d5a7a897fad512d8d8ab64b128a371867305705a66d4717"
+    },
+    "evidence/replay-screening-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/replay-screening/summary.json",
+      "bytes": 391,
+      "sha256": "ad6511242e3ae71c1c857c559986e2cf4c4d0f7560566d2c3e99da5da7a31118"
+    },
+    "evidence/new-source-summary.json": {
+      "source": "outputs/experiments/round15/runs/new-source-20261124/summary.json",
+      "bytes": 1448,
+      "sha256": "edc29fcc5721398c3fe1af5eb8d743b69754484ddcb587ac6dbbd16fe9abf0c1"
+    },
+    "evidence/official-binary-source.json": {
+      "source": "outputs/experiments/round15/runs/new-source-20261124/official-binary-source.json",
+      "bytes": 871,
+      "sha256": "81b71049bd49d851ace6105e733b6db7a288587b5ccb92407f2ae4f2dd43703f"
+    },
+    "evidence/historical-usage.json": {
+      "source": "outputs/experiments/round15/runs/new-source-20261124/historical-usage.json",
+      "bytes": 1863,
+      "sha256": "88634b0bd16cbe6ccf1adc07e8840cf144f96778bf462923599f267131704705"
+    },
+    "evidence/historical-usage-review.json": {
+      "source": "outputs/experiments/round15/runs/new-source-20261124/historical-usage-review.json",
+      "bytes": 5730,
+      "sha256": "154c0c5d983dae0ff81ce27f142cae2908fb1bd10973e1619d22e209f8ac3703"
+    },
+    "evidence/final-summary.json": {
+      "source": "outputs/experiments/round15/analysis/final-20261124/summary.json",
+      "bytes": 18488716,
+      "sha256": "e6a040085458d010cceadfdddbe734d56358af93c2fb592cec89ecbe988651ac"
+    },
+    "evidence/cost-summary.json": {
+      "source": "outputs/experiments/round15/runs/cost-20261124/summary.json",
+      "bytes": 12955,
+      "sha256": "ea48c8034df2f9b8ec14ed0b6386feec8d15a6148da4a15c71f0514e9687b2ca"
+    },
+    "evidence/training-final-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/training-final/summary.json",
+      "bytes": 2872,
+      "sha256": "e0b2d2fce9a636079ac31dca93f6e20cfaf1fb227353ea169c9e2733cadfab1b"
+    },
+    "evidence/fit-final-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/fit-final/summary.json",
+      "bytes": 4062,
+      "sha256": "cf6ef473e445f6794e51426c0f1224a1b8d4c5a330ebb2b45fa9c0f01951b0ce"
+    },
+    "evidence/confirmation-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/confirmation/summary.json",
+      "bytes": 434,
+      "sha256": "5a949163331d472e5084cf165e3eb61e0f9bd2a4738d3165967db9ac453dae25"
+    },
+    "evidence/statistics-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/statistics/summary.json",
+      "bytes": 359,
+      "sha256": "20601dff36e49fd2362ea5f3a9ba2709ad3615b3c35018b9b73e94ffc10d73f6"
+    },
+    "evidence/cost-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/cost/summary.json",
+      "bytes": 2629,
+      "sha256": "102299765067c655b1d9139a7d0787e41969b59b456e2ac509290ceaf4750dea"
+    },
+    "evidence/real-replay-audit.json": {
+      "source": "outputs/experiments/round15/audits/formal-20261124/real-replay/summary.json",
+      "bytes": 391,
+      "sha256": "23e1dbee73217b4c568f7e2c4a5b180a4c83417279718c17c1cc3130c9f6adfa"
+    },
+    "evidence/screening-timing.csv": {
+      "source": "outputs/experiments/round15/analysis/selection-20261124/screening-timing.csv",
+      "bytes": 320775,
+      "sha256": "e4e95808587781ee8fdc3345f3e51fa8800d28b551f6b787a623f303c228f55f"
+    },
+    "evidence/screening-timing-pool.json": {
+      "source": "outputs/experiments/round15/analysis/selection-20261124/screening-timing-pool.json",
+      "bytes": 3732,
+      "sha256": "de6d46ce9ab9e85c09af48ffbbc271f77e357146f59ef73ffe1af904c43372bb"
+    }
+  },
+  "terminal": "completed",
+  "selected": "original/risk/average",
+  "generated_at": "2026-11-25T03:57:23.742222+08:00"
+}

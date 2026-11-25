@@ -1,0 +1,1201 @@
+{
+  "schema": "round15-native-recovery-map-v1",
+  "created_at": "2026-11-25T03:58:11.805766+08:00",
+  "workspace": "D:\\ece4450j-final-project",
+  "moves": [],
+  "native_runs": [
+    {
+      "path": "outputs/experiments/round15/analysis/final-20261124",
+      "entry": "outputs/experiments/round15/analysis/final-20261124/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/analysis/selection-20261124",
+      "entry": "outputs/experiments/round15/analysis/selection-20261124/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/confirmation",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/confirmation/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/cost",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/cost/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/fit-final",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/fit-final/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/fit-screening",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/fit-screening/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/real-replay",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/real-replay/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/replay-screening",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/replay-screening/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/screening",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/screening/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/statistics",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/statistics/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/training-final",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/training-final/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/audits/formal-20261124/training-screening",
+      "entry": "outputs/experiments/round15/audits/formal-20261124/training-screening/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/history/pipeline-smoke-20261124",
+      "entry": "outputs/experiments/round15/history/pipeline-smoke-20261124/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/history/pipeline-smoke-8e71ad273982",
+      "entry": "outputs/experiments/round15/history/pipeline-smoke-8e71ad273982/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/history/teacher-smoke-10142",
+      "entry": "outputs/experiments/round15/history/teacher-smoke-10142/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/history/teacher-smoke-uninterrupted-10142",
+      "entry": "outputs/experiments/round15/history/teacher-smoke-uninterrupted-10142/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-1/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-2/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-3/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-4/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/cinic-valid/group-5/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-1/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-2/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-3/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-4/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-0/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-0/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-1/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-1/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-2/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-2/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-3/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-3/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-4/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/block-4/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-0/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-5/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-5/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-6/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-6/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-7/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-7/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-8/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-8/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-9/attempt-001",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/block-9/attempt-001/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/stl/group-5/process-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/cost-20261124",
+      "entry": "outputs/experiments/round15/runs/cost-20261124/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cifar-clean/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/cinic-valid/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-1/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-3/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/fog-5/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-1/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-3/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/gaussian_noise-5/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-1/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-3/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/jpeg_compression-5/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-1/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-3/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/motion_blur-5/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/selection/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/selection/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/selection/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/selection/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-1",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-2",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-3",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-4",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-5",
+      "entry": "outputs/experiments/round15/runs/evaluation-20261124/stl-new/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/fitting-20261124/group-1",
+      "entry": "outputs/experiments/round15/runs/fitting-20261124/group-1/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/fitting-20261124/group-2",
+      "entry": "outputs/experiments/round15/runs/fitting-20261124/group-2/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/fitting-20261124/group-3",
+      "entry": "outputs/experiments/round15/runs/fitting-20261124/group-3/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/fitting-20261124/group-4",
+      "entry": "outputs/experiments/round15/runs/fitting-20261124/group-4/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/fitting-20261124/group-5",
+      "entry": "outputs/experiments/round15/runs/fitting-20261124/group-5/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/new-source-20261124",
+      "entry": "outputs/experiments/round15/runs/new-source-20261124/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/preparation-20261124",
+      "entry": "outputs/experiments/round15/runs/preparation-20261124/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-1/light-143",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-1/light-143/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-1/oof-weights",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-1/oof-weights/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-1/teacher-fold-1-10142",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-1/teacher-fold-1-10142/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-1/teacher-fold-2-10242",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-1/teacher-fold-2-10242/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-1/teacher-fold-3-10342",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-1/teacher-fold-3-10342/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-1/weighted-143",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-1/weighted-143/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-2/light-243",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-2/light-243/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-2/oof-weights",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-2/oof-weights/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-2/teacher-fold-1-20142",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-2/teacher-fold-1-20142/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-2/teacher-fold-2-20242",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-2/teacher-fold-2-20242/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-2/teacher-fold-3-20342",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-2/teacher-fold-3-20342/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    },
+    {
+      "path": "outputs/experiments/round15/runs/training-20261124/group-2/weighted-243",
+      "entry": "outputs/experiments/round15/runs/training-20261124/group-2/weighted-243/summary.json",
+      "completion": "\u5df2\u5b8c\u6210"
+    }
+  ],
+  "resume_entry": "python -X utf8 -u -m scripts.run_pipeline_round15 all --suffix 20261124",
+  "completed_stages_are_verified_and_reused": true,
+  "technical_failures_retained": true
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "round15-independent-statistics-audit-v1",
+  "pass": true,
+  "all_10000_seed_and_group_weights_regenerated": true,
+  "all_risk_and_accuracy_draws_recomputed": true,
+  "maximum_delta": 0.0,
+  "trajectory_events": 4,
+  "seconds": 861.1936013999948,
+  "manifest_sha256": "1b5d2b0cc222d2de1cab505d9a7414c894c268f9b7e8e9182a6f777b5b4ea43c"
+}

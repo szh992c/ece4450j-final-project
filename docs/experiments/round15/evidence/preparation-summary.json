@@ -1,0 +1,25 @@
+{
+  "kind": "round15-group-preparation-v1",
+  "split_counts": {
+    "train": 38992,
+    "validation": 3901,
+    "fit": 2926,
+    "holdout": 2921
+  },
+  "fold_counts": {
+    "1": 13000,
+    "2": 12998,
+    "3": 12994
+  },
+  "development_counts": {
+    "calibration": 33714,
+    "selection": 33710
+  },
+  "folds_group_isolated": true,
+  "development_group_isolated": true,
+  "split_sha256": "5a5b3344d8aa7bcc0ce1956560e8f8479db8d0dff7ea1bad142ee87926965bdd",
+  "official_results_seen": false,
+  "trajectory_events": 1,
+  "seconds": 0.820191499995417,
+  "manifest_sha256": "ce6fcddaf389ced699ce6a4fe24267ea07de098a0a2180377e4c1c111e0a8ba5"
+}

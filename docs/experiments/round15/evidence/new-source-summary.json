@@ -1,0 +1,50 @@
+{
+  "kind": "round15-new-STL-source-v1",
+  "source_gate_pass": true,
+  "historical_use_verified": true,
+  "new_samples_scored": false,
+  "old_candidates": 291200,
+  "new_candidates": 4500,
+  "included": 4458,
+  "excluded": 42,
+  "independent_groups_per_class": {
+    "0": 488,
+    "1": 499,
+    "2": 499,
+    "3": 491,
+    "4": 489,
+    "5": 494,
+    "7": 499,
+    "8": 496,
+    "9": 496
+  },
+  "whole_components_independently_verified": true,
+  "grouping": {
+    "originals": 295700,
+    "groups": 285249,
+    "phash_edges": 18574,
+    "cross_class_groups": 74
+  },
+  "source_scope": "same STL10 source, new train samples; not a new domain",
+  "official_files": {
+    "stl10_binary.tar.gz": {
+      "bytes": 2640397119,
+      "md5": "91f7769df0f17e558f3565bffb0c7dfb",
+      "sha256": "f31fd99273a1acb8609c8db427cebb1de3f71de77758cdc0e22956e1289b9866"
+    },
+    "train_X.bin": {
+      "bytes": 138240000,
+      "md5": "918c2871b30a85fa023e0c44e0bee87f",
+      "sha256": "fd6ff6b82df7f3bdb4c3a506888012a65a9a1e7fdf5efc0078570737bfa39d82"
+    },
+    "train_y.bin": {
+      "bytes": 5000,
+      "md5": "5a34089d4802c674881badbb80307741",
+      "sha256": "0cd44363fdaae70fdc79bc8a500aef0436bf2476db3292726814afed629d40dc"
+    }
+  },
+  "reason": null,
+  "trajectory_events": 1,
+  "seconds": 25.393451700001606,
+  "manifest_sha256": "98dd0edf4a1d0c38c86c52016a9a71b1271c90340af5c1fd1d8a3d8beba0cffe"
+}

@@ -1,6 +1,28 @@
 # 仓库维护指南
 
-项目首页概述当前结论，[第十五轮比较](../experiments/round15/comparison.md)说明为何继续保留[第十四轮方法](../experiments/round14/README.md)；课程交付、双语演示和各轮历史报告分别保留自己的版本与证据。[运行登记表](../experiments/runs.json)记录当前实体路径，[文件夹说明](folders.md)说明目录用途。
+项目首页概述最新结论，[第十六轮 SURE](../experiments/round16/README.md)保存五种子历史比较。课程交付、双语演示和各轮历史报告保留自己的版本与证据。[运行登记表](../experiments/runs.json)记录实体路径，[文件夹说明](folders.md)说明目录用途。
+
+## 统一管理入口
+
+从项目根目录运行以下命令，`list` 和普通 `check` 使用 Python 标准库，逐文件核验与登记使用项目实验环境。
+
+```powershell
+python -m scripts.repository list
+python -m scripts.repository check
+python -m scripts.repository check --experiment round16 --verify-artifacts
+```
+
+`list` 从已有实验文档和登记发现实验，显示登记数量及本地产物是否存在。`check` 核对登记入口，加 `--verify-artifacts` 后重读原始 manifest 所列文件，并检查新登记的 summary 与 manifest 摘要。
+
+新一轮产物完成后，使用 `register` 追加已有完成收据。输出为该轮 `audits/` 下的新目录，其中保存登记前原字节和追加清单。原有登记与迁移映射逐项保留，重复登记新增数量为零。登记入口使用独占锁和原子替换保存更新。
+
+```powershell
+python -m scripts.repository register --experiment round16 --report docs/experiments/round16/README.md --output outputs/experiments/round16/audits/registration-new
+```
+
+登记覆盖有 `summary.json` 和 `manifest.json` 的完成阶段，依据原收据标记核验或来源门槛失败，跳过执行源码快照。总流程的 `status.json`、子进程命令和中断记录从该轮文档追溯。第十六轮原始计时和预测的复算见[运行指南](running.md)。
+
+## 目录与历史恢复
 
 | 位置 | 维护方式 |
 | --- | --- |

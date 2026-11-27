@@ -1,10 +1,12 @@
 # 实验进度总览
 
-更新日期：2026-11-25。本页是当前状态入口；各轮原方案、报告、模型和协议保持历史版本。
+更新日期为 2026-11-27。本页汇总当前状态，各轮原方案、报告、模型和协议保持历史版本。
+
+第十六轮 SURE 已完成两种子筛选和五种子历史比较，各训练 200 轮。CIFAR-10、CINIC valid、STL 的五种子平均 M 分别为 4.72%、28.26%、17.80%，相对同种子 MSP 降低 1.50、2.87、2.22 个百分点。三域各五个种子均改善，配对种子与近重复组 bootstrap95 区间均低于零。CIFAR-10-C 的 12 条件中有 10 条降低 risk@90，高斯噪声强度 1 和 3 分别增加 0.23、1.35 个百分点。五次训练曲线累计 16.72 小时，SURE 平均单图 15.62 ms。CINIC、STL 本轮属于历史数据比较。[结果与逐种子证据](experiments/round16/README.md)
 
 第十五轮全部正式阶段已完成：10次训练、2,000 epoch累计3.8034小时，两组开发筛选后固定原辅助、现行风险调用与按需概率平均；加权和轻量辅助均未入选。新增STL纳入4,458张同来源新样本、4,451独立组，五组封存后统一评价。干净准确率82.2746%→83.0462%，M为18.6444%→18.6594%；分类纠错通过，主要质量、历史平均不退化及质量保持未通过，继续保留第十四轮现行方案。正式20个先后新进程、100个计时块与成本独立复算完成；CINIC／STL单图相对原全量辅助节省36.36%／39.10%，预定单图成本通过。267项完整测试、35,279,590分数字段、三域各10,000次统计、1,032,000计时请求及真实权重重放通过。三折为13,000／12,998／12,994张，CINIC校准／筛选为33,714／33,710张。详见[指标比较](experiments/round15/comparison.md)、[完整结果](experiments/round15/results.md)、[开发比较](experiments/round15/development.md)、[审计](experiments/round15/review.md)及[归档核验与恢复](experiments/round15/execution.md)。
 
-此前仓库管理已归档旧导航、补充可再生缓存清理入口，并集中说明[early-exit 历史结果与后续取舍](research/early-exit-round14-assessment.md)；删除数量、来源及核验见[整理记录](experiments/shared/history/maintenance-20261122-followup/README.md)。双语演示与课程 presentation 已重构为11主讲＋5隐藏问答，使用第十四轮结果与错误案例，PowerPoint原生渲染和16页PDF／Poppler核验已完成，见[下载和验证](presentations/current-method-20261120/README.md)。其他课程PDF／历史ZIP保留各自B3版本；本轮实验尚未同步课件。
+此前仓库管理已归档旧导航、补充可再生缓存清理入口，并集中说明[early-exit 历史结果与后续取舍](research/early-exit-round14-assessment.md)；删除数量、来源及核验见[整理记录](experiments/shared/history/maintenance-20261122-followup/README.md)。双语演示与课程 presentation 已重构为11主讲＋5隐藏问答，使用第十四轮结果与错误案例，PowerPoint原生渲染和16页PDF／Poppler核验已完成，见[下载和验证](presentations/current-method-20261120/README.md)。其他课程PDF／历史ZIP保留各自B3版本；第十五、十六轮结果尚未同步课件。
 
 第十四轮已完成十五个主干 3,000 epoch、五组拟合封存、75 项评分、两域统计与 20 进程／100 块成本。C25-A 相对 MSP 的五组平均 M 差为 CINIC -0.6689 pp、STL 九类 -0.6305 pp；两域 seed t95 与层次 bootstrap95 区间均低于零，五组全部改善。相对完整 R1 的质量保持目标未通过。 STL 原始单图相对完整 R1-A 平均节省 42.61%，相对 MSP 耗时 1.326 倍。CINIC 原始节省 98.10% 含一条与Windows睡眠对应的 22,303.5 秒请求，STL 原值另含原因未知的46.37秒请求。事后共同去除含超过1秒请求的块后，CINIC／STL 节省点数为 34.69%／38.33%，不替代正式区间或判据。 [正式结果](experiments/round14/results.md) · [原始数值复核](experiments/round14/delivery/README.md) · [精度恢复](experiments/round14/cost-precision/README.md) · [支持归档](experiments/round14/archives-support.md)。
 
@@ -14,6 +16,7 @@
 
 | 阶段 | 状态 | 已完成内容与主要结论 | 详细记录 |
 | --- | --- | --- | --- |
+| 第十六轮 SURE 单模型 | 两种子筛选、五种子训练／评价／统计／成本完成 | 三域平均 M 比 MSP 低 1.50／2.87／2.22 pp；高斯噪声两个条件风险升高 | [结果与证据](experiments/round16/README.md)、[固定计划](experiments/round16/plan.md) |
 | 第十五轮：辅助差异化与按需纠错 | 训练、五组评价、统计、成本及审计完成 | 新辅助未胜；原辅助概率平均提高准确率，单图成本通过，保留质量未稳定改善，继续保留现行方案 | [前后指标](experiments/round15/comparison.md)、[全结果](experiments/round15/results.md)、[审计](experiments/round15/review.md) |
 | 第十四轮：五组完整pipeline与STL确认 | 完整实验／六阶段审计／归档完成 | 15成员3000epoch；C25-A主收益两域通过，完整R1质量保持未通过，完整成本含保留异常 | [结果](experiments/round14/results.md)、[成本观察](experiments/round14/cost-events/README.md)、[归档](experiments/round14/archives-support.md) |
 | 第十三轮：按需调用辅助模型 | 完成，质量、复验与三池成本通过 | 25%开发档位；valid主版M相对MSP下降0.598510pp，实际调用19.33%／25.30%；三池单图节省29.65%–38.04% | [结果](experiments/round13/results.md)、[复核](experiments/round13/review.md) |
@@ -38,11 +41,12 @@
 | 补充：已有方法推理成本 | 完成 | 四方法、三轮、batch1／128 共 2,640 次计时；C版主要成本是五次主干前向，历史收益不足以证明整体性价比 | [成本分析](experiments/cost/results.md) |
 | 补充：早期 RM 成本与先例 | 完成 | 八方法共 5,280 次计时与统计回放；六篇原文核查，早期轻量方案成本较低，核心思想已有先例 | [成本与文献重合](research/rm-cost-and-prior-art.md) |
 
-## 2. 哪个模型是“现在的方法”
+## 2. 模型与使用入口
 
 | 名称 | 含义 | 当前用途 | 权重／模型入口 |
 | --- | --- | --- | --- |
-| C25-A／B，第十四轮 | 完整main前向后按R0阈值调用对应辅助；输出main类别 | 当前固定五组方法；A为正式版，B为预定复验 | [五组拟合／封存入口](experiments/round14/execution.md) |
+| SURE ResNet-18，第十六轮 | RegMixup、CRL、余弦头、SAM 和 SWA 的十分类器，以自身最终类别和 MSP 计算风险 | 最新完成的单模型候选，五种子历史比较 | [训练与权重入口](experiments/round16/README.md#执行与产物) |
+| C25-A／B，第十四轮 | 完整main前向后按R0阈值调用对应辅助；输出main类别 | 按需辅助固定五组参照；A为正式版，B为预定复验 | [五组拟合／封存入口](experiments/round14/execution.md) |
 | R0／R1-A／B，第十四轮 | 每组用相同Fit重新拟合；R1全量调用对应辅助 | 本轮完整质量与成本对照 | [正式结果与全部baseline](experiments/round14/results.md) |
 | 历史主 ResNet-18 | 冻结的十分类器 | 第十三轮及以前与Demo；第十四轮另按新分组重训五组main/A/B | [训练与本地权重说明](experiments/baseline/classifier-training.md) |
 | RM-Clean | 最初的四特征 LR（包含 Feature Norm） | 正式主实验与 Demo 默认方法 | [冻结协议与复现说明](experiments/main/results.md) |
@@ -105,6 +109,8 @@ Aux-LR 的干净 AUROC 相比 C-LR 增加约 0.0052，配对区间支持小幅�
 4. **材料同步**：第十五轮代码、中文报告与小型证据已于2026-11-25正常发布，实验提交为`eba339b`，远端main核对一致；第十四轮正式实验及旧公开文件保持原字节。第十五轮结果尚未同步课件，数据、权重和大型输出继续留本地。
 
 ## 6. 证据与当前限制
+
+第十六轮原实验的 274 项测试、77 组逐图评价、15 组统计和 30,960 次推理计时已复核。两开发种子平均 M 比 MSP 低 3.6908 pp，干净 accuracy 高 3.5509 pp，按固定工程门槛补齐后三个种子。配方固定后在历史数据上统一比较，区间条件于开发筛选后的配方。[原始复算与证据](experiments/round16/README.md)
 
 第十四轮254项完整测试、2项补充精度回归与六阶段审计已通过；从logits／标签复算22,337,590个分数、统计重建2,200,000个风险字段、成本重建2,088,000个请求并有真实权重重放。睡眠／慢请求和原精度失败保留；隔离子agent评审未完成。[实际凭证](experiments/round14/delivery/README.md)
 

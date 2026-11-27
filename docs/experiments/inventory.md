@@ -1,5 +1,18 @@
 # 实验产物完整清单
 
+第十六轮追加 213 个经过原 manifest 逐文件核验的完成阶段，登记总数为 668。既有 455 项与 279 条历史恢复映射逐项保留。[机器登记](runs.json) · [新增登记凭证](round16/evidence/registration.json)
+
+| 第十六轮产物 | 位置或入口 |
+| --- | --- |
+| 五种子训练、在线与 SWA 权重、完整恢复点 | `outputs/experiments/round16/runs/training-20261125/seed-*/` |
+| 两种子固定筛选、77 组评价和独立审计 | `outputs/experiments/round16/runs/comparison-20261126/` |
+| 五种子配对统计与原始推理计时 | 同一比较目录下 `statistics/`、`cost/` |
+| 开训、真实输入和历史参照核验 | `outputs/experiments/round16/audits/` |
+| 作者源码、冒烟与中断恢复记录 | `outputs/experiments/round16/history/` |
+| GitHub 阅读与逐种子指标 | [实验入口](round16/README.md)、[指标表](round16/evidence/metrics.csv)、[区间](round16/evidence/paired-intervals.csv)、[成本](round16/evidence/cost.csv) |
+
+## 第十五轮及此前登记
+
 第十五轮追加238项已完成目录，机器可读[登记表](runs.json)现有455项；此前217项及279条历史恢复映射保持原内容。所有权重、教师预测、样本难度／权重、完整评分与统计数组留在本地。原第十四轮清单及历史说明保留如下。
 
 | 第十五轮产物 | 内容与入口 |

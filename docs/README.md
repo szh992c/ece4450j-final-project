@@ -1,13 +1,15 @@
 # 文档索引
 
-[项目首页](../README.md)概述风险引导的按需辅助错误检测；[第十四轮入口](experiments/round14/README.md)保存五组训练与两域确认的正式数值。按需辅助A相对MSP的平均M差为CINIC −0.6689 pp、STL −0.6305 pp，训练重复与层次抽样均支持改善；相对完整辅助的质量保持目标未通过。原始成本异常与事后点估计在[成本说明](experiments/round14/cost-events/README.md)中分别解释。
+[项目首页](../README.md)汇总最新结果。第十六轮 SURE 已完成两种子筛选和五种子历史比较，平均 M 在 CIFAR-10、CINIC valid、STL 分别比同种子 MSP 低 1.50、2.87、2.22 个百分点。[结果与证据](experiments/round16/README.md)
 
 | 内容 | 入口 |
 | --- | --- |
+| 最新 SURE 五种子结果、训练配方和逐图核验 | [第十六轮](experiments/round16/README.md)、[固定计划](experiments/round16/plan.md)、[逐种子指标](experiments/round16/evidence/metrics.csv) |
 | 第十五轮完成：分类纠错及单图成本通过，质量未通过，保留现行方案 | [前后指标](experiments/round15/comparison.md)、[完整结果](experiments/round15/results.md)、[审计](experiments/round15/review.md)、[执行与恢复](experiments/round15/execution.md) |
 | 当前结论、证据范围与待办 | [进度总览](project-status.md) |
 | 全部历史实验、运行来源与恢复 | [实验索引](experiments/README.md)、[登记表](experiments/runs.json)、[产物清单](experiments/inventory.md) |
-| 当前五组方法／baseline／风险曲线 | [第十四轮](experiments/round14/README.md)、[曲线](experiments/round14/curves/README.md) |
+| 按需辅助五组方法／baseline／风险曲线 | [第十四轮](experiments/round14/README.md)、[曲线](experiments/round14/curves/README.md) |
+| 源码职责、脚本任务和仓库管理命令 | [源码导航](../src/README.md)、[脚本导航](../scripts/README.md)、[维护指南](guides/maintenance.md) |
 | 简历效果与效果优先的下一步 | [效果评估与实验建议](research/resume-effectiveness-and-next-methods.md)、[研究索引](research/README.md) |
 | 第十至十三轮公开展示及小型证据 | [历史公开报告](experiments/publication/README.md) |
 | Early-exit尝试、结果与后续取舍 | [第十四轮后的评估](research/early-exit-round14-assessment.md)、[原文与作者代码核查](research/early-exit-and-low-cost-rm.md) |

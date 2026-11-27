@@ -1,5 +1,21 @@
 # 源码导航
 
+模型、数据、风险指标和运行状态实现位于 `src/`，命令入口位于 `scripts/`，核心验证位于 `tests/`。按实验和职责查看下表，实际配置见对应计划和完成产物。[脚本导航](../scripts/README.md) · [实验索引](../docs/experiments/README.md) · [维护指南](../docs/guides/maintenance.md)
+
+## 第十六轮 SURE
+
+两种子筛选通过，五种子历史比较和逐图审计已完成。[结果与证据](../docs/experiments/round16/README.md) · [固定计划](../docs/experiments/round16/plan.md)
+
+| 职责 | 模块 |
+| --- | --- |
+| RegMixup、正确性排序、余弦头、SAM 与 SWA BatchNorm | [sure_training.py](sure_training.py) |
+| 训练配置、Validation 选模与完整恢复状态 | [round16_training.py](round16_training.py) |
+| 最终分类、错误标签、风险与接受集合 | [round16_evaluation.py](round16_evaluation.py) |
+| 扩展门槛、五种子差值与配对图片组 bootstrap | [round16_statistics.py](round16_statistics.py) |
+| 路径、执行源码快照、完成收据和恢复 | [round16_execution.py](round16_execution.py) |
+
+## 按需辅助与基础实现
+
 第十五轮：[Train 三折／校准筛选与困难权重](round15_data.py)、[教师和辅助训练](round15_training.py)、[答案专属 LR 与主模型门控](round15_reliability.py)、[真实按需辅助及概率平均](round15_runtime.py)、[最终答案指标与接受集合迁移](round15_metrics.py)、[共享五组层次统计](round15_statistics.py)、[真实请求成本](round15_timing.py)及[阶段恢复](round15_execution.py)组成独立实验；[证据导出与登记](round15_delivery.py)用于完成态交付。[固定计划](../docs/experiments/round15/plan.md) · [执行与恢复](../docs/experiments/round15/execution.md) · [实现边界](../docs/experiments/round15/implementation.md)。
 
 本轮全部正式阶段与独立审计已结束：新加权／轻量辅助未通过两组开发筛选；原辅助参与概率平均的分类纠错与单图成本通过，但主要保留质量未稳定改善，继续保留现行方案。[前后指标及证据范围](../docs/experiments/round15/comparison.md)。

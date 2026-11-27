@@ -43,6 +43,8 @@
 
 ## 执行与产物
 
+仓库管理通过 `python -m scripts.repository list` 查看实验，`python -m scripts.repository check --experiment round16 --verify-artifacts` 核验本轮登记。213 个完成阶段已追加到[全仓库登记](../runs.json)，总数为 668，既有 455 项及 279 条历史映射逐项保留。实际登记、重复执行和重构后的验证见[登记凭证](evidence/registration.json)、[仓库核验](evidence/repository-verification.json)及[维护指南](../../guides/maintenance.md)。
+
 使用项目的 `ece4450j` CUDA Python。串行入口读取现有训练目录，有完整恢复点时续训，并检查独立审计后才执行门槛。已完成阶段可复用。运行前确认同一训练目录没有正在执行的任务。
 
 ```powershell

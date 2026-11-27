@@ -1,6 +1,6 @@
 # 文件夹怎么用
 
-当前结果从[第十五轮比较](../experiments/round15/comparison.md)进入；现行方法及其五组结果见[第十四轮索引](../experiments/round14/README.md)。[研究索引](../research/README.md)汇总文献和未实施的建议，[维护指南](maintenance.md)记录路径与归档规则。
+最新结果从[第十六轮 SURE 比较](../experiments/round16/README.md)进入；按需辅助及其五组结果见[第十四轮索引](../experiments/round14/README.md)。[研究索引](../research/README.md)汇总文献和后续建议，[维护指南](maintenance.md)记录统一管理命令、路径与归档规则。
 
 2026-11-25盘点时 `tmp/` 为空；`outputs/` 下 77 个旧目录为兼容 junction，`docs/` 根部多个旧文档入口为 hardlink。它们不是多份需要清理的独立实验，历史协议仍可能通过旧路径访问。整理前导航快照、数量和摘要见[本次记录](../experiments/shared/history/maintenance-20261125-navigation.md)。
 

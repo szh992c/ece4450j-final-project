@@ -1,5 +1,25 @@
 # 运行与复现指南
 
+## 最新实验与仓库核验
+
+第十六轮 SURE 五种子历史比较已完成。复查保存产物和登记使用下面的命令。
+
+```powershell
+conda activate ece4450j
+python -m scripts.repository list
+python -m scripts.repository check --experiment round16 --verify-artifacts
+```
+
+逐图指标、区间及计时表的独立复算入口使用新输出目录。
+
+```powershell
+python -m scripts.report_sure_round16 --run outputs/experiments/round16/runs/comparison-20261126 --output outputs/experiments/round16/audits/evidence-check-new
+```
+
+训练恢复、固定筛选、实际配方和逐阶段入口见[第十六轮](../experiments/round16/README.md)及[脚本导航](../../scripts/README.md)。
+
+## 既有实验复现
+
 第十五轮 `20261124` 已完成全部正式阶段并退出，结论见[指标比较](../experiments/round15/comparison.md)。本地复查使用 `python -X utf8 -u -m scripts.verify_round15_delivery --suffix 20261124 --output outputs/experiments/round15/analysis/archive-20261124 --test-evidence outputs/experiments/round15/audits/complete-verification-with-delivery-entry-20261124.json`，核对原始接受整数、源码、登记与两遍全文件SHA-256；不重复启动训练或计时。完整阶段命令、同设置恢复和已完成状态的边界见[执行说明](../experiments/round15/execution.md)与[实现边界](../experiments/round15/implementation.md)。
 
 第十四轮原完成态使用 `python -X utf8 -u -m scripts.verify_completed_round14` 只读复查。当新增实验文件使原动态源码清单变化时，不修改旧封存清单或重开实验。

@@ -1,6 +1,32 @@
 # 脚本导航
 
-[第十六轮 SURE 串行入口](run_sure_round16.py)运行两种子固定配方训练、逐图复算、筛选及成本测量。通过门槛后追加三个种子并执行五组历史比较，见[实验与执行说明](../docs/experiments/round16/README.md)。
+命令从项目根目录用 `python -m scripts.<模块>` 执行。按任务选择下表入口，模型和产物的实际配置见对应实验文档。[运行指南](../docs/guides/running.md) · [源码职责](../src/README.md)
+
+## 仓库管理
+
+| 任务 | 入口 |
+| --- | --- |
+| 查看全部实验及本地产物状态 | `python -m scripts.repository list` |
+| 核对登记路径 | `python -m scripts.repository check` |
+| 逐项核对某轮 manifest 与文件摘要 | `python -m scripts.repository check --experiment round16 --verify-artifacts` |
+| 追加完成阶段登记 | [repository.py](repository.py) 的 `register` 子命令，见[维护指南](../docs/guides/maintenance.md) |
+| 历史路径、归档及完成态兼容检查 | [verify_round14_repository.py](verify_round14_repository.py)、[verify_experiment_compatibility.py](verify_experiment_compatibility.py) |
+
+## 第十六轮 SURE
+
+两种子筛选及通过门槛后的五种子历史比较已完成。[实验与执行说明](../docs/experiments/round16/README.md)
+
+| 任务 | 入口 |
+| --- | --- |
+| 固定筛选与扩展流程 | [run_sure_round16.py](run_sure_round16.py) |
+| 单种子训练与同配置恢复 | [train_sure_round16.py](train_sure_round16.py) |
+| 按各方法最终答案评价 | [evaluate_sure_round16.py](evaluate_sure_round16.py) |
+| 训练、答案与接受集合独立复算 | [audit_sure_round16.py](audit_sure_round16.py) |
+| 五种子差值与配对近重复组 bootstrap | [analyze_sure_round16.py](analyze_sure_round16.py) |
+| 单图与批量推理成本 | [benchmark_sure_round16.py](benchmark_sure_round16.py) |
+| 从完成结果导出并核验紧凑证据表 | [report_sure_round16.py](report_sure_round16.py) |
+
+## 第十五轮辅助差异化与按需纠错
 
 第十五轮训练、五组评价、统计与成本审计已完成，[指标比较](../docs/experiments/round15/comparison.md)建议保留现行方案。[独立阶段入口](run_pipeline_round15.py)保存完整协议流程；同一已完成suffix不重开实验，复查使用[交付核验](verify_round15_delivery.py)及[执行说明](../docs/experiments/round15/execution.md)。
 
@@ -17,7 +43,9 @@
 | 已审计结果的易懂比较、均值表与图 | [describe_auxiliary_comparison.py](describe_auxiliary_comparison.py) |
 | 实际暂存源码、公开副本及克隆后链接核验 | [verify_auxiliary_publication.py](verify_auxiliary_publication.py) |
 
-第十四轮完成态只读兼容核验使用[verify_completed_round14.py](verify_completed_round14.py)，按原始源码清单复查封存结果，不重新训练、评分或计时。后续轮新增模块后，原封存接续的动态发现列表与当时清单可能不同；使用此入口保留原摘要。
+## 历史实验与材料工具
+
+第十四轮完成态只读兼容核验使用[verify_completed_round14.py](verify_completed_round14.py)，按原始源码清单复查封存结果。后续轮新增模块后，原封存接续的动态发现列表与当时清单可能不同；使用此入口保留原摘要。
 
 后续维护新增[clean_reproducible_caches.ps1](clean_reproducible_caches.ps1)：默认只盘点当前源码和本地工具环境的`__pycache__`，`-Apply`才删除；必须核对源码副本、Git跟踪状态、路径及SHA-256，历史实验和归档排除。调用与实际凭证见[本次整理](../docs/experiments/shared/history/maintenance-20261122-followup/README.md)。
 

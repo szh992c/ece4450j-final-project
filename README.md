@@ -39,6 +39,7 @@
 | 数据划分、泄露审计与结论范围 | [历史数据审计](docs/experiments/shared/data-leakage-audit-20261121.md)、[本轮固定计划](docs/experiments/round14/plan.md) |
 | 所有运行、正式来源与恢复路径 | [运行登记](docs/experiments/runs.json)、[完整清单](docs/experiments/inventory.md)、[第十四轮恢复](docs/experiments/round14/execution.md) |
 | 环境、训练、审计与回放命令 | [环境准备](docs/guides/environment.md)、[运行指南](docs/guides/running.md)、[脚本索引](scripts/README.md) |
+| 实验列表、产物核验与追加登记 | [统一仓库管理](docs/guides/maintenance.md#统一管理入口) |
 | 当前课程材料与中英文演示 | [课程交付](docs/course/README.md)、[双语演示及验证范围](docs/presentations/current-method-20261120/README.md) |
 | 仓库维护、归档、清理与发布 | [维护规则](docs/guides/maintenance.md)、[导航整理记录](docs/experiments/shared/history/maintenance-20261125-navigation.md)、[GitHub范围](docs/guides/github.md) |
 | 历史公开报告与全部文档 | [第十至十三轮公开证据](docs/experiments/publication/README.md)、[文档索引](docs/README.md) |
@@ -64,6 +65,8 @@
 
 ```powershell
 conda activate ece4450j
+python -m scripts.repository list
+python -m scripts.repository check --experiment round16 --verify-artifacts
 python -m unittest discover -s tests -v
 python -m scripts.replay_submission
 ```

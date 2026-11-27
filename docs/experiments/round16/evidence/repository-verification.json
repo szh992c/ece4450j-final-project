@@ -1,0 +1,33 @@
+{
+  "schema": "repository-refactor-verification-v1",
+  "date": "2026-11-27",
+  "tests_passed": 281,
+  "prior_registry_rows_preserved": 455,
+  "registered_rows": 668,
+  "new_round16_stages_verified": 213,
+  "relocations_preserved": 279,
+  "repeat_registration_added": 0,
+  "historical_compatibility_pass": true,
+  "formal_sources_verified": 122,
+  "project_links_verified": 2137,
+  "evidence_tables_identical": [
+    "metrics.csv",
+    "paired-intervals.csv",
+    "cost.csv"
+  ],
+  "source_sha256": {
+    "scripts/repository.py": "3492cdf319ee750bf1cf297054102c735b75cbd08c349d4fb629e2e35725027e",
+    "tests/test_repository.py": "464d19b000186e141282f950e6b0b9672e66325f1b2d6fa8f330ad1fa967225b"
+  },
+  "local_verification": {
+    "outputs/experiments/round16/audits/refactor-tests-final-20261127.txt": "e1b23e4babb7a1647eba7f21df4910a2be6dcbb206993e1f0d23bead30f29b8d",
+    "outputs/experiments/round14/audits/repository-refactor-final-20261127/summary.json": "d325c5dafe833f86cd6358174abb307d607e886503a5e3289b889df314d2ff9c",
+    "outputs/experiments/round16/audits/registration-repeat-20261127/registration.json": "30d4c8d9b3a8f4138b6a475de21408d0b77ab6775e42831c52b6d4de44d49905",
+    "outputs/experiments/round16/audits/refactor-tests-delivery-20261127.txt": "dfc8fa5f6b0e8f3fbee014a565ed1b7b3bc4316dc834dddc169246c51485130f",
+    "outputs/experiments/round16/audits/refactor-links-delivery-20261127/links.json": "a0bcdf5a7a9db08fde570b5c36ebcf1cc0a54302c39f776f5d6c8a33bb85dd96"
+  },
+  "review": "本地代码与差异审查完成，隔离审查工具参数解析失败，未完成隔离审查。",
+  "retained_failures": [
+    "outputs/experiments/round14/audits/repository-refactor-20261127/failure.json"
+  ]
+}

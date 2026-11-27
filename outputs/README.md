@@ -2,10 +2,13 @@
 
 当前输出按 `experiments/<实验ID>/runs、audits、analysis、history` 分组。根目录中大量旧时间戳入口是指向这些实体的兼容 junction／hardlink，保留给历史协议和来源清单；查找实际位置先用[运行登记](../docs/experiments/runs.json)。课程材料生成器 `results-explained-20261118/` 也被课程清单按原路径引用。2026-11-25 的目录盘点和导航快照见[整理记录](../docs/experiments/shared/history/maintenance-20261125-navigation.md)。
 
-GitHub保留本页及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。数据、模型、预测数组、日志、计时及ZIP按忽略规则留本地。最新[第十五轮已完成结果](../docs/experiments/round15/comparison.md)位于`experiments/round15/`；[第十四轮五组完整pipeline](../docs/experiments/round14/README.md)保持原摘要。小型结果和证据在对应`docs/`中，[公开结果目录](../docs/experiments/publication/README.md)继续保留历史报告。
+GitHub保留本页及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。数据、模型、预测数组、日志、计时及ZIP按忽略规则留本地。最新[第十六轮 SURE 结果](../docs/experiments/round16/README.md)位于 `experiments/round16/`。小型结果和证据在对应 `docs/` 中，[公开结果目录](../docs/experiments/publication/README.md)继续保留历史报告。
 
 | 当前目录 | 内容 |
 | --- | --- |
+| `experiments/round16/runs/training-20261125/` | 五个 SURE 种子的训练曲线、恢复点、在线／SWA 权重及 Validation logits |
+| `experiments/round16/runs/comparison-20261126/` | 固定筛选、逐图预测、审计、五种子统计、原始计时及完成状态 |
+| `experiments/round16/audits/`、`history/` | 开训核验、已有集成复算、真实输入冒烟、作者来源及恢复记录 |
 | `experiments/round15/runs/` | 已完成分组、教师预测／权重、10次训练、五组拟合／评分、20新进程成本及退出状态 |
 | `experiments/round15/audits/`、`analysis/`、`history/` | 完整测试、独立公式复算、筛选／统计／最终文件清单、烟测／恢复／来源失败；见[执行说明](../docs/experiments/round15/execution.md) |
 | `experiments/round14/runs/` | 来源与分组、十五成员权重、五组拟合／阈值封存、75项评分、100块成本、完成态接续 |

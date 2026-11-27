@@ -14,15 +14,17 @@
 
 | 要看什么 | 入口 |
 | --- | --- |
+| 第十六轮 SURE 单模型五种子分类风险、集成对照及计时 | [历史数据比较与逐图复核](docs/experiments/round16/README.md) |
 | 第十五轮辅助差异化、按需纠错与新样本结果 | [指标比较](docs/experiments/round15/comparison.md)、[完整结果](docs/experiments/round15/results.md)、[阶段与归档核验](docs/experiments/round15/execution.md) |
 | 当前五组实验、全部 baseline 与统计区间 | [第十四轮](docs/experiments/round14/README.md)、[风险—覆盖率曲线](docs/experiments/round14/curves/README.md) |
 | 已试方法及每轮停止原因 | [实验索引](docs/experiments/README.md)、[当前状态](docs/project-status.md) |
+| 简历效果与下一步方法 | [效果评估与实验建议](docs/research/resume-effectiveness-and-next-methods.md)、[研究索引](docs/research/README.md) |
 | Early-exit 是否值得继续 | [本次评估](docs/research/early-exit-round14-assessment.md)、[原文与作者代码核查](docs/research/early-exit-and-low-cost-rm.md) |
 | 数据划分、泄露审计与结论范围 | [历史数据审计](docs/experiments/shared/data-leakage-audit-20261121.md)、[本轮固定计划](docs/experiments/round14/plan.md) |
 | 所有运行、正式来源与恢复路径 | [运行登记](docs/experiments/runs.json)、[完整清单](docs/experiments/inventory.md)、[第十四轮恢复](docs/experiments/round14/execution.md) |
 | 环境、训练、审计与回放命令 | [环境准备](docs/guides/environment.md)、[运行指南](docs/guides/running.md)、[脚本索引](scripts/README.md) |
 | 当前课程材料与中英文演示 | [课程交付](docs/course/README.md)、[双语演示及验证范围](docs/presentations/current-method-20261120/README.md) |
-| 仓库维护、归档、清理与发布 | [维护规则](docs/guides/maintenance.md)、[本次整理记录](docs/experiments/shared/history/maintenance-20261122-followup/README.md)、[GitHub范围](docs/guides/github.md) |
+| 仓库维护、归档、清理与发布 | [维护规则](docs/guides/maintenance.md)、[导航整理记录](docs/experiments/shared/history/maintenance-20261125-navigation.md)、[GitHub范围](docs/guides/github.md) |
 | 历史公开报告与全部文档 | [第十至十三轮公开证据](docs/experiments/publication/README.md)、[文档索引](docs/README.md) |
 
 第十四轮共15个模型、3,000 epoch，五组共用近重复组隔离划分，每组重新拟合可靠性模型与阈值；当前通过的审计和来源字节保留。早期各轮数据被反复使用，2026-11-21审计还发现旧跨集合近重复和正式 RM 对旧 Policy／Check 的训练重叠；它们按历史范围解释，不合并为本轮训练重复证据。

@@ -8,13 +8,14 @@
 | 当前结论、证据范围与待办 | [进度总览](project-status.md) |
 | 全部历史实验、运行来源与恢复 | [实验索引](experiments/README.md)、[登记表](experiments/runs.json)、[产物清单](experiments/inventory.md) |
 | 当前五组方法／baseline／风险曲线 | [第十四轮](experiments/round14/README.md)、[曲线](experiments/round14/curves/README.md) |
+| 简历效果与效果优先的下一步 | [效果评估与实验建议](research/resume-effectiveness-and-next-methods.md)、[研究索引](research/README.md) |
 | 第十至十三轮公开展示及小型证据 | [历史公开报告](experiments/publication/README.md) |
 | Early-exit尝试、结果与后续取舍 | [第十四轮后的评估](research/early-exit-round14-assessment.md)、[原文与作者代码核查](research/early-exit-and-low-cost-rm.md) |
 | 置信度头、剪枝与选择性风险 | [置信度头研究](research/confidence-heads-and-related-work.md)、[剪枝研究](research/pruning-and-selective-quality.md)、[成本与先例](research/rm-cost-and-prior-art.md) |
 | 历史数据泄露与方法盘点 | [2026-11-21审计](experiments/shared/data-leakage-audit-20261121.md) |
 | Conda、CUDA、运行与复现 | [环境准备](guides/environment.md)、[运行指南](guides/running.md) |
 | 长期维护、路径用途与发布 | [维护规则](guides/maintenance.md)、[文件夹说明](guides/folders.md)、[GitHub范围](guides/github.md) |
-| 本次归档／缓存删除及验证凭证 | [2026-11-22后续整理](experiments/shared/history/maintenance-20261122-followup/README.md) |
+| 目录整理及历史缓存清理 | [2026-11-25导航整理](experiments/shared/history/maintenance-20261125-navigation.md)、[2026-11-22整理](experiments/shared/history/maintenance-20261122-followup/README.md) |
 | 当前课程成品、EDA与案例 | [课程交付](course/README.md)、[EDA与受扰案例](course/eda-and-corruption-cases.md) |
 | 第十四轮中英文 PPT／PDF 与课程 presentation | [演示下载与验证](presentations/current-method-20261120/README.md)、[课程入口](course/presentation.md) |
 | 论文原文与专项历史评审 | [本地论文](references/README.md)、[第八轮评审](reviews/early-exit-round8-review.md)、[第九轮评审](reviews/early-error-round9-review.md)、[第十轮评审](reviews/cross-layer-round10-review.md) |

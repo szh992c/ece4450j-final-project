@@ -10,6 +10,7 @@
 
 | 实验 | 已完成范围与结论 | 入口 |
 | --- | --- | --- |
+| 第十六轮 | SURE 通过开发筛选；五种子平均 M 在历史 CIFAR-10、CINIC、STL 分别比 MSP 低 1.50、2.87、2.22 个百分点 | [结果与证据](round16/README.md)、[固定计划](round16/plan.md) |
 | 第十五轮 | 全部正式阶段完成；分类纠错及单图成本通过，质量未通过，保留现行方案 | [指标比较](round15/comparison.md)、[全部结果](round15/results.md)、[审计](round15/review.md) |
 | 基础与原正式实验 | 主模型、RM-Clean／RM-Augmented、13条件与Demo；历史协议 | [baseline](baseline/README.md)、[main](main/README.md) |
 | 第一轮 | 原型与kNN；原型有排序线索 | [round01](round01/README.md) |

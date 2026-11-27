@@ -1,5 +1,7 @@
 # 脚本导航
 
+[第十六轮 SURE 串行入口](run_sure_round16.py)运行两种子固定配方训练、逐图复算、筛选及成本测量。通过门槛后追加三个种子并执行五组历史比较，见[实验与执行说明](../docs/experiments/round16/README.md)。
+
 第十五轮训练、五组评价、统计与成本审计已完成，[指标比较](../docs/experiments/round15/comparison.md)建议保留现行方案。[独立阶段入口](run_pipeline_round15.py)保存完整协议流程；同一已完成suffix不重开实验，复查使用[交付核验](verify_round15_delivery.py)及[执行说明](../docs/experiments/round15/execution.md)。
 
 | 第十五轮任务 | 入口 |

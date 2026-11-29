@@ -4,6 +4,8 @@
 
 ## 方法定位
 
+第十八轮在两个冻结 SURE 模型上比较 MSP、置信度回归头与内部特征回归头。12 个历史 CIFAR-10-C 条件的宏平均 AUROC 由 0.85979 升到 0.85995，risk@90 由 20.218% 升到 20.220%，扩展门槛未通过。[结果与复现](experiments/round18/README.md)
+
 C25-A 为已经完成五组评价的项目按需辅助方案，实测收益有限，最终主方法待进一步验证。SURE 保留为有来源引用的文献 baseline，其原算法贡献归作者，项目记录适配、训练与对照评价。第十七轮的受扰监督和正确性定向排序属于项目组合改进探索，完整组合未通过固定门槛，仅同图正确性排序有两种子小规模正向结果。已有模块、组合设计与实验结论按具体来源和证据归属。[按需辅助结果](experiments/round14/README.md) · [SURE 来源与组合先例](research/sure-extensions-and-prior-art.md)
 
 用户选定的 B3 指标展示已完成，包含 Accuracy、ECE15、error-detection AUROC、完整风险—覆盖率曲线及 MSP ≥ 0.99 的高置信错误数。保存 logits 的 91 组评价共复算 392 行指标、5,847,592 次预测事件。第十七轮采用历史 Validation 的两个视图，第十六轮提供四类 CIFAR-10-C 强度 1、3、5 的已有结果。[八组消融](experiments/round17/b3/README.md) · [五种子及干扰强度](experiments/round16/b3/README.md)

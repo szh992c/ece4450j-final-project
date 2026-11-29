@@ -137,3 +137,7 @@
 - GPT-6、思考强度未提供、harness codex | 2026-11-29 15:29 +08:00 | 明确 SURE 为文献 baseline，记录已有模块、项目组合设计与算法归属（README.md、docs/README.md、docs/experiments、docs/project-status.md、docs/research）；原绑定报告与数字保留，来源及导航核对通过。
 
 - GPT-6、思考强度未提供、harness codex | 2026-11-29 15:32 +08:00 | 修正将 C25-A 定为最终主方法的过早结论，记录其有限收益、组合退步及仅排序待完整验证（README.md、docs/project-status.md、实验与研究入口）；准确率差及区间逐表核对、2301 链接通过，最终主方法待验证。
+
+- gpt-6.2-sol、思考强度未提供、harness codex | 2026-11-29 16:51 +08:00 | 完成两种子 SURE 冻结特征错误预测头预实验（scripts/run_sure_head_round18.py、src/sure_head_*、docs/experiments/round18），未通过扩展门槛；逐图独立复算、64 份关键产物重跑一致、298 项测试及登记核验通过。
+
+- gpt-6.2-sol、思考强度未提供、harness codex | 2026-11-29 17:01 +08:00 | 整理第十八轮 GitHub 发布入口（README.md、docs/experiments/round18/README.md、.gitattributes）；暂存报告与源码摘要、公开链接及登记增量核验通过。

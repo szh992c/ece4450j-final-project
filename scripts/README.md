@@ -14,6 +14,8 @@
 
 ## B3 指标展示
 
+[run_sure_head_round18.py](run_sure_head_round18.py)在两份冻结 SURE 权重上拟合和比较轻量错误预测头。复用 CIFAR-10 近重复分组，评价同一 2,000 张原图的干净与 12 种受扰条件，拟合全部在 CPU 上完成。[第十八轮结果与复现](../docs/experiments/round18/README.md)
+
 [report_b3_metrics.py](report_b3_metrics.py)从第十六、十七轮已封存 logits 复算 Accuracy、ECE15、error-detection AUROC、完整风险—覆盖率曲线及 MSP ≥ 0.99 的高置信错误数。包含八组消融和五种子历史 CIFAR-10-C 强度 1、3、5 的准确率。[第十七轮 B3 结果](../docs/experiments/round17/b3/README.md) · [第十六轮 B3 结果](../docs/experiments/round16/b3/README.md)
 
 ```powershell

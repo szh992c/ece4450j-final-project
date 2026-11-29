@@ -27,6 +27,9 @@ docs/experiments/round15/** -text whitespace=cr-at-eol
 # Round17 reports and B3 evidence retain their bound source bytes.
 docs/experiments/round16/b3/** -text whitespace=cr-at-eol
 docs/experiments/round17/** -text whitespace=cr-at-eol
+# Round18 public mirrors retain the original run artifact bytes.
+docs/experiments/round18/results.md -text whitespace=cr-at-eol
+docs/experiments/round18/metrics.csv -text whitespace=cr-at-eol
 scripts/*round15.py -text whitespace=cr-at-eol
 scripts/verify_round15_delivery.py -text whitespace=cr-at-eol
 scripts/describe_auxiliary_comparison.py -text whitespace=cr-at-eol

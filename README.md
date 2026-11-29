@@ -1,18 +1,60 @@
 # ECE4450J Final Project
 
-图像分类错误检测与低可靠性拒答项目。项目研究使用分类器置信度、风险评分与辅助模型识别不可靠预测，并在固定覆盖率下评估分类风险。第十四轮建立了**风险引导的按需辅助错误检测（Risk-Guided Conditional Auxiliary Error Detection）**，第十六轮进一步比较了使用 SURE 训练的 ResNet-18 单模型。
+图像分类错误检测与低可靠性拒答项目。已实现**风险引导的按需辅助错误检测（Risk-Guided Conditional Auxiliary Error Detection，C25-A）**，根据主模型风险评分决定是否调用辅助模型。SURE 作为文献 baseline 参与五种子比较，配对受扰监督与正确性排序作为项目改进探索，已完成八组小规模消融。当前自主方案的收益仍有限，最终主方法待进一步验证。
 
-## 最新结果
+## 项目方法与贡献归属
 
-第十六轮的两个开发种子通过预设扩展门槛，随后补齐五个种子，每个训练 200 轮。下表的 M 为干净图像和配对受扰图像各自 risk@90 的平均值，risk@90 是按风险分数接受 90% 预测后的错误比例。数值为五种子平均，每种方法以自己的最终分类计算错误。
+| 方案 | 项目中的角色 | 来源与实测状态 |
+| --- | --- | --- |
+| C25-A 按需辅助 | 已完成的项目方案 | 本项目组合主模型风险评分、条件辅助调用和错误检测，五组收益有限，已完成质量／成本评价 |
+| MSP、Margin、Entropy、DOCTOR、三成员 Deep Ensemble、SURE | 文献 baseline | 按原方法引用，SURE 已完成五种子适配与历史比较 |
+| SURE 加受扰监督、正确性定向同图排序及组合 | 项目改进探索与消融 | 仅排序有小规模正向结果，完整组合未通过训练扩展门槛，最终主方法待验证 |
 
-| 历史数据集 | 普通 ResNet-18 + MSP | C25-A | 三成员 Deep Ensemble | SURE 单模型 |
+项目工作包括调用策略与模块组合、适配实现、受控消融、分组统计和失败分析。使用的已有模块逐项标明来源，具体组合的原创性和增量效果需要先例核查与实验支撑。[按需辅助方案](docs/experiments/round14/README.md) · [模块来源与先例](docs/research/sure-extensions-and-prior-art.md)
+
+## 已有按需辅助方案的效果
+
+C25-A 先执行主模型和 R0 风险评分，风险超过冻结阈值时调用辅助模型并改用 R1 风险评分，最后根据评分接受或拒绝预测。分类答案来自主模型，Accuracy、分类 ECE15 和高置信错误使用该分类概率，AUROC 和风险—覆盖率曲线使用 C25-A 评分。
+
+五组评价中，C25-A 相对 MSP 的平均 M 在 CINIC 和 STL 九类分别降低 0.6689、0.6305 个百分点，五组均改善，配对层次 bootstrap95 区间分别为 [−0.7908, −0.5584] 和 [−0.8398, −0.4195] 个百分点。M 为干净与配对受扰 risk@90 的平均。相对全量辅助的质量保持门槛未通过，事后共同去除含超长请求的块后，两域单图成本节省点数为 34.69%、38.33%。[五组正式结果与区间](docs/experiments/round14/README.md) · [完整成本与异常](docs/experiments/round14/cost-events/README.md)
+
+CIFAR-10 干净／配对受扰的 Error AUROC，MSP 为 0.9274／0.8904，C25-A 为 0.9314／0.8957。CINIC 对应为 0.8084／0.7896 与 0.8141／0.7961，STL 对应为 0.8632／0.8257 与 0.8664／0.8311。风险排序改善幅度有限，SURE 文献 baseline 的整体分类与可靠性指标更高。[B3 完整指标与曲线](docs/experiments/round16/b3/README.md)
+
+## 改进探索与八组消融
+
+**结果按 B3 推荐的 Accuracy、calibration、error-detection AUROC 和 risk–coverage curve 展示，并增加高置信错误数。** Calibration 采用分类 MSP 的 15 箱等宽 ECE，高置信错误采用分类 MSP ≥ 0.99。
+
+第十七轮两种子、八组预实验已完成，共 16 次训练、960 epoch。Train 使用 12,000 张完整近重复组图片，Validation 使用原划分的 3,901 张。下表数值依次为干净／配对受扰，Accuracy、ECE15 和 AUROC 为 seed 142、242 的等权平均，高置信错误为两种子合计。各方法使用自己的最终分类答案。
+
+| 预实验方法 | Accuracy ↑ | ECE15 ↓ | Error AUROC ↑ | 高置信错误数 |
 | --- | ---: | ---: | ---: | ---: |
-| CIFAR-10 | 6.23% | 5.94% | 5.37% | **4.72%** |
-| CINIC valid | 31.13% | 30.46% | 29.22% | **28.26%** |
-| STL | 20.02% | 19.39% | 18.61% | **17.80%** |
+| SURE | 89.75% / 79.34% | 1.91% / 6.80% | 0.9110 / 0.8747 | 8 / 8 |
+| SURE + 受扰 CE | 89.37% / 87.85% | 2.44% / 2.46% | 0.9095 / 0.8980 | 6 / 8 |
+| SURE + 同图正确性排序 | 89.73% / 82.77% | 1.21% / 2.12% | 0.9085 / 0.8812 | 3 / 5 |
+| SURE + 受扰 CE + 正确性定向同图排序 | 88.18% / 86.85% | 1.76% / 1.61% | 0.9094 / 0.8927 | 1 / 2 |
 
-三个数据集上，SURE 相对同种子 MSP 的平均 M 分别降低 1.50、2.87、2.22 个百分点，五个种子均有下降。种子与近重复组配对 bootstrap 的 95% 区间分别为 [−1.83, −1.17]、[−3.29, −2.44]、[−2.80, −1.64] 个百分点。干净 CINIC valid 的平均准确率从 68.48% 提高至 71.39%。CINIC 和 STL 已参与多轮实验，这些结果属于历史数据比较。CIFAR-10-C 的 12 个条件中，SURE 在 10 个条件降低平均 risk@90，高斯噪声强度 1 和 3 分别升高 0.23 和 1.35 个百分点。[实验与完整证据](docs/experiments/round16/README.md)
+每视图每种方法共 7,802 次预测，高置信预测总数与逐 seed 的整数错误数见完整表。受扰 CE 提高受扰分类和识错表现，仅排序改善校准并保持接近 SURE 的干净准确率。组合的校准误差和高置信错误更少，同时其干净及受扰准确率低于受扰 CE。八组均已展示。[完整 B3 指标与风险—覆盖率曲线](docs/experiments/round17/b3/README.md)
+
+仅同图正确性排序相对同规模 SURE，干净 accuracy 变化 −0.0128 pp，受扰 accuracy 提高 3.4350 pp，M 从 10.5597% 降至 8.9291%，配对组 bootstrap95 差值区间为 [−1.9615, −1.2671] pp。该候选的完整规模训练尚待验证。完整组合相对受扰 CE，M 增加 0.7477 pp，干净 accuracy 下降 1.1920 pp，受扰 accuracy 下降 0.9997 pp。以上结果来自固定两个 seed、12,000 张 Train 的历史 Validation。[消融与区间](docs/experiments/round17/results.md)
+
+原固定筛选使用 M，即干净与配对受扰 risk@90 的平均值。组合相对 SURE 的平均 M 降低 3.00 pp，干净准确率下降 1.56 pp，相对受扰 CE 的 M 增加 0.75 pp，配对近重复组 bootstrap95 为 [+0.43, +1.13] pp。准确率保持和排序增量两个门槛未通过，本轮止于预实验。区间条件于两个固定种子及历史 Validation。[已执行协议、消融与区间](docs/experiments/round17/results.md)
+
+16 次训练曲线累计 4.845 GPU 小时。SURE、受扰 CE、仅排序和组合的平均单图延迟分别为 2.633、2.629、2.623、2.638 ms。24,768 次计时请求经原批大小重放，分类答案及分数逐位一致，初次跨批大小分数检查失败和最大 4.87×10⁻⁶ 差异保留在报告中。[训练与成本](docs/experiments/round17/results.md#训练和推理成本) · [复现入口](docs/experiments/round17/README.md#入口和复现)
+
+## SURE 文献 baseline 与五种子历史比较
+
+SURE 的方法贡献归原论文作者，本项目完成配方适配、训练和对照评价。第十六轮的两个开发种子通过预设扩展门槛，随后补齐五个种子，每个训练 200 轮。下表展示历史 CIFAR-10 干净图像结果，各指标按五种子等权平均，高置信计数合计 50,000 次预测事件。[SURE 原论文](https://arxiv.org/html/2403.00543)
+
+| 方法 | Accuracy ↑ | ECE15 ↓ | Error AUROC ↑ | 高置信错误数 | 高置信预测数 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 普通 ResNet-18 + MSP | 94.73% | 3.04% | 0.9274 | 476 | 42,952 |
+| C25-A | 94.73% | 3.04% | 0.9314 | 476 | 42,952 |
+| 三成员 Deep Ensemble | 95.55% | 1.05% | 0.9431 | 180 | 40,913 |
+| SURE 文献 baseline | 95.80% | 0.94% | 0.9494 | 17 | 29,189 |
+
+CIFAR-10-C 四类干扰的强度 1、3、5 准确率及各强度 ECE15、AUROC、高置信错误已补齐。SURE 在运动模糊、雾和 JPEG 压缩上准确率更高，高斯噪声三个强度的准确率均低于普通 MSP。CIFAR-10、CINIC valid 与 STL 的干净／配对受扰风险—覆盖率曲线和逐种子表见[B3 历史比较](docs/experiments/round16/b3/README.md)。
+
+原协议中，SURE 相对同种子 MSP 的平均 M 在 CIFAR-10、CINIC valid、STL 分别降低 1.50、2.87、2.22 个百分点。种子与近重复组配对 bootstrap 的 95% 区间分别为 [−1.83, −1.17]、[−3.29, −2.44]、[−2.80, −1.64] 个百分点。CINIC 和 STL 已参与多轮实验，采用历史数据比较范围。[已执行实验与原统计证据](docs/experiments/round16/README.md)
 
 五次 SURE 训练的各轮耗时合计 16.72 小时。RTX 5070 Ti Laptop GPU 上，五种子平均单图延迟分别为 SURE 15.62 ms、MSP 14.80 ms、C25-A 21.21 ms、三成员集成 42.12 ms。77 组逐图评价、15 组统计及 30,960 次推理请求已复核，274 项测试通过。[推理成本](docs/experiments/round16/evidence/cost.csv) · [逐种子差值和区间](docs/experiments/round16/evidence/paired-intervals.csv)
 
@@ -26,10 +68,15 @@
 
 **Early-exit 已探索。** 第七轮真实主干提前分类有加速，但确认集风险超限；第八轮公平计时未通过完整成本门槛；第九轮提前拒答停于 Policy，第十轮跨层评分停于 Fit。当前方法只跳过辅助模型，与主干 early-exit 分别记录。[历史证据与下一步判断](docs/research/early-exit-round14-assessment.md)说明哪些结果已测、哪些方案仍是建议。
 
+## 收尾状态
+
+第十七轮已按固定门槛完成预实验终点，完整组合保留负结果。当前 C25-A 收益有限，仅同图正确性排序已有小规模改善，完整规模效果仍待验证。以取得效果较强的自主方法为目标，当前实验尚不足以确定最终主方法。SURE 保留为文献 baseline。课程报告与课件的最新实验同步、成员实质贡献、人工排练及课程平台提交仍待完成。[当前状态](docs/project-status.md#收尾评估) · [课程材料](docs/course/README.md)
+
 ## 从这里进入
 
 | 要看什么 | 入口 |
 | --- | --- |
+| 第十七轮受扰 CE、正确性排序和八组增量消融 | [预实验结果、区间与固定门槛](docs/experiments/round17/README.md) |
 | 第十六轮 SURE 单模型五种子分类风险、集成对照及计时 | [历史数据比较与逐图复核](docs/experiments/round16/README.md) |
 | 第十五轮辅助差异化、按需纠错与新样本结果 | [指标比较](docs/experiments/round15/comparison.md)、[完整结果](docs/experiments/round15/results.md)、[阶段与归档核验](docs/experiments/round15/execution.md) |
 | 第十四轮五组实验、baseline 与统计区间 | [第十四轮](docs/experiments/round14/README.md)、[风险—覆盖率曲线](docs/experiments/round14/curves/README.md) |

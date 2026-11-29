@@ -1,6 +1,20 @@
 # 实验产物完整清单
 
-第十六轮追加 213 个经过原 manifest 逐文件核验的完成阶段，登记总数为 668。既有 455 项与 279 条历史恢复映射逐项保留。[机器登记](runs.json) · [新增登记凭证](round16/evidence/registration.json)
+第十七轮追加 83 个经过原 manifest 逐文件核验的完成阶段，登记总数为 751。既有 668 项与 279 条历史恢复映射逐项保留，重复执行登记新增 0。[机器登记](runs.json) · [本轮结果与复现](round17/README.md)
+
+| 第十七轮产物 | 位置或入口 |
+| --- | --- |
+| 两种子八组训练、在线／SWA／最佳权重与完整恢复 | `outputs/experiments/round17/runs/experiment-20261129/pilot/training/` |
+| 逐图 logits、自己的最终答案、风险曲线及独立审计 | 同一目录下 `pilot/evaluation/`、`pilot/audits/` |
+| 固定筛选、10,000 次配对整组 bootstrap、原始计时和逐请求重放 | `pilot-gate/`、`pilot/statistics/`、`pilot/cost/`、`pilot/audits/cost/` |
+| 冒烟、连续／恢复核验、计时校准及实际权重复核 | `smoke/`、`calibration/`、`verification/` |
+| 完成报告与保留的跨批大小分数失败 | `delivery/`、`commands/report-001-*`、`interrupted/` |
+| 小型结果与字节绑定 | [完整消融](round17/results.md)、[指标](round17/evidence/metrics.csv)、[区间](round17/evidence/paired-intervals.csv)、[成本](round17/evidence/cost.csv)、[绑定](round17/report-binding.json) |
+| B3 指标、完整风险曲线与干扰强度追加复算 | `outputs/experiments/round17/analysis/b3-metrics-20261129-final/`，公开报告为[第十七轮八组](round17/b3/README.md)与[第十六轮五种子](round16/b3/README.md) |
+
+## 第十六轮及此前登记
+
+第十六轮追加 213 个完成阶段，当时登记总数为 668，既有 455 项与 279 条历史恢复映射逐项保留。[原登记凭证](round16/evidence/registration.json)
 
 | 第十六轮产物 | 位置或入口 |
 | --- | --- |

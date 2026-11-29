@@ -1,0 +1,19 @@
+{
+  "kind": "round17-timed-request-replay-audit-v1",
+  "pass": true,
+  "phase": "pilot",
+  "seed": 242,
+  "requests_replayed": 12384,
+  "prediction_events_replayed": 24576,
+  "timed_predictions_and_scores_bitwise_equal": true,
+  "maximum_reference_score_difference": 4.872884052153914e-06,
+  "pool_acceptance_masks_checked": 288,
+  "pool_error_curves_checked": 96,
+  "pool_answers_errors_acceptance_and_error_curves_equal": true,
+  "weights_and_bn_unchanged": true,
+  "reference_scope": "256 original Validation images and their paired views",
+  "cross_batch_score_difference_retained": true,
+  "trajectory_events": 1,
+  "seconds": 39.89277700000093,
+  "manifest_sha256": "0c339b62773e20024323bc029f5c0b4571b0941d535ef40c17211c454667f000"
+}

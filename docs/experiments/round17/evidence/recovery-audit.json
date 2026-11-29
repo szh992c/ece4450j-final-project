@@ -1,0 +1,10 @@
+{
+  "kind": "round17-real-input-recovery-audit-v1",
+  "pass": true,
+  "bitwise_model_sgd_swa_schedulers_history_and_all_rng_equal": true,
+  "timing_fields_excluded": true,
+  "epochs": 3,
+  "trajectory_events": 1,
+  "seconds": 0.3537824999948498,
+  "manifest_sha256": "52b29b8e0ce0232bc1b7608deb85384f1136cf6f3c4748501ce0ae3fbc879e7b"
+}

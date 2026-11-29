@@ -1,0 +1,33 @@
+{
+  "phase": "pilot",
+  "seeds": [
+    142,
+    242
+  ],
+  "reference": "sure",
+  "M_delta_per_seed": [
+    -0.028909142694389073,
+    -0.031045286243235548
+  ],
+  "clean_accuracy_delta_per_seed": [
+    -0.018969495001281644,
+    -0.012304537298128748
+  ],
+  "ranking_increment_M_delta_per_seed": [
+    0.010823127314155509,
+    0.00412987752776986
+  ],
+  "mean_M_delta": -0.02997721446881231,
+  "mean_clean_accuracy_delta": -0.015637016149705196,
+  "mean_ranking_increment_M_delta": 0.007476502420962684,
+  "M_threshold": -0.002,
+  "clean_accuracy_threshold": -0.003,
+  "ranking_increment_threshold": -0.001,
+  "risk_pass": true,
+  "accuracy_pass": false,
+  "ranking_increment_pass": false,
+  "overall_pass": false,
+  "proceed": false,
+  "engineering_gate_only": true,
+  "statistical_significance_claimed": false
+}

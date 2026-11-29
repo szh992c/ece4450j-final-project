@@ -24,6 +24,9 @@ docs/experiments/round13/report-binding.json -text whitespace=cr-at-eol
 docs/experiments/round14/** -text whitespace=cr-at-eol
 # Round15 implementation and copied evidence are bound to their original bytes.
 docs/experiments/round15/** -text whitespace=cr-at-eol
+# Round17 reports and B3 evidence retain their bound source bytes.
+docs/experiments/round16/b3/** -text whitespace=cr-at-eol
+docs/experiments/round17/** -text whitespace=cr-at-eol
 scripts/*round15.py -text whitespace=cr-at-eol
 scripts/verify_round15_delivery.py -text whitespace=cr-at-eol
 scripts/describe_auxiliary_comparison.py -text whitespace=cr-at-eol

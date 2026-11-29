@@ -1,5 +1,11 @@
 # 实验与产物索引
 
+SURE 作为文献 baseline，第十七轮受扰监督与正确性排序属于项目组合改进探索。C25-A 为已经评价、收益有限的既有方案，最终主方法待进一步验证。按需辅助质量与成本见[第十四轮](round14/README.md)，当前归属与交付状态见[方法定位](../project-status.md#方法定位)。
+
+第十七轮完成两个种子、八组 60 轮 SURE 配对受扰预实验。组合相对受扰 CE 的 M 增加 0.7477 pp，准确率保持和排序增量门槛未通过，本轮结束于预实验。全部消融、近重复组区间、实际权重及计时重放和成本完成。[结果与复现入口](round17/README.md)。
+
+按 B3 推荐补齐的 Accuracy、ECE15、error-detection AUROC、完整风险—覆盖率曲线及高置信错误见[第十七轮八组指标](round17/b3/README.md)。CIFAR-10-C 强度 1、3、5 的准确率和五种子历史对照见[第十六轮 B3 指标](round16/b3/README.md)。
+
 第十六轮 SURE 已完成两种子筛选与五种子历史比较。三个历史域平均 M 均低于同种子 MSP，完整指标、区间、成本和实现配方见[第十六轮入口](round16/README.md)。实验与产物由 `python -m scripts.repository list` 统一查看，核验及追加登记见[维护指南](../guides/maintenance.md#统一管理入口)。
 
 ## 最近实验与既有结果
@@ -8,12 +14,13 @@
 
 按需辅助方法来自[第十四轮五组pipeline与STL确认](round14/README.md)。C25-A相对MSP的平均M差为CINIC **−0.6689 pp**、STL **−0.6305 pp**，五组均改善，seed t95与层次bootstrap95均低于零；相对完整R1质量保持未通过。原始成本含睡眠及慢请求，事后共同去块节省点数为**34.69%／38.33%**，不替代正式区间。[正式结果](round14/results.md) · [独立复核](round14/review.md) · [成本异常](round14/cost-events/README.md)。
 
-第十六轮追加 213 个完成阶段，[运行登记](runs.json)现有 668 项，既有 455 项及 279 条历史恢复映射逐项保留。[登记凭证](round16/evidence/registration.json)记录本次范围。各轮实体路径见[完整清单](inventory.md)，代码修订与历史快照见[执行源码记录](execution-sources.json)。此前[整理凭证](shared/history/maintenance-20261122-followup/README.md)保存旧导航快照和缓存删除证据。
+第十七轮追加 83 个原 manifest 核验通过的完成阶段，[运行登记](runs.json)现有 751 项，既有 668 项及 279 条历史恢复映射逐项保留，重复登记新增 0。[新增凭证](round17/evidence/registration.json)记录本次范围。第十六轮曾追加 213 个阶段，其[登记凭证](round16/evidence/registration.json)按原范围保留。各轮实体路径见[完整清单](inventory.md)，代码修订与历史快照见[执行源码记录](execution-sources.json)。此前[整理凭证](shared/history/maintenance-20261122-followup/README.md)保存旧导航快照和缓存删除证据。
 
 ## 按实验查看
 
 | 实验 | 已完成范围与结论 | 入口 |
 | --- | --- | --- |
+| 第十七轮 | 两种子八组消融完成；组合相对受扰 CE 退步，完整训练筛选未通过，仅排序有小规模改善 | [结果与复现](round17/README.md)、[固定协议](round17/plan.md) |
 | 第十六轮 | SURE 通过开发筛选；五种子平均 M 在历史 CIFAR-10、CINIC、STL 分别比 MSP 低 1.50、2.87、2.22 个百分点 | [结果与证据](round16/README.md)、[固定计划](round16/plan.md) |
 | 第十五轮 | 全部正式阶段完成；分类纠错及单图成本通过，质量未通过，保留现行方案 | [指标比较](round15/comparison.md)、[全部结果](round15/results.md)、[审计](round15/review.md) |
 | 基础与原正式实验 | 主模型、RM-Clean／RM-Augmented、13条件与Demo；历史协议 | [baseline](baseline/README.md)、[main](main/README.md) |

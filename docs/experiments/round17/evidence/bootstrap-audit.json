@@ -1,0 +1,12 @@
+{
+  "kind": "round17-independent-group-bootstrap-audit-v1",
+  "pass": true,
+  "draws": 10000,
+  "all_class_group_counts_totals_and_integer_budgets_verified": true,
+  "literal_copy_draws_checked": 18,
+  "method_view_checks": 288,
+  "two_model_seeds_fixed": true,
+  "trajectory_events": 1,
+  "seconds": 1.1984169000061229,
+  "manifest_sha256": "050dbfdd950c0dda56e64255d9cd83fbad0e55c755a3e372d339a02070929655"
+}

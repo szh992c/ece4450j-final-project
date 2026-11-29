@@ -1,0 +1,91 @@
+{
+  "schema": "round17-public-report-binding-v1",
+  "delivery_summary_sha256": "c5efaa178465b023d84276c4e10fec46d90c69540d9801bbe54b6e8bb9e41a99",
+  "source_report_sha256": "7316761a4bd5c78f285c2423b94c76f9c15336a8f079a38b3df17de4092d2863",
+  "public_report_sha256": "6c00617bdbee6b86ef9b8ac600a99fda9a9d16d1fb3d966765f9477c18e65ce2",
+  "only_relative_links_rebound": true,
+  "copies": {
+    "metrics.csv": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/delivery/metrics.csv",
+      "sha256": "5310044dafcd8d72f4fafa0ca072ef165cc8725823c2e820dfd9bbdf9148e468",
+      "bytes": 8011
+    },
+    "training.csv": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/delivery/training.csv",
+      "sha256": "858be84c63d6703fe2045e58ae4767987b2c7c9c53c9d68fa00134ef56ffcef3",
+      "bytes": 3862
+    },
+    "paired-intervals.csv": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/delivery/paired-intervals.csv",
+      "sha256": "c4625989fbdafdaca28b5e8b9b9b19166d3788a6c566ed3d2641daa80f2f1d47",
+      "bytes": 11225
+    },
+    "cost.csv": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/delivery/cost.csv",
+      "sha256": "64c9ef71366785d9486746da4269f1530823aefc0720ca8c399df64ad51bdce8",
+      "bytes": 2308
+    },
+    "pilot-gate.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/delivery/pilot-gate.json",
+      "sha256": "c3c500ea2af987dcbff808166a37d83bf9058f367ad51c124b92af9d4252c925",
+      "bytes": 849
+    },
+    "pilot-ablation.png": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/delivery/pilot-ablation.png",
+      "sha256": "8f9bd76fb652840ef1db88b541db8834648295bf56434da6e2108f5474f4960e",
+      "bytes": 187632
+    },
+    "pilot-training-curves.png": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/delivery/pilot-training-curves.png",
+      "sha256": "8b2879f7ddf2c5525d695c9201057c18b38c5bdd608995eb2944d5fa30977604",
+      "bytes": 123937
+    },
+    "summary.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/delivery/summary.json",
+      "sha256": "c5efaa178465b023d84276c4e10fec46d90c69540d9801bbe54b6e8bb9e41a99",
+      "bytes": 1649
+    },
+    "budget.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/budget/budget.json",
+      "sha256": "9589ba9a9c7ea6d6f6e91634daa5d4761d76b9e82cc8f59074f47afad3447aec",
+      "bytes": 1263
+    },
+    "verification.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/verification/summary.json",
+      "sha256": "7831c4d0fa11d67be4438117a00b7d0cc25d095fcc52640180f1932dc3d2bbc0",
+      "bytes": 584
+    },
+    "bn-controls.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/verification/bn-controls.json",
+      "sha256": "4ad317bd16c58338fca4a3815f70facd62861f031f3196922f0f62b327f0da43",
+      "bytes": 349
+    },
+    "pilot-statistics.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/pilot/statistics/validation/summary.json",
+      "sha256": "1ec917e31d7a13a398c694c4badb86fef63f3162ee93a842b427cfeb41713ffb",
+      "bytes": 81951
+    },
+    "bootstrap-audit.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/pilot/audits/statistics/validation/summary.json",
+      "sha256": "b17b4ece5a213da5c042544669c0a8643673ff9dfb9d51e49c130158e58791cf",
+      "bytes": 423
+    },
+    "recovery-audit.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/smoke/recovery-audit/summary.json",
+      "sha256": "32abf8711208c6975664e6bf1ce8a314d513ea92e43ead677dce0cf33f339a96",
+      "bytes": 346
+    },
+    "pilot-cost-audit-142.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/pilot/audits/cost/seed-142/summary.json",
+      "sha256": "a12c4728c8014d66aea7492c760c871c6ca1cff5371594b0ade44fbe2a59a05f",
+      "bytes": 759
+    },
+    "pilot-cost-audit-242.json": {
+      "source": "outputs/experiments/round17/runs/experiment-20261129/pilot/audits/cost/seed-242/summary.json",
+      "sha256": "25606bafb5ae742168e813f0c0459dc0d632b7ae9bb8f6645b35d4a12886a7f0",
+      "bytes": 760
+    }
+  },
+  "training_runs": 16,
+  "complete": true
+}

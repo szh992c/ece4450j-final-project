@@ -1,0 +1,58 @@
+{
+  "kind": "round17-audited-delivery-v1",
+  "complete": true,
+  "pilot_training_runs": 16,
+  "full_training_runs": 0,
+  "pilot_gate": {
+    "phase": "pilot",
+    "seeds": [
+      142,
+      242
+    ],
+    "reference": "sure",
+    "M_delta_per_seed": [
+      -0.028909142694389073,
+      -0.031045286243235548
+    ],
+    "clean_accuracy_delta_per_seed": [
+      -0.018969495001281644,
+      -0.012304537298128748
+    ],
+    "ranking_increment_M_delta_per_seed": [
+      0.010823127314155509,
+      0.00412987752776986
+    ],
+    "mean_M_delta": -0.02997721446881231,
+    "mean_clean_accuracy_delta": -0.015637016149705196,
+    "mean_ranking_increment_M_delta": 0.007476502420962684,
+    "M_threshold": -0.002,
+    "clean_accuracy_threshold": -0.003,
+    "ranking_increment_threshold": -0.001,
+    "risk_pass": true,
+    "accuracy_pass": false,
+    "ranking_increment_pass": false,
+    "overall_pass": false,
+    "proceed": false,
+    "engineering_gate_only": true,
+    "statistical_significance_claimed": false
+  },
+  "metric_rows": 32,
+  "training_rows": 16,
+  "interval_rows": 65,
+  "cost_rows": 32,
+  "training_seconds": 17442.995429000075,
+  "failure_records": [],
+  "independent_report_values_verified": true,
+  "failed_command_receipts": [
+    {
+      "receipt": "commands/report-001-command.json",
+      "returncode": 1
+    }
+  ],
+  "isolated_review_tool_failed": true,
+  "local_review_performed": true,
+  "historical_data_only": true,
+  "trajectory_events": 1,
+  "seconds": 6.529110099974787,
+  "manifest_sha256": "9e8601c95f718eac53fab954bc6f93bacb9206ac26e8255e61b7ead874134e1d"
+}

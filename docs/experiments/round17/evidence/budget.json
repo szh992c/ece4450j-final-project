@@ -1,0 +1,40 @@
+{
+  "kind": "round17-pre-matrix-budget-v1",
+  "measured_calibration": {
+    "sure": {
+      "median_training_seconds_per_epoch": 12.73563060000015,
+      "median_validation_seconds_per_epoch": 0.323951099999249,
+      "median_swa_bn_seconds_per_epoch": 1.1779682000051253,
+      "estimated_60_epoch_seconds": 811.8461388000869,
+      "actual_summary_sha256": "e5008ceb54711a2c8ff14eb99c3f0c1b902ea490bf3b3a9deadd60f5333354d3"
+    },
+    "combined": {
+      "median_training_seconds_per_epoch": 18.90575850001187,
+      "median_validation_seconds_per_epoch": 0.32422789999691304,
+      "median_swa_bn_seconds_per_epoch": 1.1821561500037205,
+      "estimated_60_epoch_seconds": 1182.1709316006163,
+      "actual_summary_sha256": "49ce3bcbc9537f209eb41fd0bafb36e697c30756671a3dcd440f4578149ffae0"
+    }
+  },
+  "estimated_matrix_hours_at_12000": 5.048357033335779,
+  "selected_train_samples": 12000,
+  "seeds": [
+    142,
+    242
+  ],
+  "variants": [
+    "sure",
+    "bn",
+    "ce",
+    "pair",
+    "jsd",
+    "fixed",
+    "cross",
+    "combined"
+  ],
+  "epochs": 60,
+  "budget_ceiling_hours": 12,
+  "budget_is_estimate": true,
+  "all_extension_variants_costed_as_combined": true,
+  "configuration_fixed_before_matrix": true
+}

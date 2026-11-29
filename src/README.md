@@ -1,6 +1,12 @@
 # 源码导航
 
+[b3_metrics.py](b3_metrics.py)复用既有分类答案专属风险排序与 ECE15 定义，提供 B3 的 Accuracy、calibration、error-detection AUROC 和高置信错误指标。完整曲线、独立复算和干扰强度展示由[报告入口](../scripts/report_b3_metrics.py)导出。[当前 B3 指标结果](../docs/experiments/round17/b3/README.md)
+
 模型、数据、风险指标和运行状态实现位于 `src/`，命令入口位于 `scripts/`，核心验证位于 `tests/`。按实验和职责查看下表，实际配置见对应计划和完成产物。[脚本导航](../scripts/README.md) · [实验索引](../docs/experiments/README.md) · [维护指南](../docs/guides/maintenance.md)
+
+## 第十七轮配对受扰消融
+
+[sure_extensions.py](sure_extensions.py) 固定八组损失、SAM 正确性标记、独立 RNG 和 SWA BN。[round17_training.py](round17_training.py) 管理完整组子集、Validation 选模与恢复，[round17_evaluation.py](round17_evaluation.py) 保存自有答案风险，[round17_statistics.py](round17_statistics.py) 提供固定两种子的类别内近重复组 bootstrap，[round17_execution.py](round17_execution.py) 管理独立产物及源码快照。[固定计划与状态](../docs/experiments/round17/README.md)。
 
 ## 第十六轮 SURE
 

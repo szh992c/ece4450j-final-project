@@ -1,0 +1,14 @@
+{
+  "kind": "round17-actual-weights-and-sampling-verification-v1",
+  "pass": true,
+  "verified_receipts": 75,
+  "training_runs_checked": 16,
+  "actual_selected_weight_prediction_events_replayed": 4096,
+  "all_ablation_initializations_ids_sampling_and_rng_match": true,
+  "actual_online_and_swa_bn_states_verified": true,
+  "replayed_saved_logits_bitwise_equal": true,
+  "historical_frozen_source_bindings_verified": 122,
+  "trajectory_events": 1,
+  "seconds": 27.512405399989802,
+  "manifest_sha256": "439b0ab5031de24bfdc69e6cf68560cce301d5c762f89ef3565ae222d7b78f4f"
+}

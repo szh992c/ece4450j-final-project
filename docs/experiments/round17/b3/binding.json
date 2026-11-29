@@ -1,0 +1,36 @@
+{
+  "schema": "b3-metrics-publication-v1",
+  "experiment": "round17",
+  "source_summary_sha256": "21cce8d52bab38846f42dccba874ae3d71f6c93595044ffdde65ac99ee95c482",
+  "source_report_sha256": "1a34b7eddf2566864889ab805091c0623a0409606f7407ccbca3ba9b762b5520",
+  "public_report_sha256": "2dfb2ceea076238937606cc0a6b2ccf3a834342fc8079761264df5ed63cf142d",
+  "copies": {
+    "metrics-per-seed.csv": {
+      "source": "outputs/experiments/round17/analysis/b3-metrics-20261129-final/round17/metrics-per-seed.csv",
+      "sha256": "476a587577f3573dd5a543b21a47f9ab42782d309dc62ac4d465586f6a609391",
+      "bytes": 4635
+    },
+    "metrics-mean.csv": {
+      "source": "outputs/experiments/round17/analysis/b3-metrics-20261129-final/round17/metrics-mean.csv",
+      "sha256": "a6ca3b010f819727a365a7660eb90314a0cc5287ca9a4be64ced947b82ee9dae",
+      "bytes": 2676
+    },
+    "risk-coverage.png": {
+      "source": "outputs/experiments/round17/analysis/b3-metrics-20261129-final/round17/risk-coverage.png",
+      "sha256": "ff56954b507942394317554c2d6fd21d470f18739aac8e54dc8b8d985b207905",
+      "bytes": 174049
+    },
+    "summary.json": {
+      "source": "outputs/experiments/round17/analysis/b3-metrics-20261129-final/summary.json",
+      "sha256": "21cce8d52bab38846f42dccba874ae3d71f6c93595044ffdde65ac99ee95c482",
+      "bytes": 1736
+    },
+    "input-bindings.json": {
+      "source": "outputs/experiments/round17/analysis/b3-metrics-20261129-final/input-bindings.json",
+      "sha256": "d29efb2e6e35660f240bd41d44aae0c3a145873a1f928a111c6ae5727f86b270",
+      "bytes": 178267
+    }
+  },
+  "own_answers_verified": true,
+  "input_bindings_verified": true
+}

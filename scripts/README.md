@@ -12,6 +12,34 @@
 | 追加完成阶段登记 | [repository.py](repository.py) 的 `register` 子命令，见[维护指南](../docs/guides/maintenance.md) |
 | 历史路径、归档及完成态兼容检查 | [verify_round14_repository.py](verify_round14_repository.py)、[verify_experiment_compatibility.py](verify_experiment_compatibility.py) |
 
+## B3 指标展示
+
+[report_b3_metrics.py](report_b3_metrics.py)从第十六、十七轮已封存 logits 复算 Accuracy、ECE15、error-detection AUROC、完整风险—覆盖率曲线及 MSP ≥ 0.99 的高置信错误数。包含八组消融和五种子历史 CIFAR-10-C 强度 1、3、5 的准确率。[第十七轮 B3 结果](../docs/experiments/round17/b3/README.md) · [第十六轮 B3 结果](../docs/experiments/round16/b3/README.md)
+
+```powershell
+python -X utf8 -B -m scripts.report_b3_metrics --output outputs/experiments/round17/analysis/b3-metrics-20261129-final --publish
+```
+
+已完成同名导出核验 manifest 及输入摘要后复用，紧凑副本及链接重绑定报告发布于对应 `docs/experiments/<ID>/b3/`。完整曲线数组保存于本地导出目录。
+
+## 第十七轮 SURE 配对受扰
+
+固定八组两种子预实验和按门槛进入完整训练，见[计划与执行说明](../docs/experiments/round17/README.md)。
+
+| 任务 | 入口 |
+| --- | --- |
+| 冒烟、计时校准和预实验矩阵 | [run_sure_round17.py](run_sure_round17.py) |
+| 门槛后的完整训练、统计、成本和报告 | [finish_sure_round17.py](finish_sure_round17.py) |
+| 单模型训练与恢复 | [train_sure_round17.py](train_sure_round17.py) |
+| 自有答案和配对风险 | [evaluate_sure_round17.py](evaluate_sure_round17.py) |
+| 训练、恢复和 logits 独立审计 | [audit_sure_round17.py](audit_sure_round17.py) |
+| 重载实际权重并核验 BN、RNG 与输入重放 | [verify_sure_round17.py](verify_sure_round17.py) |
+| 固定两种子整组 bootstrap | [analyze_sure_round17.py](analyze_sure_round17.py) |
+| 单图和 batch 128 成本 | [benchmark_sure_round17.py](benchmark_sure_round17.py) |
+| 按实际批大小逐请求重放与计时池风险核验 | [audit_sure_round17_cost.py](audit_sure_round17_cost.py) |
+| 紧凑证据、消融表和图 | [report_sure_round17.py](report_sure_round17.py) |
+| 小型结果与绑定凭证复制到实验文档 | [publish_sure_round17.py](publish_sure_round17.py) |
+
 ## 第十六轮 SURE
 
 两种子筛选及通过门槛后的五种子历史比较已完成。[实验与执行说明](../docs/experiments/round16/README.md)

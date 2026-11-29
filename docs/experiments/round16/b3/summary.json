@@ -1,0 +1,43 @@
+{
+  "kind": "b3-metrics-postprocessing-v1",
+  "pass": true,
+  "own_answers_verified": true,
+  "independent_ece_and_auroc_verified": true,
+  "full_risk_curves_verified": true,
+  "pilot_metric_rows": 32,
+  "history_metric_rows": 360,
+  "pilot_mean_rows": 16,
+  "history_mean_rows": 72,
+  "prediction_events": 5847592,
+  "source_evaluations": 91,
+  "input_binding_files": 1030,
+  "pilot_seeds": [
+    142,
+    242
+  ],
+  "history_seeds": [
+    142,
+    242,
+    342,
+    442,
+    542
+  ],
+  "protocol": {
+    "accuracy": "Fraction of own final class predictions matching the true label.",
+    "calibration": "ECE15 of own classification MSP, 15 equal-width bins in [0, 1].",
+    "ece_bin_assignment": "min(floor(MSP * 15), 14), including MSP=1 in the last bin.",
+    "error_auroc": "Classifier error is positive, larger method-specific scores mean greater risk.",
+    "undefined_auroc": "null when the view has only correct predictions or only errors.",
+    "risk_coverage": "Accept increasing risk score, cumulative own errors / accepted predictions.",
+    "tie_policy": "round10-v1 original ID SHA256, independent of labels.",
+    "high_confidence_errors": "Count own final errors with classification MSP >= 0.99.",
+    "aggregation": "Equal-weight per-seed metric means, integer high-confidence event totals.",
+    "units": "Accuracy, ECE, AUROC and risk stored as fractions, counts stored as integers."
+  },
+  "new_training_runs": 0,
+  "new_model_inference": false,
+  "scope": "Historical validation and previously evaluated historical data.",
+  "trajectory_events": 2,
+  "seconds": 39.67419949999976,
+  "manifest_sha256": "efcdff8b98496b214be7ba54341884f5e58d4c3d1f25ba523e8fab0a04d16bfb"
+}

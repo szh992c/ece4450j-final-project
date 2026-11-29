@@ -125,3 +125,15 @@
 - GPT-6、思考强度未提供、harness codex | 2026-11-27 09:46 +08:00 | 上传 GitHub：提交并推送第十六轮 README 更新及变更记录；远端基线一致，暂存差异检查通过。
 
 - GPT-6、思考强度未提供、harness codex | 2026-11-27 14:34 +08:00 | 重构仓库管理与上传准备：新增统一实验列表／路径核验／原子追加登记入口及7项回归，补齐第十六轮213阶段登记、状态与源码／脚本导航（scripts/repository.py、tests/test_repository.py、README、docs、outputs/README）；281测试、213 manifest、668登记、279映射、122历史源码、2137链接及三份证据表逐字节核对通过，重复登记新增0，隔离审查工具失败改为本地审查，原链接失败保留。
+
+- GPT-6、思考强度未提供、harness codex | 2026-11-29 00:08 +08:00 | 调研 SURE 组合改进，新增先例核查、配对排序／选择性风险候选与诊断复算片段，更新研究索引（docs/research）。45份NPZ／15阶段40万预测、两seed后处理、28表值／26链接及配对损失梯度核验通过，候选训练待执行，隔离文献工具启动失败。
+
+- GPT-6、思考强度未提供、harness codex | 2026-11-29 10:50 +08:00 | 完成第十七轮 SURE 两seed八组消融，新增训练／评价／审计／统计／成本入口、结果与绑定证据并更新导航和83阶段登记（src、scripts、tests、docs/experiments/round17、README）；16次训练960epoch、294＋2测试／依赖、逐图风险／区间及24,768计时请求重放核验通过，组合准确率与排序增量门槛未通过，保留负结果及初版报告失败，隔离审查工具失败后完成本地审查。
+
+- GPT-6、思考强度未提供、harness codex | 2026-11-29 15:00 +08:00 | 按 B3 指标增加高置信错误数，新增 ECE15／AUROC 复算、干扰强度图和完整风险曲线，更新首页与导航（src/b3_metrics.py、scripts/report_b3_metrics.py、tests/test_b3_metrics.py、docs/experiments/round16/b3、round17/b3）；392 行指标／5,847,592 次预测、298＋2 测试／依赖及来源绑定通过，修正图例裁切并保留初版，隔离审查工具失败后完成本地审查。
+
+- GPT-6、思考强度未提供、harness codex | 2026-11-29 15:24 +08:00 | 核对当前效果并上传 GitHub，提交第十七轮代码／B3 指标／负结果及已有文档定位修正，补充课程待办并保护证据字节（src、scripts、tests、docs、README、.gitattributes）。298＋2 测试／依赖、83＋213 阶段、1030 输入／27 证据副本／2301 链接核验通过，远端提交与本地一致。
+
+- GPT-6、思考强度未提供、harness codex | 2026-11-29 15:29 +08:00 | 明确 SURE 为文献 baseline，记录已有模块、项目组合设计与算法归属（README.md、docs/README.md、docs/experiments、docs/project-status.md、docs/research）；原绑定报告与数字保留，来源及导航核对通过。
+
+- GPT-6、思考强度未提供、harness codex | 2026-11-29 15:32 +08:00 | 修正将 C25-A 定为最终主方法的过早结论，记录其有限收益、组合退步及仅排序待完整验证（README.md、docs/project-status.md、实验与研究入口）；准确率差及区间逐表核对、2301 链接通过，最终主方法待验证。

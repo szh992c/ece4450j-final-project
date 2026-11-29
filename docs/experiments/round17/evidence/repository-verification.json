@@ -1,0 +1,112 @@
+{
+  "schema": "round17-delivery-reverification-v1",
+  "pass": true,
+  "created_at": "2026-11-29T10:50:33.086259+08:00",
+  "delivery_summary_sha256": "c5efaa178465b023d84276c4e10fec46d90c69540d9801bbe54b6e8bb9e41a99",
+  "report_binding_sha256": "19696f4b49885c5b6ee0d02ba61140da8a49916d7d45c13afc14ff1520723682",
+  "complete": true,
+  "training_runs": 16,
+  "epochs": 960,
+  "full_phase_triggered": false,
+  "formal_curve_gpu_hours": 4.845276508055576,
+  "prior_registry_rows_preserved": 668,
+  "current_registry_rows": 751,
+  "historical_relocations_preserved": 279,
+  "registered_round17_stages": 83,
+  "historical_source_bindings_verified": 122,
+  "historical_source_manifest": "outputs/experiments/round14/runs/continuation-20261121/summary.json",
+  "training_source_bindings_verified": 16,
+  "published_evidence_copies_verified": 16,
+  "registration_evidence_sha256": "817268cf41b80c85514806cf37b23ac99738f2c39bbab9b2d631abd6a698bd5f",
+  "saved_logit_models_independently_recomputed": 16,
+  "saved_logit_prediction_events_recomputed": 124832,
+  "saved_acceptance_masks_and_full_risk_curves_equal": true,
+  "metric_rows_verified": 32,
+  "interval_rows_verified": 65,
+  "public_result_table_cells_rounding_verified": 64,
+  "repeat_registration_added": 0,
+  "tests": {
+    "created_at": "2026-11-29T10:46:08.759565+08:00",
+    "pass": true,
+    "checks": {
+      "main-tests": {
+        "command": [
+          "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+          "-X",
+          "utf8",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "seconds": 19.788962899998296,
+        "log": "outputs/experiments/round17/audits/delivery-20261129/main-tests.txt",
+        "log_sha256": "4b7e0b32ac557a8c93ffa192fb77d2f2dc2bc288d4aaa5f755eedc4cd1d7a232",
+        "tests_run": 294
+      },
+      "supplemental-tests": {
+        "command": [
+          "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+          "-X",
+          "utf8",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/round14_supplemental",
+          "-v"
+        ],
+        "returncode": 0,
+        "seconds": 5.7349211999971885,
+        "log": "outputs/experiments/round17/audits/delivery-20261129/supplemental-tests.txt",
+        "log_sha256": "7953fa78f7d355ccf1b0596c76faf144f43095066369929daa648587ec03693e",
+        "tests_run": 2
+      },
+      "dependencies": {
+        "command": [
+          "D:\\Users\\ld\\anaconda3\\envs\\ece4450j\\python.exe",
+          "-X",
+          "utf8",
+          "-B",
+          "-m",
+          "pip",
+          "check"
+        ],
+        "returncode": 0,
+        "seconds": 0.5152306000236422,
+        "log": "outputs/experiments/round17/audits/delivery-20261129/dependencies.txt",
+        "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+        "tests_run": null
+      }
+    }
+  },
+  "failed_report_attempt_preserved": true,
+  "isolated_code_review_completed": false,
+  "local_code_review_completed": true,
+  "ad_hoc_check_retries": [
+    {
+      "issue": "source count read from preparation stage instead of complete round14 manifest",
+      "preparation_source_count": 3,
+      "complete_source_count": 122,
+      "resolved": true
+    },
+    {
+      "issue": "independent comparison fields passed in reversed argument order",
+      "exception": "KeyError: error_auroc",
+      "resolved": true
+    }
+  ],
+  "local_verification_source": "outputs/experiments/round17/audits/delivery-20261129/artifact-verification.json",
+  "links_accessible": 2231,
+  "immutable_snapshot_links_resolved_from_bound_source": 46,
+  "links_verification": {
+    "source": "outputs/experiments/round17/audits/delivery-20261129/links.json",
+    "sha256": "6dbcccd6729cf3a745e58bf980079809f8a38844500f2f5de61775a337e13568",
+    "physical_failures_retained": "outputs/experiments/round17/audits/delivery-20261129/links-physical.json"
+  }
+}

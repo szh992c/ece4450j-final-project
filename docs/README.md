@@ -1,10 +1,17 @@
 # 文档索引
 
-[项目首页](../README.md)汇总最新结果。第十六轮 SURE 已完成两种子筛选和五种子历史比较，平均 M 在 CIFAR-10、CINIC valid、STL 分别比同种子 MSP 低 1.50、2.87、2.22 个百分点。[结果与证据](experiments/round16/README.md)
+SURE 作为文献 baseline，受扰监督与正确性定向排序作为项目组合改进探索，C25-A 为收益有限的既有项目方案。仅排序有小规模正向结果，最终主方法待完整规模验证。方法归属、实测状态和交付待办见[当前定位](project-status.md#方法定位)。
+
+[项目首页](../README.md)汇总最新结果。第十七轮完成两种子、八组小规模 SURE 配对受扰消融，组合相对受扰 CE 的 M 增加 0.75 pp，准确率保持与排序增量门槛未通过。[完整预实验与证据](experiments/round17/README.md)
+
+当前指标按 B3 展示 Accuracy、ECE15、error-detection AUROC、风险—覆盖率曲线及高置信错误数。[两种子八组消融](experiments/round17/b3/README.md)和[五种子历史比较与干扰强度](experiments/round16/b3/README.md)均从保存 logits 独立复算。
+
+第十六轮 SURE 已完成两种子筛选和五种子历史比较，平均 M 在 CIFAR-10、CINIC valid、STL 分别比同种子 MSP 低 1.50、2.87、2.22 个百分点。[五种子结果](experiments/round16/README.md)
 
 | 内容 | 入口 |
 | --- | --- |
-| 最新 SURE 五种子结果、训练配方和逐图核验 | [第十六轮](experiments/round16/README.md)、[固定计划](experiments/round16/plan.md)、[逐种子指标](experiments/round16/evidence/metrics.csv) |
+| 第十七轮配对受扰与正确性排序的两种子八组消融 | [结果与复现](experiments/round17/README.md)、[固定协议](experiments/round17/plan.md)、[增量区间](experiments/round17/evidence/paired-intervals.csv) |
+| SURE 五种子历史结果、训练配方和逐图核验 | [第十六轮](experiments/round16/README.md)、[固定计划](experiments/round16/plan.md)、[逐种子指标](experiments/round16/evidence/metrics.csv) |
 | 第十五轮完成：分类纠错及单图成本通过，质量未通过，保留现行方案 | [前后指标](experiments/round15/comparison.md)、[完整结果](experiments/round15/results.md)、[审计](experiments/round15/review.md)、[执行与恢复](experiments/round15/execution.md) |
 | 当前结论、证据范围与待办 | [进度总览](project-status.md) |
 | 全部历史实验、运行来源与恢复 | [实验索引](experiments/README.md)、[登记表](experiments/runs.json)、[产物清单](experiments/inventory.md) |

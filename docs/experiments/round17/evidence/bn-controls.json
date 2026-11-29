@@ -1,0 +1,14 @@
+[
+  {
+    "seed": 142,
+    "trainable_parameter_tensors_bitwise_equal": 61,
+    "entire_swa_state_bitwise_equal": true,
+    "online_extra_bn_forward_count": 11280
+  },
+  {
+    "seed": 242,
+    "trainable_parameter_tensors_bitwise_equal": 61,
+    "entire_swa_state_bitwise_equal": true,
+    "online_extra_bn_forward_count": 11280
+  }
+]

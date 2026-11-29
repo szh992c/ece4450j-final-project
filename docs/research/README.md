@@ -4,7 +4,8 @@
 
 | 问题 | 研究入口 | 与当前实验的关系 |
 | --- | --- | --- |
-| 简历效果如何、优先尝试什么 | [效果评估与下一步方法](resume-effectiveness-and-next-methods.md) | 2026-11-25 的当前建议；比较集成、SURE／FMFP 和预训练强模型，尚未执行新实验 |
+| SURE 能如何改进、哪些模块已有先例 | [改进候选与先例核查](sure-extensions-and-prior-art.md) | 第十七轮两种子八组消融完成，组合相对受扰 CE 的 M 增加 0.7477 pp，完整训练筛选未通过 |
+| 简历效果如何、优先尝试什么 | [效果评估与下一步方法](resume-effectiveness-and-next-methods.md) | 2026-11-25 的历史建议；其中 SURE 已完成第十六轮五种子比较 |
 | 现有 early-exit 是否值得继续 | [第十四轮之后的评估](early-exit-round14-assessment.md) | 总结第七至十轮证据与后续候选；不是新的确认实验 |
 | 提前退出及低成本识错的先例 | [early-exit 原文与代码核查](early-exit-and-low-cost-rm.md) | 涉及真实退出、路由与成本的相关工作 |
 | 剪枝、出口训练与选择性风险 | [剪枝与选择性质量](pruning-and-selective-quality.md) | 2026-11-17 阶段建议，历史上下文以文中链接为准 |

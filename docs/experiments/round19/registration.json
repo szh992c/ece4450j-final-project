@@ -1,0 +1,30 @@
+{
+  "schema": "native-experiment-registration-v1",
+  "status": "complete",
+  "created_at": "2026-11-29T19:40:48.313232+08:00",
+  "experiment": "round19",
+  "verified_stages": 15,
+  "prior_rows_preserved": 754,
+  "added_rows": 15,
+  "current_rows": 769,
+  "historical_relocations_preserved": 279,
+  "registry_before_sha256": "df581afb75e0449f446fb827a39e981e162d5a71675c590d510f5eba83dcea7d",
+  "registered_paths": [
+    "outputs/experiments/round19/runs/pilot-20261129/evaluation",
+    "outputs/experiments/round19/runs/pilot-20261129/smoke/coverage_rank",
+    "outputs/experiments/round19/runs/pilot-20261129/smoke/coverage_rank-resumed",
+    "outputs/experiments/round19/runs/pilot-20261129/smoke/no_crl",
+    "outputs/experiments/round19/runs/pilot-20261129/smoke/selective",
+    "outputs/experiments/round19/runs/pilot-20261129/smoke/selective-resumed",
+    "outputs/experiments/round19/runs/pilot-20261129/smoke/soft_aurc",
+    "outputs/experiments/round19/runs/pilot-20261129/training/coverage_rank/seed-142",
+    "outputs/experiments/round19/runs/pilot-20261129/training/coverage_rank/seed-242",
+    "outputs/experiments/round19/runs/pilot-20261129/training/no_crl/seed-142",
+    "outputs/experiments/round19/runs/pilot-20261129/training/no_crl/seed-242",
+    "outputs/experiments/round19/runs/pilot-20261129/training/selective/seed-142",
+    "outputs/experiments/round19/runs/pilot-20261129/training/selective/seed-242",
+    "outputs/experiments/round19/runs/pilot-20261129/training/soft_aurc/seed-142",
+    "outputs/experiments/round19/runs/pilot-20261129/training/soft_aurc/seed-242"
+  ],
+  "registry_after_sha256": "1abd69e8033beac2890fcab7e441ae8836f114a4d233b62e2e7868a233cea0e4"
+}

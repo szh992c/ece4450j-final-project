@@ -6,6 +6,8 @@
 
 第十八轮在两个冻结 SURE 模型上比较 MSP、置信度回归头与内部特征回归头。12 个历史 CIFAR-10-C 条件的宏平均 AUROC 由 0.85979 升到 0.85995，risk@90 由 20.218% 升到 20.220%，扩展门槛未通过。[结果与复现](experiments/round18/README.md)
 
+第十九轮在两种子固定协议中新增覆盖率排序、可微选择风险和联合选择头，并以去 CRL 作为归因对照。四组均未通过扩展门槛：可微选择风险的受扰 AUROC 提高到 0.88117，但 risk@90 增加 0.214 个百分点且区间跨零；覆盖率排序把 MSP ≥0.95 错误从 116 降到 15，代价是 risk@90 增加 1.908 个百分点、干净准确率下降 1.50 个百分点；联合选择头的风险排序退化。历史 CIFAR-10-C 只作锁定后的诊断，不改变通过判断。[固定协议](experiments/round19/plan.md) · [完整结果](experiments/round19/results.md)
+
 C25-A 为已经完成五组评价的项目按需辅助方案，实测收益有限，最终主方法待进一步验证。SURE 保留为有来源引用的文献 baseline，其原算法贡献归作者，项目记录适配、训练与对照评价。第十七轮的受扰监督和正确性定向排序属于项目组合改进探索，完整组合未通过固定门槛，仅同图正确性排序有两种子小规模正向结果。已有模块、组合设计与实验结论按具体来源和证据归属。[按需辅助结果](experiments/round14/README.md) · [SURE 来源与组合先例](research/sure-extensions-and-prior-art.md)
 
 用户选定的 B3 指标展示已完成，包含 Accuracy、ECE15、error-detection AUROC、完整风险—覆盖率曲线及 MSP ≥ 0.99 的高置信错误数。保存 logits 的 91 组评价共复算 392 行指标、5,847,592 次预测事件。第十七轮采用历史 Validation 的两个视图，第十六轮提供四类 CIFAR-10-C 强度 1、3、5 的已有结果。[八组消融](experiments/round17/b3/README.md) · [五种子及干扰强度](experiments/round16/b3/README.md)
@@ -40,6 +42,7 @@ C25-A 为已经完成五组评价的项目按需辅助方案，实测收益有�
 
 | 阶段 | 状态 | 已完成内容与主要结论 | 详细记录 |
 | --- | --- | --- | --- |
+| 第十九轮 SURE 高置信错误改法 | 两种子四组训练、评价、统计与审计完成 | 覆盖率排序、可微选择风险和联合选择头均未通过 risk@90／高置信错误双门槛；去 CRL 也恶化高置信错误 | [结果](experiments/round19/results.md)、[固定计划](experiments/round19/plan.md) |
 | 第十七轮 SURE 配对受扰消融 | 两种子八组预实验、统计、成本与审计完成 | 组合相对 CE 的 M 增加 0.7477 pp，准确率保持及排序增量筛选未通过；仅排序有小规模改善 | [结果与证据](experiments/round17/README.md)、[固定计划](experiments/round17/plan.md) |
 | 第十六轮 SURE 单模型 | 两种子筛选、五种子训练／评价／统计／成本完成 | 三域平均 M 比 MSP 低 1.50／2.87／2.22 pp；高斯噪声两个条件风险升高 | [结果与证据](experiments/round16/README.md)、[固定计划](experiments/round16/plan.md) |
 | 第十五轮：辅助差异化与按需纠错 | 训练、五组评价、统计、成本及审计完成 | 新辅助未胜；原辅助概率平均提高准确率，单图成本通过，保留质量未稳定改善，继续保留现行方案 | [前后指标](experiments/round15/comparison.md)、[全结果](experiments/round15/results.md)、[审计](experiments/round15/review.md) |

@@ -141,3 +141,7 @@
 - gpt-6.2-sol、思考强度未提供、harness codex | 2026-11-29 16:51 +08:00 | 完成两种子 SURE 冻结特征错误预测头预实验（scripts/run_sure_head_round18.py、src/sure_head_*、docs/experiments/round18），未通过扩展门槛；逐图独立复算、64 份关键产物重跑一致、298 项测试及登记核验通过。
 
 - gpt-6.2-sol、思考强度未提供、harness codex | 2026-11-29 17:01 +08:00 | 整理第十八轮 GitHub 发布入口（README.md、docs/experiments/round18/README.md、.gitattributes）；暂存报告与源码摘要、公开链接及登记增量核验通过。
+
+- gpt-6.2-sol、思考强度未提供、harness codex | 2026-11-29 17:44 +08:00 | 实现第十九轮三种 SURE 改法及双阈值评估（scripts/run_sure_round19.py、src/round19_*、src/sure_round19.py、docs/experiments/round19）；301 项测试、真实冒烟、基线重放与两种子去 CRL 训练核验通过，其余矩阵运行中。
+
+- gpt-6.2-sol、思考强度未提供、harness codex | 2026-11-29 19:43 +08:00 | 恢复并完成第十九轮 8 次训练、评价、统计与报告，四组改法均未通过扩展门槛；新增轮次结果文档、状态导航及 15 阶段登记（docs/experiments/round19、docs/experiments、docs/project-status、runs.json）；301 项测试、15 manifest 与登记、5 份结果副本哈希核验通过。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T15:10:00.313706+08:00",
+  "updated_at": "2026-12-01T16:17:52.173604+08:00",
   "path_base": "project root",
   "status_note": "\u62a5\u544a\u91c7\u7528\u6307\u590d\u73b0\u6765\u6e90\uff0c\u4e0d\u662f\u6a21\u578b\u6392\u540d\uff1b\u5386\u53f2\u4ea7\u7269\u5b8c\u6574\u6027\u4e0d\u7b49\u4e8e\u4e0e\u5f53\u524d\u6e90\u7801\u517c\u5bb9\u3002",
   "runs": [
@@ -15627,6 +15627,27 @@
       "current_path": "outputs/experiments/round20/runs/pilot-20261201-light-exit-v16",
       "current_entry": "outputs/experiments/round20/runs/pilot-20261201-light-exit-v16/summary.json",
       "current_report": "docs/experiments/round20/README.md",
+      "migration_status": "native"
+    },
+    {
+      "name": "round21-runs-pilot-20261201-c40-latency-v7",
+      "path": "outputs/experiments/round21/runs/pilot-20261201-c40-latency-v7",
+      "phase": "round21",
+      "role": "round21-distilled-exit-c40-latency-pilot",
+      "usage": "\u9a8c\u8bc1\u4fdd\u7559",
+      "completion": "\u5df2\u5b8c\u6210",
+      "entry": "outputs/experiments/round21/runs/pilot-20261201-c40-latency-v7/summary.json",
+      "report": "docs/experiments/round21/README.md",
+      "artifact_integrity": "\u539f\u59cb manifest \u4e0e\u5168\u90e8\u6240\u5217\u6587\u4ef6\u9010\u9879 SHA-256 \u6838\u9a8c\u901a\u8fc7",
+      "artifact_summary_sha256": "86bcd5c73812418fb2cc682e46f7d52e6b9ee6679e30c08ec506a85272257538",
+      "artifact_manifest_sha256": "44c51973fdf79216268624474cb194e0e2b0fb9940785c4c52d8c874b5c2e0b1",
+      "last_event": "completed",
+      "notes": "\u5b8c\u6210\u6536\u636e\u5df2\u6838\u9a8c\uff1b\u6a21\u578b\u548c\u5b8c\u6574\u9884\u6d4b\u7559\u672c\u5730\u3002",
+      "experiment_id": "round21",
+      "logical_path": "outputs/experiments/round21/runs/pilot-20261201-c40-latency-v7",
+      "current_path": "outputs/experiments/round21/runs/pilot-20261201-c40-latency-v7",
+      "current_entry": "outputs/experiments/round21/runs/pilot-20261201-c40-latency-v7/summary.json",
+      "current_report": "docs/experiments/round21/README.md",
       "migration_status": "native"
     }
   ],

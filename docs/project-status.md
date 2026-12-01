@@ -4,6 +4,8 @@
 
 ## 方法定位
 
+第二十一轮把第二十轮蒸馏出口的干净阈值从 30% 提高到 40%。四项质量保持检查通过，但受扰自然早退率只有 26.48%／27.11%，低于开发集估计的 63.37%–64.86% 加速所需率；batch 1 分别比完整 SURE 慢 9.53%／13.48%，预设保留门槛未通过。历史 CIFAR-10-C 只作锁定后配对诊断。[协议](experiments/round21/plan.md) · [结果](experiments/round21/results.md)
+
 第二十轮用冻结 SURE 训练轻量 layer3 出口，对照普通早退、蒸馏早退和逻辑回归门控。E 相对 B 的受扰 AUROC 差为 −0.00388、risk@90 差为 +0.097 pp，两个 seed 的 batch 1 时延分别劣化 23.50%／35.49%；相对完整 SURE 的质量差也为负，预设保留门槛未通过。历史 CIFAR-10-C 只作锁定后配对诊断。[协议](experiments/round20/plan.md) · [结果](experiments/round20/results.md)
 
 第十八轮在两个冻结 SURE 模型上比较 MSP、置信度回归头与内部特征回归头。12 个历史 CIFAR-10-C 条件的宏平均 AUROC 由 0.85979 升到 0.85995，risk@90 由 20.218% 升到 20.220%，扩展门槛未通过。[结果与复现](experiments/round18/README.md)
@@ -44,6 +46,7 @@ C25-A 为已经完成五组评价的项目按需辅助方案，实测收益有�
 
 | 阶段 | 状态 | 已完成内容与主要结论 | 详细记录 |
 | --- | --- | --- | --- |
+| 第二十一轮蒸馏出口 C40 | 两种子质量、统计与统一合同计时完成 | 干净准确率、risk@90 和高置信错误保持通过；受扰自然早退率约 26%–27%，路由开销使真实时延未加速 | [结果](experiments/round21/results.md)、[固定计划](experiments/round21/plan.md) |
 | 第二十轮轻量 early-exit | 两种子五组策略、冻结评价、统计与计时完成 | 蒸馏改善干净排序但不足以超过完整模型；门控纠正案例极少，质量与真实时延门槛未通过 | [结果](experiments/round20/results.md)、[固定计划](experiments/round20/plan.md) |
 | 第十九轮 SURE 高置信错误改法 | 两种子四组训练、评价、统计与审计完成 | 覆盖率排序、可微选择风险和联合选择头均未通过 risk@90／高置信错误双门槛；去 CRL 也恶化高置信错误 | [结果](experiments/round19/results.md)、[固定计划](experiments/round19/plan.md) |
 | 第十七轮 SURE 配对受扰消融 | 两种子八组预实验、统计、成本与审计完成 | 组合相对 CE 的 M 增加 0.7477 pp，准确率保持及排序增量筛选未通过；仅排序有小规模改善 | [结果与证据](experiments/round17/README.md)、[固定计划](experiments/round17/plan.md) |

@@ -1,0 +1,16 @@
+{
+  "schema": "native-experiment-registration-v1",
+  "status": "complete",
+  "created_at": "2026-12-01T16:17:52.173604+08:00",
+  "experiment": "round21",
+  "verified_stages": 1,
+  "prior_rows_preserved": 772,
+  "added_rows": 1,
+  "current_rows": 773,
+  "historical_relocations_preserved": 279,
+  "registry_before_sha256": "78f216893e22e780bb4f830cea6ba2cdeef1b86a5db2efb7799048b0317c9f3a",
+  "registered_paths": [
+    "outputs/experiments/round21/runs/pilot-20261201-c40-latency-v7"
+  ],
+  "registry_after_sha256": "63cf068be55d448bc901e92409ade74fa36096d524a1c137e4eddafe155b94ad"
+}

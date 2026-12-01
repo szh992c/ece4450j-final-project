@@ -14,6 +14,8 @@
 
 C25-A 为已经完成五组评价的项目按需辅助方案，实测收益有限，最终主方法待进一步验证。SURE 保留为有来源引用的文献 baseline，其原算法贡献归作者，项目记录适配、训练与对照评价。第十七轮的受扰监督和正确性定向排序属于项目组合改进探索，完整组合未通过固定门槛，仅同图正确性排序有两种子小规模正向结果。已有模块、组合设计与实验结论按具体来源和证据归属。[按需辅助结果](experiments/round14/README.md) · [SURE 来源与组合先例](research/sure-extensions-and-prior-art.md)
 
+B3 成员数扩展固定每个成员的分类答案，三名评分成员轮流作为主模型。两成员相对单成员的受扰 risk@90 平均下降 0.6605 pp，三成员相对两成员再下降 0.2001 pp，后者的 95% 区间为 [−0.2358, −0.1648] pp。高置信错误增量集中在至少一名成员分歧的事件；三成员一致选错时拦截率仅 0.37%。[结果](experiments/b3-ensemble/member-scaling.md)
+
 用户选定的 B3 指标展示已完成，包含 Accuracy、ECE15、error-detection AUROC、完整风险—覆盖率曲线及 MSP ≥ 0.99 的高置信错误数。保存 logits 的 91 组评价共复算 392 行指标、5,847,592 次预测事件。第十七轮采用历史 Validation 的两个视图，第十六轮提供四类 CIFAR-10-C 强度 1、3、5 的已有结果。[八组消融](experiments/round17/b3/README.md) · [五种子及干扰强度](experiments/round16/b3/README.md)
 
 第十七轮已完成 12,000 张 Train、3,901 张 Validation 上的两种子八组预实验，共 16 次训练、960 epoch、4.845 GPU 小时。SURE、受扰 CE、仅同图正确性排序和组合的平均 M 为 10.5597%、6.8143%、8.9291%、7.5619%。组合相对 SURE 的 M 下降 2.9977 pp，干净准确率下降 1.5637 pp，相对受扰 CE 的 M 增加 0.7477 pp，配对组 bootstrap95 为 [+0.4272, +1.1250] pp。准确率保持及排序增量门槛未通过，本轮结束于预实验。仅排序相对 SURE 的 M 差为 −1.6306 pp，准确率差为 −0.0128 pp。完整 BN／JSD／固定／跨图片消融及区间采用历史 Validation 范围。[结果与复现](experiments/round17/README.md)
@@ -46,6 +48,7 @@ C25-A 为已经完成五组评价的项目按需辅助方案，实测收益有�
 
 | 阶段 | 状态 | 已完成内容与主要结论 | 详细记录 |
 | --- | --- | --- | --- |
+| B3 成员数扩展 | 固定答案、三个主模型、2000 次配对 bootstrap 完成 | 两成员和三成员评分均降低受扰 risk@90；第三名成员的受扰增量区间低于零，高置信错误收益集中在成员分歧事件 | [结果](experiments/b3-ensemble/member-scaling.md) |
 | 第二十一轮蒸馏出口 C40 | 两种子质量、统计与统一合同计时完成 | 干净准确率、risk@90 和高置信错误保持通过；受扰自然早退率约 26%–27%，路由开销使真实时延未加速 | [结果](experiments/round21/results.md)、[固定计划](experiments/round21/plan.md) |
 | 第二十轮轻量 early-exit | 两种子五组策略、冻结评价、统计与计时完成 | 蒸馏改善干净排序但不足以超过完整模型；门控纠正案例极少，质量与真实时延门槛未通过 | [结果](experiments/round20/results.md)、[固定计划](experiments/round20/plan.md) |
 | 第十九轮 SURE 高置信错误改法 | 两种子四组训练、评价、统计与审计完成 | 覆盖率排序、可微选择风险和联合选择头均未通过 risk@90／高置信错误双门槛；去 CRL 也恶化高置信错误 | [结果](experiments/round19/results.md)、[固定计划](experiments/round19/plan.md) |

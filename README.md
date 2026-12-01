@@ -28,6 +28,8 @@ CIFAR-10 干净／配对受扰的 Error AUROC，MSP 为 0.9274／0.8904，C25-A 
 
 固定 seed 42 分类答案的 B3 对照显示，三名成员给该答案的平均概率能把 12 个受扰条件的 risk@90 从 23.8611% 降到 23.1435%，95% 配对区间为 [−0.8241, −0.6203] 个百分点。该评分把 583 个 seed 42 的 MSP ≥0.95 错误事件新拦下，只新放行 7 个，表明集成收益包含独立于改答案的错误排序信号。历史 CIFAR-10-C 仍只作固定模型配对诊断。[固定答案对照](docs/experiments/b3-ensemble/fixed-answer.md)
 
+固定答案的成员数扩展轮流使用 seed 42、43、44 作为主模型。三个主模型平均后，两名评分成员把受扰 risk@90 降低 0.6605 个百分点，第三名成员再降低 0.2001 个百分点，后者 95% 区间为 [−0.2358, −0.1648] 个百分点。第三名成员对高置信错误的增量集中在成员存在分歧的错误上；三名成员一致选错时拦截率仍只有 0.37%。[成员数扩展](docs/experiments/b3-ensemble/member-scaling.md)
+
 ## 改进探索与八组消融
 
 **结果按 B3 推荐的 Accuracy、calibration、error-detection AUROC 和 risk–coverage curve 展示，并增加高置信错误数。** Calibration 采用分类 MSP 的 15 箱等宽 ECE，高置信错误采用分类 MSP ≥ 0.99。

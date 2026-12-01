@@ -2,6 +2,8 @@
 
 [全部实验](../README.md) · [计划](plan.md) · [结果](results.md) · [复核](review.md)
 
+[成员数扩展](member-scaling.md)固定每个成员的分类答案，比较一、二、三名成员评分。受扰 risk@90 的三成员相对两成员增量为 −0.2001 pp，95% 区间 [−0.2358, −0.1648] pp；第三名成员把高置信错误拦截从两成员均值提高到 576–599 量级，收益集中在至少一名成员存在分歧的错误上。
+
 原时间戳名、冻结来源和失败状态保留。旧逻辑路径＋预期SHA-256由统一解析器校验，当前位置见下表。
 
 | 运行 | 状态 | 当前实体 |
@@ -12,6 +14,8 @@
 | b3-ensemble-audit-verified-v2-20261117 | 报告采用；已完成 | [入口](../../../outputs/experiments/b3-ensemble/runs/b3-ensemble-20261117-161741/audit-verified-v2/audit.json) |
 | b3-analysis-v3-20261117 | 报告采用；已完成 | [入口](../../../outputs/experiments/b3-ensemble/analysis/b3-analysis-20261117-v3/summary.json) |
 | b3-fixed-answer-20261201-v5 | 报告采用；已完成 | [入口](../../../outputs/experiments/b3-ensemble/analysis/b3-fixed-answer-20261201-v5/summary.json) |
+| b3-member-scaling-20261201-v1 | 报告采用；已完成 | [入口](../../../outputs/experiments/b3-ensemble/analysis/b3-member-scaling-20261201-v1/summary.json) |
+| b3-member-scaling-历史迭代 | 证据保留；v7 评分迭代与旧配色图已完成 | [v7](../../../outputs/experiments/b3-ensemble/history/b3-member-scaling-20261201-partial-v7/summary.json)、[旧图](../../../outputs/experiments/b3-ensemble/history/b3-member-scaling-20261201-v1-same-color-figure/summary.json) |
 | course-delivery-20261117 | 报告采用；一页英文Proposal与两人署名成品完成；实质贡献、排练与平台提交待补 | [入口](../../../outputs/course-delivery-20261117/review/delivery-audit.json) |
 | b3-package-replay-candidate-20261118 | 验证保留；已完成 | [入口](../../../outputs/_archive/course-builds/20261118-evening/review/package-replay-candidate-20261118.json) |
 | b3-final-packages-20261118 | 历史交付快照；完成状态见关联记录 | [入口](../../../outputs/_archive/course-packages/20261118-1632/package-summary.json) |

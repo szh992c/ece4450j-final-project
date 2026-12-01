@@ -1,5 +1,6 @@
 # 任务变更记录
 
+- GPT-6、思考强度未提供、harness codex | 2026-12-01 17:45 +08:00 | 完成 B3 固定答案成员数扩展：新增 scripts/analyze_b3_member_scaling.py、测试、结果报告、指标/图表与登记凭证，同步索引和状态文档；复现 seed42 高置信拦截 23→599，全套 313 项测试通过，登记新增 3 行并保留 773 行。
 - GPT-6、思考强度未提供、harness codex | 2026-12-01 16:21 +08:00 | 完成第21轮 C40 early-exit 收尾发布：新增 src/early_exit_round21.py、运行入口、测试、协议/结果/README 及登记凭证，并同步索引与状态文档；预设门槛因真实 batch1 未加速失败。目标 4 项、全套 309 项测试通过，产物登记新增 1 行并保留 772 行。
 - GPT-6、思考强度未提供、harness codex | 2026-11-13 18:42 +08:00 | 初始化常见 GitHub 仓库结构：新增 docs/、src/、tests/、scripts/ 及 .gitkeep，补充 README.md 与通用 .gitignore；已检查目录占位文件可被 Git 跟踪及 diff 格式，未运行测试（尚无代码和测试配置）。
 - gpt-6.1-sol、思考强度未提供、harness codex | 2026-11-13 19:02 +08:00 | 按批准的两轮审计整理 docs/project-plan.md（V4.1），明确加权增强对照、基线、评估与拒答协议及复现要求，更新 README.md 入口；文档格式与本地链接检查通过，未运行模型训练或实验。

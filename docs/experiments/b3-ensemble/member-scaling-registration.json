@@ -1,0 +1,18 @@
+{
+  "schema": "native-experiment-registration-v1",
+  "status": "complete",
+  "created_at": "2026-12-01T17:39:49.109587+08:00",
+  "experiment": "b3-ensemble",
+  "verified_stages": 14,
+  "prior_rows_preserved": 773,
+  "added_rows": 3,
+  "current_rows": 776,
+  "historical_relocations_preserved": 279,
+  "registry_before_sha256": "63cf068be55d448bc901e92409ade74fa36096d524a1c137e4eddafe155b94ad",
+  "registered_paths": [
+    "outputs/experiments/b3-ensemble/analysis/b3-member-scaling-20261201-v1",
+    "outputs/experiments/b3-ensemble/history/b3-member-scaling-20261201-partial-v7",
+    "outputs/experiments/b3-ensemble/history/b3-member-scaling-20261201-v1-same-color-figure"
+  ],
+  "registry_after_sha256": "d64111805a23d0bbb335d22de4efcb7735c8d1fb42980551a0901aa617bf6c42"
+}

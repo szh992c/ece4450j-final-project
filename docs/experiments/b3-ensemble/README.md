@@ -11,6 +11,7 @@
 | b3-ensemble-evaluation-v3-20261117 | 报告采用；已完成 | [入口](../../../outputs/experiments/b3-ensemble/runs/b3-ensemble-20261117-161741/evaluation-v3/summary.json) |
 | b3-ensemble-audit-verified-v2-20261117 | 报告采用；已完成 | [入口](../../../outputs/experiments/b3-ensemble/runs/b3-ensemble-20261117-161741/audit-verified-v2/audit.json) |
 | b3-analysis-v3-20261117 | 报告采用；已完成 | [入口](../../../outputs/experiments/b3-ensemble/analysis/b3-analysis-20261117-v3/summary.json) |
+| b3-fixed-answer-20261201-v5 | 报告采用；已完成 | [入口](../../../outputs/experiments/b3-ensemble/analysis/b3-fixed-answer-20261201-v5/summary.json) |
 | course-delivery-20261117 | 报告采用；一页英文Proposal与两人署名成品完成；实质贡献、排练与平台提交待补 | [入口](../../../outputs/course-delivery-20261117/review/delivery-audit.json) |
 | b3-package-replay-candidate-20261118 | 验证保留；已完成 | [入口](../../../outputs/_archive/course-builds/20261118-evening/review/package-replay-candidate-20261118.json) |
 | b3-final-packages-20261118 | 历史交付快照；完成状态见关联记录 | [入口](../../../outputs/_archive/course-packages/20261118-1632/package-summary.json) |

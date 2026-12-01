@@ -145,3 +145,7 @@
 - gpt-6.2-sol、思考强度未提供、harness codex | 2026-11-29 17:44 +08:00 | 实现第十九轮三种 SURE 改法及双阈值评估（scripts/run_sure_round19.py、src/round19_*、src/sure_round19.py、docs/experiments/round19）；301 项测试、真实冒烟、基线重放与两种子去 CRL 训练核验通过，其余矩阵运行中。
 
 - gpt-6.2-sol、思考强度未提供、harness codex | 2026-11-29 19:43 +08:00 | 恢复并完成第十九轮 8 次训练、评价、统计与报告，四组改法均未通过扩展门槛；新增轮次结果文档、状态导航及 15 阶段登记（docs/experiments/round19、docs/experiments、docs/project-status、runs.json）；301 项测试、15 manifest 与登记、5 份结果副本哈希核验通过。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-01 13:45 +08:00 | 新增 B3 固定单模型答案的集成评分对照（scripts/analyze_b3_fixed_answer.py、README.md、docs/experiments）；受扰 risk@90 降 0.7225 pp，高置信错误新拦 583/新放 7；A/C 封存指标零差复算、301 项测试与登记核验通过。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-01 15:11 +08:00 | 完成第二十轮轻量 early-exit 协议、报告、导航与运行登记（src/early_exit_light*、scripts/run_early_exit_light_round20.py、docs/experiments/round20、runs.json）；v14/v16 manifest、报告副本哈希与 305 项测试核验通过，保留门槛未通过。

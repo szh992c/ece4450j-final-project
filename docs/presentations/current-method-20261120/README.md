@@ -1,6 +1,8 @@
-# 风险引导的按需辅助错误检测：中英文演示
+# B3 集成识错与 SURE 诊断：课程演示
 
-2026-11-23 更新。正式方法名称为 **风险引导的按需辅助错误检测 / Risk-Guided Conditional Auxiliary Error Detection**，正文称“按需辅助方法”。课件面向具有 ML／DL 基础的听众，从置信度、接受预算和错误风险开始解释，再介绍辅助模型的作用。
+2026-12-02 更新。当前中文课件为 [current-method-zh-20261202.pptx](deliverables/current-method-zh-20261202.pptx)，同名 [PDF](deliverables/current-method-zh-20261202.pdf) 已同步到课程目录。它把 B3 三成员集成和固定答案对照作为主实验，把 Round 21–24 作为 SURE 诊断和负结果边界。2026-11-23 的中英文成件保留为上一版，不再代表当前方法定位。
+
+上一版正式方法名称为 **风险引导的按需辅助错误检测 / Risk-Guided Conditional Auxiliary Error Detection**，正文称“按需辅助方法”。课件面向具有 ML／DL 基础的听众，从置信度、接受预算和错误风险开始解释，再介绍辅助模型的作用。
 
 两版均为 **11 页主讲＋5 页隐藏问答**。PDF 保留全部 16 页；七分钟是讲稿时间分配，尚未记录团队人工计时排练。
 
@@ -8,6 +10,8 @@
 | --- | --- | --- | --- | --- |
 | 中文 | [current-method-zh.pptx](deliverables/current-method-zh.pptx) | [中文 PDF](deliverables/current-method-zh.pdf) | [中文讲稿](talk-zh.md) | [中文预览](assets/contact-sheet-zh.png) |
 | English | [current-method-en.pptx](deliverables/current-method-en.pptx) | [English PDF](deliverables/current-method-en.pdf) | [English script](talk-en.md) | [English preview](assets/contact-sheet-en.png) |
+
+当前版 PDF 由 Microsoft PowerPoint 只读导出，共 16 页，其中 12–16 页隐藏供问答。上一版的两份 PPTX/PDF 及讲稿仅用于历史复核。
 
 [课程 presentation](../../course/presentation.md)和课程目录中的 PPTX／PDF 同步为中文版。两版各有 3 个原生图表、6 个原生表格、3 份嵌入工作簿和 16 页讲者备注，图表数值与正文均可编辑。
 

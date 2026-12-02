@@ -1,6 +1,8 @@
 # 当前演示成品与证据
 
-2026-11-23。当前成品为中文、英文 `current-method-*.pptx` 及同名 PDF：11 页主讲＋5 页隐藏问答，PDF 含全部16页。方法正式名称为“风险引导的按需辅助错误检测 / Risk-Guided Conditional Auxiliary Error Detection”。[清单](manifest.json)记录当前版本、大小与 SHA-256，成品使用方法见[演示入口](../README.md)。
+2026-12-02。当前中文成件为 `current-method-zh-20261202.pptx` 及同名 PDF，内容更新为 B3 集成、固定答案评分、成员数扩展和 Round 21–24 诊断。它保留 16 页结构，12–16 页隐藏供问答。2026-11-23 的 `current-method-zh.pptx`、`current-method-en.pptx` 及同名 PDF 保留为上一版，不再代表当前方法定位。
+
+[清单](manifest.json)只描述上一版成品、大小与 SHA-256；当前 20261202 文件尚未加入该清单。成品使用方法见[演示入口](../README.md)。
 
 本次教学内容的来源为 [narrative-data.json](narrative-data.json)、[error-analysis.json](error-analysis.json)、[逐切片错误账](error-accounting.csv)；公开完整备注是 [speaker-notes-zh.md](speaker-notes-zh.md) 与 [speaker-notes-en.md](speaker-notes-en.md)。实验键只在数据映射中保留，用于复现。
 

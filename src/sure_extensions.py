@@ -11,6 +11,7 @@ from torch.nn import functional as F
 
 from .deep_ensemble import gpu_cifar_augmentation
 from .sure_training import RECIPE, SAM, ranking_loss
+from .sure_round22 import asymmetric_pair_loss
 
 
 VARIANTS = {
@@ -30,6 +31,8 @@ LABELS = {
     'cross': 'SURE + 受扰 CE + 跨图片排序',
     'combined': 'SURE + 受扰 CE + 正确性定向同图排序',
 }
+ROUND22_VARIANTS = {**VARIANTS, 'pair_asymmetric': {
+    'augmented_forward': True, 'augmented_ce': 0., 'pair': 'asymmetric', 'jsd': 0.}}
 PERTURBATIONS = {
     'kinds': ['gaussian_noise', 'gaussian_blur', 'brightness'],
     'choice': 'one uniformly drawn kind per image, resampled each epoch',
@@ -136,6 +139,8 @@ def pair_context(weak_logits, augmented_logits, targets, shift, pair_type):
 
 
 def pair_loss(weak_logits, augmented_logits, context, pair_type, margin):
+    if pair_type == 'asymmetric':
+        return asymmetric_pair_loss(weak_logits, augmented_logits, context, margin)
     weak_confidence = weak_logits.softmax(1).amax(1)
     augmented_confidence = augmented_logits.softmax(1).amax(1)
     if pair_type == 'cross':
@@ -156,7 +161,7 @@ def two_view_jsd(weak_logits, augmented_logits):
 
 def loss_step(model, weak, augmented, targets, indices, history, streams, recipe, variant,
               auxiliary_active, shift, context=None):
-    setting = VARIANTS[variant]
+    setting = ROUND22_VARIANTS[variant]
     logits = model(weak)
     ce = F.cross_entropy(logits, targets)
     mixed, other_targets, lam = independent_mixup(weak, targets, streams, recipe['mixup_beta'])
@@ -184,7 +189,7 @@ def loss_step(model, weak, augmented, targets, indices, history, streams, recipe
 
 def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, recipe, variant):
     model.train()
-    setting = VARIANTS[variant]
+    setting = ROUND22_VARIANTS[variant]
     batch_size = recipe['batch_size']
     rng_before = streams.digests()
     order = torch.randperm(len(pixels), generator=streams.torch['order'], device=pixels.device)
@@ -192,6 +197,7 @@ def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, 
     component_names = ('loss', 'ce', 'mixup', 'crl', 'augmented_ce', 'pair', 'jsd', 'sam_gradient_norm', 'pair_logit_gradient_norm')
     totals = torch.zeros(len(component_names), dtype=torch.float64, device=pixels.device)
     counts = torch.zeros(8, dtype=torch.int64, device=pixels.device)
+    diagnostic = torch.zeros(4, dtype=torch.float64, device=pixels.device)
     sam = SAM(optimizer, recipe['sam_rho'])
     bn_layers = [m for m in model.modules() if isinstance(m, nn.BatchNorm2d)]
     bn_before = [int(m.num_batches_tracked) for m in bn_layers]
@@ -213,6 +219,18 @@ def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, 
         if auxiliary_active and setting['pair'] != 'none':
             gradients = torch.autograd.grad(components['pair'], (logits, augmented_logits), retain_graph=True)
             pair_gradient = torch.stack([g.detach().norm(2) for g in gradients]).norm(2)
+            if recipe.get('round22_diagnostics') and setting['pair'] in ('paired', 'asymmetric'):
+                direction = context['direction']
+                valid = direction != 0
+                weak_gradient = gradients[0].detach().norm(dim=1)
+                augmented_gradient = gradients[1].detach().norm(dim=1)
+                right_grad = torch.where(direction > 0, weak_gradient, augmented_gradient)
+                wrong_grad = torch.where(direction > 0, augmented_gradient, weak_gradient)
+                weak_conf = logits.detach().softmax(1).amax(1)
+                aug_conf = augmented_logits.detach().softmax(1).amax(1)
+                violation = (recipe['pair_margin'] - direction * (weak_conf - aug_conf)) > 0
+                diagnostic += torch.stack(((right_grad * valid).sum(), (wrong_grad * valid).sum(),
+                                           (violation & valid).sum(), valid.sum())).double()
         loss.backward()
         norm = sam.first_step()
         second, _, _, _, _ = loss_step(model, weak, augmented, labels, indices, correctness, streams,
@@ -239,7 +257,7 @@ def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, 
     if not np.isfinite(values).all() or correctness.max_correctness != epoch:
         raise FloatingPointError('Round17 losses or correctness history are not finite and epoch aligned.')
     count_values = counts.cpu().tolist()
-    return {**dict(zip(component_names, values)), 'accuracy': count_values[0] / len(pixels),
+    result = {**dict(zip(component_names, values)), 'accuracy': count_values[0] / len(pixels),
             'correct_predictions': count_values[0],
             'augmented_accuracy': count_values[1] / len(pixels) if setting['augmented_forward'] else None,
             'discordant_pairs': count_values[2], 'reversed_pairs': count_values[3],
@@ -250,6 +268,13 @@ def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, 
             'samples': len(pixels), 'sam_steps': steps, 'bn_forward_updates': expected_bn,
             'max_correctness': correctness.max_correctness, 'auxiliary_active': auxiliary_active,
             'rng_before': rng_before, 'rng_after': streams.digests(), 'first_batch_sha256': first_batch_sha256}
+    if recipe.get('round22_diagnostics'):
+        correct_grad, wrong_grad, violations, valid = diagnostic.cpu().tolist()
+        result['round22_diagnostics'] = {'valid_pairs': int(valid), 'violations': int(violations),
+            'violation_fraction': violations / valid if valid else None,
+            'correct_endpoint_gradient_mean': correct_grad / valid if valid else None,
+            'wrong_endpoint_gradient_mean': wrong_grad / valid if valid else None}
+    return result
 
 
 @torch.no_grad()

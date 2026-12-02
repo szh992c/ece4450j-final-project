@@ -151,3 +151,16 @@
 - GPT-6、思考强度未提供、harness codex | 2026-12-01 13:45 +08:00 | 新增 B3 固定单模型答案的集成评分对照（scripts/analyze_b3_fixed_answer.py、README.md、docs/experiments）；受扰 risk@90 降 0.7225 pp，高置信错误新拦 583/新放 7；A/C 封存指标零差复算、301 项测试与登记核验通过。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-01 15:11 +08:00 | 完成第二十轮轻量 early-exit 协议、报告、导航与运行登记（src/early_exit_light*、scripts/run_early_exit_light_round20.py、docs/experiments/round20、runs.json）；v14/v16 manifest、报告副本哈希与 305 项测试核验通过，保留门槛未通过。
+
+- gpt-6.1-terra、思考强度未提供、harness codex | 2026-12-02 00:40 +08:00 | 新增 B3 固定答案评分对照及重抽边界测试（scripts/analyze_b3_score_variants.py、tests/test_b3_score_variants.py、docs/experiments/b3-ensemble/score-variants-preliminary.md）；316 项测试及逐图接受数复算通过，图表、案例和登记待完成。
+
+
+- gpt-6.1-terra、思考强度未提供、harness codex | 2026-12-02 09:23 +08:00 | 完成 B3 评分对照图表、案例、逐图独立审计与运行登记（scripts、docs/experiments/b3-ensemble、runs.json）；316 项测试通过，195 组评分及接受集合复算通过，登记产物哈希核验通过。
+
+- gpt-6.1-terra、思考强度未提供、harness codex | 2026-12-02 09:35 +08:00 | 实现第 22 轮单向排序损失与训练变体隔离（src/sure_round22.py、src/sure_extensions.py、src/round17_training.py、tests/test_sure_round22.py）；4 项专项和 320 项全套测试通过，旧版代码完成一组真实图三轮冒烟，正式实验及恢复核验待完成。
+
+- gpt-6.1-terra、思考强度未提供、harness codex | 2026-12-02 12:02 +08:00 | 继续第 22 轮：补充错误／正确端梯度诊断、恢复核验、训练与评价入口和协议文档（src、scripts、docs/experiments/round22、tests）；真实图片恢复逐项一致、322 项测试通过，六组正式训练进行中。
+
+- gpt-6.1-terra、思考强度未提供、harness codex | 2026-12-02 14:13 +08:00 | 继续第 22 轮训练，补充报告中高置信事件计数口径（scripts/report_sure_round22.py）；训练进行中，报告生成待最终核验。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-02 14:49 +08:00 | 完成 Round 22 单向排序训练、评价、报告、文档导航与登记（docs/experiments/round22、runs.json）；322 项测试通过，12 个阶段登记核验通过，预设工程门槛未通过。

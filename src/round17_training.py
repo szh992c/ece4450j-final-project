@@ -21,6 +21,7 @@ from .round17_execution import ROOT, DOCS, SOURCES, TRAINING, bindings, bounded,
 from .sure_training import AUTHOR_COMMIT, build_sure, CorrectnessHistory
 from .sure_extensions import (VARIANTS, PERTURBATIONS, STREAM_NAMES, RandomStreams, phase_recipe,
                               perturb_views, train_epoch, update_swa_bn, save_resume, restore_resume)
+from .sure_extensions import ROUND22_VARIANTS
 
 
 SUBSET_SEED = 20261193
@@ -87,7 +88,7 @@ def training_data(phase, samples):
 
 def training_sources():
     return [ROOT / name for name in (
-        'src/sure_extensions.py', 'src/round17_training.py', 'src/round17_execution.py',
+        'src/sure_extensions.py', 'src/sure_round22.py', 'src/round17_training.py', 'src/round17_execution.py',
         'src/sure_training.py', 'src/models.py', 'src/deep_ensemble.py', 'src/round14_data.py',
         'src/round14_pipeline.py', 'src/round15_training.py', 'src/round15_execution.py',
         'src/experiment_utils.py', 'scripts/train_ensemble_member.py', 'scripts/train_sure_round17.py',
@@ -121,10 +122,12 @@ def preview_inputs(output, pixels, labels, train_ids, streams):
 def train(args):
     if not torch.cuda.is_available() or args.seed not in SEEDS:
         raise ValueError('Round17 requires CUDA and one of the two declared development seeds.')
-    if args.variant not in VARIANTS or (args.phase == 'full' and args.variant not in ('ce', 'combined')):
+    if args.variant not in ROUND22_VARIANTS or (args.phase == 'full' and args.variant not in ('ce', 'combined')):
         raise ValueError('Variant is outside the approved phase-specific experiment matrix.')
     output = bounded(args.output)
     recipe = phase_recipe(args.phase)
+    if getattr(args, 'round22_diagnostics', False):
+        recipe['round22_diagnostics'] = True
     data, targets, groups, train_ids, validation_ids = training_data(args.phase, args.samples)
     configure_gpu(args.seed)
     model = build_sure().to(device='cuda', dtype=torch.float32)
@@ -150,7 +153,7 @@ def train(args):
     config = {
         'kind': f'round17-{args.phase}-trained-v1', 'phase': args.phase, 'variant': args.variant, 'seed': args.seed,
         'architecture': 'CIFAR-ResNet-18', 'output_classes': 10, 'recipe': recipe,
-        'extension': VARIANTS[args.variant], 'author_commit': AUTHOR_COMMIT,
+        'extension': ROUND22_VARIANTS[args.variant], 'author_commit': AUTHOR_COMMIT,
         'split_sha256': digest(SOURCES / 'split-manifest.json'), 'subset_seed': SUBSET_SEED,
         'train_samples': len(train_ids), 'validation_samples': len(validation_ids),
         'train_ids_sha256': array_digest(train_ids), 'validation_ids_sha256': array_digest(validation_ids),
@@ -163,7 +166,7 @@ def train(args):
         'perturbations': PERTURBATIONS, 'independent_rng_streams': list(STREAM_NAMES) + ['mixup_beta'],
         'mixup_resampled_at_second_sam_step': True, 'pair_correctness_frozen_from_first_sam_step': True,
         'shared_weak_and_augmented_images_across_sam_steps': True, 'correctness_updates_per_batch': 1,
-        'sam_bn_forwards_per_batch': 6 if VARIANTS[args.variant]['augmented_forward'] else 4,
+        'sam_bn_forwards_per_batch': 6 if ROUND22_VARIANTS[args.variant]['augmented_forward'] else 4,
         'swa_bn_data': 'retained Train weak augmentation exclusively', 'drop_last': False,
         'precision': 'float32', 'autocast': False, 'cudnn_deterministic': True,
         'cudnn_allow_tf32': True, 'matmul_allow_tf32': False,

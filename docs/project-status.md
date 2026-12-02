@@ -4,6 +4,10 @@
 
 ## 方法定位
 
+B3 固定答案评分对照已完成：排除主模型自评分使受扰平均 risk@90 上升 0.0861 pp（95% 配对区间 [+0.0153, +0.1962] pp）；尽管高置信错误拦截增加，全部错误新放行更多，预设保留条件未通过。[结果](experiments/b3-ensemble/score-variants/results.md)
+
+第二十二轮测试单向同图排序：只让错误端接收排序梯度后，受扰 risk@90 相对双向排序两 seed 分别上升 1.5665／1.6235 pp（平均 +1.5950 pp，95% 配对区间 [+1.1256, +2.0813] pp），MSP≥0.95 的错误与错误率也劣化；预设工程门槛未通过。双向排序仍是本轮最佳，受扰 risk@90 12.2472%，优于原 SURE 15.4372%。历史 CIFAR-10-C 只作锁定后配对诊断。[协议](experiments/round22/plan.md) · [结果](experiments/round22/results.md)
+
 第二十一轮把第二十轮蒸馏出口的干净阈值从 30% 提高到 40%。四项质量保持检查通过，但受扰自然早退率只有 26.48%／27.11%，低于开发集估计的 63.37%–64.86% 加速所需率；batch 1 分别比完整 SURE 慢 9.53%／13.48%，预设保留门槛未通过。历史 CIFAR-10-C 只作锁定后配对诊断。[协议](experiments/round21/plan.md) · [结果](experiments/round21/results.md)
 
 第二十轮用冻结 SURE 训练轻量 layer3 出口，对照普通早退、蒸馏早退和逻辑回归门控。E 相对 B 的受扰 AUROC 差为 −0.00388、risk@90 差为 +0.097 pp，两个 seed 的 batch 1 时延分别劣化 23.50%／35.49%；相对完整 SURE 的质量差也为负，预设保留门槛未通过。历史 CIFAR-10-C 只作锁定后配对诊断。[协议](experiments/round20/plan.md) · [结果](experiments/round20/results.md)

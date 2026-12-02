@@ -1,0 +1,27 @@
+{
+  "schema": "native-experiment-registration-v1",
+  "status": "complete",
+  "created_at": "2026-12-02T14:49:23.772062+08:00",
+  "experiment": "round22",
+  "verified_stages": 12,
+  "prior_rows_preserved": 779,
+  "added_rows": 12,
+  "current_rows": 791,
+  "historical_relocations_preserved": 279,
+  "registry_before_sha256": "5c99ee74293201f4ba1862ecb531725f57b3a869a156d8c60f5d941bc87b1a15",
+  "registered_paths": [
+    "outputs/experiments/round22/runs/pilot-20261202/preflight/continuous",
+    "outputs/experiments/round22/runs/pilot-20261202/preflight/resumed",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/evaluation",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/preflight/continuous",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/preflight/resumed",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/report",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/training/pair/seed-142",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/training/pair/seed-242",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/training/pair_asymmetric/seed-142",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/training/pair_asymmetric/seed-242",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/training/sure/seed-142",
+    "outputs/experiments/round22/runs/pilot-20261202-v2/training/sure/seed-242"
+  ],
+  "registry_after_sha256": "a5f12b628900ec7c18a522084c3ed115ab814cd669e2788c249a59b27039d56e"
+}

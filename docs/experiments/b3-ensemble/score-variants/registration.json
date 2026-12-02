@@ -1,0 +1,17 @@
+{
+  "schema": "native-experiment-registration-v1",
+  "status": "complete",
+  "created_at": "2026-12-02T09:20:38.758774+08:00",
+  "experiment": "b3-ensemble",
+  "verified_stages": 16,
+  "prior_rows_preserved": 776,
+  "added_rows": 2,
+  "current_rows": 778,
+  "historical_relocations_preserved": 279,
+  "registry_before_sha256": "d64111805a23d0bbb335d22de4efcb7735c8d1fb42980551a0901aa617bf6c42",
+  "registered_paths": [
+    "outputs/experiments/b3-ensemble/analysis/b3-score-variants-20261202-v4",
+    "outputs/experiments/b3-ensemble/analysis/b3-score-variants-20261202-v5"
+  ],
+  "registry_after_sha256": "d7019bce4ddd28c46247c8ed8fdeec80e3ae8de491bc55ca28ec816bfabaa2f6"
+}

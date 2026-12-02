@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T18:54:00.000000+08:00",
+  "updated_at": "2026-12-02T19:49:35.989481+08:00",
   "path_base": "project root",
   "status_note": "\u62a5\u544a\u91c7\u7528\u6307\u590d\u73b0\u6765\u6e90\uff0c\u4e0d\u662f\u6a21\u578b\u6392\u540d\uff1b\u5386\u53f2\u4ea7\u7269\u5b8c\u6574\u6027\u4e0d\u7b49\u4e8e\u4e0e\u5f53\u524d\u6e90\u7801\u517c\u5bb9\u3002",
   "runs": [
@@ -16614,6 +16614,27 @@
       "current_path": "outputs/experiments/round25/runs/pilot-20261205-v2/training/C/seed-242",
       "current_entry": "outputs/experiments/round25/runs/pilot-20261205-v2/training/C/seed-242/summary.json",
       "current_report": "docs/experiments/round25/README.md",
+      "migration_status": "native"
+    },
+    {
+      "name": "round24-cost-fixed-scores-gpu-20261202-v9",
+      "path": "outputs/experiments/round24/cost/fixed-scores-gpu-20261202-v9",
+      "phase": "round24",
+      "role": "round24-fixed-score-cost-v1",
+      "usage": "\u9a8c\u8bc1\u4fdd\u7559",
+      "completion": "\u5df2\u5b8c\u6210",
+      "entry": "outputs/experiments/round24/cost/fixed-scores-gpu-20261202-v9/summary.json",
+      "report": "docs/experiments/round24/README.md",
+      "artifact_integrity": "\u539f\u59cb manifest \u4e0e\u5168\u90e8\u6240\u5217\u6587\u4ef6\u9010\u9879 SHA-256 \u6838\u9a8c\u901a\u8fc7",
+      "artifact_summary_sha256": "4f7dcffe3aaca6ef4ffd7b651fddf733bf4967b4f0deab470e13b5772e9bae96",
+      "artifact_manifest_sha256": "4c4830394e8b907f048080388aef743dcb0b0d841a85a168233422048a7c1c0d",
+      "last_event": "completed",
+      "notes": "\u5b8c\u6210\u6536\u636e\u5df2\u6838\u9a8c\uff1b\u6a21\u578b\u548c\u5b8c\u6574\u9884\u6d4b\u7559\u672c\u5730\u3002",
+      "experiment_id": "round24",
+      "logical_path": "outputs/experiments/round24/cost/fixed-scores-gpu-20261202-v9",
+      "current_path": "outputs/experiments/round24/cost/fixed-scores-gpu-20261202-v9",
+      "current_entry": "outputs/experiments/round24/cost/fixed-scores-gpu-20261202-v9/summary.json",
+      "current_report": "docs/experiments/round24/README.md",
       "migration_status": "native"
     }
   ],

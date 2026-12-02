@@ -1,0 +1,16 @@
+{
+  "schema": "native-experiment-registration-v1",
+  "status": "complete",
+  "created_at": "2026-12-02T16:19:44.489097+08:00",
+  "experiment": "round23",
+  "verified_stages": 1,
+  "prior_rows_preserved": 795,
+  "added_rows": 1,
+  "current_rows": 796,
+  "historical_relocations_preserved": 279,
+  "registry_before_sha256": "9b57b580e4aafb58b5d2329204aedac2546b7f35093ab5293d84896415d9883e",
+  "registered_paths": [
+    "outputs/experiments/round23/runs/generalization-20261202-v9-continue"
+  ],
+  "registry_after_sha256": "e6b11fc510373db60c4a27a7ed36927a25975f14d0f3d1b275bfc6b315aea5c6"
+}

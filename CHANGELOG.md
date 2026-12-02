@@ -166,3 +166,5 @@
 - GPT-6、思考强度未提供、harness codex | 2026-12-02 14:49 +08:00 | 完成 Round 22 单向排序训练、评价、报告、文档导航与登记（docs/experiments/round22、runs.json）；322 项测试通过，12 个阶段登记核验通过，预设工程门槛未通过。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-02 15:12 +08:00 | 新增 Round 22 训练与推理实际开销测量（scripts/measure_sure_round22_cost.py、docs/experiments/round22/cost.md）；修复配对区间归一并从原始计时恢复，323 项测试通过，正式产物 manifest 核验通过。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-02 16:18 +08:00 | 实现 Round 23 新增扰动收尾实验与官方分片扩展下载（scripts/run_sure_round23.py、src/sure_round23.py、docs/experiments/round23）；完成四组八权重评价与计时，326 项测试通过，v9 manifest 核验通过，保留门槛均未通过。

@@ -1,5 +1,7 @@
 # 实验与产物索引
 
+第二十三轮冻结 SURE、受扰 CE、`pair` 和 `pair_asymmetric`，评价训练未用的 impulse noise、snow、contrast、pixelate。`pair` 相对 SURE 的宏平均 risk@90 改善 1.023 pp（95% 区间 [−1.282, −0.759] pp），但干净 accuracy 下降 0.700 pp，未通过 0.30 pp 保留门槛；受扰 CE 的风险收益更强，同样因干净 accuracy 下降失败。[固定协议与复现](round23/README.md)、[结果](round23/results.md)
+
 第二十二轮比较原 SURE、双向同图排序和只让错误端接收排序梯度的单向排序。单向相对双向受扰 risk@90 平均上升 1.5950 pp（95% 配对区间 [+1.1256, +2.0813] pp），高置信错误也劣化，预设工程门槛未通过；双向排序仍优于原 SURE。[固定协议与复现](round22/README.md)、[结果](round22/results.md)
 
 第二十一轮把蒸馏出口的干净阈值从 30% 提高到 40%。质量检查通过，但受扰数据自然早退率仅约 26%–27%，未达到约 63%–65% 的加速所需率；batch 1 反而慢 9.53%–13.48%，保留门槛未通过。[固定协议与复现](round21/README.md)、[结果](round21/results.md)

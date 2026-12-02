@@ -1,8 +1,10 @@
 # 实验进度总览
 
-更新日期为 2026-12-01。本页汇总当前状态，各轮原方案、报告、模型和协议保持历史版本。
+更新日期为 2026-12-02。本页汇总当前状态，各轮原方案、报告、模型和协议保持历史版本。
 
 ## 方法定位
+
+第二十三轮新增扰动收尾实验冻结 SURE、受扰 CE、`pair` 和 `pair_asymmetric`。在新用的 impulse noise、snow、contrast、pixelate 上，`pair` 相对 SURE 的宏平均 risk@90 改善 1.023 pp（95% 配对区间 [−1.282, −0.759] pp），高置信错误也降低；但干净 accuracy 下降 0.700 pp，未通过 0.30 pp 保留门槛。受扰 CE 的 risk@90 改善更强（7.118 pp），但干净 accuracy 下降 0.550 pp，同样失败。`pair_asymmetric` 区间跨零。结论：排序方向有可迁移风险收益，但未满足工程保留门槛；受扰 CE 是更强的简单对照。[协议](experiments/round23/plan.md) · [结果](experiments/round23/results.md)
 
 B3 固定答案评分对照已完成：排除主模型自评分使受扰平均 risk@90 上升 0.0861 pp（95% 配对区间 [+0.0153, +0.1962] pp）；尽管高置信错误拦截增加，全部错误新放行更多，预设保留条件未通过。[结果](experiments/b3-ensemble/score-variants/results.md)
 

@@ -7,6 +7,7 @@
 | 实验线 | 已核验结果 | 证据 |
 | --- | --- | --- |
 | B3 主实验 | 三成员集成在 12 个历史 CIFAR-10-C 条件上的平均准确率由 72.38% 升到 73.45%，risk@90 由 23.86% 降到 22.82%。 | [主实验与复核](experiments/b3-ensemble/README.md) |
+| Looped CNN 探索 | Round 25 中同一模块循环两次的独立头受扰 accuracy 只比 A 高 0.0396 pp，区间跨零；干净 accuracy 和真实时延劣化，扩大训练门槛未通过。 | [Round 25](experiments/round25/results.md) |
 | B3 固定答案 | 轮流固定三个主模型的答案后，加入第二成员评分使宏平均 risk@90 降低 0.6605 pp，第三成员再降低 0.2001 pp。 | [成员数扩展](experiments/b3-ensemble/member-scaling.md) |
 | SURE 文献基线 | 已完成五种子历史比较，训练配方与作者贡献见实验说明。 | [第十六轮](experiments/round16/README.md) · [来源与先例](research/sure-extensions-and-prior-art.md) |
 | SURE 训练改法 | Round 23 补充扰动上，受扰 CE 和双向排序分别降低 risk@90 7.118 和 1.023 pp，但干净准确率下降超过保留门槛。单向排序的风险差区间跨零。 | [Round 23](experiments/round23/results.md) |
@@ -18,4 +19,4 @@
 
 课程报告的主线采用 B3 三成员集成和固定答案对照。课程目录中的报告、PDF 和演示各有其来源版本，成员贡献、排练与平台提交以交付记录为准。 [课程交付与版本](course/README.md)
 
-14 至 24 轮的诊断采用不同的数据范围和模型预算。既有 CIFAR-10-C、CINIC、STL 等结果按各轮协议解释。数据用途、近重复审计和早期开发状态可以追溯到原记录。 [数据泄露审计](experiments/shared/data-leakage-audit-20261121.md) · [整理前状态全文](https://github.com/szh992c/ece4450j-final-project/blob/49fe5d37109c0d2d836fa20147aa5cd54e9eb7ee/docs/project-status.md)
+14 至 25 轮的诊断采用不同的数据范围和模型预算。既有 CIFAR-10-C、CINIC、STL 等结果按各轮协议解释。数据用途、近重复审计和早期开发状态可以追溯到原记录。 [数据泄露审计](experiments/shared/data-leakage-audit-20261121.md) · [整理前状态全文](https://github.com/szh992c/ece4450j-final-project/blob/49fe5d37109c0d2d836fa20147aa5cd54e9eb7ee/docs/project-status.md)

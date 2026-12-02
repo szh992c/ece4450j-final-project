@@ -1,5 +1,7 @@
 # 源码导航
 
+[loop_cnn_round25.py](loop_cnn_round25.py)定义 A/B/C 三结构、解析 MACs、共享梯度审计和近重复组 bootstrap；[round25_pipeline.py](round25_pipeline.py)串接真实训练、冻结 LR 头、评价审计、门槛、CPU 计时和报告。[当前结果](../docs/experiments/round25/results.md) · [运行入口](../scripts/run_loop_cnn_round25.py)
+
 [b3_metrics.py](b3_metrics.py)复用既有分类答案专属风险排序与 ECE15 定义，提供 B3 的 Accuracy、calibration、error-detection AUROC 和高置信错误指标。完整曲线、独立复算和干扰强度展示由[报告入口](../scripts/report_b3_metrics.py)导出。[当前 B3 指标结果](../docs/experiments/round17/b3/README.md)
 
 模型、数据、风险指标和运行状态实现位于 `src/`，命令入口位于 `scripts/`，核心验证位于 `tests/`。按实验和职责查看下表，实际配置见对应计划和完成产物。[脚本导航](../scripts/README.md) · [实验索引](../docs/experiments/README.md) · [维护指南](../docs/guides/maintenance.md)

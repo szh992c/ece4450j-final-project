@@ -1,5 +1,7 @@
 # 实验与产物索引
 
+第二十五轮比较循环复用 CNN 参数与同深度独立参数。独立头 B−A 只提高 0.0396 pp（95% 区间跨零），干净 accuracy 与真实时延劣化，预设扩大训练门槛未通过。C−A 提高 0.7042 pp 但区间仍跨零。 [复现](round25/README.md) · [结果](round25/results.md)
+
 第二十四轮固定 SURE 答案，用冻结受扰 CE 给该答案评分。四类补充扰动的宏平均 risk@90 降低 1.5833 pp（95% 区间 [−1.7940, −1.4005] pp），每张图需要第二次主干前向。`pair` 评分降低 0.3287 pp。 [复现](round24/README.md) · [结果与勘误](round24/results.md)
 
 第二十三轮冻结 SURE、受扰 CE、`pair` 和 `pair_asymmetric`，评价训练未用的 impulse noise、snow、contrast、pixelate。`pair` 相对 SURE 的宏平均 risk@90 改善 1.023 pp（95% 区间 [−1.282, −0.759] pp），但干净 accuracy 下降 0.700 pp，未通过 0.30 pp 保留门槛；受扰 CE 的风险收益更强，同样因干净 accuracy 下降失败。[固定协议与复现](round23/README.md)、[结果](round23/results.md)
@@ -38,6 +40,7 @@ SURE 作为文献 baseline，第十七轮受扰监督与正确性排序属于项
 
 | 实验 | 已完成范围与结论 | 入口 |
 | --- | --- | --- |
+| 第二十五轮 | 小型循环 CNN 完成 6 次训练、冻结头、统计与计时；B−A 未过 0.50 pp 门槛，不继续扫描循环次数 | [结果](round25/results.md)、[固定协议](round25/plan.md) |
 | 第二十四轮 | 固定答案外部评分诊断完成；CE 评分通过拒答门槛，pair 评分收益较小，两者都需要二次前向 | [结果](round24/results.md)、[固定协议](round24/plan.md) |
 | 第二十三轮 | 四类补充扰动泛化与单模型时延 | [结果](round23/results.md) · [固定协议](round23/plan.md) |
 | 第二十二轮 | 双向和单向同图排序及真实成本 | [结果](round22/results.md) · [成本](round22/cost.md) |

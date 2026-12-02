@@ -12,6 +12,8 @@
 
 SURE 是文献基线。项目另行测试同图排序、受扰监督和 early-exit。Round 24 在四类补充扰动上固定 SURE 答案，受扰 CE 辅助评分把 risk@90 从 29.5463% 降到 27.9630%，每张图需要第二次主干前向。 [研究与交付状态](docs/project-status.md) · [全部实验](docs/experiments/README.md)
 
+Round 25 另外探索了小型 Looped CNN：同一模块循环两次的独立头受扰 accuracy 只提高 0.0396 pp，区间跨零，且干净 accuracy 和真实时延劣化，预设扩大训练门槛未通过。 [结构探索结果](docs/experiments/round25/results.md)
+
 ## 开始使用
 
 先按[环境指南](docs/guides/environment.md)安装依赖。下列命令从仓库根目录运行。

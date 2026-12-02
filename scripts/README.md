@@ -15,7 +15,9 @@
 
 ## B3 指标展示
 
-近期复现入口集中在各实验目录。 [B3 固定答案和成员数扩展](../docs/experiments/b3-ensemble/README.md) · [Round 21 早退](../docs/experiments/round21/README.md) · [Round 22 排序](../docs/experiments/round22/README.md) · [Round 23 扰动](../docs/experiments/round23/README.md) · [Round 24 外部评分](../docs/experiments/round24/README.md)
+近期复现入口集中在各实验目录。 [B3 固定答案和成员数扩展](../docs/experiments/b3-ensemble/README.md) · [Round 21 早退](../docs/experiments/round21/README.md) · [Round 22 排序](../docs/experiments/round22/README.md) · [Round 23 扰动](../docs/experiments/round23/README.md) · [Round 24 外部评分](../docs/experiments/round24/README.md) · [Round 25 Looped CNN](../docs/experiments/round25/README.md)
+
+[run_loop_cnn_round25.py](run_loop_cnn_round25.py)以 `preflight/train/fit-head/evaluate/benchmark/report` 阶段运行三结构小型 CNN、冻结特征 LR、历史 CIFAR-10-C 诊断、共享 bootstrap 和 CPU 计时；中断后同命令恢复，完成产物不可覆盖。[Round 25 结果](../docs/experiments/round25/results.md)
 
 [run_sure_head_round18.py](run_sure_head_round18.py)在两份冻结 SURE 权重上拟合和比较轻量错误预测头。复用 CIFAR-10 近重复分组，评价同一 2,000 张原图的干净与 12 种受扰条件，拟合全部在 CPU 上完成。[第十八轮结果与复现](../docs/experiments/round18/README.md)
 

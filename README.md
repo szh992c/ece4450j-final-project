@@ -2,6 +2,8 @@
 
 图像分类错误检测与低可靠性拒答项目。已实现**风险引导的按需辅助错误检测（Risk-Guided Conditional Auxiliary Error Detection，C25-A）**，根据主模型风险评分决定是否调用辅助模型。SURE 作为文献 baseline 参与五种子比较，配对受扰监督与正确性排序作为项目改进探索，已完成八组小规模消融。当前自主方案的收益仍有限，最终主方法待进一步验证。
 
+第二十四轮固定 SURE 答案后，用冻结受扰 CE 给该答案的概率拒答。新增四类扰动的 risk@90 降低 1.5899 pp，高置信错误减少，分类 accuracy 逐位不变；预设拒答门槛通过，但需要第二次主干前向。[协议、结果与复现](docs/experiments/round24/README.md)
+
 第十八轮在两个冻结 SURE 分类器上比较了 MSP 与轻量错误预测头。加入内部特征后，历史 CIFAR-10-C 条件的错误检测 AUROC 微升，risk@90 同时微升，未达到扩展门槛。[结果、图表与复现](docs/experiments/round18/README.md)
 
 第二十轮在两个冻结 SURE 的 layer3 后增加 2,570 参数早退出口，并以学习式门控路由到完整主干。干净 Holdout 的 30% 早退率冻结后，E−B 的受扰 AUROC 差为 −0.00388、risk@90 差为 +0.097 pp，两个 seed 的真实 batch 1 时延分别劣化 23.50% 和 35.49%，轻量 early-exit 保留门槛未通过。[协议、结果与复现](docs/experiments/round20/README.md)

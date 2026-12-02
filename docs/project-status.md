@@ -4,6 +4,8 @@
 
 ## 方法定位
 
+第二十四轮把 Round 23 的预测拆成“答案”和“排序”：固定 SURE 分类答案，用冻结受扰 CE 给该答案的概率拒答。新增四类扰动的宏平均 risk@90 从 29.5463% 降到 27.9630%（−1.5899 pp，95% 区间 [−1.7940, −1.4005]），MSP≥0.95 错误从 1,985 降到 1,352，分类 accuracy 逐位不变；预设拒答门槛通过。它需要第二次主干前向，属于约两倍推理成本的后处理方案。`pair` 评分同样通过但只降 0.3278 pp。[协议](experiments/round24/plan.md) · [结果](experiments/round24/results.md)
+
 第二十三轮新增扰动收尾实验冻结 SURE、受扰 CE、`pair` 和 `pair_asymmetric`。在新用的 impulse noise、snow、contrast、pixelate 上，`pair` 相对 SURE 的宏平均 risk@90 改善 1.023 pp（95% 配对区间 [−1.282, −0.759] pp），高置信错误也降低；但干净 accuracy 下降 0.700 pp，未通过 0.30 pp 保留门槛。受扰 CE 的 risk@90 改善更强（7.118 pp），但干净 accuracy 下降 0.550 pp，同样失败。`pair_asymmetric` 区间跨零。结论：排序方向有可迁移风险收益，但未满足工程保留门槛；受扰 CE 是更强的简单对照。[协议](experiments/round23/plan.md) · [结果](experiments/round23/results.md)
 
 B3 固定答案评分对照已完成：排除主模型自评分使受扰平均 risk@90 上升 0.0861 pp（95% 配对区间 [+0.0153, +0.1962] pp）；尽管高置信错误拦截增加，全部错误新放行更多，预设保留条件未通过。[结果](experiments/b3-ensemble/score-variants/results.md)

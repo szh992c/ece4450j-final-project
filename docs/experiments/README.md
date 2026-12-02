@@ -1,5 +1,7 @@
 # 实验与产物索引
 
+第二十四轮固定 SURE 答案，把冻结受扰 CE 给该答案的概率作为拒答分数。新增四类扰动上的宏平均 risk@90 降低 1.5899 pp（95% 区间 [−1.7940, −1.4005] pp），高置信错误和 E/H 下降，分类 accuracy 逐位不变；代价是需要第二次主干前向。`pair` 评分只改善 0.3278 pp。[固定协议与复现](round24/README.md)、[结果](round24/results.md)
+
 第二十三轮冻结 SURE、受扰 CE、`pair` 和 `pair_asymmetric`，评价训练未用的 impulse noise、snow、contrast、pixelate。`pair` 相对 SURE 的宏平均 risk@90 改善 1.023 pp（95% 区间 [−1.282, −0.759] pp），但干净 accuracy 下降 0.700 pp，未通过 0.30 pp 保留门槛；受扰 CE 的风险收益更强，同样因干净 accuracy 下降失败。[固定协议与复现](round23/README.md)、[结果](round23/results.md)
 
 第二十二轮比较原 SURE、双向同图排序和只让错误端接收排序梯度的单向排序。单向相对双向受扰 risk@90 平均上升 1.5950 pp（95% 配对区间 [+1.1256, +2.0813] pp），高置信错误也劣化，预设工程门槛未通过；双向排序仍优于原 SURE。[固定协议与复现](round22/README.md)、[结果](round22/results.md)
@@ -36,6 +38,7 @@ SURE 作为文献 baseline，第十七轮受扰监督与正确性排序属于项
 
 | 实验 | 已完成范围与结论 | 入口 |
 | --- | --- | --- |
+| 第二十四轮 | 固定答案外部评分诊断完成；CE 评分通过拒答门槛，pair 评分收益较小，两者都需要二次前向 | [结果](round24/results.md)、[固定协议](round24/plan.md) |
 | 第二十一轮 | 两种子 C40 质量、统计与统一合同计时完成；质量保持通过，自然早退率不足，真实时延门槛未通过 | [结果](round21/results.md)、[固定协议](round21/plan.md) |
 | 第二十轮 | 两种子五组早退策略完成；蒸馏有一定干净排序收益，门控几乎未改变路由，质量与时延门槛未通过 | [结果](round20/results.md)、[固定协议](round20/plan.md) |
 | 第十九轮 | 两种子四组高置信错误改法完成；8 次训练后全部未通过扩展门槛，可微选择风险仅 AUROC 有诊断性提高 | [结果](round19/results.md)、[固定协议](round19/plan.md) |

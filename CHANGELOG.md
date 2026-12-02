@@ -1,5 +1,6 @@
 # 任务变更记录
 
+- GPT-6、思考强度未提供、harness codex | 2026-12-02 22:59 +08:00 | 扩充 README 主实验设置与方法解读，覆盖可靠性模型、B3 集成、SURE、early-exit 和 Looped CNN；核对实验报告、原命令及链接，git diff 检查通过，未运行训练。
 - GPT-6、思考强度未提供、harness codex | 2026-12-02 22:54 +08:00 | 更新根目录 README 的仓库结构、Round 导航和运行示例，核对本地链接与示例帮助命令通过。
 - GPT-6、思考强度未提供、harness codex | 2026-12-02 22:50 +08:00 | 按 Round 01–25 整理代码导航及兼容命令入口（scripts/rounds、README）；原源码和历史路径保留，339 项测试、登记元数据、链接与入口语法检查通过，Round 25 帮助命令通过。
 - GPT-6、思考强度未提供、harness codex | 2026-12-02 21:13 +08:00 | 整理 B3 课程交付材料：重写 final report 为三成员集成/固定答案/成员扩展主线，更新 AI 声明、贡献证据菜单、复现清单、排练模板、成品 README、演示 README、三份 PDF 与成品/演示 manifest；Poppler 页数和渲染检查通过，仓库 metadata check 与 339 项测试通过。

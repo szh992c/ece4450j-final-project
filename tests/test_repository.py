@@ -105,6 +105,19 @@ class RepositoryTests(unittest.TestCase):
         write(self.registry, registry)
         self.assertEqual(check_registry(self.root)['registered_entries_checked'], 1)
 
+    def test_metadata_check_works_without_local_runs(self):
+        self.append('first')
+        self.stage.rename(self.stage.with_name('offline'))
+        self.assertEqual(check_registry(self.root, metadata_only=True),
+                         {'registered_rows_checked': 1, 'reports_checked': 1,
+                          'rows_without_report': 0, 'historical_relocations': 1,
+                          'local_artifacts_checked': False})
+        with self.assertRaises(FileNotFoundError):
+            check_registry(self.root)
+        (self.docs / 'README.md').unlink()
+        with self.assertRaisesRegex(FileNotFoundError, 'Registered report is missing'):
+            check_registry(self.root, metadata_only=True)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,274 @@
+{
+  "schema": "repository-failed-attempt-archive-v1",
+  "created_at": "2026-12-02T16:50:23+08:00",
+  "previous_revision": "49fe5d37109c0d2d836fa20147aa5cd54e9eb7ee",
+  "status": "verified",
+  "file_count": 36.0,
+  "bytes": 15137401.0,
+  "moves": [
+    {
+      "source": "outputs/experiments/round23/runs/generalization-20261202-v2-continue",
+      "destination": "outputs/experiments/round23/history/maintenance-20261202/generalization-20261202-v2-continue",
+      "files": [
+        {
+          "path": "paired-risk-draws.npz",
+          "bytes": 1707917,
+          "sha256": "c4f792d0a64b6a0f8d9464dc104db5bbf6dfeae4de4730a4adb424a5c47edfe9"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 420,
+          "sha256": "33962a1a3c58665f6f6cf6a925e3a80349bf9ba5318c4b1b3b8b5126cfaaa33d"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round23/runs/generalization-20261202-v3-continue",
+      "destination": "outputs/experiments/round23/history/maintenance-20261202/generalization-20261202-v3-continue",
+      "files": [
+        {
+          "path": "paired-risk-draws.npz",
+          "bytes": 1707917,
+          "sha256": "c4f792d0a64b6a0f8d9464dc104db5bbf6dfeae4de4730a4adb424a5c47edfe9"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 455,
+          "sha256": "f4adbf8d5e63a610ddd4ef552cb3c72496d9e4fc5dd6d1802c9eae8dbc812498"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round23/runs/generalization-20261202-v5-continue",
+      "destination": "outputs/experiments/round23/history/maintenance-20261202/generalization-20261202-v5-continue",
+      "files": [
+        {
+          "path": "paired-risk-draws.npz",
+          "bytes": 1707917,
+          "sha256": "c4f792d0a64b6a0f8d9464dc104db5bbf6dfeae4de4730a4adb424a5c47edfe9"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 454,
+          "sha256": "2ba3fbfcbc09782f824d8390d4478ef43021b61c2eaf476c7db7eacd6cf862f9"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round23/runs/generalization-20261202-v6-continue",
+      "destination": "outputs/experiments/round23/history/maintenance-20261202/generalization-20261202-v6-continue",
+      "files": [
+        {
+          "path": "paired-risk-draws.npz",
+          "bytes": 1707917,
+          "sha256": "c4f792d0a64b6a0f8d9464dc104db5bbf6dfeae4de4730a4adb424a5c47edfe9"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 453,
+          "sha256": "b466c9a8c4c71a52cbd0e5b804a219a8bd491da84ff770ccbfe88be7dc0bc7ba"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round23/runs/generalization-20261202-v7-continue",
+      "destination": "outputs/experiments/round23/history/maintenance-20261202/generalization-20261202-v7-continue",
+      "files": [
+        {
+          "path": "paired-risk-draws.npz",
+          "bytes": 1707917,
+          "sha256": "c4f792d0a64b6a0f8d9464dc104db5bbf6dfeae4de4730a4adb424a5c47edfe9"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 462,
+          "sha256": "19cfcc6f8416a9a6871c57c6bd63a560b121cbe41f286feb32c5c99a57a04f28"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round23/runs/generalization-20261202-v8-continue",
+      "destination": "outputs/experiments/round23/history/maintenance-20261202/generalization-20261202-v8-continue",
+      "files": [
+        {
+          "path": "paired-risk-draws.npz",
+          "bytes": 1707917,
+          "sha256": "c4f792d0a64b6a0f8d9464dc104db5bbf6dfeae4de4730a4adb424a5c47edfe9"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 611,
+          "sha256": "ad47f9b61645c00b14863e61168e9d97459c258c07d5b61c95b6932e6f8875f4"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round24/analysis/fixed-scores-20261202-v1",
+      "destination": "outputs/experiments/round24/history/maintenance-20261202/fixed-scores-20261202-v1",
+      "files": [
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 310,
+          "sha256": "9586471c08a4f69d7e81c2db26bb0bd3d74ab6ffbadfe6c8a753fe6aa3c9f667"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round24/analysis/fixed-scores-20261202-v2",
+      "destination": "outputs/experiments/round24/history/maintenance-20261202/fixed-scores-20261202-v2",
+      "files": [
+        {
+          "path": "metrics.csv",
+          "bytes": 16348,
+          "sha256": "bcb216e0e81c3dfe3a653c3d9e3dd1616fe908fd845650954ab31e3ef9400b64"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 311,
+          "sha256": "d163ff4f9bde6f74188aec2e0c810dd790073a4813dc9d7981c83f269694bb15"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round24/analysis/fixed-scores-20261202-v3-smoke",
+      "destination": "outputs/experiments/round24/history/maintenance-20261202/fixed-scores-20261202-v3-smoke",
+      "files": [
+        {
+          "path": "metrics.csv",
+          "bytes": 16348,
+          "sha256": "bcb216e0e81c3dfe3a653c3d9e3dd1616fe908fd845650954ab31e3ef9400b64"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 311,
+          "sha256": "fe4bc1822ba1aa22050179fe2ceeb7a3dadc7581086e394a0c2a798996c8b67a"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round24/analysis/fixed-scores-20261202-v4",
+      "destination": "outputs/experiments/round24/history/maintenance-20261202/fixed-scores-20261202-v4",
+      "files": [
+        {
+          "path": "bootstrap.npz",
+          "bytes": 1450856,
+          "sha256": "2ca8ae63c9a90655e31be8b54cb64a72f41719c0918ceeb5d8ebf91dbdc81385"
+        },
+        {
+          "path": "intervals.json",
+          "bytes": 917,
+          "sha256": "df4716b0e3424147b4a3cdda935101559a4ed38d99f298e5ce4072d5d66e12dc"
+        },
+        {
+          "path": "metrics.csv",
+          "bytes": 16348,
+          "sha256": "bcb216e0e81c3dfe3a653c3d9e3dd1616fe908fd845650954ab31e3ef9400b64"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 311,
+          "sha256": "a7b706c6c89a40dcddaa94204da8acac008904b917f7b8ed3bc5646427719bfa"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round24/analysis/fixed-scores-20261202-v5",
+      "destination": "outputs/experiments/round24/history/maintenance-20261202/fixed-scores-20261202-v5",
+      "files": [
+        {
+          "path": "bootstrap.npz",
+          "bytes": 1450856,
+          "sha256": "2ca8ae63c9a90655e31be8b54cb64a72f41719c0918ceeb5d8ebf91dbdc81385"
+        },
+        {
+          "path": "high-confidence-transfers.json",
+          "bytes": 17581,
+          "sha256": "86fcfea10100e2becee287a71375954644d8f5568a63c81c415d034d0698b3ae"
+        },
+        {
+          "path": "intervals.json",
+          "bytes": 917,
+          "sha256": "df4716b0e3424147b4a3cdda935101559a4ed38d99f298e5ce4072d5d66e12dc"
+        },
+        {
+          "path": "metrics.csv",
+          "bytes": 16348,
+          "sha256": "bcb216e0e81c3dfe3a653c3d9e3dd1616fe908fd845650954ab31e3ef9400b64"
+        },
+        {
+          "path": "risk-by-severity.png",
+          "bytes": 116926,
+          "sha256": "768e8ba24fb0e116e97d4c3f48fc2bf57822ce5443ebdea3f4244c718b7be5db"
+        },
+        {
+          "path": "risk-coverage.png",
+          "bytes": 88236,
+          "sha256": "e1037368c48552d5e289d161afd5594cfd3f614562d731c43f40a483b999166b"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 311,
+          "sha256": "8206cb2637eb53b2282d3873810cb5c54c3321dadf4d6a1860f2d5f80e245917"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "source": "outputs/experiments/round24/analysis/fixed-scores-20261202-v6",
+      "destination": "outputs/experiments/round24/history/maintenance-20261202/fixed-scores-20261202-v6",
+      "files": [
+        {
+          "path": "bootstrap.npz",
+          "bytes": 1450856,
+          "sha256": "2ca8ae63c9a90655e31be8b54cb64a72f41719c0918ceeb5d8ebf91dbdc81385"
+        },
+        {
+          "path": "high-confidence-transfers.json",
+          "bytes": 17581,
+          "sha256": "86fcfea10100e2becee287a71375954644d8f5568a63c81c415d034d0698b3ae"
+        },
+        {
+          "path": "intervals.json",
+          "bytes": 917,
+          "sha256": "df4716b0e3424147b4a3cdda935101559a4ed38d99f298e5ce4072d5d66e12dc"
+        },
+        {
+          "path": "metrics.csv",
+          "bytes": 16618,
+          "sha256": "36fef9fe63b345f40e25fe696b4aac5cd213fcb3a1ca1bf1ae6befe4607e315c"
+        },
+        {
+          "path": "results.md",
+          "bytes": 2364,
+          "sha256": "dbe2e51b0877a17a05b9a63cc7dde31e687adc581a949b7f461b07f7e56c332b"
+        },
+        {
+          "path": "risk-by-severity.png",
+          "bytes": 116926,
+          "sha256": "768e8ba24fb0e116e97d4c3f48fc2bf57822ce5443ebdea3f4244c718b7be5db"
+        },
+        {
+          "path": "risk-coverage.png",
+          "bytes": 88236,
+          "sha256": "e1037368c48552d5e289d161afd5594cfd3f614562d731c43f40a483b999166b"
+        },
+        {
+          "path": "trajectory.jsonl",
+          "bytes": 311,
+          "sha256": "14d07bd97fc51e519f6594d594c6c419457fe15005c2a488d9b091d5a6f72a9e"
+        }
+      ],
+      "status": "verified"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # 本地实验输出
 
+Round 23 和 Round 24 的未完成试跑已移入各自的 `history/maintenance-20261202/`。正式预测、统计和已登记预览沿用原路径。 [归档记录与恢复路径](../docs/experiments/shared/history/maintenance-20261202/README.md)
+
 当前输出按 `experiments/<实验ID>/runs、audits、analysis、history` 分组。根目录中大量旧时间戳入口是指向这些实体的兼容 junction／hardlink，保留给历史协议和来源清单；查找实际位置先用[运行登记](../docs/experiments/runs.json)。课程材料生成器 `results-explained-20261118/` 也被课程清单按原路径引用。2026-11-25 的目录盘点和导航快照见[整理记录](../docs/experiments/shared/history/maintenance-20261125-navigation.md)。
 
 GitHub保留本页及路径解析器需要的小型迁移清单／登记基线和摘要绑定源码快照（`experiments/shared/audits/directory-migration-20261119-v2`的两份JSON与`snapshots`、`entrypoint-sources-20261119`）。数据、模型、预测数组、日志、计时及ZIP按忽略规则留本地。最新[第十七轮配对受扰消融](../docs/experiments/round17/README.md)位于 `experiments/round17/`，第十六轮五种子结果位于 `experiments/round16/`。小型结果和证据在对应 `docs/` 中，[公开结果目录](../docs/experiments/publication/README.md)继续保留历史报告。

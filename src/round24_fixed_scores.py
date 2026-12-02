@@ -156,10 +156,11 @@ def interval_summary(draws, method, reference='sure_msp'):
     left = draws[:, SCORE_METHODS.index(method), :]
     right = draws[:, SCORE_METHODS.index(reference), :]
     delta = left - right
+    observed, bootstrap = delta[0], delta[1:]
     return {
-        'delta_by_seed': delta.mean(axis=0).tolist(),
-        'mean_delta': float(delta.mean()),
-        'interval95': np.quantile(delta.mean(axis=1), [.025, .975]).tolist(),
-        'seed_interval95': [np.quantile(delta[:, seed], [.025, .975]).tolist()
+        'delta_by_seed': observed.tolist(),
+        'mean_delta': float(observed.mean()),
+        'interval95': np.quantile(bootstrap.mean(axis=1), [.025, .975]).tolist(),
+        'seed_interval95': [np.quantile(bootstrap[:, seed], [.025, .975]).tolist()
                             for seed in range(len(SEEDS))],
     }

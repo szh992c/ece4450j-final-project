@@ -7,12 +7,15 @@
 | 任务 | 入口 |
 | --- | --- |
 | 查看全部实验及本地产物状态 | `python -m scripts.repository list` |
+| 在 GitHub 克隆中核对登记路径和报告 | `python -m scripts.repository check --metadata-only` |
 | 核对登记路径 | `python -m scripts.repository check` |
 | 逐项核对某轮 manifest 与文件摘要 | `python -m scripts.repository check --experiment round16 --verify-artifacts` |
 | 追加完成阶段登记 | [repository.py](repository.py) 的 `register` 子命令，见[维护指南](../docs/guides/maintenance.md) |
 | 历史路径、归档及完成态兼容检查 | [verify_round14_repository.py](verify_round14_repository.py)、[verify_experiment_compatibility.py](verify_experiment_compatibility.py) |
 
 ## B3 指标展示
+
+近期复现入口集中在各实验目录。 [B3 固定答案和成员数扩展](../docs/experiments/b3-ensemble/README.md) · [Round 21 早退](../docs/experiments/round21/README.md) · [Round 22 排序](../docs/experiments/round22/README.md) · [Round 23 扰动](../docs/experiments/round23/README.md) · [Round 24 外部评分](../docs/experiments/round24/README.md)
 
 [run_sure_head_round18.py](run_sure_head_round18.py)在两份冻结 SURE 权重上拟合和比较轻量错误预测头。复用 CIFAR-10 近重复分组，评价同一 2,000 张原图的干净与 12 种受扰条件，拟合全部在 CPU 上完成。[第十八轮结果与复现](../docs/experiments/round18/README.md)
 

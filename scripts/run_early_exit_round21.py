@@ -422,6 +422,12 @@ def recover_existing(output, device):
             seed_results[condition] = result
         results[seed] = seed_results
         timing[seed] = read_json(folder / 'timing.json')
+        for domain in timing[seed].values():
+            for path in ('A', 'C30', 'C40', 'C40_continue', 'C40_exit'):
+                requests = [request for request in domain['requests']
+                            if request['path'] == path and request['batch_size'] == 1]
+                early = sum(request['early_rows'] for request in requests)
+                domain['summary'][path].update(early_rows=early, early_rate=early / len(requests))
         model, checkpoint_hash = load_frozen(seed, split_hash, device)
         if checkpoint_hash != round20_fitting['checkpoint_sha256']:
             raise ValueError(f'Recovered checkpoint changed for seed {seed}.')

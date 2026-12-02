@@ -1,12 +1,12 @@
 # 实验与产物索引
 
-第二十四轮固定 SURE 答案，把冻结受扰 CE 给该答案的概率作为拒答分数。新增四类扰动上的宏平均 risk@90 降低 1.5899 pp（95% 区间 [−1.7940, −1.4005] pp），高置信错误和 E/H 下降，分类 accuracy 逐位不变；代价是需要第二次主干前向。`pair` 评分只改善 0.3278 pp。[固定协议与复现](round24/README.md)、[结果](round24/results.md)
+第二十四轮固定 SURE 答案，用冻结受扰 CE 给该答案评分。四类补充扰动的宏平均 risk@90 降低 1.5833 pp（95% 区间 [−1.7940, −1.4005] pp），每张图需要第二次主干前向。`pair` 评分降低 0.3287 pp。 [复现](round24/README.md) · [结果与勘误](round24/results.md)
 
 第二十三轮冻结 SURE、受扰 CE、`pair` 和 `pair_asymmetric`，评价训练未用的 impulse noise、snow、contrast、pixelate。`pair` 相对 SURE 的宏平均 risk@90 改善 1.023 pp（95% 区间 [−1.282, −0.759] pp），但干净 accuracy 下降 0.700 pp，未通过 0.30 pp 保留门槛；受扰 CE 的风险收益更强，同样因干净 accuracy 下降失败。[固定协议与复现](round23/README.md)、[结果](round23/results.md)
 
 第二十二轮比较原 SURE、双向同图排序和只让错误端接收排序梯度的单向排序。单向相对双向受扰 risk@90 平均上升 1.5950 pp（95% 配对区间 [+1.1256, +2.0813] pp），高置信错误也劣化，预设工程门槛未通过；双向排序仍优于原 SURE。[固定协议与复现](round22/README.md)、[结果](round22/results.md)
 
-第二十一轮把蒸馏出口的干净阈值从 30% 提高到 40%。质量检查通过，但受扰数据自然早退率仅约 26%–27%，未达到约 63%–65% 的加速所需率；batch 1 反而慢 9.53%–13.48%，保留门槛未通过。[固定协议与复现](round21/README.md)、[结果](round21/results.md)
+第二十一轮把蒸馏出口的干净目标早退率从 30% 提高到 40%。按 batch 1 逐请求记录复算，历史计时池早退率为 13.04%／13.35%，两个 seed 分别慢 9.53% 和 13.48%，未达保留门槛。 [复现](round21/README.md) · [结果与勘误](round21/results.md)
 
 第二十轮实现轻量 layer3 early-exit，比较普通出口、蒸馏出口和逻辑回归门控。预设保留门槛未通过：E−B 的受扰 AUROC 与 risk@90 均劣化，batch 1 实测反而变慢。[固定协议与复现](round20/README.md)、[结果](round20/results.md)
 
@@ -39,8 +39,11 @@ SURE 作为文献 baseline，第十七轮受扰监督与正确性排序属于项
 | 实验 | 已完成范围与结论 | 入口 |
 | --- | --- | --- |
 | 第二十四轮 | 固定答案外部评分诊断完成；CE 评分通过拒答门槛，pair 评分收益较小，两者都需要二次前向 | [结果](round24/results.md)、[固定协议](round24/plan.md) |
+| 第二十三轮 | 四类补充扰动泛化与单模型时延 | [结果](round23/results.md) · [固定协议](round23/plan.md) |
+| 第二十二轮 | 双向和单向同图排序及真实成本 | [结果](round22/results.md) · [成本](round22/cost.md) |
 | 第二十一轮 | 两种子 C40 质量、统计与统一合同计时完成；质量保持通过，自然早退率不足，真实时延门槛未通过 | [结果](round21/results.md)、[固定协议](round21/plan.md) |
 | 第二十轮 | 两种子五组早退策略完成；蒸馏有一定干净排序收益，门控几乎未改变路由，质量与时延门槛未通过 | [结果](round20/results.md)、[固定协议](round20/plan.md) |
+| 第十八轮 | 冻结 SURE 的轻量错误预测头 | [结果与复现](round18/README.md) |
 | 第十九轮 | 两种子四组高置信错误改法完成；8 次训练后全部未通过扩展门槛，可微选择风险仅 AUROC 有诊断性提高 | [结果](round19/results.md)、[固定协议](round19/plan.md) |
 | 第十七轮 | 两种子八组消融完成；组合相对受扰 CE 退步，完整训练筛选未通过，仅排序有小规模改善 | [结果与复现](round17/README.md)、[固定协议](round17/plan.md) |
 | 第十六轮 | SURE 通过开发筛选；五种子平均 M 在历史 CIFAR-10、CINIC、STL 分别比 MSP 低 1.50、2.87、2.22 个百分点 | [结果与证据](round16/README.md)、[固定计划](round16/plan.md) |

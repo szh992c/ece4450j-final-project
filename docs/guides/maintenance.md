@@ -8,11 +8,14 @@
 
 ```powershell
 python -m scripts.repository list
+python -m scripts.repository check --metadata-only
 python -m scripts.repository check
 python -m scripts.repository check --experiment round16 --verify-artifacts
 ```
 
 `list` 从已有实验文档和登记发现实验，显示登记数量及本地产物是否存在。`check` 核对登记入口，加 `--verify-artifacts` 后重读原始 manifest 所列文件，并检查新登记的 summary 与 manifest 摘要。
+
+仅有 GitHub 克隆时使用 `check --metadata-only`。它核对登记的输出路径和已关联报告，另计没有报告关联的历史条目。归档只移动明确选中的未完成试跑，逐文件核对后记录原位置和新位置。 [Round 23／24 归档凭证](../experiments/shared/history/maintenance-20261202/README.md)
 
 新一轮产物完成后，使用 `register` 追加已有完成收据。输出为该轮 `audits/` 下的新目录，其中保存登记前原字节和追加清单。原有登记与迁移映射逐项保留，重复登记新增数量为零。登记入口使用独占锁和原子替换保存更新。
 

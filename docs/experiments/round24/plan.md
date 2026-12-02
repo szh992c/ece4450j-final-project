@@ -26,10 +26,10 @@ Round 23 中 `pair` 和受扰 CE 都改变了分类答案，无法区分风险�
 2. 新受扰 scorer≥0.95 的合计错误数和 E/H 均不升高；
 3. SURE 分类答案逐位不变。
 
-本轮是历史封存预测上的配对诊断，不用于声明新的独立数据集验证。外部评分在部署时需要第二次主干前向；Round 23 实测单模型 batch 1 约 3.0–3.2 ms，因此该方案的质量收益要以约两倍推理成本换取。
+本轮使用历史封存预测。部署外部评分时需要第二次主干前向。Round 23 实测单模型 batch 1 约 3.0–3.2 ms，双模型端到端时延待实测。
 
 ## 复现
 
 ```powershell
-D:/Users/ld/anaconda3/envs/ece4450j/python.exe -m scripts.analyze_round24_fixed_scores --output outputs/experiments/round24/analysis/fixed-scores-20261202-v9
+python -m scripts.analyze_round24_fixed_scores --output outputs/experiments/round24/analysis/fixed-scores-replay
 ```

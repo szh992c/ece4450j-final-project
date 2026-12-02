@@ -14,9 +14,10 @@ ROOT = Path(__file__).absolute().parents[1]
 EXCLUDED = {'source', 'snapshots', '__pycache__', 'binary', 'preflight-temp'}
 
 
-def experiments(root):
+def experiments(root, registry=None):
     """Use existing document groups and registry IDs as the experiment catalog."""
-    registry = read(root / 'docs/experiments/runs.json')
+    if registry is None:
+        registry = read(root / 'docs/experiments/runs.json')
     ids = {row['experiment_id'] for row in registry['runs']}
     for directory in (root / 'docs/experiments').iterdir():
         if directory.is_dir() and (directory / 'README.md').is_file():
@@ -24,8 +25,8 @@ def experiments(root):
     return sorted(ids)
 
 
-def experiment_base(root, experiment_id):
-    if experiment_id not in experiments(root):
+def experiment_base(root, experiment_id, registry=None):
+    if experiment_id not in experiments(root, registry):
         raise ValueError(f'Unknown experiment: {experiment_id}')
     return bounded(root, f'outputs/experiments/{experiment_id}')
 
@@ -34,18 +35,39 @@ def list_experiments(root):
     registry = read(root / 'docs/experiments/runs.json')
     counts = Counter(row['experiment_id'] for row in registry['runs'])
     return [{'experiment': name, 'registered_stages': counts[name],
-             'local_outputs': experiment_base(root, name).is_dir(),
+             'local_outputs': bounded(root, f'outputs/experiments/{name}').is_dir(),
              'documentation': f'docs/experiments/{name}/README.md'}
-            for name in experiments(root)]
+            for name in experiments(root, registry)]
 
 
-def check_registry(root, experiment_id=None, verify_artifacts=False):
-    """Check local entries, optionally hashing the original stage manifests."""
+def check_registry(root, experiment_id=None, verify_artifacts=False, *, metadata_only=False):
+    """Check local artifacts or just the registry and reports available in Git."""
+    if verify_artifacts and metadata_only:
+        raise ValueError('Metadata-only checks cannot verify local artifacts.')
     registry = read(root / 'docs/experiments/runs.json')
     rows = registry['runs']
     if experiment_id is not None:
-        experiment_base(root, experiment_id)
+        experiment_base(root, experiment_id, registry)
         rows = [row for row in rows if row['experiment_id'] == experiment_id]
+    if metadata_only:
+        root = Path(root).absolute()
+        reports = set()
+        without_report = 0
+        for row in rows:
+            directory = bounded(root, row['current_path'])
+            entry = bounded(root, row['current_entry'])
+            if not directory.is_relative_to(root / 'outputs') or not entry.is_relative_to(directory):
+                raise ValueError(f'Invalid output path in registry: {row["name"]}')
+            if row['current_report'] is None:
+                without_report += 1
+                continue
+            report = bounded(root, row['current_report'])
+            if not report.is_relative_to(root / 'docs') or not report.is_file():
+                raise FileNotFoundError(f'Registered report is missing: {row["current_report"]}')
+            reports.add(report)
+        return {'registered_rows_checked': len(rows), 'reports_checked': len(reports),
+                'rows_without_report': without_report, 'historical_relocations': len(registry['relocations']),
+                'local_artifacts_checked': False}
     verified = 0
     for row in rows:
         directory = bounded(root, row['current_path'])
@@ -160,7 +182,9 @@ def main():
     commands.add_parser('list', help='List experiment documentation and local availability.')
     check = commands.add_parser('check', help='Check registered local entries.')
     check.add_argument('--experiment')
-    check.add_argument('--verify-artifacts', action='store_true')
+    scope = check.add_mutually_exclusive_group()
+    scope.add_argument('--verify-artifacts', action='store_true')
+    scope.add_argument('--metadata-only', action='store_true', help='Check registry paths and reports without local outputs.')
     append = commands.add_parser('register', help='Append verified native stages without changing prior rows.')
     append.add_argument('--experiment', required=True)
     append.add_argument('--report', required=True)
@@ -169,7 +193,7 @@ def main():
     if args.command == 'list':
         result = list_experiments(ROOT)
     elif args.command == 'check':
-        result = check_registry(ROOT, args.experiment, args.verify_artifacts)
+        result = check_registry(ROOT, args.experiment, args.verify_artifacts, metadata_only=args.metadata_only)
     else:
         result = register(ROOT, args.experiment, args.report, args.output)
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -6,11 +6,19 @@ import numpy as np
 
 from src.round24_fixed_scores import (
     SCORE_METHODS, bootstrap_macro_risk, bootstrap_multiplicity,
-    condition_analysis, load_aligned_pair, softmax64,
+    condition_analysis, interval_summary, load_aligned_pair, softmax64,
 )
 
 
 class Round24FixedScoreTests(unittest.TestCase):
+    def test_interval_excludes_observed_row_and_preserves_observed_delta(self):
+        draws = np.zeros((3, len(SCORE_METHODS), 2))
+        draws[:, 1] = [[-.25, -.125], [.125, .125], [.125, .125]]
+        result = interval_summary(draws, 'pair_fixed')
+        self.assertEqual(result['delta_by_seed'], [-.25, -.125])
+        self.assertEqual(result['mean_delta'], -.1875)
+        self.assertEqual(result['interval95'], [.125, .125])
+
     @staticmethod
     def write_prediction(path, ids, logits, targets, seed=17):
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -308,14 +308,14 @@ def timing_suite(model, exit_path, thresholds, views, warmup_batches=50, repeats
     for name, function in functions.items():
         rows = [row for row in records if row['path'] == name and row['batch_size'] == 1]
         all_rows = [row for row in records if row['path'] == name]
-        exit_rows = sum(row['early_rows'] for row in all_rows)
+        exit_rows = sum(row['early_rows'] for row in rows)
         throughput_rows = [row for row in all_rows if row['batch_size'] == 128]
         total_rows = sum(row['batch_size'] for row in throughput_rows)
         summary[name] = {
             'batch1_mean_ms': float(np.mean([row['seconds'] for row in rows]) * 1000),
             'batch1_p95_ms': float(np.percentile([row['seconds'] for row in rows], 95) * 1000),
             'batch128_throughput_images_per_second': float(total_rows / sum(row['seconds'] for row in throughput_rows)),
-            'early_rows': exit_rows, 'early_rate': float(exit_rows / total_rows),
+            'early_rows': exit_rows, 'early_rate': float(exit_rows / len(rows)),
             'requests': len(all_rows)}
     continue_latency = summary['C40_continue']['batch1_mean_ms']
     exit_latency = summary['C40_exit']['batch1_mean_ms']

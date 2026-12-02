@@ -3,9 +3,11 @@
   "files": [
     {
       "file": "ai-use-statement.pdf",
-      "source": "outputs/course-delivery-20261117/deliverables/ai-use-statement.pdf",
-      "sha256": "2476f348549fc9cc0ccd670e5b70d82a40c1da73091d27c35f2901af69333578",
-      "bytes": 103782
+      "source": "outputs/course-materials/pdf-20261202-ai/ai-use-statement.pdf",
+      "sha256": "52443b1c613dd42519fecc837da62d13e09e9848345a07b0a244084e835b0409",
+      "bytes": 104117,
+      "version": "b3-current-20261202",
+      "pages": 2
     },
     {
       "file": "baseline-checkpoint.pdf",
@@ -21,22 +23,28 @@
     },
     {
       "file": "final-report.pdf",
-      "source": "outputs/course-delivery-20261117/deliverables/final-report.pdf",
-      "sha256": "461d35e82fea3eb8f77de1143ac22157e524fff75a923dcc55699b60898b004d",
-      "bytes": 2015022
+      "source": "outputs/course-materials/pdf-20261202-final-v2/final-report.pdf",
+      "sha256": "eea1b1e231efaaa5767f5471c6a0cb0ca1a82740ae89ff71e486b09d195d5b59",
+      "bytes": 688547,
+      "version": "b3-current-20261202",
+      "pages": 5,
+      "mainline": "B3 Deep Ensemble with fixed-answer and member-scaling diagnostics"
     },
     {
       "file": "individual-contributions.pdf",
-      "source": "outputs/course-delivery-20261117/deliverables/individual-contributions.pdf",
-      "sha256": "26c7f1be5d72d8e8239c8fa357547aa000f4d82de971658c8a1cb29aa0ab94b7",
-      "bytes": 79083
+      "source": "outputs/course-materials/pdf-20261202-contrib/individual-contributions.pdf",
+      "sha256": "a889411c86219f2760a066f2e3f7b60233a64c7357d1a37c07cc8d8e42cc4f16",
+      "bytes": 85762,
+      "version": "b3-current-20261202",
+      "pages": 2,
+      "status": "evidence-menu-pending-team-confirmation"
     },
     {
       "file": "presentation.pdf",
-      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pdf",
-      "sha256": "f27877c7f224602135c07e3ebc1fcd064f9e03cbea14adaed3d1f8ff43f82285",
-      "bytes": 426724,
-      "version": "risk-guided-auxiliary-20261123",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh-20261202.pdf",
+      "sha256": "d8f34e8ba39ddcccd0beadd2b263c33ca8e6496399ec2c48a74d2722f5742bd1",
+      "bytes": 341315,
+      "version": "b3-sure-round24-20261202",
       "language": "zh",
       "pages": 16,
       "main_slides": 11,
@@ -56,10 +64,10 @@
     },
     {
       "file": "presentation-final.pptx",
-      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh.pptx",
-      "sha256": "413c666976db411e7e47776f4de1d0af8ca8151d8d328e9f594dbe0d337811a4",
-      "bytes": 114938,
-      "version": "risk-guided-auxiliary-20261123",
+      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh-20261202.pptx",
+      "sha256": "0b44508e02d5efbc84ddfba35ffbe61d278efaaebd12c67c543df46ad5348799",
+      "bytes": 82689,
+      "version": "b3-sure-round24-20261202",
       "language": "zh",
       "pages": 16,
       "main_slides": 11,
@@ -73,9 +81,9 @@
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-11-24T00:52:33+08:00",
-  "presentation_version": "risk-guided-auxiliary-20261123",
-  "other_pdf_versions_preserved": "B3 course PDFs verified 2026-11-18",
+  "updated_at": "2026-12-02T21:24:00+08:00",
+  "presentation_version": "b3-sure-round24-20261202",
+  "other_pdf_versions_preserved": "B3 course PDFs verified 2026-11-18; final/AI/contrib updated 2026-12-02",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
     "bytes": 16843,
@@ -87,7 +95,7 @@
     "sha256": "1caeb7b7e22c1a4acbff222f37af32909785f61ab0659d94eb14da9b0bc766a9"
   },
   "presentation_method_name": {
-    "zh": "风险引导的按需辅助错误检测",
-    "en": "Risk-Guided Conditional Auxiliary Error Detection"
+    "zh": "B3 集成识错与 SURE 诊断",
+    "en": "B3 Ensemble Error Detection and SURE Diagnostics"
   }
 }

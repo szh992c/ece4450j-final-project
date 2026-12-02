@@ -128,8 +128,8 @@ python -m src.demo --image outputs/final-analysis-20261115-002450-037160/case-2-
 
 ## 课程提交与解压复现
 
-- 课程材料包：本地 `outputs/course-materials/course-materials.zip`，包含PDF、PPTX、来源稿和图片。
-- 完整复现包：本地 `outputs/course-materials/reproduction-package.zip`，另含代码、模型、冻结协议和完整最终预测记录；大型ZIP不随Git仓库上传。
+- 课程成品随 Git 保存于 `docs/course/deliverables/`；当前提交边界和复现命令见[课程复现清单](../course/reproduction-checklist.md)。
+- 旧完整复现包：本地 `outputs/_archive/course-packages/20261118-1632/reproduction-package.zip`，只代表 2026-11-18 版本；大型ZIP不随Git仓库上传。
 - [课程材料索引、运行命令与待补信息](../course/README.md)。
 
 解压完整复现包并安装项目依赖后，从解压根目录运行 `python -m scripts.replay_submission`，无需下载图片即可重算全部 13 条件、8 种方法的指标并生成核心图表。运行 Demo 前用 `python -m scripts.relocate_protocol` 生成本地路径的协议副本，再通过 `--protocol outputs/final-protocol-local.json` 传入；原协议和资产摘要保留不变。

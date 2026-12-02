@@ -1,14 +1,14 @@
 # 当前课程成品
 
-本目录保存可随代码仓库上传的小型成品。可编辑来源、课程要求与使用说明见[课程材料入口](../README.md)。对应本地产物的大小和SHA-256见[成品清单](manifest.json)，八个文件均逐字节核对。
+本目录保存可随代码仓库上传的小型成品。可编辑来源、方法定位和复现边界见[课程材料入口](../README.md)；每个成品的大小和 SHA-256 见[成品清单](manifest.json)。
 
-- [Proposal](proposal.pdf)：英文，A4一页，正文10.5pt；包含两位成员姓名、学号和建议分工。
-- [Baseline Checkpoint](baseline-checkpoint.pdf)：2页。
-- [Final Report](final-report.pdf)：13页。
-- [AI-use Statement](ai-use-statement.pdf)：1页。
-- [个人贡献模板](individual-contributions.pdf)：1页，实际产物与人工核验待填写。
-- [EDA与受扰案例](eda-and-corruption-cases.pdf)：4页。
-- [当前课件 PDF](presentation.pdf)：16页，与最终中文版 PPTX 同源；[逐页讲稿](../presentation.md)单独提供。
-- [演示文稿](presentation-final.pptx)：风险引导的按需辅助错误检测，11页主讲和5页隐藏问答，计划7分钟；错误分析使用第十四轮真实预测与图像。
+- [Proposal](proposal.pdf)：英文，A4 一页。
+- [Baseline Checkpoint](baseline-checkpoint.pdf)：2 页，早期基线记录。
+- [Final Report](final-report.pdf)：5 页，2026-12-02 B3 主线，包含固定答案、成员数扩展、成本和局限。
+- [AI-use Statement](ai-use-statement.pdf)：2 页，2026-12-02，披露 AI 用途、自动核验和未确认事项。
+- [个人贡献表](individual-contributions.pdf)：2 页，保留证据菜单；真实分工和人工核验待填。
+- [EDA 与受扰案例](eda-and-corruption-cases.pdf)：4 页，早期数据探索补充。
+- [课件 PDF](presentation.pdf)：16 页，含 11 页主讲和 5 页隐藏问答；[逐页讲稿](../presentation.md)。
+- [演示文稿](presentation-final.pptx)：当前 B3 与 SURE 诊断中文课件，Round 24 GPU 成本在第 9／16 页。
 
-当前双语课件均已用 PowerPoint 原生渲染并经 Poppler 全页检查，课程两份 presentation 是新版中文精确副本；[课件验证](../../presentations/current-method-20261120/verification.md)单列本次证据。其他6份PDF原摘要保留。实际排练与课程平台提交尚未核验。完整权重、预测和ZIP保留在本地，不放入本目录。
+Final Report、AI-use Statement 和个人贡献表为 2026-12-02 新版，已经 Poppler 页数检查和逐页渲染审阅。PPTX／PDF 未在本轮修改，保留前次 PowerPoint 原生渲染与 Poppler 全页检查证据。实际排练与课程平台提交尚未发生或未核验；排练只记录到 [rehearsal log](../rehearsal-log.md)。完整权重、预测和 ZIP 保留本地，不放入本目录。

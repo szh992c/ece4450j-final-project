@@ -70,3 +70,17 @@ class AsymmetricPairLossTests(unittest.TestCase):
             expanded = np.repeat(order, weights[repeat, order])
             keep = int(np.ceil(.9 * len(expanded)))
             self.assertAlmostEqual(draws[repeat, 0, 0, 0], item['errors'][expanded[:keep]].mean())
+
+    def test_cost_interval_normalizes_repeated_batch1_requests(self):
+        import numpy as np
+        from scripts.measure_sure_round22_cost import paired_timing_intervals
+        reference = [{'batch_size': 1, 'repeat': repeat, 'begin': original * 13 + view,
+                      'end': original * 13 + view + 1, 'rows': 1, 'seconds': .003}
+                     for repeat in range(5) for original in range(200) for view in range(13)]
+        candidate = [dict(row, seconds=row['seconds'] + (.001 if row['begin'] // 13 < 100 else 0.))
+                     for row in reference]
+        intervals = paired_timing_intervals(reference, candidate, np.arange(200) % 10)
+        self.assertAlmostEqual(intervals['mean_difference_seconds'], .0005, places=12)
+        low, high = intervals['percentile95_seconds']
+        self.assertLess(low, .0005)
+        self.assertLess(.0005, high)

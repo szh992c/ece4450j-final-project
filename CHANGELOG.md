@@ -164,3 +164,5 @@
 - gpt-6.1-terra、思考强度未提供、harness codex | 2026-12-02 14:13 +08:00 | 继续第 22 轮训练，补充报告中高置信事件计数口径（scripts/report_sure_round22.py）；训练进行中，报告生成待最终核验。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-02 14:49 +08:00 | 完成 Round 22 单向排序训练、评价、报告、文档导航与登记（docs/experiments/round22、runs.json）；322 项测试通过，12 个阶段登记核验通过，预设工程门槛未通过。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-02 15:12 +08:00 | 新增 Round 22 训练与推理实际开销测量（scripts/measure_sure_round22_cost.py、docs/experiments/round22/cost.md）；修复配对区间归一并从原始计时恢复，323 项测试通过，正式产物 manifest 核验通过。

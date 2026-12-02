@@ -1,0 +1,19 @@
+{
+  "schema": "native-experiment-registration-v1",
+  "status": "complete",
+  "created_at": "2026-12-02T15:13:34.264337+08:00",
+  "experiment": "round22",
+  "verified_stages": 16,
+  "prior_rows_preserved": 791,
+  "added_rows": 4,
+  "current_rows": 795,
+  "historical_relocations_preserved": 279,
+  "registry_before_sha256": "a5f12b628900ec7c18a522084c3ed115ab814cd669e2788c249a59b27039d56e",
+  "registered_paths": [
+    "outputs/experiments/round22/runs/cost-20261202-smoke-v6",
+    "outputs/experiments/round22/runs/cost-20261202-v1",
+    "outputs/experiments/round22/runs/cost-20261202-v2-recovery",
+    "outputs/experiments/round22/runs/cost-20261202-v3-recovery"
+  ],
+  "registry_after_sha256": "9b57b580e4aafb58b5d2329204aedac2546b7f35093ab5293d84896415d9883e"
+}

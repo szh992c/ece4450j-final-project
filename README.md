@@ -14,6 +14,24 @@ SURE 是文献基线。项目另行测试同图排序、受扰监督和 early-ex
 
 Round 25 另外探索了小型 Looped CNN：同一模块循环两次的独立头受扰 accuracy 只提高 0.0396 pp，区间跨零，且干净 accuracy 和真实时延劣化，预设扩大训练门槛未通过。 [结构探索结果](docs/experiments/round25/results.md)
 
+## 仓库结构与实验导航
+
+| 目录 | 内容 |
+| --- | --- |
+| [scripts/rounds/](scripts/rounds/README.md) | Round 01–25 子目录，每轮提供命令入口和相关代码、测试及报告链接 |
+| [docs/experiments/](docs/experiments/README.md) | 按实验分组的协议、结果、分析和运行登记；B3 主实验单独列出 |
+| [src/](src/README.md) · [scripts/](scripts/README.md) · `tests/` | 原始实现、命令和自动化测试；共享模块也在这里 |
+| [docs/course/](docs/course/README.md) | 课程报告、演示、AI 使用声明和复现清单 |
+| `data/` · `outputs/` | 本地数据、模型权重及实验产物；大文件不随 Git 仓库分发 |
+
+例如，从仓库根目录查看 Round 25 入口参数：
+
+```powershell
+python -m scripts.rounds.round25.run_loop_cnn_round25 --help
+```
+
+各轮的新入口调用 `scripts/` 中的原模块；原命令、导入路径及历史产物的源码摘要保持兼容。轮次索引主要按文件名整理，共享模块或名称中没有轮次的文件请参照对应实验文档。完整训练和评估还需要对应的数据、权重及环境。
+
 ## 开始使用
 
 先按[环境指南](docs/guides/environment.md)安装依赖。下列命令从仓库根目录运行。
@@ -28,7 +46,7 @@ python -m unittest discover -s tests -p "test*.py"
 
 | 需要什么 | 入口 |
 | --- | --- |
-| 课程材料与演示 | [课程交付](docs/course/README.md) · [双语演示](docs/presentations/current-method-20261120/README.md) |
+| 课程材料与演示 | [课程交付](docs/course/README.md) · [演示材料](docs/presentations/current-method-20261120/README.md) |
 | 训练、评估与回放命令 | [脚本导航](scripts/README.md) · [源码导航](src/README.md) |
 | 实验协议、结果和本地运行 | [实验索引](docs/experiments/README.md) · [运行登记](docs/experiments/runs.json) |
 | 目录、归档和发布 | [维护指南](docs/guides/maintenance.md) · [归档记录](docs/experiments/shared/history/maintenance-20261202/README.md) |

@@ -1,5 +1,7 @@
 # 脚本导航
 
+
+按轮次查看代码与兼容命令：[Round 01–25 导航](rounds/README.md)。原命令和源码路径继续有效。
 命令从项目根目录用 `python -m scripts.<模块>` 执行。按任务选择下表入口，模型和产物的实际配置见对应实验文档。[运行指南](../docs/guides/running.md) · [源码职责](../src/README.md)
 
 ## 仓库管理

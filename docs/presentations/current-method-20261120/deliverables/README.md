@@ -1,6 +1,6 @@
 # 当前演示成品与证据
 
-2026-12-02。当前中文成件为 `current-method-zh-20261202.pptx` 及同名 PDF，内容更新为 B3 集成、固定答案评分、成员数扩展和 Round 21–24 诊断。它保留 16 页结构，12–16 页隐藏供问答。2026-11-23 的 `current-method-zh.pptx`、`current-method-en.pptx` 及同名 PDF 保留为上一版，不再代表当前方法定位。
+2026-12-02。当前中文成件为 `current-method-zh-20261202.pptx` 及同名 PDF，内容更新为 B3 集成、固定答案评分、成员数扩展和 Round 21–24 诊断；第 9／16 页包含 Round 24 GPU batch 1 成本区间。它保留 16 页结构，12–16 页隐藏供问答。2026-11-23 的 `current-method-zh.pptx`、`current-method-en.pptx` 及同名 PDF 保留为上一版，不再代表当前方法定位。
 
 [清单](manifest.json)只描述上一版成品、大小与 SHA-256；当前 20261202 文件尚未加入该清单。成品使用方法见[演示入口](../README.md)。
 

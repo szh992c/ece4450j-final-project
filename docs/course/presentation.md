@@ -24,7 +24,7 @@
 
 11. **结论。** 集成是课程主结果；SURE 的外部评分和训练改法提供诊断价值，但有成本或干净准确率代价。当前证据不再支持继续 early-exit 和单向排序。
 
-第 12–16 页隐藏供问答：实验设置、B3 完整指标、Round 21／22 细节、Round 23 高置信与成本、Round 24 固定答案评分。
+第 12–16 页隐藏供问答：实验设置、B3 完整指标、Round 21／22 细节、Round 23 高置信与成本、Round 24 固定答案评分及其 GPU batch 1 成本区间。
 
 数据来源：[B3 主实验](../experiments/b3-ensemble/results.md)、[固定答案对照](../experiments/b3-ensemble/fixed-answer.md)、[成员数扩展](../experiments/b3-ensemble/member-scaling.md)、[Round 21](../experiments/round21/results.md)、[Round 22](../experiments/round22/results.md)、[Round 23](../experiments/round23/results.md)、[Round 24](../experiments/round24/results.md)。
 

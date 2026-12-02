@@ -1,6 +1,6 @@
 # B3 集成识错与 SURE 诊断：课程演示
 
-2026-12-02 更新。当前中文课件为 [current-method-zh-20261202.pptx](deliverables/current-method-zh-20261202.pptx)，同名 [PDF](deliverables/current-method-zh-20261202.pdf) 已同步到课程目录。它把 B3 三成员集成和固定答案对照作为主实验，把 Round 21–24 作为 SURE 诊断和负结果边界。2026-11-23 的中英文成件保留为上一版，不再代表当前方法定位。
+2026-12-02 更新。当前中文课件为 [current-method-zh-20261202.pptx](deliverables/current-method-zh-20261202.pptx)，同名 [PDF](deliverables/current-method-zh-20261202.pdf) 已同步到课程目录。它把 B3 三成员集成和固定答案对照作为主实验，把 Round 21–24 作为 SURE 诊断和负结果边界；第 9 页和第 16 页已加入固定答案外部评分的 GPU batch 1 成本区间。2026-11-23 的中英文成件保留为上一版，不再代表当前方法定位。
 
 上一版正式方法名称为 **风险引导的按需辅助错误检测 / Risk-Guided Conditional Auxiliary Error Detection**，正文称“按需辅助方法”。课件面向具有 ML／DL 基础的听众，从置信度、接受预算和错误风险开始解释，再介绍辅助模型的作用。
 

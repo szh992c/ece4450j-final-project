@@ -12,6 +12,7 @@ from torch.nn import functional as F
 from .deep_ensemble import gpu_cifar_augmentation
 from .sure_training import RECIPE, SAM, ranking_loss
 from .sure_round22 import asymmetric_pair_loss
+from .sure_round26 import alpha_pair_loss, alpha_ranking_loss
 
 
 VARIANTS = {
@@ -33,6 +34,24 @@ LABELS = {
 }
 ROUND22_VARIANTS = {**VARIANTS, 'pair_asymmetric': {
     'augmented_forward': True, 'augmented_ce': 0., 'pair': 'asymmetric', 'jsd': 0.}}
+ROUND26_VARIANTS = {
+    **ROUND22_VARIANTS,
+    'pair_alpha025': {
+        'augmented_forward': True, 'augmented_ce': 0., 'pair': 'alpha', 'jsd': 0.,
+        'pair_alpha': .25, 'pair_weight': .5},
+    'pair_bidir_downweight': {
+        'augmented_forward': True, 'augmented_ce': 0., 'pair': 'paired', 'jsd': 0.,
+        'pair_weight': .3125},
+    'crl_oneway': {
+        'augmented_forward': False, 'augmented_ce': 0., 'pair': 'none', 'jsd': 0.,
+        'ranking_alpha': 0., 'ranking_weight': .5},
+    'crl_alpha025': {
+        'augmented_forward': False, 'augmented_ce': 0., 'pair': 'none', 'jsd': 0.,
+        'ranking_alpha': .25, 'ranking_weight': .5},
+    'crl_bidir_downweight': {
+        'augmented_forward': False, 'augmented_ce': 0., 'pair': 'none', 'jsd': 0.,
+        'ranking_alpha': 1., 'ranking_weight': .3125},
+}
 PERTURBATIONS = {
     'kinds': ['gaussian_noise', 'gaussian_blur', 'brightness'],
     'choice': 'one uniformly drawn kind per image, resampled each epoch',
@@ -141,6 +160,8 @@ def pair_context(weak_logits, augmented_logits, targets, shift, pair_type):
 def pair_loss(weak_logits, augmented_logits, context, pair_type, margin):
     if pair_type == 'asymmetric':
         return asymmetric_pair_loss(weak_logits, augmented_logits, context, margin)
+    if pair_type == 'alpha':
+        return alpha_pair_loss(weak_logits, augmented_logits, context, margin)
     weak_confidence = weak_logits.softmax(1).amax(1)
     augmented_confidence = augmented_logits.softmax(1).amax(1)
     if pair_type == 'cross':
@@ -161,13 +182,16 @@ def two_view_jsd(weak_logits, augmented_logits):
 
 def loss_step(model, weak, augmented, targets, indices, history, streams, recipe, variant,
               auxiliary_active, shift, context=None):
-    setting = ROUND22_VARIANTS[variant]
+    setting = ROUND22_VARIANTS[variant] if variant in ROUND22_VARIANTS else ROUND26_VARIANTS[variant]
     logits = model(weak)
     ce = F.cross_entropy(logits, targets)
     mixed, other_targets, lam = independent_mixup(weak, targets, streams, recipe['mixup_beta'])
     mixed_logits = model(mixed)
     mixup = lam * F.cross_entropy(mixed_logits, targets) + (1 - lam) * F.cross_entropy(mixed_logits, other_targets)
-    crl = ranking_loss(logits, indices, history)
+    if 'ranking_alpha' in setting:
+        crl = alpha_ranking_loss(logits, indices, history, setting['ranking_alpha'])
+    else:
+        crl = ranking_loss(logits, indices, history)
     zero = logits.sum() * 0.
     augmented_ce, pair, jsd = zero, zero, zero
     augmented_logits = None
@@ -181,15 +205,17 @@ def loss_step(model, weak, augmented, targets, indices, history, streams, recipe
             pair = pair_loss(logits, augmented_logits, context, setting['pair'], recipe['pair_margin'])
         if auxiliary_active and setting['jsd']:
             jsd = two_view_jsd(logits, augmented_logits)
-    loss = (ce + recipe['mixup_weight'] * mixup + recipe['crl_weight'] * crl
-            + setting['augmented_ce'] * augmented_ce + recipe['pair_weight'] * pair + setting['jsd'] * jsd)
+    pair_weight = setting.get('pair_weight', recipe['pair_weight'])
+    ranking_weight = setting.get('ranking_weight', recipe['crl_weight'])
+    loss = (ce + recipe['mixup_weight'] * mixup + ranking_weight * crl
+            + setting['augmented_ce'] * augmented_ce + pair_weight * pair + setting['jsd'] * jsd)
     components = {'ce': ce, 'mixup': mixup, 'crl': crl, 'augmented_ce': augmented_ce, 'pair': pair, 'jsd': jsd}
     return loss, components, logits, augmented_logits, context
 
 
 def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, recipe, variant):
     model.train()
-    setting = ROUND22_VARIANTS[variant]
+    setting = ROUND22_VARIANTS[variant] if variant in ROUND22_VARIANTS else ROUND26_VARIANTS[variant]
     batch_size = recipe['batch_size']
     rng_before = streams.digests()
     order = torch.randperm(len(pixels), generator=streams.torch['order'], device=pixels.device)
@@ -198,6 +224,7 @@ def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, 
     totals = torch.zeros(len(component_names), dtype=torch.float64, device=pixels.device)
     counts = torch.zeros(8, dtype=torch.int64, device=pixels.device)
     diagnostic = torch.zeros(4, dtype=torch.float64, device=pixels.device)
+    ranking_diagnostic = torch.zeros(4, dtype=torch.float64, device=pixels.device)
     sam = SAM(optimizer, recipe['sam_rho'])
     bn_layers = [m for m in model.modules() if isinstance(m, nn.BatchNorm2d)]
     bn_before = [int(m.num_batches_tracked) for m in bn_layers]
@@ -219,7 +246,7 @@ def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, 
         if auxiliary_active and setting['pair'] != 'none':
             gradients = torch.autograd.grad(components['pair'], (logits, augmented_logits), retain_graph=True)
             pair_gradient = torch.stack([g.detach().norm(2) for g in gradients]).norm(2)
-            if recipe.get('round22_diagnostics') and setting['pair'] in ('paired', 'asymmetric'):
+            if recipe.get('round22_diagnostics') and setting['pair'] in ('paired', 'asymmetric', 'alpha'):
                 direction = context['direction']
                 valid = direction != 0
                 weak_gradient = gradients[0].detach().norm(dim=1)
@@ -231,6 +258,22 @@ def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, 
                 violation = (recipe['pair_margin'] - direction * (weak_conf - aug_conf)) > 0
                 diagnostic += torch.stack(((right_grad * valid).sum(), (wrong_grad * valid).sum(),
                                            (violation & valid).sum(), valid.sum())).double()
+        if recipe.get('round22_diagnostics') and 'ranking_alpha' in setting:
+            ranking_gradient = torch.autograd.grad(
+                components['crl'], logits, retain_graph=True)[0].detach().norm(dim=1)
+            target, dynamic_margin = correctness.target_margin(indices)
+            confidence = logits.detach().softmax(dim=1).amax(dim=1)
+            rolled = confidence.roll(-1)
+            valid = target != 0
+            high_grad = torch.where(target > 0, ranking_gradient, ranking_gradient.roll(-1))
+            low_grad = torch.where(target > 0, ranking_gradient.roll(-1), ranking_gradient)
+            adjusted_margin = dynamic_margin * target / (target + 1e-7)
+            anchor = setting['ranking_alpha'] * torch.where(target > 0, confidence, rolled) \
+                + (1. - setting['ranking_alpha']) * torch.where(target > 0, confidence, rolled).detach()
+            incorrect = torch.where(target > 0, rolled, confidence)
+            violation = (adjusted_margin - anchor + incorrect) > 0
+            ranking_diagnostic += torch.stack(((high_grad * valid).sum(), (low_grad * valid).sum(),
+                                               (violation & valid).sum(), valid.sum())).double()
         loss.backward()
         norm = sam.first_step()
         second, _, _, _, _ = loss_step(model, weak, augmented, labels, indices, correctness, streams,
@@ -274,6 +317,12 @@ def train_epoch(model, pixels, targets, streams, optimizer, correctness, epoch, 
             'violation_fraction': violations / valid if valid else None,
             'correct_endpoint_gradient_mean': correct_grad / valid if valid else None,
             'wrong_endpoint_gradient_mean': wrong_grad / valid if valid else None}
+        high_grad, low_grad, violations, valid = ranking_diagnostic.cpu().tolist()
+        result['round26_ranking_diagnostics'] = {'valid_pairs': int(valid), 'violations': int(violations),
+            'violation_fraction': violations / valid if valid else None,
+            'high_endpoint_gradient_mean': high_grad / valid if valid else None,
+            'low_endpoint_gradient_mean': low_grad / valid if valid else None,
+            'alpha': setting.get('ranking_alpha')}
     return result
 
 

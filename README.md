@@ -14,6 +14,8 @@ SURE 是文献基线。项目另行测试同图排序、受扰监督和 early-ex
 
 Round 25 另外探索了小型 Looped CNN：同一模块循环两次的独立头受扰 accuracy 只提高 0.0396 pp，区间跨零，且干净 accuracy 和真实时延劣化，预设扩大训练门槛未通过。 [结构探索结果](docs/experiments/round25/results.md)
 
+Round 26 继续在 SURE 排序上检验 α=0.25 非对称梯度：同图路线相对匹配梯度强度的双向降权对照让受扰开发 risk@90 升高 0.292 pp；原始 CRL 路线只降 0.050 pp，区间跨零。两条路线均未通过继续门槛。 [结果](docs/experiments/round26/results.md)
+
 ## 实验是怎么做的
 
 ### 数据与评价方式

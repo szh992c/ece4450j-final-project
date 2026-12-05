@@ -16,6 +16,8 @@ Round 25 另外探索了小型 Looped CNN：同一模块循环两次的独立头
 
 Round 26 继续在 SURE 排序上检验 α=0.25 非对称梯度：同图路线相对匹配梯度强度的双向降权对照让受扰开发 risk@90 升高 0.292 pp；原始 CRL 路线只降 0.050 pp，区间跨零。两条路线均未通过继续门槛。 [结果](docs/experiments/round26/results.md)
 
+Round 27 紧扣 B3“仅用干净图像训练”与推理单次前向（1× forward）约束，实施三层递进 SURE 改进：`SIRC-Norm`（Phase 0，5 种子零训练，在 12 条件受扰上把 Error AUROC 提至 0.86491、`risk@90` 降 0.0685 pp）、`Clean-APR`（Phase 1，2 种子 200 轮 `sure_apr` 将受扰 `risk@90` 从 19.874% 暴降至 **16.436%**、Gaussian Noise 3 准确率从 38.08% 升至 **50.49%**，叠加 `SIRC-Norm` 达 **16.418%**、AUROC **0.87836**，全面优于 3 成员 Deep Ensemble 的 22.231%）、以及 `FriendlyLookSAM + 去 CRL` 效率消融（`sure_apr_fast` 将 200 轮训练耗时从 2.88 h 降至 **1.79 h**、提速 **37.80%**，受扰 `risk@90` 16.757%）。[Round 27 协议](docs/experiments/round27/plan.md) · [Phase 0 结果](docs/experiments/round27/phase0-sirc-results.md) · [Phase 1 消融](docs/experiments/round27/phase1-results.md)
+
 ## 实验是怎么做的
 
 ### 数据与评价方式
@@ -95,7 +97,8 @@ SURE 是文献基线。下面汇总针对它的几类改法。各轮使用的扰
 | [Round 21：提高早退率](docs/experiments/round21/results.md) | C40 相对完整 SURE，两个 seed 的受扰 risk@90 分别上升 0.023 和 0.032 pp，AUROC 分别下降 0.01671 和 0.01855。 | 实际早退率约 13.04% 和 13.35%；batch 1 从 2.739/2.693 ms 变为 3.000/3.056 ms，没有实测加速。 |
 | [Round 22：双向同图排序 pair](docs/experiments/round22/results.md) | 历史 CIFAR-10-C 上，risk@90 从 27.4861% 降到 24.0926%，accuracy 提高 3.0292 pp，AUROC 提高 0.01576；MSP≥0.95 错误从 116 降到 60。 | 推理仍是一次前向；训练增加同图排序项，但该报告未单独给出训练耗时。单向排序 pair_asymmetric 相对 pair 平均差 1.595 pp，未通过门槛。 |
 | [Round 23：新增扰动上的 SURE 改法](docs/experiments/round23/results.md) | 受扰 CE 和 pair 的 risk@90 分别比 SURE 低 7.118 和 1.023 pp；pair_asymmetric 差 0.056 pp 且区间跨零。CE 与 pair 的干净 accuracy 分别下降 0.550 和 0.700 pp。 | 三个改法仍是一次主干前向；CE 需要受扰样本监督，pair 需要排序目标。CE 和 pair 的 MSP≥0.95 错误数从 1,985 分别降到 1428 和 1151。 |
-| [Round 24：固定 SURE 答案加外部评分](docs/experiments/round24/cost-results.md) | CE 评分把 risk@90 从 29.5463% 降到 27.9630%，AUROC 从 0.79657 升到 0.88032；固定 SURE 高置信错例新拦 71 个、新放 0 个。 | 需要第二次主干前向：batch 1 平均增加 2.664 ms，约 1.837 倍；batch 128 吞吐从 6,523.8 降到 3,278.2 images/s。pair 评分收益较小，增加 2.492 ms。 |
+| [Round 24：固定 SURE 答案加外部评分](docs/experiments/round24/cost-results.md) | CE 评分把 risk@90 从 29.5463% 降到 27.9630%，AUROC 从 0.79657 升到 0.88032；固定 SURE 高置信错例中，CE 评分新拦 66 个（两候选合计新拦 71 个）、新放 0 个。 | 需要第二次主干前向：batch 1 平均增加 2.664 ms，约 1.837 倍；batch 128 吞吐从 6,523.8 降到 3,278.2 images/s。pair 评分收益较小，增加 2.492 ms。 |
+| [Round 27：Clean-APR + SIRC-Norm + LookSAM](docs/experiments/round27/phase1-results.md) | 严格干净训练下，`sure_apr + SIRC-Norm`（2-seed 200 轮）12 条件受扰 `risk@90` 从 19.874% 降至 **16.418%**（相对 3 成员集成 −5.813 pp），AUROC 升至 **0.87836**，Gaussian Noise 3 准确率 +12.41 pp。 | 推理保持 **1× 主干前向**（SIRC 仅增加单次 512 维特征范数，**< 0.02 ms**）；`sure_apr_fast` 通过 FriendlyLookSAM 把 200 轮训练提速 **37.80%**（1.79 h），`risk@90` 为 16.757%。 |
 
 简单说，Round 22 的 pair 在原四类 CIFAR-10-C 上带来了最大且方向一致的风险下降；Round 23 的新扰动检查中，受扰 CE 的风险收益更大，但两种方法都牺牲干净准确率。Round 24 固定 SURE 答案后用 CE 评分，不需要改分类答案，识错指标明显改善，代价是约 1.8 倍 batch 1 延迟。Round 18 到 Round 21 的轻量特征头、选择损失和早退都没有通过预设门槛。
 
@@ -109,7 +112,7 @@ B 的受扰 accuracy 比 A 平均高 0.0396 个百分点，95% 区间为 [−0.7
 
 | 目录 | 内容 |
 | --- | --- |
-| [scripts/rounds/](scripts/rounds/README.md) | Round 01–25 子目录，每轮提供命令入口和相关代码、测试及报告链接 |
+| [scripts/rounds/](scripts/rounds/README.md) | Round 01–26 子目录，每轮提供命令入口和相关代码、测试及报告链接；Round 27 入口位于 `scripts/train_round27.py` 与 `scripts/eval_round27.py` |
 | [docs/experiments/](docs/experiments/README.md) | 按实验分组的协议、结果、分析和运行登记；B3 主实验单独列出 |
 | [src/](src/README.md) · [scripts/](scripts/README.md) · `tests/` | 原始实现、命令和自动化测试；共享模块也在这里 |
 | [docs/course/](docs/course/README.md) | 课程报告、演示、AI 使用声明和复现清单 |

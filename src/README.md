@@ -1,5 +1,18 @@
 # 源码导航
 
+## Round 27 核心改进（主线：Clean-APR + SIRC-Norm + FriendlyLookSAM 消融）
+
+| 职责 | 模块 |
+| --- | --- |
+| Clean-APR 2D FFT 重组、SIRC 双评分标定与 FriendlyLookSAM | [round27_mechanisms.py](round27_mechanisms.py) |
+| Round 27 训练、SWA 选模与断点恢复 | [round27_training.py](round27_training.py) |
+| SIRC 评估与类分层近重复组 Paired Bootstrap | [round27_sirc_eval.py](round27_sirc_eval.py) |
+| 统一 CPU-to-CPU GPU `batch 1 / 128` 计时契约 | [round27_timing.py](round27_timing.py) |
+
+对应入口见 [scripts/README.md](../scripts/README.md) 与 [Phase 2 结果](../docs/experiments/round27/phase2-results.md)。
+
+## 历史轮次与基准实现（Round 01–26 归档索引）
+
 [loop_cnn_round25.py](loop_cnn_round25.py)定义 A/B/C 三结构、解析 MACs、共享梯度审计和近重复组 bootstrap；[round25_pipeline.py](round25_pipeline.py)串接真实训练、冻结 LR 头、评价审计、门槛、CPU 计时和报告。[当前结果](../docs/experiments/round25/results.md) · [运行入口](../scripts/run_loop_cnn_round25.py)
 
 [b3_metrics.py](b3_metrics.py)复用既有分类答案专属风险排序与 ECE15 定义，提供 B3 的 Accuracy、calibration、error-detection AUROC 和高置信错误指标。完整曲线、独立复算和干扰强度展示由[报告入口](../scripts/report_b3_metrics.py)导出。[当前 B3 指标结果](../docs/experiments/round17/b3/README.md)

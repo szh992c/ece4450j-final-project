@@ -1,5 +1,11 @@
 # 任务变更记录
 
+- Antigravity | 2026-12-06 18:27 +08:00 | 完成 Step 2 课程最终报告与英文演示文稿交付：新增 `scripts/build_round27_course_assets.py` 生成英文机制图、SURE 瓶颈诊断图及 seed-142 真实样例分析图；重写 `docs/course/final-report.md`（中文，6 页）及 `ai-use-statement.md`（1 页）、`individual-contributions.md`（1 页，保留人工“待填写”留白）、`reproduction-checklist.md`、`docs/course/README.md` 与 `deliverables/README.md` 并构建更新 PDF；新增 `scripts/build_round27_english_presentation.py` 与 `docs/course/presentation.md` 构建 16:9 英文原生 `presentation-final.pptx` / `presentation.pdf`（11 主讲 + 5 隐藏 QA 附录），16 页 PNG 渲染检查无重叠/裁切并更新 `deliverables/manifest.json` 与 `scripts/README.md`。
+
+- Antigravity | 2026-12-06 16:16 +08:00 | 完成 Step 1 仓库与文献整理：移除早期无关论文 `1910.04851v2.pdf` 及临时 `.licenses/`，补全 `SURE`/`APR`/`SIRC`/`MSP`/`Deep Ensembles`/`Friendly-SAM`/`LookSAM` 7 篇核心 arXiv 原文并更新 `docs/references/README.md`；新增 `scripts/plot_round27.py` 导出 `docs/experiments/round27/evidence/` 轻量表与两幅对比图并更新 `phase2-results.md`、`round27/README.md`；归档 `phase0-sirc-20261205` 与旧 `tmp/` 产物并收拢 `README.md`、`docs/experiments/README.md`、`src/README.md`、`scripts/README.md`；355 项 `unittest` 沙箱内通过 354 项（`test_experiment_migration.py` 的 Windows Junction 测试单独运行 6 项全部通过），`scripts.repository check --metadata-only`（835 条登记/47 份报告）与 `git diff --check` 通过。
+
+- Antigravity | 2026-12-06 15:46 +08:00 | 完成 Round 27 Phase 2（5 种子 `sure_apr` 全量评估、CPU-to-CPU GPU 计时与独立全量审计）：修复 `scripts/audit_round27.py` 中 `cudnn.allow_tf32` 校验口径、相对路径解析与 CPU 输入归一化对齐；新增 `docs/experiments/round27/phase2-results.md` 与独立指标说明 `docs/guides/metrics.md`，同步更新 `README.md`、`docs/README.md`、`docs/experiments/README.md` 与 `docs/project-status.md`。独立审计 `phase2-audit-20261206.json` 通过（195 行指标与 196,575 条计时最大误差均为 0.0），`tests/test_round27.py` 与 `tests/test_repository.py` 16 项测试及 `scripts.repository check --metadata-only`（835 条登记/47 份报告）均通过。
+
 - GPT-6、思考强度未提供、harness codex | 2026-12-03 17:35 +08:00 | 完成 Round 26 可调非对称排序：新增 α=0.25 同图 pair 与原始 CRL 损失、训练/评价入口、8 项测试、协议/结果/README，并同步导航与状态；10 次训练后两条 α=0.25 路线均未过继续门槛，全套 347 项测试通过，15 个封存阶段登记核验通过。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-03 13:12 +08:00 | 在 README 增加 SURE 改进指标与开销总览，覆盖 Round 18–24；核对报告原值、本地链接和 git diff 格式，未运行训练。

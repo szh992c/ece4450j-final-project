@@ -89,7 +89,7 @@ def _paired_group_bootstrap_diff(ids, targets, groups, per_seed_method_arrays,
         class_groups.append(clusters)
 
     seed_list = sorted(per_seed_method_arrays.keys())
-    n_cond = 12
+    n_cond = int(per_seed_method_arrays[seed_list[0]][candidate]['scores'].shape[0])
 
     # Precompute exact tie-broken sort order ONCE per (seed, condition, method)
     pre = []

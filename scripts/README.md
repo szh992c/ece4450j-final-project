@@ -1,5 +1,18 @@
 # 脚本导航
 
+## Round 27 主线改进入口（Clean-APR + SIRC-Norm）
+
+| 任务 | 入口 |
+| --- | --- |
+| Phase 0 · 零训练 SIRC 双评分评估 | [eval_round27_sirc.py](eval_round27_sirc.py) |
+| Phase 1 · 2 种子 `sure_apr` / `sure_apr_fast` 流程 | [run_phase1_round27.py](run_phase1_round27.py) |
+| Phase 2 · 5 种子补训、评估、GPU 计时与审计串行入口 | [run_phase2_round27.py](run_phase2_round27.py) |
+| 单种子训练 / 5 种子评估 / GPU 计时 / 独立审计 / 出图 | [train_round27.py](train_round27.py) · [eval_round27.py](eval_round27.py) · [benchmark_round27.py](benchmark_round27.py) · [audit_round27.py](audit_round27.py) · [plot_round27.py](plot_round27.py) |
+| 课程交付件配图、英文 PPTX 构建与原生导出核验 | [build_round27_course_assets.py](build_round27_course_assets.py) · [build_round27_english_presentation.py](build_round27_english_presentation.py) · [render_presentation_native.py](render_presentation_native.py) |
+
+对应结果见 [Round 27 索引](../docs/experiments/round27/README.md)。
+
+## 历史轮次与兼容性工具（Round 01–26 归档索引）
 
 按轮次查看代码与兼容命令：[Round 01–25 导航](rounds/README.md)。原命令和源码路径继续有效。
 命令从项目根目录用 `python -m scripts.<模块>` 执行。按任务选择下表入口，模型和产物的实际配置见对应实验文档。[运行指南](../docs/guides/running.md) · [源码职责](../src/README.md)

@@ -1,32 +1,27 @@
-# 个人贡献与人工核验记录
+# 成员贡献记录表
 
-团队共两人：Duo Lin（524370910195）和 Ziheng Shao（524370910255），姓名与学号由用户提供。下表保留待填写的实际工作、证据与人工核验记录；Proposal 中的建议角色不代表已完成贡献。填写时不要将 Codex 实现／自动审计直接归于某位成员，也不要把 AI 产物等同于成员的独立理解。
+更新日期：2026-12-06。本文件不包含虚构分工比例、虚拟口头排练或未执行的审核签字。实际分工百分比与签字栏留作 **“待填写”**，供团队提交前核实填写。
 
-| 真实成员／学号 | 独立完成的技术或分析产物 | 文件／运行／提交证据 | 实际人工核验与结论 | 可解释的全流程内容 |
-| --- | --- | --- | --- | --- |
-| Duo Lin／524370910195 | 待填写 | 待填写 | 待填写 | 待填写 |
-| Ziheng Shao／524370910255 | 待填写 | 待填写 | 待填写 | 待填写 |
+## 1. 团队成员信息
 
-## 当前证据菜单
+| 成员 | 学号 | 角色与主要负责板块 |
+| --- | --- | --- |
+| Lin Duo | `524370910195` | 待填写（建议对照实际负责模块确认：架构设计 / 训练执行 / 报告统筹等） |
+| Shao Ziheng | `524370910255` | 待填写（建议对照实际负责模块确认：基准复现 / 指标审计 / 演示文稿等） |
 
-下表只列出可分配的产物和证据，不声明任何成员已完成相应人工核验。成员填写时应写明具体检查对象、时间、结论和发现的问题；只列出运行命令不能证明人工核验。
+## 2. 可溯源工作包与仓内证据清单
 
-| 产物／证据 | 可核对文件或命令 | 团队可核验的问题 | 成员确认 |
-| --- | --- | --- | --- |
-| B3 主实验协议与结果 | `docs/experiments/b3-ensemble/results.md` | 概率平均为何必须重算类别与错误标签；risk@90 与冻结阈值风险为何不同 | 待填写 |
-| 固定答案对照 | `docs/experiments/b3-ensemble/fixed-answer.md` | A/B 的类别和错误标签是否逐图相同；583 个新拦截与 7 个新放行如何计数 | 待填写 |
-| 成员数扩展 | `docs/experiments/b3-ensemble/member-scaling.md` | 第二、第三成员的平均 risk@90 差值和区间如何解释；一致错误的拦截率为何低 | 待填写 |
-| Round 24 GPU 成本 | `docs/experiments/round24/cost-results.md` | CE 相对 SURE 的延迟增量、预测一致性和计时合同是否理解 | 待填写 |
-| 仓库与测试 | `python -m scripts.repository check --metadata-only`；`python -B -m unittest discover -s tests -p "test*.py"` | 检查通过时间、实际输出和是否发现失败 | 待填写 |
-| 课程材料版式 | `docs/course/deliverables/final-report.pdf`、`ai-use-statement.pdf`、`presentation.pdf` | 页数、图表、关键数字和来源边界是否人工看过 | 待填写 |
+| 工作包 | 核心内容 | 可核验证据路径 |
+| --- | --- | --- |
+| 课题开题与协议隔离 | B3 方案立项、CIFAR-10 38,992/3,901 感知去重防泄露切分 | [proposal.md](proposal.md)、`src/round14_data.py` |
+| B3 课程基线对照 | 3 成员深度集成训练、固定答案 vs 分歧错误分解、成员数扩展分析 | [results.md](../experiments/b3-ensemble/results.md)、[member-scaling.md](../experiments/b3-ensemble/member-scaling.md) |
+| SURE 文献复现与瓶颈诊断 | 五种子 `r16_sure` 基线确立、Round 18–26 负诊断边界、高斯噪声 3 级退化归因 | [phase0-sirc-results.md](../experiments/round27/phase0-sirc-results.md) |
+| Round 27 主改进与消融 | `M1 Clean-APR`、`M2 SIRC-Norm`、负结果 `M3 FriendlyLookSAM+CRL=0` | `src/round27_mechanisms.py`、[phase1-results.md](../experiments/round27/phase1-results.md)、[phase2-results.md](../experiments/round27/phase2-results.md) |
+| RTX 5070 Ti GPU 计时与独立审计 | `196,575` 次统一延迟计时、`195` 行评估指标 `0.0` 误差复算审计 | `scripts/audit_round27.py`、[phase2-audit.json](../experiments/round27/evidence/phase2-audit.json) |
+| 课程交付件汇总 | 中文 Final Report PDF、英文 PPTX/PDF（11 主讲 + 5 隐藏 QA）、核心文献库 | [final-report.md](final-report.md)、[presentation.md](presentation.md)、[references/README.md](../references/README.md) |
 
-## 每位成员应能回答
+## 3. 提交前待填写确认项
 
-1. 为何成员随机种子改变时仍要沿用同一 Train／Validation 划分？
-2. Ensemble 为何先平均 softmax 概率，并为何必须重算类别和错误标签？
-3. 固定答案对照如何把“改答案”和“改风险排序”分开？
-4. AUROC、ECE15 与 90% 接受预算分别说明什么？
-5. 为什么干净 Validation 阈值不保证受扰域的覆盖率或风险？
-6. 历史测试上的事后诊断与新的独立确认有什么区别？
-
-人工排练记录见 [rehearsal-log.md](rehearsal-log.md)。当前没有任何真实排练记录，模板不得预填时间或结论。
+- **实际分工百分比**：`Lin Duo ___%` / `Shao Ziheng ___%`（待填写）
+- **个人核对与确认（Final Report / 英文 PPT / AI-use 声明）**：Lin Duo 签字/日期：待填写；Shao Ziheng 签字/日期：待填写
+- **口头计时排练记录**：见 [rehearsal-log.md](rehearsal-log.md)（当前保持空白，待真实排练后填写）

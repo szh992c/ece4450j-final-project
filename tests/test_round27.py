@@ -178,6 +178,67 @@ class TestRound27Mechanisms(unittest.TestCase):
         self.assertAlmostEqual(fast_r90, brute_r90, places=12)
         self.assertAlmostEqual(fast_auc, brute_auc, places=12)
 
+    def test_timing_infer_contract_matches_sirc_reference(self):
+        from src.models import build_classifier
+        from src.round27_timing import timing_infer
+        from src.sure_training import build_sure
+
+        torch.manual_seed(21)
+        model = build_sure().eval().requires_grad_(False)
+        pixels = np.random.default_rng(7).integers(0, 256, size=(5, 3, 32, 32), dtype=np.uint8)
+        gate = {'a': 2.5, 'b': 18.0}
+
+        pred_msp, risk_msp = timing_infer('sure_apr_msp', [model], pixels, device='cpu')
+        pred_sirc, risk_sirc = timing_infer('sure_apr_sirc_norm', [model], pixels, device='cpu', sirc_gate=gate)
+        np.testing.assert_array_equal(pred_msp, pred_sirc)
+        self.assertTrue(np.all(np.isfinite(risk_msp)) and np.all(np.isfinite(risk_sirc)))
+
+        # Compare against independent feature extraction + sirc_risk_scores
+        x = (torch.from_numpy(pixels).float() / 255.0 - 0.5) / 0.5
+        with torch.no_grad():
+            h = model.maxpool(model.relu(model.bn1(model.conv1(x))))
+            h = model.layer4(model.layer3(model.layer2(model.layer1(h))))
+            h = model.avgpool(h).flatten(1)
+            logits = model.fc(h)
+        probs = torch.softmax(logits.double(), dim=1).numpy()
+        norms = np.linalg.norm(h.numpy().astype(np.float64), axis=1)
+        ref_risk = sirc_risk_scores(probs, norms, gate['a'], gate['b'])
+        np.testing.assert_allclose(risk_sirc, ref_risk, rtol=1e-5, atol=1e-5)
+
+        # Ensemble contract
+        m1, m2, m3 = build_classifier().eval(), build_classifier().eval(), build_classifier().eval()
+        pred_ens, risk_ens = timing_infer('r16_ensemble', [m1, m2, m3], pixels, device='cpu')
+        self.assertEqual(pred_ens.shape, (5,))
+        self.assertEqual(risk_ens.shape, (5,))
+
+        with self.assertRaises(ValueError):
+            timing_infer('sure_apr_msp', [model], pixels.astype(np.float32), device='cpu')
+
+    def test_independent_audit_b3_metrics_matches_b3_answer_metrics(self):
+        from scipy.special import softmax
+        from scripts.audit_round27 import _independent_b3_metrics
+        from src.b3_metrics import b3_answer_metrics
+
+        rng = np.random.default_rng(99)
+        n = 120
+        ids = rng.integers(1000, 99999, size=n)
+        targets = rng.integers(0, 10, size=n)
+        logits = rng.normal(size=(n, 10))
+        probs = softmax(logits, axis=-1)
+        # Include exact ties in risk scores
+        scores = np.round(1.0 - probs.max(axis=1), 2)
+
+        ref_metrics, _ = b3_answer_metrics(
+            ids, targets, np.stack((probs, probs), axis=0), np.stack((scores, scores), axis=0)
+        )
+        v = ref_metrics['clean']
+        audit_m = _independent_b3_metrics(ids, targets, probs, scores)
+        for k in ('accuracy', 'ece_15_bins', 'error_auroc', 'aurc', 'risk_at_80', 'risk_at_90', 'risk_at_95'):
+            self.assertAlmostEqual(audit_m[k], v[k], places=12)
+        self.assertEqual(audit_m['total_errors'], v['total_errors'])
+        self.assertEqual(audit_m['hc99_errors'], v['high_confidence']['errors'])
+        self.assertEqual(audit_m['hc99_predictions'], v['high_confidence']['predictions'])
+
 
 if __name__ == '__main__':
     unittest.main()

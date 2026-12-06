@@ -1,14 +1,12 @@
-# 当前课程成品
+# 课程交付成品说明
 
-本目录保存可随代码仓库上传的小型成品。可编辑来源、方法定位和复现边界见[课程材料入口](../README.md)；每个成品的大小和 SHA-256 见[成品清单](manifest.json)。
+更新日期：2026-12-06。所有成品均由仓内源稿与本地受审计产物生成，具体文件哈希（SHA-256）、字节大小及页数见 [manifest.json](manifest.json)。
 
-- [Proposal](proposal.pdf)：英文，A4 一页。
-- [Baseline Checkpoint](baseline-checkpoint.pdf)：2 页，早期基线记录。
-- [Final Report](final-report.pdf)：5 页，2026-12-02 B3 主线，包含固定答案、成员数扩展、成本和局限。
-- [AI-use Statement](ai-use-statement.pdf)：2 页，2026-12-02，披露 AI 用途、自动核验和未确认事项。
-- [个人贡献表](individual-contributions.pdf)：2 页，保留证据菜单；真实分工和人工核验待填。
-- [EDA 与受扰案例](eda-and-corruption-cases.pdf)：4 页，早期数据探索补充。
-- [课件 PDF](presentation.pdf)：16 页，含 11 页主讲和 5 页隐藏问答；[逐页讲稿](../presentation.md)。
-- [演示文稿](presentation-final.pptx)：当前 B3 与 SURE 诊断中文课件，Round 24 GPU 成本在第 9／16 页。
-
-Final Report、AI-use Statement 和个人贡献表为 2026-12-02 新版，已经 Poppler 页数检查和逐页渲染审阅。PPTX／PDF 未在本轮修改，保留前次 PowerPoint 原生渲染与 Poppler 全页检查证据。实际排练与课程平台提交尚未发生或未核验；排练只记录到 [rehearsal log](../rehearsal-log.md)。完整权重、预测和 ZIP 保留本地，不放入本目录。
+| 成品文件 | 格式 / 语言 | 对应源稿或脚本 | 说明 |
+| --- | --- | --- | --- |
+| `proposal-final.pdf` | PDF (1 页，中文) | [../proposal.md](../proposal.md) | 开题提交定稿（历史冻结） |
+| `final-report.pdf` | PDF（中文） | [../final-report.md](../final-report.md) | 收官版最终实验与分析报告（含图 1、图 2 与表 1、表 2） |
+| `ai-use-statement.pdf` | PDF（中文） | [../ai-use-statement.md](../ai-use-statement.md) | AI 使用边界、独立审计与核查清单 |
+| `individual-contributions.pdf` | PDF（中文） | [../individual-contributions.md](../individual-contributions.md) | 成员工作包映射（未填写个人留白，不代填） |
+| `presentation-final.pptx` | PPTX（英文） | `scripts/build_round27_english_presentation.py` | 16:9 英文原生演示文稿（11 页主讲 + 5 页隐藏 QA 附录 + 演讲备注） |
+| `presentation.pdf` | PDF（英文，16 页） | 由 `presentation-final.pptx` 原生导出 | 包含主讲页与隐藏 QA 附录页的逐页矢量 PDF |

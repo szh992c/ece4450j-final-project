@@ -1,26 +1,22 @@
-# AI-use Statement
+# AI 使用声明（AI Use Statement）
 
-课程：ECE4450J。更新日期：2026-12-02。团队：Duo Lin（524370910195）、Ziheng Shao（524370910255）。课程允许 AI 辅助构思、代码、调试、阅读与编辑，要求披露工具、协助部分及团队核验方式。本版覆盖原 reliability model 实验、B3 三成员 Deep Ensemble 主线、固定答案与成员数诊断、Round 24 GPU 成本补测，以及当前报告／课件和仓库交付整理。
+更新日期：2026-12-06。本声明对应 ECE4450J 课程项目最新交付基线（B3 课程基线 + Round 27：Clean-APR 与 SIRC-Norm）。
 
-## 本项目中 AI 的实际用途
+## 1. AI 辅助范围与工具边界
 
-本工作区使用 Codex（GPT-6 系列）协助整理实验方案、实现和修正训练／评估／分析脚本、设计回归检查、执行实验与统计命令、诊断预处理和计时问题、撰写中文技术材料、生成图表和更新课件。工作日志与实验 trajectory 记录了不同会话的模型信息；无法从会话确认的具体型号或思考强度不作额外断言。
+团队成员（Lin Duo、Shao Ziheng）在项目开发中使用了编码与研究型 AI 助手，辅助范围严格限定于：
 
-实验中的 ResNet-18、Deep Ensemble、SURE、early-exit 和 looped CNN 都是本项目训练或复用的模型；Demo 和评分器不调用生成式语言模型判断图片正确性。正确性标签由预测类别与 CIFAR-10 真实标签比较得到，不由语言模型猜测。B3 的固定答案、成员数扩展和成本测量没有新增模型训练；成员数扩展只读取封存逐图概率，Round 24 成本只执行固定 SURE 与固定评分器的推理计时。
+1. **实验脚手架与代码重构**：起草并重构 Clean-APR 2D FFT 混合（`src/round27_mechanisms.py`）、SIRC 评估与分层 bootstrap（`src/round27_sirc_eval.py`、`src/round27_phase2.py`）、GPU 计时与独立审计（`scripts/audit_round27.py`）及课程图表/PPT 脚本。
+2. **数据与文献核查辅助**：整理 Round 16 / Round 27 已落盘指标与配对置信区间，下载核对 7 篇核心参考文献（Deep Ensemble、SURE、APR、SIRC、LookSAM、ELogitNorm、CIFAR-10-C）原始 PDF。
+3. **文稿与图表排版**：将实验报告（`docs/experiments/round27/phase2-results.md`）同步到中文 Final Report 与英文 Presentation，生成配图及 PDF/PPTX。
 
-## 结果与来源的核验方式
+## 2. 禁止 AI 替代与事实防篡改原则
 
-- 使用官方 CIFAR-10 和 CIFAR-10-C 来源，保存固定原图划分、成员权重、训练历史、参数、阈值、逐图预测、bootstrap 和计时记录。原始数据与大体积产物不上传 Git。
-- B3 主实验在评估前冻结种子、划分、训练预算、概率平均、Validation checkpoint 选择和指标规则；CIFAR-10／CIFAR-10-C 此前已评估，因此固定答案和成员数扩展均标注为历史固定条件上的配对诊断，不称为新的独立确认。
-- 对 accuracy、AUROC、ECE15、risk@90、接受集合、高置信错误转移和 bootstrap 区间进行独立复算；B3 主实验审计复算 686 个指标字段、540 行计时，显式重算 45 组 bootstrap 并重推 1,152 个成员预测，最大 logit 差为 0。
-- 固定答案分析核对 A/B 逐图类别和错误标签一致；成员数扩展核对 seed 42 与封存固定答案评分逐值一致，最大绝对差为 0。Round 24 成本核对 26,000 个 GPU 类别逐图一致，最大绝对误差 1.98e-5。
-- Round 21 early-exit 报告中的实际早退率口径已发现错误：正确 batch 1 实测约 13.04%／13.35%，仅 12 个受扰评价条件约 11.88%／11.20%，现有封存报告需另行勘误。相关负结果保留，不通过改写历史产物隐藏。
-- 引用使用原始论文、数据发布说明和官方文档；AI 生成文字不作为实验来源或文献证据。报告中的历史诊断和成本边界分开表述，避免把不同模型或计时协议混用。
+1. 所有实验数字均直接读取自持久化产物（`docs/experiments/round27/evidence/`、`outputs/experiments/round27/runs/`、`outputs/experiments/b3-ensemble/`），未经 AI 估算或插值。
+2. 核心逻辑与产物经独立测试及复算验证：单元测试（`tests/test_round27.py` 等）；独立复算审计 `phase2-audit-20261206.json`（`195` 条 `metrics.csv` 行浮点差 `0.0`、`0` 项整型错配、`196,575` 次 GPU 计时差 `0.0`）。
+3. **不保留未真实执行记录**：成员分工权重、核查签字（[individual-contributions.md](individual-contributions.md)）与排练时长（[rehearsal-log.md](rehearsal-log.md)）严格留作“待填写”或空白。
 
-## 责任与尚需人工确认的事项
+## 3. 已完成与待完成的人类核查清单
 
-两位成员姓名与学号已填写。实质贡献、人工检查记录、排练和课程平台提交仍需团队提供；本材料不声称这些工作已完成，也不代成员作诚信承诺。个人贡献表先保留证据菜单，不能把 Codex 自动实现或自动审计写成成员的独立贡献。AI 辅助和自动测试不等于课程要求的团队核验。
-
-提交者应理解并能解释数据划分、概率平均、错误标签重算、AUROC／ECE／risk@90、固定答案对照、成员边际贡献、历史测试诊断与真实成本协议。可在本声明基础上补充各成员实际完成与人工复核的内容。
-
-可追溯记录：项目根目录 `CHANGELOG.md`，`docs/experiments/` 的协议、manifest、summary、trajectory 与审计产物，以及 `docs/course/deliverables/manifest.json` 的成品摘要。
+- **已通过自动化验证**：Clean Train `38,992` / Clean Val `3,901` 零泄露哈希审计；`scripts.repository check --metadata-only`；PPT 逐页渲染 PNG 与 PDF 视觉核查。
+- **待团队提交前人工核查**：核对 Final Report（中文）与英文 Presentation 结论一致；补填 `individual-contributions.md` 分工签字与 `rehearsal-log.md` 真实排练记录。

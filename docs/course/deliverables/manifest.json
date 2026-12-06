@@ -3,49 +3,51 @@
   "files": [
     {
       "file": "ai-use-statement.pdf",
-      "source": "outputs/course-materials/pdf-20261202-ai/ai-use-statement.pdf",
-      "sha256": "52443b1c613dd42519fecc837da62d13e09e9848345a07b0a244084e835b0409",
-      "bytes": 104117,
-      "version": "b3-current-20261202",
-      "pages": 2
+      "source": "outputs/course-materials/pdf-20261206-v3/ai-use-statement.pdf",
+      "sha256": "4b979adffde1c1cf1f9ebdd53b481755f9f472e806472dd0719c4c1f9d0ead02",
+      "bytes": 80074,
+      "version": "round27-final-20261206",
+      "pages": 1
     },
     {
       "file": "baseline-checkpoint.pdf",
       "source": "outputs/course-delivery-20261117/deliverables/baseline-checkpoint.pdf",
       "sha256": "b8addf0357746aea871d685f62e8b995b6152b2ec2460bf8f02acd8a48792229",
-      "bytes": 88559
+      "bytes": 88559,
+      "pages": 2
     },
     {
       "file": "eda-and-corruption-cases.pdf",
       "source": "outputs/course-delivery-20261117/deliverables/eda-and-corruption-cases.pdf",
       "sha256": "5a2b4b882a2c0e02cb64db5b84faabab6186ccb2fae2c07facc50f7b5619fb0b",
-      "bytes": 739014
+      "bytes": 739014,
+      "pages": 4
     },
     {
       "file": "final-report.pdf",
-      "source": "outputs/course-materials/pdf-20261202-final-v2/final-report.pdf",
-      "sha256": "eea1b1e231efaaa5767f5471c6a0cb0ca1a82740ae89ff71e486b09d195d5b59",
-      "bytes": 688547,
-      "version": "b3-current-20261202",
-      "pages": 5,
-      "mainline": "B3 Deep Ensemble with fixed-answer and member-scaling diagnostics"
+      "source": "outputs/course-materials/pdf-20261206-v3/final-report.pdf",
+      "sha256": "c97ba022a4efb2f023b9eae0445ee67e85d2ce23cd393d7f5be9e71a75853ec5",
+      "bytes": 871448,
+      "version": "round27-final-20261206",
+      "pages": 6,
+      "mainline": "B3 Deep Ensemble baseline, SURE bottleneck diagnosis, and Round 27 Clean-APR + SIRC-Norm"
     },
     {
       "file": "individual-contributions.pdf",
-      "source": "outputs/course-materials/pdf-20261202-contrib/individual-contributions.pdf",
-      "sha256": "a889411c86219f2760a066f2e3f7b60233a64c7357d1a37c07cc8d8e42cc4f16",
-      "bytes": 85762,
-      "version": "b3-current-20261202",
-      "pages": 2,
+      "source": "outputs/course-materials/pdf-20261206-v3/individual-contributions.pdf",
+      "sha256": "ce7305652895b8aedf52ee6b1e5ba3bd7f74969112cc90b3b22a7bad0b9ac857",
+      "bytes": 79286,
+      "version": "round27-final-20261206",
+      "pages": 1,
       "status": "evidence-menu-pending-team-confirmation"
     },
     {
       "file": "presentation.pdf",
-      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh-20261202.pdf",
-      "sha256": "d8f34e8ba39ddcccd0beadd2b263c33ca8e6496399ec2c48a74d2722f5742bd1",
-      "bytes": 341315,
-      "version": "b3-sure-round24-20261202",
-      "language": "zh",
+      "source": "outputs/course-materials/ppt-render-20261206-v3/presentation.pdf",
+      "sha256": "0b4868190a9e65a98edb0ce0903e29aa8ec0961301265a89b10f02edebeb3672",
+      "bytes": 1333924,
+      "version": "round27-en-20261206",
+      "language": "en",
       "pages": 16,
       "main_slides": 11,
       "hidden_slides": [
@@ -60,15 +62,16 @@
       "file": "proposal.pdf",
       "source": "outputs/course-delivery-20261117/deliverables/proposal.pdf",
       "sha256": "792b1dc6715384df11eec2e0cf2443bf56c3971b34a1f1183fc8878a880b5375",
-      "bytes": 94265
+      "bytes": 94265,
+      "pages": 1
     },
     {
       "file": "presentation-final.pptx",
-      "source": "docs/presentations/current-method-20261120/deliverables/current-method-zh-20261202.pptx",
-      "sha256": "0b44508e02d5efbc84ddfba35ffbe61d278efaaebd12c67c543df46ad5348799",
-      "bytes": 82689,
-      "version": "b3-sure-round24-20261202",
-      "language": "zh",
+      "source": "scripts/build_round27_english_presentation.py",
+      "sha256": "2c2e04583fac99167549aeee01d5849c1aba2567685ff5e0337707198ff16d8d",
+      "bytes": 1633017,
+      "version": "round27-en-20261206",
+      "language": "en",
       "pages": 16,
       "main_slides": 11,
       "hidden_slides": [
@@ -81,21 +84,21 @@
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-02T21:24:00+08:00",
-  "presentation_version": "b3-sure-round24-20261202",
-  "other_pdf_versions_preserved": "B3 course PDFs verified 2026-11-18; final/AI/contrib updated 2026-12-02",
+  "updated_at": "2026-12-06T18:18:00+08:00",
+  "presentation_version": "round27-en-20261206",
+  "other_pdf_versions_preserved": "B3 historical PDFs preserved; Final Report / AI Statement / Contributions / English PPTX & PDF updated 2026-12-06",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
     "bytes": 16843,
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "docs/presentations/current-method-20261120/deliverables/verification-narrative.json",
-    "bytes": 3312,
-    "sha256": "1caeb7b7e22c1a4acbff222f37af32909785f61ab0659d94eb14da9b0bc766a9"
+    "path": "outputs/course-materials/ppt-render-20261206-v3/render-receipt.json",
+    "slides": 16,
+    "status": "passed"
   },
   "presentation_method_name": {
-    "zh": "B3 集成识错与 SURE 诊断",
-    "en": "B3 Ensemble Error Detection and SURE Diagnostics"
+    "zh": "B3 集成基线诊断与 Round 27 Clean-APR + SIRC-Norm",
+    "en": "Clean-APR and SIRC-Norm for Corruption-Robust Selective Prediction"
   }
 }

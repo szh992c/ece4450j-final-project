@@ -1,12 +1,13 @@
 # 项目状态
 
-更新于 2026-12-03。
+更新于 2026-12-06。
 
 ## 方法定位
 
 | 实验线 | 已核验结果 | 证据 |
 | --- | --- | --- |
-| B3 主实验 | 三成员集成在 12 个历史 CIFAR-10-C 条件上的平均准确率由 72.38% 升到 73.45%，risk@90 由 23.86% 降到 22.82%。 | [主实验与复核](experiments/b3-ensemble/README.md) |
+| Round 27 主改进（`sure_apr + SIRC-Norm`，5 种子） | 在 100% 干净训练与 1× 推理前向约束下，五种子 12 条件受扰宏平均 accuracy 达 **79.344%**（原 SURE `75.813%`、3 成员集成 `74.165%`），`risk@90` 降至 **16.460%**（相对原 SURE **−3.709 pp** `[−3.838, −3.592]`、相对 3 成员集成 **−5.563 pp** `[−5.734, −5.393]`），Error AUROC **0.87881**；GPU `batch 1` **`2.912 ms`** vs 集成 `7.058 ms`，`batch 128` 吞吐达集成 `3.14×`，独立全量复算审计（`195` 行指标与 `196,575` 条计时）最大差 **`0.0`**。另附 2 种子 `sure_apr_fast` 训练提速 `37.80%` 效率消融。 | [Phase 2](experiments/round27/phase2-results.md) · [Phase 1](experiments/round27/phase1-results.md) · [Phase 0](experiments/round27/phase0-sirc-results.md) · [协议](experiments/round27/plan.md) |
+| B3 课程基线（3 成员集成） | 三成员集成在 12 个历史 CIFAR-10-C 条件上的平均准确率由 72.38% 升到 73.45%，risk@90 由 23.86% 降到 22.82%。 | [主实验与复核](experiments/b3-ensemble/README.md) |
 | Looped CNN 探索 | Round 25 中同一模块循环两次的独立头受扰 accuracy 只比 A 高 0.0396 pp，区间跨零；干净 accuracy 和真实时延劣化，扩大训练门槛未通过。 | [Round 25](experiments/round25/results.md) |
 | B3 固定答案 | 轮流固定三个主模型的答案后，加入第二成员评分使宏平均 risk@90 降低 0.6605 pp，第三成员再降低 0.2001 pp。 | [成员数扩展](experiments/b3-ensemble/member-scaling.md) |
 | SURE 文献基线 | 已完成五种子历史比较，训练配方与作者贡献见实验说明。 | [第十六轮](experiments/round16/README.md) · [来源与先例](research/sure-extensions-and-prior-art.md) |

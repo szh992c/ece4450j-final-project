@@ -1,5 +1,13 @@
 # 实验与产物索引
 
+## 主线实验（Round 27 & B3 基准）
+
+第二十七轮（Phase 0–2 全部完成，已通过五种子独立复算审计）在严格满足“100% 干净训练 + 推理 1× 前向”约束下改进 SURE：`sure_apr + SIRC-Norm` 五种子 12 条件受扰准确率达 **79.344%**（`gaussian_noise-3` `36.630% → 50.128%`）、`risk@90` 降至 **16.460%**（相对原 SURE **−3.7094 pp**，相对 3 成员 Ensemble **−5.5628 pp**）、Error AUROC **0.87881**；GPU `batch 1` 均值 **`2.912 ms`**（对比 3 成员集成 `7.058 ms`），`batch 128` 吞吐达集成 **3.14×**。另附 2 种子 `sure_apr_fast` 训练提速 `37.80%` 权衡消融。[Round 27 索引](round27/README.md) · [Phase 2 五种子与审计](round27/phase2-results.md) · [Phase 1 消融](round27/phase1-results.md) · [Phase 0 零训练 SIRC](round27/phase0-sirc-results.md) · [固定协议](round27/plan.md)
+
+B3 课程基准线（3 成员 Deep Ensemble、固定 seed 42 答案对照与成员数扩展）：[主实验索引](b3-ensemble/README.md) · [固定答案结果](b3-ensemble/fixed-answer.md) · [成员数扩展](b3-ensemble/member-scaling.md)
+
+## 历史探索与基线归档（Round 01–26）
+
 第二十六轮把单向和双向排序统一为可调 α 排序。α=0.25 的同图路线相对匹配梯度强度的双向降权对照，受扰开发 risk@90 升高 0.292 pp；原始 CRL 路线只降 0.050 pp 且区间跨零。两条路线干净准确率保留，但质量与高置信条件未同时通过，不继续扫描 α。 [复现](round26/README.md) · [结果](round26/results.md)
 
 第二十五轮比较循环复用 CNN 参数与同深度独立参数。独立头 B−A 只提高 0.0396 pp（95% 区间跨零），干净 accuracy 与真实时延劣化，预设扩大训练门槛未通过。C−A 提高 0.7042 pp 但区间仍跨零。 [复现](round25/README.md) · [结果](round25/results.md)
@@ -42,6 +50,7 @@ SURE 作为文献 baseline，第十七轮受扰监督与正确性排序属于项
 
 | 实验 | 已完成范围与结论 | 入口 |
 | --- | --- | --- |
+| 第二十七轮（主线） | Clean-APR + SIRC-Norm 五种子全量完成（`142..542`）、同合同 GPU 计时与独立审计（全部最大差 `0.0`）；另含 2 种子 `sure_apr_fast` 提速 `37.80%` 消融 | [索引](round27/README.md)、[Phase 2 结果](round27/phase2-results.md)、[固定协议](round27/plan.md) |
 | 第二十六轮 | 可调 α 排序完成 10 次训练、双组历史评价、统计与成本；α=0.25 两路线均未通过继续门槛 | [结果](round26/results.md)、[固定协议](round26/plan.md) |
 | 第二十五轮 | 小型循环 CNN 完成 6 次训练、冻结头、统计与计时；B−A 未过 0.50 pp 门槛，不继续扫描循环次数 | [结果](round25/results.md)、[固定协议](round25/plan.md) |
 | 第二十四轮 | 固定答案外部评分诊断完成；CE 评分通过拒答门槛，pair 评分收益较小，两者都需要二次前向 | [结果](round24/results.md)、[固定协议](round24/plan.md) |

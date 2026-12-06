@@ -12,6 +12,8 @@
 
 对应结果见 [Round 27 索引](../docs/experiments/round27/README.md)。
 
+英文报告、附件和演示的重建命令见[课程复现清单](../docs/course/reproduction-checklist.md#4-build-the-english-submission-pdfs-and-slides)。演示构建的 `--output` 接受新路径，可先在 `outputs/` 中生成和渲染，再更新课程目录中的成品。
+
 ## 历史轮次与兼容性工具（Round 01–26 归档索引）
 
 按轮次查看代码与兼容命令：[Round 01–25 导航](rounds/README.md)。原命令和源码路径继续有效。

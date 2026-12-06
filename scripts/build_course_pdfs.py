@@ -13,7 +13,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image, KeepTogether, LongTable, Paragraph, SimpleDocTemplate, Spacer, TableStyle
+from reportlab.platypus import Image, KeepTogether, LongTable, PageBreak, Paragraph, SimpleDocTemplate, Spacer, TableStyle
 
 
 def inline(text, english=False):
@@ -57,7 +57,10 @@ def build_pdf(source, target, styles, english=False):
             flush()
             index += 1
             continue
-        if line.startswith('#'):
+        if line == '<!-- pagebreak -->':
+            flush()
+            story.append(PageBreak())
+        elif line.startswith('#'):
             flush()
             level = len(line)-len(line.lstrip('#'))
             story.append(Paragraph(inline(line[level:].strip(), english), styles['title' if level == 1 else 'heading']))
@@ -87,10 +90,12 @@ def build_pdf(source, target, styles, english=False):
                 rendered.append([image_flow(cell, min(100, column_widths[j]-12)) if cell.startswith('![')
                                  else Paragraph(inline(cell, english), styles['table']) for j, cell in enumerate(row)])
             table = LongTable(rendered, colWidths=column_widths, repeatRows=1, hAlign='LEFT')
+            vertical_padding = 5 if english else 7
             table.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#EDF3F8')),
                                        ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 6),
-                                       ('RIGHTPADDING', (0, 0), (-1, -1), 6), ('TOPPADDING', (0, 0), (-1, -1), 7),
-                                       ('BOTTOMPADDING', (0, 0), (-1, -1), 7),
+                                       ('RIGHTPADDING', (0, 0), (-1, -1), 6),
+                                       ('TOPPADDING', (0, 0), (-1, -1), vertical_padding),
+                                       ('BOTTOMPADDING', (0, 0), (-1, -1), vertical_padding),
                                        ('LINEBELOW', (0, 0), (-1, 0), .6, colors.HexColor('#527084')),
                                        ('LINEBELOW', (0, 1), (-1, -1), .25, colors.HexColor('#CBD5E1'))]))
             # Keep short text tables together; long/image tables may span pages.
@@ -110,7 +115,7 @@ def build_pdf(source, target, styles, english=False):
             next_index = index+1
             while next_index < len(lines) and not lines[next_index].strip():
                 next_index += 1
-            if next_index < len(lines) and re.match(r'^图\d', lines[next_index].strip()):
+            if next_index < len(lines) and re.match(r'^(?:图\d|Figure \d+\.)', lines[next_index].strip()):
                 caption = Paragraph(inline(lines[next_index].strip(), english), styles['caption'])
                 block = [image, Spacer(1, 6), caption, Spacer(1, 12)]
                 if story and isinstance(story[-1], Paragraph) and story[-1].style.name == styles['heading'].name:
@@ -119,7 +124,7 @@ def build_pdf(source, target, styles, english=False):
                 index = next_index
             else:
                 story.extend([image, Spacer(1, 10)])
-        elif re.match(r'^表\d+[.．]', line):
+        elif re.match(r'^(?:表\d+[.．]|Table \d+\.)', line):
             flush()
             story.append(Paragraph(inline(line, english), styles['table_caption']))
         elif line.startswith('- '):
@@ -185,9 +190,10 @@ def main():
     }
     pages = {}
     for name in args.sources:
-        chosen = styles
+        source = Path('docs/course')/f'{name}.md'
+        english = not re.search(r'[\u3400-\u9fff]', source.read_text(encoding='utf-8'))
+        chosen = {key: ParagraphStyle(f'{name}-{key}', parent=value) for key, value in styles.items()}
         if name == 'proposal':
-            chosen = {key: ParagraphStyle(f'Proposal-{key}', parent=value) for key, value in styles.items()}
             for key, updates in {'title': {'fontSize': 17, 'leading': 22, 'spaceAfter': 9},
                                  'heading': {'fontSize': 12, 'leading': 16, 'spaceBefore': 7, 'spaceAfter': 5},
                                  'body': {'fontSize': 10, 'leading': 14, 'spaceAfter': 6},
@@ -195,12 +201,14 @@ def main():
                                  'bullet': {'fontSize': 10, 'leading': 14, 'spaceAfter': 4}}.items():
                 for field, value in updates.items():
                     setattr(chosen[key], field, value)
-        source = Path('docs/course')/f'{name}.md'
-        english = name == 'proposal' and not re.search(r'[\u3400-\u9fff]', source.read_text(encoding='utf-8'))
         if english:
             for key, style in chosen.items():
-                style.fontName = 'EnglishBold' if key in ('title', 'heading') else 'English'
-                style.wordWrap = None
+                if key != 'code':
+                    style.fontName = 'EnglishBold' if key in ('title', 'heading') else 'English'
+                    style.wordWrap = None
+            chosen['body'].leading = 14.5
+            chosen['body'].spaceAfter = 7
+        if english and name == 'proposal':
             for key, updates in {'title': {'fontSize': 17, 'leading': 20, 'spaceAfter': 7},
                                  'heading': {'fontSize': 11.5, 'leading': 14, 'spaceBefore': 6, 'spaceAfter': 4},
                                  'body': {'fontSize': 10.5, 'leading': 12.5, 'spaceAfter': 5},

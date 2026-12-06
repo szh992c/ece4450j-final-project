@@ -1,5 +1,6 @@
 """Build the 16-slide English PowerPoint deck (11 main + 5 hidden Q&A) via Windows PowerPoint COM."""
 
+import argparse
 from pathlib import Path
 import time
 
@@ -117,7 +118,7 @@ def add_header(slide, badge: str, title: str, footer_right: str, is_appendix: bo
     # Footer
     add_rect(slide, 36, 514, 888, 0.75, fill=BORDER, line=None)
     add_textbox(slide, 36, 516, 620, 18,
-                'ECE4450J IntroML Final Project  |  Beating 3x Deep Ensemble at 1x Latency (Clean-APR + SIRC-Norm)',
+                'ECE4450J IntroML Final Project  |  Selective Image Classification under Corruption',
                 size=8.5, color=SLATE_MUTED, margin=(0, 0, 0, 0))
     add_textbox(slide, 700, 516, 224, 18, footer_right, size=8.5, bold=True,
                 color=NAVY_MID, align=3, margin=(0, 0, 0, 0))
@@ -217,10 +218,11 @@ def add_styled_table(slide, x, y, w, h, headers, rows, col_widths, highlight_row
     return tbl_shape
 
 
-def build_deck():
-    OUT_PPTX.parent.mkdir(parents=True, exist_ok=True)
-    if OUT_PPTX.exists():
-        OUT_PPTX.unlink()
+def build_deck(output: Path = OUT_PPTX):
+    output = output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if output.exists():
+        raise FileExistsError(f'Output already exists: {output}')
 
     ppt_app = win32com.client.DispatchEx('PowerPoint.Application')
     ppt_app.Visible = 1
@@ -245,13 +247,13 @@ def build_deck():
     add_textbox(s1, 48, 36, 864, 24, 'ECE4450J INTRO TO MACHINE LEARNING  |  FINAL PROJECT PRESENTATION (2026-12-06)',
                 size=10.5, bold=True, color=rgb(110, 231, 183), margin=(0, 0, 0, 0))
     add_textbox(s1, 48, 78, 864, 118,
-                'Beating a 3x Deep Ensemble at 1x Latency:\nClean-APR and SIRC-Norm for Corruption-Robust Selective Prediction',
+                'Selective Image Classification under Corruption:\nClean-APR and SIRC-Norm for Corruption-Robust Selective Prediction',
                 size=27.0, bold=True, color=WHITE, margin=(0, 0, 0, 0))
     add_textbox(s1, 48, 206, 864, 52,
                 'Diagnosing the Frequency-Noise Bottleneck of SURE and Replacing Multi-Model Ensembles with Spectral Amplitude-Phase Recombination + Zero-Pass Feature-Norm Gating',
                 size=13.0, color=rgb(203, 213, 225), margin=(0, 0, 0, 0))
     add_textbox(s1, 48, 276, 864, 48,
-                'Team: Lin Duo (524370910195)  |  Shao Ziheng (524370910255)\nArchitecture: ResNet-18 on CIFAR-10 (Zero-Leakage 38,992 / 3,901 Split) & 12 CIFAR-10-C Corruption Conditions (5 Matched Seeds)',
+                'Team: Lin Duo (524370910195)  |  Shao Ziheng (524370910255)\nArchitecture: ResNet-18 on CIFAR-10 (38,992 Train / 3,901 Val) & 12 CIFAR-10-C Corruption Conditions (5 Matched Seeds)',
                 size=11.0, bold=False, color=rgb(226, 232, 240), margin=(0, 0, 0, 0))
 
     add_kpi_card(s1, 48, 378, 204, 126, '79.34%', '12-Cond Accuracy', '+5.18 pp vs 3x Ensemble\n+13.50 pp on GN-3 vs SURE', accent=TEAL, fill=TEAL_BG)
@@ -278,9 +280,9 @@ def build_deck():
     # -----------------------------------------------------------------------
     s3 = new_slide()
     add_header(s3, '02 PROTOCOL & PROPOSAL EVOLUTION',
-               'Zero-Leakage Split Contract & Justified Proposal Revisions', 'Slide 3 / 11')
+               'Data Splits, Proposal Revisions and Evaluation Scope', 'Slide 3 / 11')
 
-    add_card(s3, 36, 86, 434, 344, 'Physical Zero-Leakage Data Contract', [
+    add_card(s3, 36, 86, 434, 344, 'Clean Training and Validation Splits', [
         ('1. Near-Duplicate Isolation Before Splitting:', True),
         ('   - 50,000 raw CIFAR-10 train images grouped via pHash + dHash', False),
         ('     (88.9% clustering threshold) so near-duplicates never cross splits.', False),
@@ -309,9 +311,9 @@ def build_deck():
     ], accent=TEAL, fill=TEAL_BG, body_size=9.7)
 
     add_card(s3, 36, 444, 888, 60, 'Historical Test Domain Transparency Disclosure', [
-        ('These 4 CIFAR-10-C corruptions match prior project rounds (historical diagnostic benchmark, not freshly sampled corruptions). Consequently, test statistics never touched architecture selection, threshold fitting, or training loops.', False),
+        ('Historical CIFAR-10-C results informed the noise diagnosis and the decision to expand Clean-APR from two to five seeds. Checkpoints and the SIRC gate used clean validation data.', False),
     ], accent=AMBER, fill=AMBER_BG, body_size=9.6)
-    set_notes(s3, '[Lin Duo | 1:00-1:30] Every claim depends on clean separation. We cluster CIFAR-10 near-duplicates via pHash+dHash so Clean Train (38,992) and Clean Val (3,901) are physically disjoint and SHA-256 verified. Following the rubric rule allowing justified proposal revisions, we upgraded our Nov 17 B3 plan after diagnosing why earlier literature and fusion baselines stalled, culminating in the 3-phase Round 27 protocol. All 12 test domains are disclosed as historical benchmarks with zero corruption tuning.')
+    set_notes(s3, '[Lin Duo | 1:00-1:30] Every claim depends on clean separation. We cluster CIFAR-10 near-duplicates via pHash+dHash so Clean Train (38,992) and Clean Val (3,901) are physically disjoint and SHA-256 verified. Following the rubric rule allowing justified proposal revisions, we upgraded our Nov 17 B3 plan after diagnosing why earlier literature and fusion baselines stalled, culminating in the 3-phase Round 27 protocol. The 12 conditions were already examined and informed which recipe to expand. Checkpoint and SIRC gate selection used clean validation.')
 
     # -----------------------------------------------------------------------
     # SLIDE 4: Course B3 Baseline Mechanism
@@ -348,11 +350,11 @@ def build_deck():
         ('   - Batch-128 Throughput: 2,256 img/s vs 7,143 img/s (-68.4%).', False),
         ('   - Peak GPU Memory: 518.6 MiB vs 431.6 MiB (+87 MiB).', False),
         ('Why Move Beyond Standard Ensembles:', True),
-        ('   - Paying 3x inference latency still leaves 12-Cond risk@90 at', False),
+        ('   - Running three backbone passes still leaves 12-Cond risk@90 at', False),
         ('     22.023% (5-seed R16) and GN-3 Accuracy stuck at 39.34%.', False),
         ('   - We need better single-model spectral & geometric risk signals.', True),
     ], accent=AMBER, fill=AMBER_BG, body_size=9.9)
-    set_notes(s4, '[Lin Duo | 1:30-2:05] First we completed the required B3 analysis across seeds 42-44. By holding predicted answers fixed (Row B vs A), ensemble confidence alone cuts risk@90 by 0.7225 pp, catching 583 new errors while losing 7. Yet ensembles only catch 14.12% of disagreement errors and fail almost completely (0.37%, 84 of 22,792) when all three members share the same wrong bias - all while charging 3x inference latency (7.058 ms).')
+    set_notes(s4, '[Lin Duo | 1:30-2:05] First we completed the required B3 analysis across seeds 42-44. By holding predicted answers fixed (Row B vs A), ensemble confidence alone cuts risk@90 by 0.7225 pp, catching 583 new errors while losing 7. Yet ensembles only catch 14.12% of disagreement errors and fail almost completely (0.37%, 84 of 22,792) when all three members share the same wrong bias - all while running three passes (7.058 ms mean batch-1 latency in the five-seed timing study).')
 
     # -----------------------------------------------------------------------
     # SLIDE 5: SURE Literature Baseline & Diagnosis
@@ -361,13 +363,13 @@ def build_deck():
     add_header(s5, '04 LITERATURE BASELINE & BOTTLENECK DIAGNOSIS',
                'The Original SURE Paradox: Strong on Motion Blur, Collapses on Gaussian Noise', 'Slide 5 / 11')
 
-    add_card(s5, 36, 80, 888, 66, 'Root-Cause Diagnosis of Original SURE (Li et al., CVPR 2024: RegMixup + CRL + F-SAM + SWA)', [
-        ('1. Spectral Bias of RegMixup: Pixel-level linear blending smooths high-frequency texture gradients, hiding high-frequency phase/amplitude invariance so Original SURE drops below MSP & Ensemble on Gaussian Noise 3 (36.63% vs 39.34% Acc, 61.13% risk@90).', False),
-        ('2. Feature Norm Collapse Unseen by MSP: Cosine classifier logits normalize away pre-head feature magnitude ||h(x)||_2, ignoring severe OOD energy decay.', False),
+    add_card(s5, 36, 80, 888, 66, 'SURE Reproduction (Li et al., CVPR 2024: RegMixup + CRL + SAM + SWA)', [
+        ('1. Sensitivity to Gaussian noise: SURE reached 36.63% accuracy and 61.13% risk@90 at severity 3. The ensemble reached 39.34% accuracy.', False),
+        ('2. Feature norm: The cosine classifier normalizes away ||h(x)||_2. SIRC-Norm uses that magnitude as a separate risk signal.', False),
     ], accent=RED, fill=RED_BG, title_size=10.8, body_size=9.1)
 
     add_image_fit(s5, ASSETS / 'r27-sure-paradox-en.png', 48, 152, 864, 354, border=True)
-    set_notes(s5, '[Lin Duo | 2:05-2:50] Turning to the literature baseline Original SURE, we hit a surprising paradox across 5 seeds. On Motion Blur 5 (left bars), SURE dominates Ensemble by +7.86 pp (74.85% vs 66.99%). Yet on Gaussian Noise 3 (right bars), SURE actually loses to both 3x Ensemble and Single MSP (36.63% Acc, 61.13% risk@90). Why? RegMixup blurs pixel textures cleanly without teaching frequency robustness, while the cosine head discards pre-head feature norm ||h||_2 under noise. Our Clean-APR + SIRC-Norm breaks this exact bottleneck: +13.50 pp accuracy and -14.62 pp risk@90.')
+    set_notes(s5, '[Lin Duo | 2:05-2:50] Turning to the literature baseline Original SURE, we hit a surprising paradox across 5 seeds. On Motion Blur 5 (left bars), SURE dominates Ensemble by +7.86 pp (74.85% vs 66.99%). Yet on Gaussian Noise 3 (right bars), SURE actually loses to both 3x Ensemble and Single MSP (36.63% Acc, 61.13% risk@90). The contrast motivated frequency-domain training. The cosine head normalizes the pre-head vector, so we test its magnitude separately. Our Clean-APR + SIRC-Norm breaks this exact bottleneck: +13.50 pp accuracy and -14.62 pp risk@90.')
 
     # -----------------------------------------------------------------------
     # SLIDE 6: Method Diagram & M1 / M2 / M3
@@ -379,7 +381,7 @@ def build_deck():
     add_image_fit(s6, ASSETS / 'r27-method-diagram-en.png', 48, 80, 864, 368, border=True)
 
     add_card(s6, 36, 453, 888, 54, 'Negative Efficiency Ablation Tested Alongside Mainline (M3: sure_apr_fast on Seeds 142, 242)', [
-        ('M3 replaced F-SAM/CRL with FriendlyLookSAM(period=5, alpha=0.1) + CRL=0: cut 200-epoch training time -37.80% (2.88h -> 1.79h), but degraded Clean Acc (-0.665 pp) and MSP risk@90 (+0.3213 pp), failing lossless promotion gates and remaining an honest efficiency-vs-accuracy trade-off.', False),
+        ('M3 replaced SAM with FriendlyLookSAM(period=5, alpha=0.1) + CRL=0: cut 200-epoch training time -37.80% (2.88h -> 1.79h), but degraded Clean Acc (-0.665 pp) and MSP risk@90 (+0.3213 pp), failing lossless promotion gates and remaining an honest efficiency-vs-accuracy trade-off.', False),
     ], accent=AMBER, fill=AMBER_BG, title_size=10.0, body_size=8.8)
     set_notes(s6, '[Lin Duo | 2:50-3:35] Slide 6 summarizes our two clean fixes plus one honest ablation. In training (top), M1 Clean-APR replaces half of the RegMixup auxiliary batch with 2D real-FFT amplitude mixing while preserving exact object phase P(x_i) and clean labels - adding zero extra forward passes and keeping training time at 16.57 hours vs 16.72 for SURE. At test time (bottom), M2 SIRC-Norm reads pre-head norm s2 = ||h(x)||_2 from the exact same forward pass using gates frozen on Clean Val 3,901. Now Shao Ziheng will present the 5-seed results.')
 
@@ -388,7 +390,7 @@ def build_deck():
     # -----------------------------------------------------------------------
     s7 = new_slide()
     add_header(s7, '06 MAIN 5-SEED RESULTS',
-               'Dominant Robustness Across All 12 Corruptions & Bootstrap CIs', 'Slide 7 / 11')
+               'Five-Seed Accuracy, Selective Risk and Error AUROC', 'Slide 7 / 11')
 
     add_styled_table(
         s7, 36, 84, 444, 210,
@@ -417,7 +419,7 @@ def build_deck():
 
     add_image_fit(s7, ASSETS / 'r27-corruption-comparison.png', 494, 84, 430, 326, border=True)
     add_card(s7, 494, 418, 430, 86, 'Per-Family Takeaways Across Severities 1 -> 5', [
-        ('GN-3 gains +13.50 pp Acc / -14.62 pp risk@90 vs Orig. SURE; Motion Blur 5 rises to 78.98% (from 74.85%); Fog 5 reaches 82.08% (from 79.54%). Lowest risk@90 curve across all 4 families.', False),
+        ('GN-3 gains +13.50 pp Acc / -14.62 pp risk@90 vs Orig. SURE; Motion Blur 5 rises to 78.98% (from 74.85%); Fog 5 reaches 82.08% (from 79.54%). Improves risk@90 versus SURE in 11 of 12 conditions.', False),
     ], accent=BLUE, fill=BLUE_BG, title_size=10.2, body_size=8.8)
     set_notes(s7, '[Shao Ziheng | 3:35-4:20] Across all 5 matched seeds and 600,000 corrupted test predictions, SURE-APR + SIRC-Norm raises 12-condition mean accuracy from 74.17% (Ensemble) and 75.81% (Original SURE) to 79.34%, cuts ECE-15 in half from 12.52% to 6.73%, and lowers macro risk@90 to 16.46%. Paired stratified bootstrap confirms a -5.56 pp gain over 3x Ensemble and -3.71 pp over Original SURE, while SIRC-Norm adds a statistically reliable +0.00210 AUROC boost.')
 
@@ -447,7 +449,7 @@ def build_deck():
         ('Train time -37.80% (2.88h -> 1.79h),', False),
         ('but Clean -0.665 pp & +0.321 pp MSP risk.', False),
     ], accent=AMBER, fill=AMBER_BG, title_size=10.0, body_size=8.7)
-    set_notes(s8, '[Shao Ziheng | 4:20-5:00] Efficiency was measured under a strict end-to-end CPU-to-CPU contract on RTX 5070 Ti in float32 across 196,575 requests. SURE-APR + SIRC-Norm strictly dominates the Pareto frontier: 2.912 ms Batch-1 latency vs 7.058 ms for the 3x Ensemble (-58.74%, 2.42x faster), statistically indistinguishable from Original SURE (2.935 ms), and 3.14x throughput at Batch 128. Meanwhile, M3 FriendlyLookSAM proves a clean negative trade-off: 37.8% faster training at the cost of Clean accuracy.')
+    set_notes(s8, '[Shao Ziheng | 4:20-5:00] Efficiency was measured under a strict end-to-end CPU-to-CPU contract on RTX 5070 Ti in float32 across 196,575 requests. SURE-APR + SIRC-Norm improves the latency-risk trade-off versus the ensemble: 2.912 ms Batch-1 latency vs 7.058 ms for the 3x Ensemble (-58.74%, 2.42x faster), with the latency difference versus SURE (2.935 ms) spanning zero, and 3.14x throughput at Batch 128. Meanwhile, M3 FriendlyLookSAM proves a clean negative trade-off: 37.8% faster training at the cost of Clean accuracy.')
 
     # -----------------------------------------------------------------------
     # SLIDE 9: Error & High-Confidence Safety Analysis
@@ -474,10 +476,10 @@ def build_deck():
         ('   - Compared to Orig. SURE, high-confidence volume (>=0.95) grows', False),
         ('     from 7,089 to 11,848 predictions while errors drop (1,611 -> 1,386),', False),
         ('     cutting hc95 error rate nearly in half: 22.73% -> 11.70%.', True),
-        ('2. Feature-Norm Ranking Detects Collapsed Embeddings:', True),
-        ('   - Pre-head ||h(x)||_2 shrinks under uncalibrated OOD noise; SIRC-Norm', False),
-        ('     separates genuine ID errors cleanly (AUROC +0.00210 vs MSP alone)', False),
-        ('     and flags unrecoverable samples like #50028 at 96.1% risk percentile.', False),
+        ('2. Feature-Norm Risk Ranking:', True),
+        ('   - SIRC-Norm adds the pre-head norm to the risk score.', False),
+        ('   - Error AUROC rises by 0.00210 over Clean-APR with MSP.', False),
+        ('   - Example 50028 ranks at the 96.1st risk percentile.', False),
     ], accent=TEAL, fill=TEAL_BG, body_size=9.6)
 
     add_card(s9, 490, 286, 434, 214, 'Physical Failure Boundary Under Extreme SNR Loss', [
@@ -488,7 +490,7 @@ def build_deck():
         ('2. Ranking Gate vs Hard Logit Threshold:', True),
         ('   - SIRC-Norm modifies the selective risk score R_SIRC(x) rather than', False),
         ('     rewriting softmax logits, so raw hc95 counts match sure_apr_msp.', False),
-        ('   - Fixed-threshold alerting should threshold R_SIRC directly, not MSP.', False),
+        ('   - Deployment would require validating a fixed threshold.', False),
     ], accent=RED, fill=RED_BG, body_size=9.6)
     set_notes(s9, '[Shao Ziheng | 5:00-5:35] Looking inside the errors explains both wins and physical limits. Across all 600,000 corrupted events, our high-confidence >=95% acceptance rises from 303k to 331k while errors shrink, cutting error rate to 1.94% vs 7.80% for Deep Ensemble. On Gaussian Noise 3, the >=95% error rate halves from 22.73% to 11.70%. Honestly, when noise severity reaches level 5 and destroys image phase itself, accuracy caps at 35.25% because spectral phase retention has no geometry left to rescue.')
 
@@ -523,9 +525,9 @@ def build_deck():
         ('     outside Round 27 5-seed verification and left for future work.', False),
     ], accent=NAVY_MID, fill=CARD_BG, body_size=9.7)
 
-    add_card(s10, 490, 300, 434, 202, '4. Internal Validity & Historical Disclosure Controls', [
-        ('Safeguards Enforced Against Confirmation Bias:', True),
-        ('   - Historical 12 domains disclosed explicitly; zero test-set tuning.', False),
+    add_card(s10, 490, 300, 434, 202, '4. Historical Benchmark and Model Selection', [
+        ('Evaluation Scope:', True),
+        ('   - The 12 historical conditions informed the diagnosis and phase promotion.', False),
         ('   - Negative outcomes (Phase 0 SIRC-Centroid +0.062 pp, Phase 1 M3', False),
         ('     -0.665 pp Clean, and Rounds 18-26 failures) preserved in full.', False),
         ('   - Final audit re-computes every metric directly from checkpoints.', True),
@@ -571,7 +573,7 @@ def build_deck():
     add_card(s11, 36, 352, 888, 150, 'Zero-Tolerance Independent Recomputation Audit (phase2-audit-20261206.json -> PASS)', [
         ('- Provenance: All 5 matched seeds (142..542) pass clean_training_only=True, test_data_used=False, split SHA-256, initial weight SHA-256, and val replay <= 1e-12.', True),
         ('- Metrics Audit: Recomputed all 195 rows of metrics.csv from raw best.pt + Clean Val SIRC gates -> max float diff = 0.0, integer mismatches = 0.', False),
-        ('- Timing Audit: Re-aggregated all 196,575 timing requests on RTX 5070 Ti -> max diff = 0.0.  Deliverables, 7 core arXiv PDFs & scripts in docs/ & scripts/.', False),
+        ('- Timing Audit: Re-aggregated all 196,575 timing requests on RTX 5070 Ti -> max diff = 0.0.  Submission files, source and evidence are indexed in docs/course/README.md.', False),
     ], accent=AMBER, fill=AMBER_BG, title_size=11.0, body_size=9.5)
     set_notes(s11, '[Shao Ziheng | 6:05-6:30] To conclude: by diagnosing why ensembles fail on shared errors and why Original SURE fails on high-frequency Gaussian noise, Clean-APR + SIRC-Norm delivers 79.34% corruption accuracy and 16.46% risk@90 in a single 2.912 ms forward pass - beating a 3x Ensemble by 5.56 pp risk and 2.42x speed, with every metric independently re-verified to 0.0 difference. Thank you, and we welcome your questions.')
 
@@ -660,7 +662,7 @@ def build_deck():
 
     add_card(a3, 490, 86, 434, 416, 'Why B3 Course Baseline Led Directly to Round 27', [
         ('Bridging Course Baselines to Literature Improvements:', True),
-        ('   - Standard B3 Ensembles scale cost linearly (3x latency, 3x VRAM)', False),
+        ('   - Standard B3 Ensembles scale cost linearly (three backbone passes)', False),
         ('     while hitting diminishing returns on unanimous mistakes.', False),
         ('   - Single-pass Original SURE solved part of calibration & blur', False),
         ('     robustness (ECE 12.52% -> 8.13%), but introduced the Gaussian noise', False),
@@ -727,19 +729,21 @@ def build_deck():
     add_card(a5, 36, 298, 888, 204, 'Hardware Measurement & Independent Audit Contract (scripts/audit_round27.py)', [
         ('1. End-to-End CPU-to-CPU Timing Protocol:', True),
         ('   - GPU: NVIDIA GeForce RTX 5070 Ti Laptop GPU | Precision: float32, autocast=False, cudnn.allow_tf32=False, cudnn.deterministic=True.', False),
-        ('   - Boundary: CPU uint8 (3,32,32) -> GPU normalization & forward -> CPU (prediction, risk_score); 200 balanced imgs x 13 domains x 3 passes = 196,575 requests.', False),
+        ('   - Boundary: CPU uint8 (3,32,32) -> GPU normalization & forward -> CPU (prediction, risk_score); 196,575 requests across 5 methods, 5 seeds and 3 repeats (2,600 batch-1 plus 21 batch-128 requests each).', False),
         ('   - Training wall-clock for 5-seed SURE-APR (16.57 h, mean 3.31 h) matches Original SURE (16.72 h) with zero inference penalty.', False),
         ('2. Zero-Trust Recomputation Invariants (phase2-audit-20261206.json -> "pass": true):', True),
         ('   - Max metric float diff across all 195 rows = 0.0  |  Max SIRC gate diff = 0.0  |  Integer mismatches = 0  |  Max timing diff = 0.0.', True),
     ], accent=TEAL, fill=TEAL_BG, body_size=9.3)
     set_notes(a5, '[Q&A Appendix A5] Full per-seed provenance, training hours (16.57 h total vs 16.72 h Orig. SURE), CPU-to-CPU GPU timing protocol, and independent audit verification results.')
 
-    prs.SaveAs(str(OUT_PPTX))
+    prs.SaveAs(str(output))
     prs.Close()
     ppt_app.Quit()
     time.sleep(0.5)
-    print(f'Saved English 16-slide PPTX: {OUT_PPTX}')
+    print(f'Saved English 16-slide PPTX: {output}')
 
 
 if __name__ == '__main__':
-    build_deck()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=OUT_PPTX)
+    build_deck(parser.parse_args().output)

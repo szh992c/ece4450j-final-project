@@ -7,9 +7,9 @@ Updated: 2026-12-06 | Format: **11 Main Slides (7:00) + 5 Hidden Q&A Appendix Sl
 - **Part I — Problem, Protocol, Baselines & Bottleneck Method (Slides 1–6, ~3:35 | Lin Duo)**:
   - Slide 1 (`0:25`): Title, Core Claim & Headline Metrics (`1x` Single Model vs `3x` Ensemble)
   - Slide 2 (`0:35`): Problem Motivation & High-Confidence Corruption Failures (`r27-corruption-cases-en.png`)
-  - Slide 3 (`0:30`): Leakage-Safe Split Contract (`38,992 / 3,901`), Historical Domain Disclosure & Justified Proposal Evolution
+  - Slide 3 (`0:30`): Clean train/validation split (`38,992 / 3,901`), proposal revisions and the historical CIFAR-10-C benchmark used in the phase promotion decision
   - Slide 4 (`0:35`): Course B3 Baseline: What 3-Member Deep Ensemble Buys (Disagreement `14.12%` vs Unanimous `0.37%`) & Its `3x` Cost
-  - Slide 5 (`0:45`): Literature Baseline (`Original SURE`) & Core Diagnosis: The Frequency-Noise Paradox (`r27-sure-paradox-en.png`)
+  - Slide 5 (`0:45`): SURE reproduction and the observed performance gap between motion blur and Gaussian noise (`r27-sure-paradox-en.png`)
   - Slide 6 (`0:45`): Proposed Solution: `M1 Clean-APR` + `M2 SIRC-Norm` (`0` extra test passes) & `M3` Ablation (`r27-method-diagram-en.png`)
 - **Part II — Quantitative Results, GPU Efficiency, Error Boundaries & Conclusion (Slides 7–11, ~3:25 | Shao Ziheng)**:
   - Slide 7 (`0:45`): Main 5-Seed Results & Paired Stratified Bootstrap CIs (`r27-corruption-comparison.png`)
@@ -17,6 +17,7 @@ Updated: 2026-12-06 | Format: **11 Main Slides (7:00) + 5 Hidden Q&A Appendix Sl
   - Slide 9 (`0:35`): Error Mechanism & High-Confidence Safety (`hc95` `22.73% -> 11.70%` on `gaussian_noise-3`) + High-Noise Phase Boundary
   - Slide 10 (`0:30`): Limitations, Clean Trade-Off (`-0.166 pp`), Fixed Threshold vs Ranking & Scope Validity Threats
   - Slide 11 (`0:25`): Conclusion, Independent Recomputation Audit (`0.0` Diff) & Reproducibility Package
+  - `0:30` buffer for transitions or overrun. Confirm pacing in a timed rehearsal.
 - **Hidden Appendix for Q&A (Slides 12–16, `Hidden = True` in PowerPoint Show Mode, Included in `presentation.pdf`)**:
   - Appendix A1 (Slide 12): Phase 0 Zero-Training SIRC Gate Ablation (`SIRC-Norm` vs rejected `SIRC-Centroid`)
   - Appendix A2 (Slide 13): Complete 12-Condition Per-Corruption & Severity Quantitative Table

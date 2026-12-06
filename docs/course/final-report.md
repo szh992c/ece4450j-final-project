@@ -1,87 +1,136 @@
-# 腐败偏移下的选择性图像分类与瓶颈突破：从三成员集成到 Clean-APR + SIRC-Norm
+# Selective Image Classification under Corruption
 
-日期：2026-12-06 | 成员：Lin Duo（524370910195）、Shao Ziheng（524370910255） | 课题：IntroML Final Project（B3 主线与 Round 27 收官研究）
+ECE4450J Introduction to Machine Learning, Track B3. December 6, 2026.
 
-## 1. 问题定义、评估契约与数据防泄露架构
+Duo Lin (524370910195) and Ziheng Shao (524370910255)
 
-部署在真实视觉环境中的图像分类系统不仅面临模糊、雾霾、压缩与传感器噪声等分布偏移（corruption shift），更致命的是当模型失准时仍给出极高置信度（例如最大预测概率 `MSP ≥ 0.95` 的“高置信错误”，Silent Failure）。遵循课程 B3 题目要求，本项目以同一 `ResNet-18` 主干在 CIFAR-10 与历史 CIFAR-10-C 测试域上研究选择性分类（Selective Prediction）：模型既要保持高准确度与概率校准，更必须通过风险排序 `R(x)` 将高风险错误样本留在拒绝区间，降低高覆盖下的错误率。
+## Abstract
 
-全实验严格执行**训练/校准/测试零泄露物理隔离**：原始 CIFAR-10 50,000 张训练图首先经 `pHash + dHash` 感知去重聚类与 88.9% 近似重复族分组，隔离出互不交叉的 **Clean Train（38,992 张）** 与 **Clean Val（3,901 张）**（剩余家族样本隔离不入集）；所有训练与超参数／后处理门控校准参数完全锁定在这两份干净切分上，并通过 SHA-256 哈希写入 `training-ids.npz` 与审计清单。测试集合涵盖 CIFAR-10 Clean Test（10,000 张）及 4 类公开基准腐败×3 级严重度（`gaussian_noise`、`motion_blur`、`fog`、`jpeg_compression` 的 severity 1/3/5，共 12 个测试条件；单种子 12 万条、五种子合计 60 万条测试事件）。所有方法在主指标 `Accuracy`、`ECE-15`、`Error AUROC`、`AURC` 与给定覆盖度风险 `risk@80 / risk@90 / risk@95` 下对齐比较。需明确披露：上述 4 类 CIFAR-10-C 域系课题中后期对照历史工作区测试集（非新采样域），故我们在机制研发中严禁使用任何测试域统计量或腐败调参。
+Can an image classifier recognize unreliable predictions under corruption without running an ensemble? A fixed-answer study found that three-member ensemble scores helped most when members disagreed. We then adapted a single-model SURE baseline using clean-image amplitude mixing (Clean-APR) and a feature-norm risk score (SIRC-Norm). Over five matched seeds and 12 previously examined CIFAR-10-C conditions, the combined method reached 79.344% mean accuracy, 0.87881 error AUROC and 16.460% error among predictions accepted at 90% coverage. Risk fell by 5.5628 percentage points relative to the three-member ensemble (95% paired interval [-5.7343, -5.3931]). Mean end-to-end batch-1 GPU latency was 2.912 ms versus 7.058 ms. Clean-APR drove most of the risk reduction, while SIRC-Norm improved error ranking with one backbone pass.
 
-## 2. 方法演进：课程 B3 基线、SURE 瓶颈诊断与 Round 27 方案
+## 1. Problem, data and exploratory analysis
 
-### 2.1 B3 课程基线：三成员深度集成的机理与三倍代价
+The input is a 32-by-32 RGB image. At inference, a CIFAR-adapted ResNet-18 [10] predicts one of ten classes and assigns a risk score that can support abstention. Error detection treats an incorrect top-1 prediction as the positive class. We report accuracy, 15-bin expected calibration error (ECE), error-detection AUROC, and the risk-coverage curve. Risk at 90% coverage (risk@90) is the error fraction among the 90% of predictions with the lowest risk. AURC is the area under that curve. Coverage is imposed within each test condition for comparison. A deployed system would need to validate its operating threshold separately.
 
-首先沿 B3 课题直接复现标准训练基线 **Single MSP（1×）** 与 **3-Member Deep Ensemble（3×，Lakshminarayanan et al., 2017）**。三种子（42、43、44）三成员对照拆解出集成收益的真实来源：在“固定成员投票答案不变（B）仅将单模型自信度替换为集成均值自信度”时，`risk@90` 从单模型 `23.8611%` 降至 `23.1435%`（配对 2,000 次分层 bootstrap `B−A = −0.7225 pp`，95% CI `[−0.8241, −0.6203] pp`，`583` 条新拦截错误仅换取 `7` 条新漏判），而 `AUROC` 从 `0.82395` 升至 `0.84774`；全集成均值概率预测（C）进一步降低 `risk@90` 至 `22.8222%`。然而拆解表明：三成员主要对分歧样本有效（分歧错判被拦截 `14.12%` = `1,644 / 11,646`），对三成员一致看错的高置信盲区仅拦截 `0.37%`（`84 / 22,792`）；且完整推理需要 `3×` 显存与延迟（单卡批 1 实测 `7.058 ms` vs 单模型 `2.737 ms`）。
+CIFAR-10 [1] supplies the training labels and 10,000 clean test images. CIFAR-10-C [2] applies corruptions to those test originals while keeping their labels. We study Gaussian noise, motion blur, fog and JPEG compression at severities 1, 3 and 5. Each condition has 10,000 views. The five-seed comparison therefore includes 50,000 clean and 600,000 corrupted prediction events per method, with repeated views of the same originals. Inputs are scaled to [-1, 1]. Training uses random cropping and horizontal flipping. Evaluation uses the fixed image views. We compute metrics per condition and seed before equally weighting the 12 corruption conditions.
 
-### 2.2 文献基线（SURE）及其“模糊强、噪声弱”核心瓶颈诊断
+The original B3 study stratified the 50,000 CIFAR-10 training originals into classifier training (40,000), reliability training (6,000) and validation (4,000). The latter two sets contain 600 and 400 originals per class, respectively. The frozen classifier nevertheless made only 296/6,000 and 180/4,000 errors, so the error label is imbalanced even with balanced classes. On the reliability-training split, Spearman correlations were about -0.9998 between maximum softmax probability (MSP) and entropy and 0.9578 between MSP and the top-two margin. These correlations motivated testing complementary signals and reporting error AUROC alongside accuracy and calibration.
 
-为以 `1×` 推理代价挑战 `3×` 集成，我们引入近年单模型选择性分类强基线 **SURE**（Li et al., CVPR 2024：在交叉熵基础上叠加 `RegMixup`（Beta(10,10)）+ 置信度排序损失 `CRL` + 锐度感知优化 `F-SAM(ρ=0.05)` + `SWA`）。在匹配五种子（`142, 242, 342, 442, 542`）下，Original SURE 在整体指标与运动模糊上远超 Deep Ensemble（例如 `motion_blur-5` 准确率 `74.854%` vs `66.992%`），但我们在诊断中揭示了一个严重瓶颈：**高强高频高斯噪声下 Original SURE 反而全面退化并低于 Single MSP 与 Deep Ensemble**。在 `gaussian_noise-3` 上，Original SURE 准确率仅 `36.630%`（低于 Deep Ensemble `39.336%` 与 Single MSP `38.422%`），`risk@90` 高达 `61.129%`（劣于 Deep Ensemble `58.902%` 与 Single MSP `59.780%`）。机理剖析指向两处根因：（1）`RegMixup` 的像素空间线性加权平滑了局部高频梯度，削弱了网络对白噪声相位失真的判别力，同时未引入频域振幅不变性约束；（2）纯依赖 `softmax` 最大概率（`MSP`）衡量风险，在高频纹理淹没语义时无法感知主干倒数第二层特征向量的能量坍塌（特征范数下降）。
+The later five-seed comparison used the Round 16 split with 38,992 clean training images and 3,901 clean validation images. Perceptual near-duplicate grouping constrained the split, and excluded groups stayed outside both partitions. Train and validation identifiers and starting weights were bound by SHA-256. Training inputs were derived from clean originals, checkpoint selection used accuracy on clean validation, and SIRC-Norm parameters used clean validation features. CIFAR-10-C informed the noise diagnosis and the staged decision to expand Clean-APR after the two-seed comparison. We therefore interpret the five-seed results as paired comparisons on a historical benchmark.
 
-### 2.3 Round 27 改进机制与效率消融
+<!-- pagebreak -->
 
-围绕“零额外测试推理次数（保持 `1×`）且严格仅用 Clean Train/Val”原则，我们在 Round 27 提出两项紧扣瓶颈的主机制与一项负结果效率消融：
+## 2. Experiment 1. Does ensemble scoring detect errors on fixed answers?
 
-- **M1（训练期）：Clean-APR 2D 频域振幅-相位重组**（灵感自 APR, Chen et al., ICCV 2021）。在不增加任何前向/反向次数的前提下，将 SURE 原辅助批中 50% 样本保留为 `RegMixup`，另外 50% 替换为干净样本间的 `Clean-APR`：在二维实数离散傅里叶变换（`rfft2`）下严格保留原样本相位谱 `P(x_i)` 与原标签 `y_i`，仅将振幅谱与干净伙伴图像按 `α ~ U(0, 1)` 线性混合后逆变换回像素域，迫使主干学习对高频振幅扰动不敏感、依赖物体结构相位的鲁棒表示。
-- **M2（测试后处理）：SIRC-Norm 零额外前向双评分机制**（灵感自 SIRC, Xia & Bouganis, ACCV 2022）。在 `ResNet-18` 单次前向中同时读出 `logits z` 与全局平均池化特征 `h(x)`，无需额外计算图或样本增强，仅根据特征 L2 范数 `s2(x) = ||h(x)||_2` 构造风险分数 `R_SIRC(x) = max(1 - MSP(x), 1e-12) * (1 + exp(clip(-a * (s2(x) - b), -30, 30)))`；其中门控 `(a, b) = (1/sigma_val, mu_val - sigma_val)` **严格冻结于 3,901 张 Clean Val**。该设计完全不改变类别预测结果与 Clean 端高置信序关系。
-- **M3（负结果对照消融）：FriendlyLookSAM + ELogitNorm（`sure_apr_fast`）**。为探索训练降本与温度无关门控替代 `CRL`，在 `142, 242` 双种子上测试周期式 `FriendlyLookSAM(period=5, alpha=0.1)` 并移除 `CRL` 损失，作为效率与精度权衡的诚实消融。
+Three independently trained ResNet-18 members (seeds 42, 43 and 44) used the original B3 data split and 200 epochs per member. Standard single-model confidence is the highest predicted class probability [3]. A deep ensemble averages the three predictive distributions [4]. To isolate scoring, we fixed the answers and error labels to those of seed 42 and averaged the three members' probabilities for each of its chosen classes. The full ensemble could also change the predicted class.
 
-## 3. 实验设计与 Proposal 演进说明
+Table 1. Original B3 comparison, averaged over 12 corruption conditions.
 
-依据 `IntroML-FinalProject.pdf` 允许基于合理依据调整开题计划的规定，本项目在 `2026-11-17` 开题报告（原拟探索单卡不确定性度量并对照 B3 Deep Ensemble）基础上完成了两次紧扣证据的演进：先以 Round 16 确立文献强基线 `Original SURE` 与 `3× Ensemble` 的跨种子基线对照；再针对 Round 18–26 多项失败诊断（例如特征融合分类头在历史腐败域失稳等）与 SURE 高斯噪声瓶颈，于 Round 27 设计了“Phase 0 冻结权重零训练评估 SIRC 变体 → Phase 1/2 五种子配对重训 + GPU 统一计时 + M3 消融”三阶段递进方案。
+| Method | Accuracy | Error AUROC | ECE | Risk@90 |
+| --- | --- | --- | --- | --- |
+| Single-model MSP | 72.3792% | 0.82395 | 18.6442% | 23.8611% |
+| Fixed answer, ensemble score | 72.3792% | 0.84774 | 11.9290% | 23.1435% |
+| Full three-member ensemble | 73.4475% | 0.83328 | 13.0374% | 22.8222% |
 
-全部五种子（`142, 242, 342, 442, 542`）均复刻各自原始初始化权重（经 SHA-256 与 `round14` 权重指纹逐字节核验一致），使用相同的 200 轮优化总预算（SURE-APR 五种子总训练 `59,657.9 s = 16.57 h`，均值 `3.31 h`，略低于 Original SURE `16.72 h`）。配对统计检验在 Clean Test（`50,000` 事件）与 12-Condition CIFAR-10-C（`600,000` 事件）上采用条件内按种子分层的 2,000 次配对 bootstrap（固定随机种子 `20261205`）；硬件延迟在本地单张 **NVIDIA RTX 5070 Ti Laptop GPU**（`float32`、禁用自适应基准漂移，计入真实 CPU 张量上传至 GPU 与回传 CPU 风险分数全端到端耗时，共 `196,575` 次调用）统一测得。
+At equal coverage, fixed-answer scoring reduced risk by 0.7225 percentage points (95% class-stratified paired bootstrap interval [-0.8241, -0.6203], 2,000 draws). Among seed 42's 10,702 wrong predictions with MSP at least 0.95, it newly rejected 583 and newly accepted seven. The full ensemble corrected 4,091 errors and introduced 2,809 new ones. Rotating the principal model across all three seeds, ensemble scoring rejected 1,644 of 11,646 high-confidence error events with member disagreement (14.12%) and 84 of 22,792 where all three agreed on the wrong class (0.37%). This explains why an additional confidence signal is worth testing even with an ensemble.
 
-## 4. 五种子核心实验结果、GPU 帕累托分析与消融证据
+![Risk-coverage curves for the original B3 models](assets/ensemble-risk-coverage.png)
 
-### 4.1 主实验定量对比（Clean 与 12-Condition CIFAR-10-C）
+Figure 1. Original B3 risk-coverage curves for clean CIFAR-10 and Gaussian noise severity 3. A lower curve indicates fewer accepted errors at the same coverage. The reliability-model baselines RM-Clean and RM-Augmented are shown for context.
 
-表1. 五种子匹配基线（142, 242, 342, 442, 542）在 Clean CIFAR-10（50,000 事件）与 12-Condition CIFAR-10-C（600,000 事件）上的综合表现对比。
+<!-- pagebreak -->
 
-| 方法（推理倍数） | Clean Acc / risk@90 | 12-Cond Acc | ECE-15 / AUROC | 12-Cond risk@90 | 高斯噪声 3 Acc / risk@90 |
+## 3. Experiment 2. Can a clean-trained, single-pass model reduce selective risk?
+
+The November 17 proposal planned a single-model confidence baseline and an ensemble comparison. The fixed-answer study established the ensemble's scoring benefit and its difficulty with shared errors. We then examined SURE [5], a single-model literature baseline. Our Round 16 reproduction uses cross-entropy, RegMixup, a correctness-ranking loss (CRL), sharpness-aware minimization (SAM, radius 0.05) and stochastic weight averaging (SWA). It reached 74.854% accuracy on motion blur severity 5 versus 66.992% for the ensemble. On Gaussian noise severity 3, SURE achieved 36.630%, below both MSP (38.422%) and the ensemble (39.336%). This contrast motivated a frequency-domain intervention. The cosine classifier normalizes the pooled feature vector, which also motivated testing its pre-head norm as a separate error signal.
+
+**Clean-APR.** Inspired by amplitude-phase recombination [6], we replace half of SURE's auxiliary RegMixup batch with amplitude-mixed views. For each replaced image, we retain its phase and label, interpolate its Fourier amplitude with a clean training partner's amplitude using a uniform mixing weight, then invert the transform. The auxiliary batch size and number of forward calls stay fixed.
+
+**SIRC-Norm.** Following SIRC [7], we obtain the logits and pooled feature vector from the same forward pass. For feature norm s, the risk score is max(1 - MSP, 10 to the power of -12) multiplied by 1 + exp(clip(-a(s - b), -30, 30)). The clean validation norm mean and standard deviation set a = 1/std and b = mean - std. Scoring changes the ordering used for abstention. Class predictions and the original softmax probabilities are preserved.
+
+**Controls.** We compare Clean-APR with MSP scoring against SURE to measure the augmentation change. We then compare SIRC-Norm with MSP on the same Clean-APR checkpoint to isolate re-ranking. The five seeds were 142, 242, 342, 442 and 542. Matching seeds, initial weights for the relevant training runs, split and 200-epoch budget supported paired comparisons. A two-seed efficiency ablation jointly substituted FriendlyLookSAM [8, 9] and removed CRL. It retained the cosine head.
+
+Table 2. Five-seed mean performance. Except for clean accuracy, all metrics summarize the 12 historical corruption conditions.
+
+| Method (passes) | Clean accuracy | Corrupt accuracy | Error AUROC | ECE | Risk@90 |
 | --- | --- | --- | --- | --- | --- |
-| `r16_msp` (1x) | 94.728% / 1.718% | 72.625% | 18.767% / 0.82174 | 23.589% | 38.422% / 59.780% |
-| `r16_ensemble` (3x) | 95.548% / 1.207% | 74.165% | 12.518% / 0.83328 | 22.023% | 39.336% / 58.902% |
-| `r16_sure` (1x 文献) | 95.800% / 1.013% | 75.813% | 8.128% / 0.86205 | 20.169% | 36.630% / 61.129% |
-| `sure_apr_msp` (1x M1) | 95.634% / 1.040% | 79.344% | 6.725% / 0.87671 | 16.475% | 50.128% / 46.573% |
-| **`sure_apr_sirc_norm` (1x)** | 95.634% / 1.089% | **79.344%** | **6.725% / 0.87881** | **16.460%** | **50.128% / 46.509%** |
+| Single-model MSP (1) | 94.728% | 72.625% | 0.82174 | 18.767% | 23.589% |
+| Deep ensemble (3) | 95.548% | 74.165% | 0.83328 | 12.518% | 22.023% |
+| Original SURE (1) | 95.800% | 75.813% | 0.86205 | 8.128% | 20.169% |
+| Clean-APR with MSP (1) | 95.634% | 79.344% | 0.87671 | 6.725% | 16.475% |
+| Clean-APR + SIRC-Norm (1) | 95.634% | 79.344% | 0.87881 | 6.725% | 16.460% |
 
-表1与图1清楚证明了 **Clean-APR + SIRC-Norm** 的协同突破：
+The combined method reduced risk@90 by 3.7094 percentage points versus original SURE (95% CI [-3.8377, -3.5920]) and 5.5628 points versus the ensemble ([-5.7343, -5.3931]). SIRC-Norm added 0.00210 error AUROC over Clean-APR with MSP ([+0.00166, +0.00253]). Its incremental risk@90 difference was -0.0154 points ([-0.0450, +0.0093]). Intervals use 2,000 paired draws of near-duplicate groups with stratification and bootstrap seed 20261205. They quantify image-level uncertainty for the evaluated checkpoints.
 
-1. **全面突破高斯噪声瓶颈而不损模糊优势**：`sure_apr_sirc_norm` 在最困难瓶颈域 `gaussian_noise-3` 上将准确率从 Original SURE 的 `36.630%` 大幅提升至 **`50.128%`（`+13.498 pp`）**，高置信 `MSP ≥ 0.95` 错误率由 Original SURE 的 `22.725%`（`1,611 / 7,089`）腰斩至 **`11.698%`（`1,386 / 11,848`）**（对比 `r16_ensemble` 仅 `39.336%` 且 `hc95` 错误率高达 `40.833%`），`risk@90` 从 `61.129%` 骤降至 **`46.509%`（`−14.620 pp`）**，AUROC 达 `0.78206`（`+0.06005`）。与此同时，`motion_blur-5` 准确率进一步由 `74.854%` 提至 `78.976%`（`risk@90` `20.467% → 16.384%`），`fog-5` 由 `79.544%` 提至 `82.080%`。
-2. **12-Condition 宏观显著胜出（2,000 次分层 Bootstrap 检验）**：在 600,000 次腐败测试上，`sure_apr_sirc_norm` 以 **`79.344%` 准确率** 与 **`16.460%` `risk@90`** 刷新记录：较 `3× Deep Ensemble` 在 `risk@90` 上降低 **`−5.5628 pp`（95% CI `[−5.7343, −5.3931] pp`）**、AUROC 提升 **`+0.04552`（`[+0.04313, +0.04786]`）**、ECE-15 降至约一半（`12.518% → 6.725%`）；较 `Original SURE` 在 `risk@90` 上降低 **`−3.7094 pp`（`[−3.8377, −3.5920] pp`）**、AUROC 提升 **`+0.01676`（`[+0.01509, +0.01841]`）**；且 `SIRC-Norm` 相对仅使用 Clean-APR 的 `sure_apr_msp` 稳定改善 `Error AUROC` **`+0.00210`（`[+0.00166, +0.00253]`）**。
+![Selective risk by corruption and severity](assets/r27-corruption-comparison.png)
 
-![图1：Round 27 腐败鲁棒性与选择性风险对比](assets/r27-corruption-comparison.png)
+Figure 2. Five-seed risk@90 across four corruption families at severities 1, 3 and 5. On fog severity 1, SURE retains the lower risk@90 (1.10% versus 1.19%). The largest accuracy gain is on Gaussian noise severity 3 (Table 3).
 
-图1. 五种子下四项 CIFAR-10-C 腐败条件不同严重度对 `risk@90` 的影响：Original SURE 在高斯噪声 3 级上明显劣于 Single MSP，而 SURE-APR + SIRC-Norm 在全部 4 类腐败域保持全局最低风险。
+Table 3. Accuracy (%) by severity, shown as original SURE / Clean-APR + SIRC-Norm.
 
-### 4.2 GPU 真实延迟帕累托前沿与 M2 / M3 消融结论
-
-![图2：GPU 推理延迟与 risk@90 帕累托前沿](assets/r27-latency-pareto.png)
-
-图2. RTX 5070 Ti 单卡 `float32`（CPU 输入到 CPU 分数）帕累托前沿：`sure_apr_sirc_norm` 在单次推理下以 `2.912 ms` 延迟与 `3.14×` 吞吐全面统治 3× 深度集成。
-
-表2. Phase 2 统一 RTX 5070 Ti GPU 推理耗时统计（196,575 次调用）与 Phase 0 / Phase 1 关键消融汇总。
-
-| 模型 / 消融对照 | Batch 1 (p95) | Batch 128 吞吐 / 显存 | 核心对比与消融判定结论 |
+| Corruption | Severity 1 | Severity 3 | Severity 5 |
 | --- | --- | --- | --- |
-| `r16_msp` (1x) | 2.737 ms (4.057) | 17.346 ms / 7,142.7 img/s (431.6 MiB) | 最快基线；12-Cond risk@90 = 23.589%，高置信失败严重 |
-| `r16_ensemble` (3x) | 7.058 ms (10.220) | 54.964 ms / 2,256.0 img/s (518.6 MiB) | 3x 计算开销，12-Cond risk@90 = 22.023%（被单模型全面支配） |
-| `r16_sure` (1x) | 2.935 ms (4.646) | 17.731 ms / 6,989.0 img/s (431.6 MiB) | 与 M1+M2 配对 b1 差 -0.0230 ms（CI 含 0，无显著开销） |
-| **`sure_apr_sirc_norm` (1x)** | **2.912 ms (4.327)** | **17.487 ms / 7,091.4 img/s (463.6 MiB)** | **较 3x 集成加速 2.42x（-4.1460 ms）、吞吐 3.14x、AURC 0.08191** |
-| Phase 0: Norm vs Centroid | -- | -- | 冻结 r16_sure：SIRC-Norm 降 -0.0685 pp，Centroid 升 +0.0619 pp（淘汰） |
-| Phase 1 M3: `sure_apr_fast` | -- | -- | 2 种子：训练降 37.80%（2.88h->1.79h），但 Clean 降 -0.665 pp（未代主线） |
+| Gaussian noise | 79.25 / 85.48 | 36.63 / 50.13 | 25.69 / 35.25 |
+| Motion blur | 93.00 / 93.40 | 81.61 / 84.52 | 74.85 / 78.98 |
+| Fog | 95.65 / 95.53 | 94.00 / 94.06 | 79.54 / 82.08 |
+| JPEG compression | 89.29 / 90.13 | 83.16 / 84.35 | 77.07 / 78.24 |
 
-此外，在 Phase 2 `sure_apr` 五种子上直接注入 Phase 0 `SIRC-Centroid` 对比进一步印证其劣化（AUROC `0.87881 → 0.87525`，`risk@90` `16.460% → 16.528%`），证明“简单无中心化特征范数”在干净验证集下鲁棒性高于类质心距离。同时，M3 (`FriendlyLookSAM + CRL=0`) 的负结果诚实保留了训练速度与精度间的明确边界。
+<!-- pagebreak -->
 
-## 5. 局限性与有效性威胁
+## 4. Error analysis and inference cost
 
-1. **干净集微幅权衡**：虽然 12-Condition `risk@90` 大幅领先 `3.71 pp`，但在 Clean CIFAR-10 上 `sure_apr_sirc_norm` 准确率（`95.634%`）略低于 Original SURE（`95.800%`，`−0.166 pp`），Clean `risk@90` 亦高 `0.0756 pp`（95% CI `[−0.0133, +0.1799] pp`，跨过 0，说明高置信区间略有振幅混合平缓效应），但仍优于 `r16_ensemble`（Acc `95.548%`，`risk@90 = 1.207%`，AUROC 高 `+0.00776`）。
-2. **固定阈值 `hc95` 与连续排序的差异**：`SIRC-Norm` 改变特征门控下的选择性排序（`AUROC` / `risk@90`），并不改写分类预测头输出的原始 `MSP`，因此依赖固定概率门槛的 `hc95_error_rate` 由 `Clean-APR` 主导降低（在 `12-Condition` 维持约 `1.942%`，在 `gaussian_noise-3` 降至 `11.698%`）。极端高噪（如 `gaussian_noise-5`，Clean-APR 准确率 `35.246%`、`risk@90 = 62.558%`）下相位信息被重度破坏，频域振幅重组仍受物理信噪比上限约束。
-3. **测试范围与历史域边界**：当前五种子对照聚焦于单一 `ResNet-18` 与历史基准确定的 4 类×3 级共 12 个 CIFAR-10-C 条件；其余 11 类 CIFAR-10-C 腐败与跨数据集（CINIC/STL-10）尚未纳入 Round 27 五种子实测。此外，Round 18–26 多项失败实验已完整归档为负诊断基线。
+On Gaussian noise severity 3, Clean-APR raised accuracy from 36.630% to 50.128%. With SIRC-Norm, risk@90 fell from 61.129% to 46.509%. The fraction of high-confidence predictions (MSP at least 0.95) that were wrong fell from 1,611/7,089 (22.725%) to 1,386/11,848 (11.698%). This fixed-MSP change comes from training. SIRC-Norm re-ranks the same predictions. On Gaussian noise severity 5, 35.246% accuracy and 62.558% risk@90 show that substantial risk remains under extreme corruption.
 
-## 6. 复现性、独立审计与 AI 使用摘要
+![Observed CIFAR-10 and CIFAR-10-C examples using seed 142](assets/r27-corruption-cases-en.png)
 
-项目坚持“产物驱动与独立复算”原则。`scripts/audit_round27.py` 以完全独立路径重新校验了全部 `sure_apr` 五种子切分 SHA-256（`clean_training_only=true`, `test_data_used=false`）、逐样本 `best.pt` 验证集重放误差（`1e-12` 精度）、**`195` 条 `metrics.csv` 评估行（最大浮点误差 `0.0`，`0` 项整型错配）** 与 **`196,575` 次 GPU 计时调用（最大差值 `0.0`）**，审计结论为 `"pass": true`（`docs/experiments/round27/evidence/phase2-audit.json`）。完整复现步骤见 [reproduction-checklist.md](reproduction-checklist.md)，7 篇关键参考文献 PDF 见 `docs/references/`。
+Figure 3. Selected examples from seed 142. On Gaussian noise severity 3, the MSP baseline called image 50089 a frog at 99.3% confidence. Clean-APR classified it as a truck at 98.0%. On image 50028, Clean-APR still predicted the wrong class and the combined risk score ranked it in the highest-risk 10%, so it was rejected at 90% coverage. These examples illustrate correction and abstention.
 
-在 AI 辅助方面，团队将 AI 严格用于实验管线编码、测试与视觉排版辅助，所有训练/评估/计时数据均由真实脚本执行输出并经独立审计脚本与单元测试双向核验，未允许 AI 虚构任何数字或未执行记录；完整说明见 [ai-use-statement.md](ai-use-statement.md)，真实团队成员分工待团队最终补填确认见 [individual-contributions.md](individual-contributions.md)。
+Table 4. Mean GPU latency, throughput and peak memory under the shared timing protocol.
+
+| Method | Batch-1 mean / p95 | Batch-128 throughput | Peak memory |
+| --- | --- | --- | --- |
+| Single-model MSP | 2.737 / 4.057 ms | 7,142.7 images/s | 431.6 MiB |
+| Deep ensemble | 7.058 / 10.220 ms | 2,256.0 images/s | 518.6 MiB |
+| Original SURE | 2.935 / 4.646 ms | 6,989.0 images/s | 431.6 MiB |
+| Clean-APR with MSP | 2.825 / 4.159 ms | 7,050.8 images/s | 431.6 MiB |
+| Clean-APR + SIRC-Norm | 2.912 / 4.327 ms | 7,091.4 images/s | 463.6 MiB |
+
+On an NVIDIA GeForce RTX 5070 Ti Laptop GPU, timing started from CPU uint8 image tensors and included transfer, GPU normalization and inference, and return of classes and scores to the CPU. Measurements used float32 with autocast and cuDNN TF32 disabled. Across five seeds, five methods and three repeats, each method-seed-repeat measured 2,600 batch-1 requests and 21 batch-128 requests, totaling 196,575 requests. The combined method used one pass and reduced mean batch-1 latency by 58.74% versus the ensemble (paired difference -4.1460 ms, 95% CI [-4.1761, -4.1171]). Batch-128 throughput, averaged across seeds, was 3.14 times that of the ensemble.
+
+![Five-seed inference efficiency and predictive quality](assets/r27-latency-pareto.png)
+
+Figure 4. The combined method trades a small increase in single-image latency over Clean-APR with MSP for higher error AUROC. Both Clean-APR methods improve selective risk and measured latency relative to the three-member ensemble.
+
+## 5. Limitations and conclusion
+
+Clean test accuracy fell by 0.166 percentage points relative to original SURE. The clean risk@90 difference of +0.0756 points had a 95% interval of [-0.0133, +0.1799]. The FriendlyLookSAM and zero-CRL ablation shortened two-seed training by 37.80% relative to Clean-APR, while increasing corrupted MSP risk@90 by 0.3213 points. Its clean accuracy was 0.665 points below SURE. We retained Clean-APR as the main training recipe.
+
+The results cover one backbone and four historical corruption families. They do not estimate performance on the remaining CIFAR-10-C corruptions or on deployment data. The repeated-view design and paired analysis provide a controlled comparison on these conditions. Within that scope, the main result is that clean-source amplitude mixing reduced error and selective risk at one forward pass. The feature-norm gate added a smaller, measurable improvement in error ranking.
+
+## 6. Reproducibility and disclosures
+
+Use the course README and reproduction checklist in docs/course for data access, settings, commands and saved outputs. The Round 27 audit replayed checkpoint selection and clean-validation gate calibration, recomputed 195 evaluation rows, and re-aggregated 196,575 saved timing requests. The maximum recorded numeric differences for the evaluation and timing summaries were both 0.0. The timing audit verifies aggregation of the original measurements. Report scripts, implementation and compact evidence are included with the repository. See the accompanying AI-use statement and individual contribution record.
+
+<!-- pagebreak -->
+
+## References
+
+[1] A. Krizhevsky. Learning Multiple Layers of Features from Tiny Images. Technical report, 2009. https://www.cs.toronto.edu/~kriz/cifar.html
+
+[2] D. Hendrycks and T. Dietterich. Benchmarking Neural Network Robustness to Common Corruptions and Perturbations. ICLR, 2019. https://arxiv.org/abs/1903.12261
+
+[3] D. Hendrycks and K. Gimpel. A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks. ICLR, 2017. https://arxiv.org/abs/1610.02136
+
+[4] B. Lakshminarayanan, A. Pritzel and C. Blundell. Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles. NeurIPS, 2017. https://arxiv.org/abs/1612.01474
+
+[5] Y. Li, Y. Chen, X. Yu, D. Chen and X. Shen. SURE: SUrvey REcipes for building reliable and robust deep networks. CVPR, 2024. https://arxiv.org/abs/2403.00543
+
+[6] G. Chen, P. Peng, L. Ma, J. Li, L. Du and Y. Tian. Amplitude-Phase Recombination: Rethinking Robustness of Convolutional Neural Networks in Frequency Domain. ICCV, 2021. https://arxiv.org/abs/2108.08487
+
+[7] G. Xia and C.-S. Bouganis. Augmenting Softmax Information for Selective Classification with Out-of-Distribution Data. ACCV, 2022. https://arxiv.org/abs/2207.07506
+
+[8] T. Li, P. Zhou, Z. He, X. Cheng and X. Huang. Friendly Sharpness-Aware Minimization. CVPR, 2024. https://arxiv.org/abs/2403.12350
+
+[9] Y. Liu, S. Mai, X. Chen, C.-J. Hsieh and Y. You. Towards Efficient and Scalable Sharpness-Aware Minimization. CVPR, 2022. https://arxiv.org/abs/2203.02714
+
+[10] K. He, X. Zhang, S. Ren and J. Sun. Deep Residual Learning for Image Recognition. CVPR, 2016. https://arxiv.org/abs/1512.03385

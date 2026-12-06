@@ -1,61 +1,63 @@
-# 课程复现与提交清单
+# Reproduction Checklist
 
-更新日期：2026-12-06。本清单对应 Round 27 收官版本（B3 课程基线 + SURE 瓶颈诊断 + Clean-APR 与 SIRC-Norm 改进），明确区分“仓库可读证据”“完整本地复现”和“课程提交包”。不把原始 CIFAR 数据、权重、逐图预测或完整复现 ZIP 上传 Git；不虚构未执行的排练或平台提交记录。
+## 1. Prepare the environment and data
 
-## 1. 环境与仓库健康检查
-
-实验环境使用 Conda `ece4450j`（含 PyTorch CUDA、Matplotlib）；课程 PDF 构建使用仓库根目录 `.venv`（ReportLab / pypdf / Pillow）；原生 PPTX 与幻灯片渲染使用 Windows Office PowerPoint COM（`D:/Users/ld/anaconda3/python.exe`）。安装入口见 [environment guide](../guides/environment.md) 与根目录 `requirements.txt`。
+From the repository root, use Python 3.11 and install the appropriate PyTorch and Torchvision build before the pinned project dependencies. The original timed runs used CUDA on a GeForce RTX 5070 Ti Laptop GPU.
 
 ```powershell
-D:/Users/ld/anaconda3/envs/ece4450j/python.exe -m scripts.repository check --metadata-only
-D:/Users/ld/anaconda3/envs/ece4450j/python.exe -B -m unittest discover -s tests -p "test*.py"
-git diff --check
+python -m pip install -r requirements.txt
+python -m pip check
+python -m scripts.repository check --metadata-only
 ```
 
-## 2. Round 27 主实验、计时与独立复算审计
-
-Round 27 完整实验方案、Phase 0/1/2 结果与五种子证据位于 [round27 README](../experiments/round27/README.md) 与 [phase2-results.md](../experiments/round27/phase2-results.md)。仓库随附精简证据副本（`docs/experiments/round27/evidence/`）；本地完整权重（`phase1-20261205/`、`phase2-20261206/`）可通过独立复算审计与只读绘图脚本直接验证：
+- [CIFAR-10 Python archive](https://www.cs.toronto.edu/~kriz/cifar.html). Extract the official Python batches under data/cifar-10-batches-py. Keep the original training and test order.
+- [CIFAR-10-C](https://zenodo.org/records/2535967) is distributed under CC BY 4.0. Put labels.npy and the four official arrays gaussian_noise.npy, motion_blur.npy, fog.npy and jpeg_compression.npy under data/cifar10-c. The full-archive downloader verifies the published checksum. Use it for initial setup because it writes the dataset files.
+- The original B3 protocol uses a 40,000 / 6,000 / 4,000 image split (seed 42) and 200 epochs per member (seeds 42, 43 and 44). The later Round 27 protocol uses the inherited 38,992 / 3,901 group-isolated split and 200 epochs per seed (142, 242, 342, 442 and 542). Keep the saved split and initialization artifacts at the paths used by the replay and training scripts.
 
 ```powershell
-D:/Users/ld/anaconda3/envs/ece4450j/python.exe -B -m scripts.audit_round27 `
-  --runs-dirs outputs/experiments/round27/runs/phase1-20261205 outputs/experiments/round27/runs/phase2-20261206 `
+python -m scripts.download_cifar10c --full-archive
+```
+
+## 2. Check the saved results
+
+Start with the [five-seed metrics CSV](../experiments/round27/evidence/phase2-metrics.csv), [evaluation summary](../experiments/round27/evidence/phase2-summary.json), [timing summary](../experiments/round27/evidence/phase2-timing-summary.json) and [audit receipt](../experiments/round27/evidence/phase2-audit.json). The CSV has per-seed and per-condition totals. The summaries hold equal-weight means and paired intervals. The B3 comparison is recorded in the [ensemble results](../experiments/b3-ensemble/results.md) and [fixed-answer analysis](../experiments/b3-ensemble/fixed-answer.md).
+
+With the original B3 decision caches and verified audit directory available, replay the B3 comparison and fixed-answer analysis without training or GPU inference. Choose fresh output directories.
+
+```powershell
+python -m scripts.replay_b3_ensemble --output outputs/course-b3-replay
+python -m scripts.analyze_b3_fixed_answer --output outputs/course-b3-fixed-answer
+```
+
+## 3. Reproduce the Round 27 experiments
+
+The full chain requires CUDA, local datasets, the Round 14 split and initialization files, and the saved Round 16 reference checkpoints and decision caches. The [Round 16 setup and runner](../experiments/round16/README.md) and [Round 27 protocol](../experiments/round27/plan.md) describe these inputs. The lightweight repository evidence supports review of the reported numbers. Full replay requires restoring or rebuilding the run directories.
+
+Run the two-seed phase before the five-seed phase. Phase 1 compares Clean-APR with the training-speed ablation. Phase 2 loads Phase 1, trains the remaining three Clean-APR seeds, then runs evaluation, timing and the audit. The optional Phase 0 gate experiment uses the archived SURE models.
+
+```powershell
+# Optional Phase 0
+python -B -m scripts.eval_sirc_round27 --output outputs/course-r27-phase0
+python -B -m scripts.run_phase1_round27
+python -B -m scripts.run_phase2_round27
+```
+
+To recompute the archived Phase 2 result without retraining, run the audit against the existing checkpoints, evaluation and timing files. This reruns locked-model evaluation and re-aggregates the saved timings. Use a fresh output filename.
+
+```powershell
+python -B -m scripts.audit_round27 `
+  --runs outputs/experiments/round27/runs/phase1-20261205 outputs/experiments/round27/runs/phase2-20261206 `
   --eval-dir outputs/experiments/round27/runs/phase2-eval-20261206 `
   --timing-dir outputs/experiments/round27/runs/phase2-timing-20261206 `
-  --output outputs/experiments/round27/runs/phase2-audit-new.json
-
-D:/Users/ld/anaconda3/envs/ece4450j/python.exe -B -m scripts.plot_round27 `
-  --eval-dir outputs/experiments/round27/runs/phase2-eval-20261206 `
-  --timing-dir outputs/experiments/round27/runs/phase2-timing-20261206 `
-  --audit outputs/experiments/round27/runs/phase2-audit-20261206.json `
-  --output docs/experiments/round27
+  --output outputs/experiments/round27/runs/phase2-audit-replay.json
 ```
 
-## 3. B3 课程基线与历史对照复现
+## 4. Build the English submission PDFs and slides
 
-B3 三成员深度集成基线、固定答案风险对比与成员数扩展分析见 [B3 results](../experiments/b3-ensemble/results.md) 与 [member-scaling](../experiments/b3-ensemble/member-scaling.md)。仓库内轻量成员数分析可直接重跑（需指定新输出目录）：
+Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. Slide generation uses Python, Pillow, pywin32 and desktop PowerPoint on Windows. Use fresh output paths for each build. Compare the rendered figures, tables, text and notes with the sources before replacing the indexed files.
 
 ```powershell
-D:/Users/ld/anaconda3/envs/ece4450j/python.exe -m scripts.analyze_b3_member_scaling --bootstrap-repeats 2000 --bootstrap-seed 20261201
+python -B -m scripts.build_course_pdfs --output outputs/course-pdf-rebuild --sources final-report ai-use-statement individual-contributions baseline-checkpoint
+python -B -m scripts.build_round27_english_presentation --output outputs/course-ppt-rebuild/presentation-final.pptx
+python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 16
 ```
-
-## 4. 课程成品构建与视觉核查
-
-1. **生成英文配图与病例分析图**（依赖本地 `seed-142` 模型与 CIFAR 数据）：
-   `D:/Users/ld/anaconda3/envs/ece4450j/python.exe -B scripts/build_round27_course_assets.py`
-2. **构建中文报告类 PDF**（`final-report.pdf`、`ai-use-statement.pdf`、`individual-contributions.pdf`）：
-   `.venv/Scripts/python.exe -m scripts.build_course_pdfs --output outputs/course-materials/pdf-20261206 --sources final-report ai-use-statement individual-contributions`
-3. **构建并原生渲染英文 PPTX / PDF**：
-   `D:/Users/ld/anaconda3/python.exe -B scripts/build_round27_english_presentation.py`
-   `D:/Users/ld/anaconda3/python.exe -m scripts.render_presentation_native --input docs/course/deliverables/presentation-final.pptx --output outputs/course-materials/ppt-render-20261206 --slides 16`
-
-## 5. Git 内外材料边界
-
-- **随 Git 交付**：源代码、单元测试、`docs/experiments/round27/` 与 `b3-ensemble/` 报告、精简 JSON/CSV 证据、7 篇核心 arXiv 参考文献 PDF、课程 Markdown 源稿、最终成品（`final-report.pdf`、`ai-use-statement.pdf`、`individual-contributions.pdf`、`presentation-final.pptx`、`presentation.pdf`、`manifest.json`）。
-- **仅限本地磁盘**：原始 CIFAR / CIFAR-10-C 数组、PyTorch `.pt` 权重、逐图 logits/特征缓存、计时原始日志与 `outputs/` 审计产物。
-
-## 6. 提交前最后核对
-
-1. 核对 `final-report.pdf`（中文）、`presentation.pdf` / `presentation-final.pptx`（英文）与 `docs/experiments/round27/phase2-results.md` 关键数字完全一致。
-2. 确认所有成品在 `docs/course/deliverables/manifest.json` 中的 `sha256`、`bytes`、`pages` 与实际文件吻合。
-3. 团队成员亲手补填 [individual-contributions.md](individual-contributions.md) 中“待填写”字段与 [rehearsal-log.md](rehearsal-log.md) 实际计时排练记录。
-4. 重跑 `repository check`、`unittest` 与 `git diff --check`，确保提交前仓库无未追踪或脏构建产物。

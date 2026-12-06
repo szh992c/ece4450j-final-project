@@ -3,50 +3,56 @@
   "files": [
     {
       "file": "ai-use-statement.pdf",
-      "source": "outputs/course-materials/pdf-20261206-v3/ai-use-statement.pdf",
-      "sha256": "4b979adffde1c1cf1f9ebdd53b481755f9f472e806472dd0719c4c1f9d0ead02",
-      "bytes": 80074,
-      "version": "round27-final-20261206",
-      "pages": 1
+      "source": "outputs/course-materials/english-submission-20261206/pdf-delivery/ai-use-statement.pdf",
+      "sha256": "14fd384869aeb0e929b06f152c932b516d78b1900178f175f9e9f95907354c07",
+      "bytes": 91451,
+      "version": "round27-en-submission-20261206",
+      "pages": 1,
+      "language": "en"
     },
     {
       "file": "baseline-checkpoint.pdf",
-      "source": "outputs/course-delivery-20261117/deliverables/baseline-checkpoint.pdf",
-      "sha256": "b8addf0357746aea871d685f62e8b995b6152b2ec2460bf8f02acd8a48792229",
-      "bytes": 88559,
-      "pages": 2
+      "source": "outputs/course-materials/english-submission-20261206/pdf-delivery/baseline-checkpoint.pdf",
+      "sha256": "1dfd3fe3f7f817df809e87f16891b93d433fcc0a0cfdfd917f24d05c464a4e4d",
+      "bytes": 92575,
+      "pages": 1,
+      "language": "en",
+      "version": "round27-en-submission-20261206"
     },
     {
       "file": "eda-and-corruption-cases.pdf",
       "source": "outputs/course-delivery-20261117/deliverables/eda-and-corruption-cases.pdf",
       "sha256": "5a2b4b882a2c0e02cb64db5b84faabab6186ccb2fae2c07facc50f7b5619fb0b",
       "bytes": 739014,
-      "pages": 4
+      "pages": 4,
+      "language": "zh-CN"
     },
     {
       "file": "final-report.pdf",
-      "source": "outputs/course-materials/pdf-20261206-v3/final-report.pdf",
-      "sha256": "c97ba022a4efb2f023b9eae0445ee67e85d2ce23cd393d7f5be9e71a75853ec5",
-      "bytes": 871448,
-      "version": "round27-final-20261206",
-      "pages": 6,
-      "mainline": "B3 Deep Ensemble baseline, SURE bottleneck diagnosis, and Round 27 Clean-APR + SIRC-Norm"
+      "source": "outputs/course-materials/english-submission-20261206/pdf-delivery/final-report.pdf",
+      "sha256": "d17ef257c5708187f75b83b6f07c2d2fa5b3a5c1d91676a75242b4efc30b3087",
+      "bytes": 1159313,
+      "version": "round27-en-submission-20261206",
+      "pages": 7,
+      "mainline": "B3 Deep Ensemble baseline, SURE bottleneck diagnosis, and Round 27 Clean-APR + SIRC-Norm",
+      "language": "en"
     },
     {
       "file": "individual-contributions.pdf",
-      "source": "outputs/course-materials/pdf-20261206-v3/individual-contributions.pdf",
-      "sha256": "ce7305652895b8aedf52ee6b1e5ba3bd7f74969112cc90b3b22a7bad0b9ac857",
-      "bytes": 79286,
-      "version": "round27-final-20261206",
+      "source": "outputs/course-materials/english-submission-20261206/pdf-delivery/individual-contributions.pdf",
+      "sha256": "487a9222563e66b99c584152dc621a3dc76013f8bef9fb3518bfbe97cfca5cd2",
+      "bytes": 91545,
+      "version": "round27-en-submission-20261206",
       "pages": 1,
-      "status": "evidence-menu-pending-team-confirmation"
+      "status": "evidence-menu-pending-team-confirmation",
+      "language": "en"
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/ppt-render-20261206-v3/presentation.pdf",
-      "sha256": "0b4868190a9e65a98edb0ce0903e29aa8ec0961301265a89b10f02edebeb3672",
-      "bytes": 1333924,
-      "version": "round27-en-20261206",
+      "source": "outputs/course-materials/english-submission-20261206/presentation-render-reviewed/presentation.pdf",
+      "sha256": "da23e43e40f955cde0a10751132ae967bc113c2c9f5d766917c38197ce996c90",
+      "bytes": 1329570,
+      "version": "round27-en-submission-20261206",
       "language": "en",
       "pages": 16,
       "main_slides": 11,
@@ -63,14 +69,15 @@
       "source": "outputs/course-delivery-20261117/deliverables/proposal.pdf",
       "sha256": "792b1dc6715384df11eec2e0cf2443bf56c3971b34a1f1183fc8878a880b5375",
       "bytes": 94265,
-      "pages": 1
+      "pages": 1,
+      "language": "en"
     },
     {
       "file": "presentation-final.pptx",
       "source": "scripts/build_round27_english_presentation.py",
-      "sha256": "2c2e04583fac99167549aeee01d5849c1aba2567685ff5e0337707198ff16d8d",
+      "sha256": "3dacfdb82a5bdf374ec1d9b85b5bef28e7fa269188637c94782dce331faa9bea",
       "bytes": 1633017,
-      "version": "round27-en-20261206",
+      "version": "round27-en-submission-20261206",
       "language": "en",
       "pages": 16,
       "main_slides": 11,
@@ -84,16 +91,16 @@
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-06T18:18:00+08:00",
-  "presentation_version": "round27-en-20261206",
-  "other_pdf_versions_preserved": "B3 historical PDFs preserved; Final Report / AI Statement / Contributions / English PPTX & PDF updated 2026-12-06",
+  "updated_at": "2026-12-06T19:34:16+08:00",
+  "presentation_version": "round27-en-submission-20261206",
+  "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
     "bytes": 16843,
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/ppt-render-20261206-v3/render-receipt.json",
+    "path": "outputs/course-materials/english-submission-20261206/presentation-render-reviewed/render-receipt.json",
     "slides": 16,
     "status": "passed"
   },

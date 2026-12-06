@@ -19,6 +19,6 @@
 
 ## 收尾评估
 
-课程报告的主线采用 B3 三成员集成和固定答案对照。课程目录中的报告、PDF 和演示各有其来源版本，成员贡献、排练与平台提交以交付记录为准。 [课程交付与版本](course/README.md)
+课程最终报告以 B3 三成员集成和固定答案对照为起点，汇报 Round 27 的五种子结果，并说明历史受扰结果如何影响扩训决策。最终报告、AI 使用声明、成员贡献表、课堂演示和复现说明均采用英文。成员需确认实际贡献、AI 工具清单和排练记录，Canvas 的提交状态与最新安排待核验。 [英文课程交付入口](course/README.md)
 
 14 至 25 轮的诊断采用不同的数据范围和模型预算。既有 CIFAR-10-C、CINIC、STL 等结果按各轮协议解释。数据用途、近重复审计和早期开发状态可以追溯到原记录。 [数据泄露审计](experiments/shared/data-leakage-audit-20261121.md) · [整理前状态全文](https://github.com/szh992c/ece4450j-final-project/blob/49fe5d37109c0d2d836fa20147aa5cd54e9eb7ee/docs/project-status.md)

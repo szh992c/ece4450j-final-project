@@ -163,7 +163,7 @@ def build_method_diagram(out_path: Path) -> None:
 
     box(58.0, 28.0, 19.5, 15.0,
         'Unified Aux Batch\n(Size = B)',
-        'Clean batch + Aux batch\nJoint ResNet-18 forward\n+ CRL ordinal ranking\n+ F-SAM (rho=0.05) + SWA',
+        'Clean and auxiliary batches\nSeparate ResNet-18 forwards\n+ correctness ranking loss\n+ SAM (rho=0.05) + SWA',
         fc='#ffffff', ec='#0f766e')
 
     box(81.5, 28.0, 15.0, 15.0,
@@ -185,7 +185,7 @@ def build_method_diagram(out_path: Path) -> None:
 
     box(24.0, 4.0, 21.5, 14.5,
         'ResNet-18 Backbone\n(Single 1x Pass)',
-        'Shared Conv + ResBlocks\n-> AvgPool feature h(x)\n-> Linear Head logits z',
+        'Shared Conv + ResBlocks\n-> AvgPool feature h(x)\n-> Cosine head logits z',
         fc='#ffffff', ec='#1d4ed8')
 
     box(50.0, 12.2, 22.0, 7.2,
@@ -200,7 +200,7 @@ def build_method_diagram(out_path: Path) -> None:
 
     box(76.5, 4.0, 20.0, 14.5,
         'M2: SIRC-Norm Output\n(Class + Risk Score)',
-        'Pred class y_hat unchanged\nR_SIRC = (1-MSP)*(1+exp(-a(s2-b)))\n79.34% Acc | 16.46% risk@90\nAUROC 0.8788 | 0.0 Audit Diff',
+        'Predicted class y_hat unchanged\nRisk = base risk * (1 + exp(t))\nt = clip(-a(s2-b), -30, 30)\n79.34% accuracy | 16.46% risk@90',
         fc='#dbeafe', ec='#1d4ed8', title_color='#1e3a8a', lw=2.0)
 
     arrow(20.4, 11.2, 23.7, 11.2, color='#1d4ed8')

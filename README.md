@@ -1,5 +1,7 @@
 # ECE4450J Final Project
 
+[English course submission README](docs/course/README.md)
+
 > **Track B3 — 图像受扰下的错误识别与低延迟拒答（CIFAR-10 → CIFAR-10-C）**
 >
 > 本项目从课程 B3 三成员 Deep Ensemble 基线出发，针对其 **3× 推理成本** 与“一致选错无法拦截（仅 `0.37%`）”的局限，引入单模型文献基线 **SURE**；定位出原版 SURE 在高频噪声准确率退化（`gaussian_noise-3` 仅 `36.63%`）及 `CosineClassifier` 丢弃特征范数两大瓶颈后，在严格 **100% 干净训练、Validation-only 标定、推理 1× 前向** 约束下提出 **SURE-APR + SIRC-Norm** 主改进，以 **`~1/3` 推理成本全面反超 3 成员集成**。

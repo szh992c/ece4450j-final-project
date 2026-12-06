@@ -1,5 +1,7 @@
 # 任务变更记录
 
+- GPT-6、思考强度未提供、harness codex | 2026-12-06 19:34 +08:00 | 核对课程任务书与 Round 27 进度，将课程报告、基线检查点、AI 声明、贡献表和复现入口定为英文，修订并重导出演示（`docs/course/`、`scripts/`）；通过成品页数、哈希、链接及渲染核查，独立复算 196,575 条计时记录，8 项 Round 27 测试和仓库元数据检查通过。未重跑训练，Canvas 状态待核验。
+
 - Antigravity | 2026-12-06 18:27 +08:00 | 完成 Step 2 课程最终报告与英文演示文稿交付：新增 `scripts/build_round27_course_assets.py` 生成英文机制图、SURE 瓶颈诊断图及 seed-142 真实样例分析图；重写 `docs/course/final-report.md`（中文，6 页）及 `ai-use-statement.md`（1 页）、`individual-contributions.md`（1 页，保留人工“待填写”留白）、`reproduction-checklist.md`、`docs/course/README.md` 与 `deliverables/README.md` 并构建更新 PDF；新增 `scripts/build_round27_english_presentation.py` 与 `docs/course/presentation.md` 构建 16:9 英文原生 `presentation-final.pptx` / `presentation.pdf`（11 主讲 + 5 隐藏 QA 附录），16 页 PNG 渲染检查无重叠/裁切并更新 `deliverables/manifest.json` 与 `scripts/README.md`。
 
 - Antigravity | 2026-12-06 16:16 +08:00 | 完成 Step 1 仓库与文献整理：移除早期无关论文 `1910.04851v2.pdf` 及临时 `.licenses/`，补全 `SURE`/`APR`/`SIRC`/`MSP`/`Deep Ensembles`/`Friendly-SAM`/`LookSAM` 7 篇核心 arXiv 原文并更新 `docs/references/README.md`；新增 `scripts/plot_round27.py` 导出 `docs/experiments/round27/evidence/` 轻量表与两幅对比图并更新 `phase2-results.md`、`round27/README.md`；归档 `phase0-sirc-20261205` 与旧 `tmp/` 产物并收拢 `README.md`、`docs/experiments/README.md`、`src/README.md`、`scripts/README.md`；355 项 `unittest` 沙箱内通过 354 项（`test_experiment_migration.py` 的 Windows Junction 测试单独运行 6 项全部通过），`scripts.repository check --metadata-only`（835 条登记/47 份报告）与 `git diff --check` 通过。

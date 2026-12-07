@@ -1,0 +1,66 @@
+{
+  "kind": "round14-trained-member-v1",
+  "group": 4,
+  "role": "aux-B",
+  "seed": 444,
+  "split_seed": 20261171,
+  "epochs": 200,
+  "batch_size": 128,
+  "precision": "float32",
+  "train_samples": 38992,
+  "validation_samples": 3901,
+  "train_ids_sha256": "100bb4ee7d85beec484122ff5eceb5f080751eeb6ed12986ca12b7f48ba7b288",
+  "validation_ids_sha256": "6a0f223b997bceb96e129d3c41185675e254a3380999735590bbd8c27cea5a95",
+  "normalization": {
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "augmentation": {
+    "implementation": "GPU uint8 padding/crop/flip",
+    "padding": 4,
+    "crop": 32,
+    "flip": 0.5
+  },
+  "optimizer": {
+    "name": "SGD",
+    "lr": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0005
+  },
+  "scheduler": {
+    "name": "CosineAnnealingLR",
+    "T_max": 200
+  },
+  "checkpoint_selection": "highest clean Validation accuracy; earliest epoch on ties",
+  "split_manifest": "D:\\ece4450j-final-project\\outputs\\experiments\\round14\\runs\\sources-20261121\\split-manifest.json",
+  "split_sha256": "5a5b3344d8aa7bcc0ce1956560e8f8479db8d0dff7ea1bad142ee87926965bdd",
+  "initial_state_sha256": "9b90abe8534cedc69308ee3b041effb17078cc2da615517759d12842bfd77210",
+  "source_sha256": {
+    "D:\\ece4450j-final-project\\scripts\\train_pipeline_member_round14.py": "5b4bf4dbe2a37c54039504c0c5753995744a2e4ac20d125e64df72850f51673d",
+    "D:\\ece4450j-final-project\\scripts\\train_ensemble_member.py": "2858892da3607022a3ca8deb4b7061b120210eee116c07e5bf8c128a3633031e",
+    "D:\\ece4450j-final-project\\src\\deep_ensemble.py": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e",
+    "D:\\ece4450j-final-project\\src\\models.py": "6538179fb49d5d5438d0e8b9683fde080c08abfaf44bbc9ef1f7568e8f43913e",
+    "D:\\ece4450j-final-project\\src\\round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+    "D:\\ece4450j-final-project\\src\\experiment_utils.py": "d7902434984b849be29aa119525696a9093459d6760f27f87a5ad0894b985256",
+    "D:\\ece4450j-final-project\\docs\\experiments\\round14\\plan.md": "984711ecc7e82aac139ef6f670ab917d955288b363feaa6de6b16d6e60e12315"
+  },
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false,
+  "autocast": false,
+  "cudnn_deterministic": true,
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "numpy": "2.4.6"
+  },
+  "test_data_used": false,
+  "fit_data_used": false
+}

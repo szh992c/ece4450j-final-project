@@ -1,0 +1,17 @@
+{
+  "all-groups.npz": "af15643508b501402e719226a21353f4a78a608205497dc0a0207be966a9f7b1",
+  "all-origins.json": "c6244ba5203e244494f4a29abf19845458808675f76829944d69460641247a68",
+  "cifar-origins.npz": "c272a8b30b83d81f1aca8faa0538138ab1a908901980d1db0a499055671f8302",
+  "cifar-pixels.npy": "18f4fd81f4f571665c251b983582325edff4e0a1a0bcf1c962351cfa067f68e8",
+  "cinic-pixels.npy": "f35f5e023d216614fcdd33708ed6e2176f76c029a37e19dc3f56af167317e1b0",
+  "cinic-train-additional-exclusions.json": "c285554a537d7f2990e43da5c4e60750b7cb5ab5cdf25e14f77805e92816b9c9",
+  "cinic-train-included.json": "ae6b18722aff5b270de493ebcbcc605de31593a93f0a102893a17dd0ebbe9f36",
+  "cinic-valid-additional-exclusions.json": "ed6178d485dbdeca1dfe8cbfe4603efad1131bf627e57d3a56068f541493f33a",
+  "cinic-valid-included.json": "94a1d4966887d7c3ad5b943f84add81fb705c40577bd1e5013d35e528b0d5e62",
+  "split-manifest.json": "5a5b3344d8aa7bcc0ce1956560e8f8479db8d0dff7ea1bad142ee87926965bdd",
+  "stl-excluded.json": "299aa06aa0ee9a611516f1978c13c8fb685b5c53570d36cd3420ac6fa03c9eb1",
+  "stl-included.json": "e3dd7e825c6215e17417f550d7384be0279e998093cada5af9e568111b3ef785",
+  "stl-pixels.npy": "3c43cec5f8f09d4cdaa8301d804cb80db7b7ee5b1c81fd018d5ba487bdee7a1b",
+  "training-exclusions.json": "32dfb6ca1f9e4ff9b09f3df3119dc8eb651164d8e1c7c8f5910f81406441b41d",
+  "trajectory.jsonl": "3850c4653a3625e3acbacf9140091ceeb9968ae24561700d073e22c27bca839b"
+}

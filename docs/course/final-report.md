@@ -121,9 +121,11 @@ On an NVIDIA GeForce RTX 5070 Ti Laptop GPU, timing started from CPU uint8 image
 
 Figure 4. The combined method trades a small increase in single-image latency over Clean-APR with MSP for higher error AUROC. Both Clean-APR methods improve selective risk and measured latency relative to the three-member ensemble.
 
-## 5. Limitations and conclusion
+## 5. Limitations, SURE+ comparison and conclusion
 
 Clean test accuracy fell by 0.166 percentage points relative to original SURE. The clean risk@90 difference of +0.0756 points had a 95% interval of [-0.0133, +0.1799]. The FriendlyLookSAM and zero-CRL ablation shortened two-seed training by 37.80% relative to Clean-APR, while increasing corrupted MSP risk@90 by 0.3213 points. Its clean accuracy was 0.665 points below SURE. We retained Clean-APR as the main training recipe.
+
+**Comparison with SURE+ and Round 28 post-hoc orthogonal ablation.** Concurrent preprint SURE+ [11] extends SURE by adding RegPixMix (requiring external fractal/texture images and increasing SAM training passes by 50%), removing CRL and the cosine head, adopting F-SAM with EMA/ReBN, and evaluating double-scoring combinations including SIRC(-H) and ViM [12]. Under our clean-only 4-forward training constraint, we tested a zero-retraining Round 28 post-hoc ablation on the frozen five-seed Clean-APR checkpoints combining clean-validation temperature scaling (T* in 0.880-0.902) with a normalized 95%-variance PCA orthogonal residual (k = 22-24 of 512 dims, following ViM [12] and CANARY [13]) via multiplicative dual gating (keeping top-1 classes invariant). On the historical 12-condition benchmark and post-hoc replay of the 12 blind conditions, adding the orthogonal residual reduced global AURC from 0.08191 to 0.08047 and from 0.06836 to 0.06807, respectively, and raised gaussian_noise-3 AUROC from 0.78206 to 0.80065 (shot_noise-3 from 0.83553 to 0.84429). However, sharpening logits with T* < 1 degraded shifted ECE-15 (historical 6.725% to 8.346%; blind replay 5.713% to 7.170%), and radial SIRC-Norm outperformed residual gating on macro risk@90 (16.460% vs 16.813% historical; 15.097% vs 15.471% blind replay) and frost-5 (20.349% vs 20.887%), while normalized entropy (-H) underperformed 1 - MSP across all splits. All 750 Round 28 evaluation rows passed independent recomputation with 0.0 maximum difference, confirming our fixed Cosine(8.0) + 1 - MSP + radial SIRC-Norm configuration as the best choice for selective risk and calibration under corruption.
 
 The results cover one ResNet-18 backbone and eight CIFAR-10-C corruption families (four in the historical diagnostic benchmark and four in the confirmatory single-shot blind evaluation). They do not estimate performance on the remaining CIFAR-10-C corruptions or on real-world deployment shifts. Across both the historical and blind evaluations, clean-source amplitude mixing consistently reduced error and selective risk at one forward pass, while the feature-norm gate added a smaller, measurable improvement in error ranking.
 
@@ -154,3 +156,9 @@ Use the course README and reproduction checklist in docs/course for data access,
 [9] Y. Liu, S. Mai, X. Chen, C.-J. Hsieh and Y. You. Towards Efficient and Scalable Sharpness-Aware Minimization. CVPR, 2022. https://arxiv.org/abs/2203.02714
 
 [10] K. He, X. Zhang, S. Ren and J. Sun. Deep Residual Learning for Image Recognition. CVPR, 2016. https://arxiv.org/abs/1512.03385
+
+[11] Y. Li, Y. Sha, Y. Wang, T. Hospedales, X. Shen, S. X. Hu and X. Yu. From Misclassifications to Outliers: Joint Reliability Assessment in Classification (SURE+). arXiv:2603.03903, 2026. https://arxiv.org/abs/2603.03903
+
+[12] H. Wang, Z. Li, L. Feng and W. Zhang. ViM: Out-Of-Distribution with Virtual-logit Matching. CVPR, 2022. https://arxiv.org/abs/2203.10807
+
+[13] W. Shin and S. Kim. A Canary in the Neural Mine: Catching an Image Classifier's Silent, Confident Failures. arXiv:2610.33063, 2026. https://arxiv.org/abs/2610.33063

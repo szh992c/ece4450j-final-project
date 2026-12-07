@@ -50,6 +50,7 @@ SURE 作为文献 baseline，第十七轮受扰监督与正确性排序属于项
 
 | 实验 | 已完成范围与结论 | 入口 |
 | --- | --- | --- |
+| 第二十八轮（扩展消融） | 零重训 5 种子正交三信号（`TempScale + SIRC-Norm + PCA 正交残差`）与 `SURE+` 文献对标；全局 `AURC` 降至 `0.08047 / 0.06807`，确认 `SIRC-Norm + Cosine(8.0)` 在 `risk@90` 与受扰校准上仍占优，独立审计 750 行 `max_diff = 0.0` | [索引](round28/README.md)、[结果与机理](round28/results.md) |
 | 第二十七轮（主线） | Clean-APR + SIRC-Norm 五种子全量完成（`142..542`）、同合同 GPU 计时与独立审计（全部最大差 `0.0`）；另含 2 种子 `sure_apr_fast` 提速 `37.80%` 消融 | [索引](round27/README.md)、[Phase 2 结果](round27/phase2-results.md)、[固定协议](round27/plan.md) |
 | 第二十六轮 | 可调 α 排序完成 10 次训练、双组历史评价、统计与成本；α=0.25 两路线均未通过继续门槛 | [结果](round26/results.md)、[固定协议](round26/plan.md) |
 | 第二十五轮 | 小型循环 CNN 完成 6 次训练、冻结头、统计与计时；B−A 未过 0.50 pp 门槛，不继续扫描循环次数 | [结果](round25/results.md)、[固定协议](round25/plan.md) |

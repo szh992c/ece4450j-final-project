@@ -769,11 +769,45 @@ def build_deck(output: Path = OUT_PPTX):
     add_image_fit(a6, ASSETS / 'r27-blind-corruption-comparison.png', 494, 80, 430, 424, border=True)
     set_notes(a6, '[Q&A Appendix A6] Confirmatory single-shot blind evaluation on shot_noise, defocus_blur, frost, and elastic_transform (12 unseen conditions, zero retraining, zero gate re-tuning). Clean-APR + SIRC-Norm reaches 80.51% accuracy and 15.10% risk@90, beating Original SURE by 2.23 pp and 3x Ensemble by 4.72 pp, with 360/360 rows independently verified to 0.0 difference.')
 
+    # -----------------------------------------------------------------------
+    # HIDDEN APPENDIX A7 (Slide 18): SURE+ Comparison & Round 28 Post-Hoc Ablation
+    # -----------------------------------------------------------------------
+    a7 = new_slide(hidden=True)
+    add_header(a7, 'APPENDIX A7 (HIDDEN QA)',
+               'Comparison with SURE+ (2026) & Round 28 Post-Hoc Orthogonal Ablation', 'Appendix A7', is_appendix=True)
+
+    add_styled_table(
+        a7, 36, 80, 456, 206,
+        ['Variant (1x Frozen)', 'Hist ECE / AUROC', 'Hist AURC / r90', 'Diag AURC / r90'],
+        [
+            ['sure_apr_msp', '6.73% / 0.8767', '0.0829 / 16.48%', '0.0691 / 15.12%'],
+            ['sure_apr_ts_msp', '8.35% / 0.8760', '0.0832 / 16.50%', '0.0693 / 15.14%'],
+            ['sure_apr_sirc_norm', '6.73% / 0.8788', '0.0819 / 16.46%', '0.0684 / 15.10%'],
+            ['sure_apr_sirc_res', '6.73% / 0.8748', '0.0806 / 16.86%', '0.0683 / 15.51%'],
+            ['sure_apr_ts_norm_res', '8.35% / 0.8757', '0.0805 / 16.81%', '0.0681 / 15.47%'],
+            ['ts_sirc_ent (-H)', '8.35% / 0.8699', '0.0812 / 17.03%', '0.0692 / 15.70%'],
+        ],
+        [152, 102, 101, 101], highlight_row=2, font_size=8.6
+    )
+
+    add_card(a7, 36, 298, 456, 206, 'SURE+ Contrast & Mechanistic Findings (750 Rows, 0.0 Diff Audit)', [
+        ('1. SURE+ (arXiv:2603.03903) vs Clean-APR + SIRC-Norm:', True),
+        ('   - SURE+ adds RegPixMix (external textures, +50% SAM passes), drops Cosine/CRL.', False),
+        ('   - Our Clean-APR uses 0 external images & keeps 4-pass training + Cosine(8.0).', False),
+        ('2. Round 28 Orthogonal 3-Signal + TempScale (T* ~ 0.89, PCA k=22-24):', True),
+        ('   - Orthogonal PCA residual lowers global AURC (0.0805 / 0.0681) & boosts noise', False),
+        ('     AUROC (GN-3: 0.782 -> 0.801; Shot-3: 0.836 -> 0.844), <0.1 ms GPU overhead.', False),
+        ('   - Yet T*<1 hurts shifted ECE-15, and radial SIRC-Norm wins risk@90 & frost-5.', True),
+    ], accent=TEAL, fill=TEAL_BG, title_size=10.1, body_size=8.4)
+
+    add_image_fit(a7, ASSETS / 'r28-posthoc-ablation.png', 506, 80, 418, 424, border=True)
+    set_notes(a7, '[Q&A Appendix A7] Comparison with concurrent preprint SURE+ (arXiv:2603.03903) and Round 28 zero-retraining ablation. While orthogonal PCA residual (ViM/CANARY) improves global AURC and high-frequency noise AUROC, Clean-Val temperature T*<1 degrades shifted ECE-15, and radial SIRC-Norm + Cosine(8.0) + 1-MSP remains optimal for selective risk@90 and calibration under corruption.')
+
     prs.SaveAs(str(output))
     prs.Close()
     ppt_app.Quit()
     time.sleep(0.5)
-    print(f'Saved English 17-slide PPTX: {output}')
+    print(f'Saved English 18-slide PPTX: {output}')
 
 
 if __name__ == '__main__':

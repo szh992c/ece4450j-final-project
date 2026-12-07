@@ -1,0 +1,13 @@
+{
+  "kind": "round28-posthoc-orthogonal-audit-v1",
+  "pass": true,
+  "rows_verified": 750,
+  "checkpoints_verified": 5,
+  "max_metric_abs_diff": 0.0,
+  "max_temperature_abs_diff": 8.201559209553011e-09,
+  "max_sirc_gate_abs_diff": 0.0,
+  "max_summary_agg_abs_diff": 0.0,
+  "integer_mismatches": 0,
+  "eval_summary_sha256": "b3a09091ada7679651132e44cfe9ee068bc57e1397bfbea39a8ca43cbeb7fb94",
+  "eval_metrics_sha256": "5f350020cf559d553c0eb09bb42a58d1bcb927a82db2253294dcf3ab646c26d7"
+}

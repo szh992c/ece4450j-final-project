@@ -144,11 +144,39 @@ def main():
             check_number(mean(float(r[metric]) for r in sample), saved_m[metric],
                          f'blind_12_macro/{method}/{metric}')
 
+    # Verify Round 28 post-hoc orthogonal ablation evidence & audit bindings
+    r28_evidence = ROOT / 'docs/experiments/round28/evidence'
+    r28_summary = read_json(r28_evidence / 'round28-summary.json')
+    r28_audit = read_json(r28_evidence / 'round28-audit.json')
+    check(set(r28_summary['seeds']) == SEEDS, 'Round 28 seeds differ from the five-seed protocol.')
+    check(sha256(r28_evidence / 'round28-summary.json') == r28_audit['eval_summary_sha256'],
+          'Round 28 summary differs from the saved audit binding.')
+    check(sha256(r28_evidence / 'round28-metrics.csv') == r28_audit['eval_metrics_sha256'],
+          'Round 28 metrics differ from the saved audit binding.')
+    check(r28_audit['pass'] is True, 'Saved Round 28 audit records a failure.')
+    check(r28_audit['rows_verified'] == 750, 'Saved Round 28 audit row count differs.')
+
+    with (r28_evidence / 'round28-metrics.csv').open(newline='', encoding='utf-8') as handle:
+        r28_rows = list(csv.DictReader(handle))
+    check(len(r28_rows) == 750, 'Expected 750 Round 28 rows for six methods, five seeds and 25 domains.')
+    r28_grouped = defaultdict(list)
+    for row in r28_rows:
+        grp = 'clean' if row['domain'] == 'cifar-clean' else (
+            'historical_12_macro' if row['domain_group'] == 'historical' else 'blind_diagnostic_12_macro'
+        )
+        r28_grouped[(grp, row['method'])].append(row)
+    for (grp, method), sample in r28_grouped.items():
+        saved_m = r28_summary['summary_table'][grp][method]
+        for metric in metrics:
+            check_number(mean(float(r[metric]) for r in sample), saved_m[metric],
+                         f'round28/{grp}/{method}/{metric}')
+
     print(json.dumps({
         'status': 'passed',
         'deliverable_digests_checked': len(files),
         'saved_metric_rows_checked': len(rows),
         'saved_blind_metric_rows_checked': len(blind_rows),
+        'saved_round28_metric_rows_checked': len(r28_rows),
         'methods': len(METHODS),
         'seeds': len(SEEDS),
         'conditions': len(DOMAINS),

@@ -104,6 +104,11 @@ SURE 是文献基线。下面汇总针对它的几类改法。各轮使用的扰
 | [Round 23：新增扰动上的 SURE 改法](docs/experiments/round23/results.md) | 受扰 CE 和 pair 的 risk@90 分别比 SURE 低 7.118 和 1.023 pp；pair_asymmetric 差 0.056 pp 且区间跨零。CE 与 pair 的干净 accuracy 分别下降 0.550 和 0.700 pp。 | 三个改法仍是一次主干前向；CE 需要受扰样本监督，pair 需要排序目标。CE 和 pair 的 MSP≥0.95 错误数从 1,985 分别降到 1428 和 1151。 |
 | [Round 24：固定 SURE 答案加外部评分](docs/experiments/round24/cost-results.md) | CE 评分把 risk@90 从 29.5463% 降到 27.9630%，AUROC 从 0.79657 升到 0.88032；固定 SURE 高置信错例中，CE 评分新拦 66 个（两候选合计新拦 71 个）、新放 0 个。 | 需要第二次主干前向：batch 1 平均增加 2.664 ms，约 1.837 倍；batch 128 吞吐从 6,523.8 降到 3,278.2 images/s。pair 评分收益较小，增加 2.492 ms。 |
 | [Round 27：Clean-APR + SIRC-Norm（主线 5 种子）+ LookSAM（2 种子消融）](docs/experiments/round27/phase2-results.md) | 严格干净训练下，`sure_apr + SIRC-Norm`（5 种子 200 轮）12 条件受扰 `risk@90` 从 `20.169%` 降至 **`16.460%`**（相对 3 成员集成 `−5.563 pp`），AUROC 升至 **`0.87881`**，`gaussian_noise-3` 准确率 **`+13.50 pp`**。 | 推理保持 **1× 前向**（GPU `batch 1` **`2.912 ms`** vs 集成 `7.058 ms`，`batch 128` 吞吐达集成 **3.14×**）；另含 `sure_apr_fast` 2 种子训练提速 **`37.80%`**（`1.79 h`）权衡消融。 |
+| [Round 28：正交三信号 + 温度缩放后处理消融（与 `SURE+` 对标，5 种子零重训）](docs/experiments/round28/results.md) | 历史/盲测诊断 `AURC` 进一步降至 **`0.08047 / 0.06807`**，高频噪声 `gaussian_noise-3` / `shot_noise-3` AUROC 升至 `0.801 / 0.844`；但 $T^*<1$ 推高受扰 `ECE15`，高覆盖 `risk@90` 仍由 `SIRC-Norm` 保持最优（`16.460% / 15.097%`）。 | 推理仍保持 **1× 前向**（GPU 仅增加 `< 0.1 ms` PCA 投影），零重训、不改 top-1 预测；独立复算审计 750 行最大差 `0.0`。 |
+
+#### 与最新预印本 `SURE+` (2026) 的区别及 Round 28 正交后处理消融
+
+- **与 `SURE+`（arXiv:2603.03903, 2026-03）的差异**：`SURE+` 在 `RegMixup` 基础上叠加外部纹理集 `RegPixMix`（每步 3 次前向、训练计算量 +50%）、移除 `Cosine` 头与 `CRL`、改用全步 `F-SAM + EMA + ReBN`，并评测了 `SIRC` / `ViM` 等双评分框架。我们在不引入任何外部图集且保持 2 次前向的 B3 纯净约束下，在 Round 28 对冻结 5 种子 `sure_apr` 补充了 Clean-Val 温度缩放 $T^* \approx 0.89$、L2 归一化 PCA 正交残差（$k=22\text{–}24/512$，`ViM`/`CANARY` 思路）与 `SIRC(-H)` 消融，证实了**固定 `Cosine(scale=8.0)` + `1 - MSP` + 径向 `SIRC-Norm`** 仍是受扰 `risk@90`、`AUROC` 与校准的最优组合（详见证据 [Round 28 结果](docs/experiments/round28/results.md)）。
 
 简单说，Round 22 的 pair 在原四类 CIFAR-10-C 上带来了最大且方向一致的风险下降；Round 23 的新扰动检查中，受扰 CE 的风险收益更大，但两种方法都牺牲干净准确率。Round 24 固定 SURE 答案后用 CE 评分，不需要改分类答案，识错指标明显改善，代价是约 1.8 倍 batch 1 延迟。Round 18 到 Round 21 的轻量特征头、选择损失和早退都没有通过预设门槛。
 

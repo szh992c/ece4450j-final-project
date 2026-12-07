@@ -1,5 +1,7 @@
 # 任务变更记录
 
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-08 01:48 +08:00 | 新增 Round 28 无重训练正交后验消融与 `SURE+`（arXiv:2603.03903）机制对照（`src/round28_posthoc.py`、`scripts/eval_round28.py`、`scripts/audit_round28.py`、`docs/experiments/round28/`），并在 `.gitignore` 放行 Round 14 划分与 15 个主线配置等 19 个小体积复现元数据文件；增量更新 `README.md`、`docs/course/final-report.md`、`presentation-final.pptx`（新增隐藏附录 A7 第 18 页）、`deliverables`（`final-report.pdf` 10 页、`presentation.pdf` 18 页）与 `verify_course_submission.py`。5 种子 GPU 评估（750 行）与零信任复算审计（`0.0` 最大指标差）、单元测试、交付清单校验及 `repository check --metadata-only` 全部通过。
+
 - Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-07 23:10 +08:00 | 在根目录 `README.md` 表 1 与 `docs/course/final-report.md` Table 2 补齐 5 种子 `原版 SURE + SIRC-Norm` 消融行构成完整 `2×2` 对照，重编译 `final-report.pdf`（9 页）并更新 `manifest.json`；`verify_course_submission` 与 `git diff --check` 通过。
 
 - Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-07 22:52 +08:00 | 在根目录 `README.md` 的 `数据与评价方式` 与 B3 基线小节明确区分早期 B3（`40,000 / 6,000 / 4,000`）与 Round 16–27 五种子主线（`38,992 / 3,901` pHash 近重复隔离划分）以及历史诊断基准 vs 盲测集定位；`git diff --check` 通过。

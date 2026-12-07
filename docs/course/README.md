@@ -33,7 +33,7 @@ Obtain [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) and the [CIFAR-10
 
 ## Presentation and previous milestones
 
-The English [PowerPoint](deliverables/presentation-final.pptx) has 11 visible slides and six hidden Q&A slides. The [slide PDF](deliverables/presentation.pdf) includes all 17 pages. The handbook schedules presentations for December 15 or 17, 2026, with seven minutes for the talk and three minutes for questions. It lists December 20, 2026 as the final report deadline. Canvas announcements govern the actual dates and logistics.
+The English [PowerPoint](deliverables/presentation-final.pptx) has 11 visible slides and seven hidden Q&A slides. The [slide PDF](deliverables/presentation.pdf) includes all 18 pages. The handbook schedules presentations for December 15 or 17, 2026, with seven minutes for the talk and three minutes for questions. It lists December 20, 2026 as the final report deadline. Canvas announcements govern the actual dates and logistics.
 
 The [one-page proposal](deliverables/proposal.pdf) and [baseline checkpoint](deliverables/baseline-checkpoint.pdf) cover the November 17 and December 1 milestones, respectively.
 

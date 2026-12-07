@@ -1,6 +1,6 @@
 # IntroML Final Project Presentation (English)
 
-Updated: 2026-12-07 | Format: **11 Main Slides (7:00) + 6 Hidden Q&A Appendix Slides (3:00 Q&A)** | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`) | Native File: `deliverables/presentation-final.pptx` (`deliverables/presentation.pdf`)
+Updated: 2026-12-08 | Format: **11 Main Slides (7:00) + 7 Hidden Q&A Appendix Slides (3:00 Q&A)** | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`) | Native File: `deliverables/presentation-final.pptx` (`deliverables/presentation.pdf`)
 
 ## Talk Pacing & Division (7 Minutes Total)
 
@@ -25,6 +25,7 @@ Updated: 2026-12-07 | Format: **11 Main Slides (7:00) + 6 Hidden Q&A Appendix Sl
   - Appendix A4 (Slide 15): Negative Diagnostics Archive (`Rounds 18-26` & `M3 FriendlyLookSAM + CRL=0`)
   - Appendix A5 (Slide 16): Compute Budget, Hardware Measurement Contract & Audit Invariants (`phase2-audit-20261206.json`)
   - Appendix A6 (Slide 17): Confirmatory Single-Shot Blind Evaluation (12 Unseen Conditions, `phase2-blind-audit-20261207.json`)
+  - Appendix A7 (Slide 18): Comparison with `SURE+` (2026) & Round 28 Post-Hoc Orthogonal Ablation (`round28-audit.json`)
 
 ## Slide Visual & Audit Guarantees
 

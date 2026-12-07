@@ -21,6 +21,7 @@ Desktop.ini
 /dist/
 /coverage/
 /tmp/
+/.licenses/
 *.log
 
 # Python and local experiment artifacts
@@ -66,3 +67,22 @@ __pycache__/
 *.npy
 *.npz
 *.zip
+
+# Small frozen split & seed-initialization metadata for training reproduction (~2.45 MB total)
+!/outputs/experiments/round14/
+/outputs/experiments/round14/*
+!/outputs/experiments/round14/runs/
+/outputs/experiments/round14/runs/*
+!/outputs/experiments/round14/runs/sources-20261121/
+/outputs/experiments/round14/runs/sources-20261121/*
+!/outputs/experiments/round14/runs/sources-20261121/split-manifest.json
+!/outputs/experiments/round14/runs/sources-20261121/manifest.json
+!/outputs/experiments/round14/runs/sources-20261121/summary.json
+!/outputs/experiments/round14/runs/sources-20261121/cifar-origins.npz
+!/outputs/experiments/round14/runs/pipelines-20261121/
+/outputs/experiments/round14/runs/pipelines-20261121/*
+!/outputs/experiments/round14/runs/pipelines-20261121/group-*/
+/outputs/experiments/round14/runs/pipelines-20261121/group-*/*
+!/outputs/experiments/round14/runs/pipelines-20261121/group-*/*/
+/outputs/experiments/round14/runs/pipelines-20261121/group-*/*/*
+!/outputs/experiments/round14/runs/pipelines-20261121/group-*/*/config.json

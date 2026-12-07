@@ -30,12 +30,12 @@
     },
     {
       "file": "final-report.pdf",
-      "source": "outputs/course-materials/blind-update-20261207/pdf3/final-report.pdf",
-      "sha256": "5e6a00dd6e4b31f4b2a224d94cae36f40e6c2602603abd444a43613328eb9cd9",
-      "bytes": 1567073,
-      "version": "round27-en-blind-20261207",
-      "pages": 9,
-      "mainline": "B3 Deep Ensemble baseline, SURE bottleneck diagnosis, Round 27 Clean-APR + SIRC-Norm, and Confirmatory Single-Shot Blind Evaluation",
+      "source": "outputs/course-materials/round28-update-20261208/pdf/final-report.pdf",
+      "sha256": "89bb929c2b6ecbb6cff97062528e827c7a6ababa197c00122dd8c8c11ebf6184",
+      "bytes": 1569788,
+      "version": "round28-en-ablation-20261208",
+      "pages": 10,
+      "mainline": "B3 Deep Ensemble baseline, SURE bottleneck diagnosis, Round 27 Clean-APR + SIRC-Norm, Confirmatory Blind Evaluation, and Round 28 Orthogonal Post-Hoc / SURE+ Comparison",
       "language": "en"
     },
     {
@@ -50,12 +50,12 @@
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/blind-update-20261207/presentation-render/presentation.pdf",
-      "sha256": "7c07e9605cc7d74747960aa973c454933d4fce5e08a4561b3a433fa7a04f6b6e",
-      "bytes": 1537700,
-      "version": "round27-en-blind-20261207",
+      "source": "outputs/course-materials/round28-update-20261208/presentation-render/presentation.pdf",
+      "sha256": "f6ff7670341cfe3533b6df2e0936b8576743f5da278e677a25b7f0faafd211b2",
+      "bytes": 1629430,
+      "version": "round28-en-ablation-20261208",
       "language": "en",
-      "pages": 17,
+      "pages": 18,
       "main_slides": 11,
       "hidden_slides": [
         12,
@@ -63,7 +63,8 @@
         14,
         15,
         16,
-        17
+        17,
+        18
       ]
     },
     {
@@ -77,11 +78,11 @@
     {
       "file": "presentation-final.pptx",
       "source": "scripts/build_round27_english_presentation.py",
-      "sha256": "08f05518840820855c4a7ec0a40fddd362dd8b0c93a047e6ad5340b126937575",
-      "bytes": 2050202,
-      "version": "round27-en-blind-20261207",
+      "sha256": "0633987de6066e764384035277d37ec5a17fa384e7a7e5831ef93bfc601b1d9a",
+      "bytes": 2251823,
+      "version": "round28-en-ablation-20261208",
       "language": "en",
-      "pages": 17,
+      "pages": 18,
       "main_slides": 11,
       "hidden_slides": [
         12,
@@ -89,13 +90,14 @@
         14,
         15,
         16,
-        17
+        17,
+        18
       ]
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-07T20:31:00+08:00",
-  "presentation_version": "round27-en-blind-20261207",
+  "updated_at": "2026-12-08T01:48:00+08:00",
+  "presentation_version": "round28-en-ablation-20261208",
   "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
@@ -103,8 +105,8 @@
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/english-submission-20261206/presentation-render-reviewed/render-receipt.json",
-    "slides": 16,
+    "path": "outputs/course-materials/round28-update-20261208/presentation-render/render-receipt.json",
+    "slides": 18,
     "status": "passed"
   },
   "presentation_method_name": {

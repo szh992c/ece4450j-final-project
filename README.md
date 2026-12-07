@@ -41,7 +41,7 @@
 ![未曝光盲测 CIFAR-10-C 各扰动对比](docs/experiments/round27/blind-corruption-comparison.png)
 ![历史诊断基准 CIFAR-10-C 各扰动对比](docs/experiments/round27/corruption-comparison.png)
 
-### 课程 B3 基线对照（seed `42, 43, 44`）
+### 课程 B3 基线对照（seed `42, 43, 44`，早期 40,000 / 6,000 / 4,000 原图划分）
 
 | B3 基准方法 | 受扰准确率 ↑ | 错误检测 AUROC ↑ | ECE15 ↓ | risk@90 ↓ |
 | --- | ---: | ---: | ---: | ---: |
@@ -55,7 +55,9 @@
 
 ### 数据与评价方式
 
-B3 主实验使用 CIFAR-10 的十类图像。训练数据按原图分为 40,000 张分类器训练集、6,000 张可靠性模型训练集和 4,000 张验证集；分类器根据验证集准确率选择训练轮次。测试时使用 10,000 张干净原图，以及这些原图在 CIFAR-10-C 上的四种扰动：Gaussian Noise、Motion Blur、Fog 和 JPEG Compression。每种扰动选强度 1、3、5，因此有 12 个受扰条件。我们先分别计算各条件的指标，再做等权平均。
+- **早期 B3 基线（seed `42, 43, 44`）**：使用 CIFAR-10 官方 50,000 张训练原图按 `40,000 / 6,000 / 4,000` 切分的分类器训练集、可靠性模型训练集和验证集，作为固定答案与三成员集成机制的课程起点对照。
+- **Round 16–27 五种子主线（seed `142, 242, 342, 442, 542`）**：在 [2026-11-21 近重复审计](docs/experiments/shared/data-leakage-audit-20261121.md) 之后，先按 64 位感知哈希（pHash，Hamming 距离 ≤ 4）聚出近重复连通组并剔除与官方测试集相邻的组，再整组切分为 **`38,992` 张 Clean Train** 与 **`3,901` 张 Clean Val**，确保相似图片不跨划分泄露；所有 5 种子基线（`r16_msp`、`r16_ensemble`、`r16_sure`）与 `sure_apr` 均在此同口径划分下重新对齐训练与选模，`SIRC-Norm` 门控仅在 3,901 张 Clean Val 上标定冻结。
+- **两套受扰测试集**：在 10,000 张 Clean 测试图之外，① `Gaussian Noise`、`Motion Blur`、`Fog`、`JPEG Compression`（强度 1, 3, 5，共 12 条件）作为**历史开发与诊断基准**；② `Shot Noise`、`Defocus Blur`、`Frost`、`Elastic Transform`（强度 1, 3, 5，共 12 条件）作为**零重训严格一次性独立盲测集**。先分别计算各条件的指标，再做等权宏平均。
 
 ### 核心指标与关键图表（按重要性排序）
 

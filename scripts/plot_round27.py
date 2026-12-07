@@ -157,6 +157,65 @@ def _plot_latency_pareto(eval_sum: dict, timing_sum: dict, out_path: Path) -> No
     plt.close(fig)
 
 
+def _plot_blind_corruption_comparison(blind_sum: dict, out_path: Path) -> None:
+    plt.rcParams.update({'font.size': 10, 'axes.edgecolor': '#cbd5e1', 'axes.linewidth': 0.8})
+    fig, axes = plt.subplots(2, 2, figsize=(11.5, 7.6), dpi=220)
+    corruptions = [
+        ('shot_noise', 'Shot Noise (Unseen Noise)'),
+        ('defocus_blur', 'Defocus Blur (Unseen Blur)'),
+        ('frost', 'Frost (Unseen Weather)'),
+        ('elastic_transform', 'Elastic Transform (Unseen Digital)'),
+    ]
+    severities = [1, 3, 5]
+    methods = ['r16_msp', 'r16_ensemble', 'r16_sure', 'sure_apr_sirc_norm']
+
+    for ax, (corr, title) in zip(axes.flat, corruptions):
+        for m in methods:
+            label, color, marker, ls = METHOD_STYLE[m]
+            vals = [blind_sum['per_corruption'][f'{corr}-{s}'][m]['risk_at_90'] * 100.0 for s in severities]
+            lw = 2.6 if m == 'sure_apr_sirc_norm' else 1.7
+            ms = 9 if m == 'sure_apr_sirc_norm' else 6
+            ax.plot(severities, vals, label=label, color=color, marker=marker,
+                    linestyle=ls, linewidth=lw, markersize=ms)
+        ax.set_title(title, fontsize=11, fontweight='bold', color='#0f172a')
+        ax.set_xticks(severities)
+        ax.set_xticklabels(['Sev 1', 'Sev 3', 'Sev 5'])
+        ax.set_ylabel('risk@90 (%) ↓')
+        ax.grid(True, linestyle=':', alpha=0.5)
+
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='upper center', ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.99))
+    fig.suptitle('Confirmatory Blind 5-Seed Selective Risk (risk@90 ↓) on Unseen CIFAR-10-C',
+                 fontsize=13, fontweight='bold', color='#0f172a', y=1.03)
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    fig.savefig(out_path, bbox_inches='tight')
+    plt.close(fig)
+
+
+def export_blind_evidence(blind_eval_dir: Path, blind_audit_path: Path, out_dir: Path,
+                          course_assets_dir: Path | None = None) -> dict:
+    """Copy compact blind evaluation/audit summaries and render the 2x2 blind comparison figure."""
+    out_dir = Path(out_dir)
+    evidence_dir = out_dir / 'evidence'
+    evidence_dir.mkdir(parents=True, exist_ok=True)
+
+    shutil.copy2(blind_eval_dir / 'summary.json', evidence_dir / 'phase2-blind-summary.json')
+    shutil.copy2(blind_eval_dir / 'metrics.csv', evidence_dir / 'phase2-blind-metrics.csv')
+    shutil.copy2(blind_audit_path, evidence_dir / 'phase2-blind-audit.json')
+
+    blind_sum = json.loads((blind_eval_dir / 'summary.json').read_text(encoding='utf-8'))
+    blind_fig = out_dir / 'blind-corruption-comparison.png'
+    _plot_blind_corruption_comparison(blind_sum, blind_fig)
+    figures = [str(blind_fig)]
+    if course_assets_dir is not None:
+        course_assets_dir = Path(course_assets_dir)
+        course_assets_dir.mkdir(parents=True, exist_ok=True)
+        asset_fig = course_assets_dir / 'r27-blind-corruption-comparison.png'
+        shutil.copy2(blind_fig, asset_fig)
+        figures.append(str(asset_fig))
+    return {'evidence_dir': str(evidence_dir), 'figures': figures}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--eval-dir', type=Path,
@@ -166,8 +225,17 @@ def main():
     parser.add_argument('--audit', type=Path,
                         default=ROOT / 'outputs/experiments/round27/runs/phase2-audit-20261206.json')
     parser.add_argument('--output', type=Path, default=ROOT / 'docs/experiments/round27')
+    parser.add_argument('--blind-eval', type=Path, default=None)
+    parser.add_argument('--blind-audit', type=Path, default=None)
     args = parser.parse_args()
-    result = export_compact_evidence(args.eval_dir, args.timing_dir, args.audit, args.output)
+    if args.blind_eval is not None:
+        if args.blind_audit is None:
+            raise ValueError('--blind-audit is required when --blind-eval is specified.')
+        result = export_blind_evidence(
+            args.blind_eval, args.blind_audit, args.output, ROOT / 'docs/course/assets'
+        )
+    else:
+        result = export_compact_evidence(args.eval_dir, args.timing_dir, args.audit, args.output)
     print(json.dumps(result, indent=2))
 
 

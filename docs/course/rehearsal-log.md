@@ -1,19 +1,21 @@
-# 课程排练记录
+# Presentation Rehearsal Log
 
-本文件只记录真实发生的排练。没有排练时保持下表为空，不要为了交付填写计划、设想或自动生成的评估。
+Record rehearsals that actually took place. The empty table indicates that a timed rehearsal has yet to be recorded. The slide outline gives planned speaking assignments that both members should confirm during rehearsal.
 
-| 日期 | 参与成员 | 实际用时 | 每页用时与超时点 | 问答问题 | 修正项 | 是否覆盖 Round 24 成本 | 下一轮计划 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Date | Members and speaking assignments | Actual talk / Q&A duration | Slide timing and overruns | Individual questions and answers | Corrections and follow-up |
+| --- | --- | --- | --- | --- | --- |
 
-## 排练前检查清单
+## Rehearsal checklist
 
-- [ ] 逐页对照当前 16 页 PDF；确认 11 页主讲和 5 页隐藏问答。
-- [ ] 核对 B3 主实验、固定答案、成员数扩展和成本边界的关键数字。
-- [ ] 区分完整 ensemble 改变答案的收益与固定答案评分的识错收益。
-- [ ] 标明 CIFAR-10-C 是历史固定条件上的配对诊断。
-- [ ] 计时 7 分钟主讲，预留 3 分钟问答。
-- [ ] 记录未能回答的问题和下一轮修改。
+- [ ] Compare the current PDF with the PowerPoint's 11 visible slides and five hidden Q&A slides.
+- [ ] Check the B3 fixed-answer comparison and the five-seed Round 27 results against their evidence.
+- [ ] Explain Clean-APR's training contribution and SIRC-Norm's incremental error-ranking contribution.
+- [ ] Explain how historical CIFAR-10-C results informed method development and phase promotion.
+- [ ] Explain risk@90, fixed deployment thresholds, paired intervals and the CPU-to-CPU GPU timing boundary.
+- [ ] Time the talk against the seven-minute allowance and reserve three minutes for Q&A.
+- [ ] Ask each member at least one individual question about the full workflow and their own artifact.
+- [ ] Record unresolved questions and revisions.
 
-## 记录规则
+## Recording
 
-每完成一次真实排练追加一行；同一轮多次排练分行记录。成员确认后同步更新 `individual-contributions.md` 的人工核验列。不要删除失败或中断的排练记录，用修正列说明后续变化。
+Append one row per rehearsal, including interrupted attempts and their follow-up. After reviewing the record, each member can reference their actual rehearsal and review work in [the contribution record](individual-contributions.md).

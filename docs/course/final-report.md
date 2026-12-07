@@ -1,12 +1,12 @@
 # Selective Image Classification under Corruption
 
-ECE4450J Introduction to Machine Learning, Track B3. December 6, 2026.
+ECE4450J Introduction to Machine Learning, Track B3. December 7, 2026.
 
 Duo Lin (524370910195) and Ziheng Shao (524370910255)
 
 ## Abstract
 
-Can an image classifier recognize unreliable predictions under corruption without running an ensemble? A fixed-answer study found that three-member ensemble scores helped most when members disagreed. We then adapted a single-model SURE baseline using clean-image amplitude mixing (Clean-APR) and a feature-norm risk score (SIRC-Norm). Over five matched seeds and 12 previously examined CIFAR-10-C conditions, the combined method reached 79.344% mean accuracy, 0.87881 error AUROC and 16.460% error among predictions accepted at 90% coverage. Risk fell by 5.5628 percentage points relative to the three-member ensemble (95% paired interval [-5.7343, -5.3931]). Mean end-to-end batch-1 GPU latency was 2.912 ms versus 7.058 ms. Clean-APR drove most of the risk reduction, while SIRC-Norm improved error ranking with one backbone pass.
+Can an image classifier recognize unreliable predictions under corruption without running an ensemble? A fixed-answer study found that three-member ensemble scores helped most when members disagreed. We then adapted a single-model SURE baseline using clean-image amplitude mixing (Clean-APR) and a feature-norm risk score (SIRC-Norm). Over five matched seeds on a 12-condition historical CIFAR-10-C diagnostic benchmark, the combined method reached 79.344% mean accuracy, 0.87881 error AUROC and 16.460% risk@90 (5.5628 percentage points below the three-member ensemble, 95% CI [-5.7343, -5.3931]). To verify generalization without test-set tuning, we ran a single-shot confirmatory evaluation with frozen weights and clean-validation gates on 12 previously unseen CIFAR-10-C conditions: accuracy reached 80.511%, error AUROC 0.88937 and risk@90 15.097%, improving by 2.2311 points over original SURE ([-2.3451, -2.1083]) and 4.7230 points over the ensemble ([-4.8759, -4.5653]). Mean end-to-end batch-1 GPU latency was 2.912 ms versus 7.058 ms. Clean-APR drove most of the risk reduction, while SIRC-Norm improved error ranking with one backbone pass.
 
 ## 1. Problem, data and exploratory analysis
 
@@ -16,7 +16,7 @@ CIFAR-10 [1] supplies the training labels and 10,000 clean test images. CIFAR-10
 
 The original B3 study stratified the 50,000 CIFAR-10 training originals into classifier training (40,000), reliability training (6,000) and validation (4,000). The latter two sets contain 600 and 400 originals per class, respectively. The frozen classifier nevertheless made only 296/6,000 and 180/4,000 errors, so the error label is imbalanced even with balanced classes. On the reliability-training split, Spearman correlations were about -0.9998 between maximum softmax probability (MSP) and entropy and 0.9578 between MSP and the top-two margin. These correlations motivated testing complementary signals and reporting error AUROC alongside accuracy and calibration.
 
-The later five-seed comparison used the Round 16 split with 38,992 clean training images and 3,901 clean validation images. Perceptual near-duplicate grouping constrained the split, and excluded groups stayed outside both partitions. Train and validation identifiers and starting weights were bound by SHA-256. Training inputs were derived from clean originals, checkpoint selection used accuracy on clean validation, and SIRC-Norm parameters used clean validation features. CIFAR-10-C informed the noise diagnosis and the staged decision to expand Clean-APR after the two-seed comparison. We therefore interpret the five-seed results as paired comparisons on a historical benchmark.
+The later five-seed comparison used the Round 16 split with 38,992 clean training images and 3,901 clean validation images. Perceptual near-duplicate grouping constrained the split, and excluded groups stayed outside both partitions. Train and validation identifiers and starting weights were bound by SHA-256. Training inputs were derived from clean originals, checkpoint selection used accuracy on clean validation, and SIRC-Norm parameters used clean validation features. Because the 12 conditions above (Gaussian noise, motion blur, fog and JPEG compression) informed the noise diagnosis and the staged decision to expand Clean-APR after the two-seed comparison, we treat them as a Historical Diagnostic Benchmark. We then added a Confirmatory Single-Shot Evaluation on four previously undownloaded and unexamined CIFAR-10-C corruptions (shot noise, defocus blur, frost and elastic transform at severities 1, 3 and 5; 12 blind conditions) using the already frozen checkpoints and clean-validation gates with zero retraining or tuning.
 
 <!-- pagebreak -->
 
@@ -50,7 +50,7 @@ The November 17 proposal planned a single-model confidence baseline and an ensem
 
 **Controls.** We compare Clean-APR with MSP scoring against SURE to measure the augmentation change. We then compare SIRC-Norm with MSP on the same Clean-APR checkpoint to isolate re-ranking. The five seeds were 142, 242, 342, 442 and 542. Matching seeds, initial weights for the relevant training runs, split and 200-epoch budget supported paired comparisons. A two-seed efficiency ablation jointly substituted FriendlyLookSAM [8, 9] and removed CRL. It retained the cosine head.
 
-Table 2. Five-seed mean performance. Except for clean accuracy, all metrics summarize the 12 historical corruption conditions.
+Table 2. Five-seed mean performance on clean CIFAR-10 and the 12-condition Historical Diagnostic Benchmark.
 
 | Method (passes) | Clean accuracy | Corrupt accuracy | Error AUROC | ECE | Risk@90 |
 | --- | --- | --- | --- | --- | --- |
@@ -62,11 +62,30 @@ Table 2. Five-seed mean performance. Except for clean accuracy, all metrics summ
 
 The combined method reduced risk@90 by 3.7094 percentage points versus original SURE (95% CI [-3.8377, -3.5920]) and 5.5628 points versus the ensemble ([-5.7343, -5.3931]). SIRC-Norm added 0.00210 error AUROC over Clean-APR with MSP ([+0.00166, +0.00253]). Its incremental risk@90 difference was -0.0154 points ([-0.0450, +0.0093]). Intervals use 2,000 paired draws of near-duplicate groups with stratification and bootstrap seed 20261205. They quantify image-level uncertainty for the evaluated checkpoints.
 
-![Selective risk by corruption and severity](assets/r27-corruption-comparison.png)
+**Confirmatory single-shot blind evaluation.** Evaluated once with zero retraining on the 12 unseen CIFAR-10-C conditions (600,000 prediction events across 5 seeds), Clean-APR + SIRC-Norm maintained consistent gains across unseen noise, blur and digital corruptions (Table 3, Figure 2b).
 
-Figure 2. Five-seed risk@90 across four corruption families at severities 1, 3 and 5. On fog severity 1, SURE retains the lower risk@90 (1.10% versus 1.19%). The largest accuracy gain is on Gaussian noise severity 3 (Table 3).
+Table 3. Five-seed Confirmatory Single-Shot Evaluation on 12 unseen CIFAR-10-C conditions (shot noise, defocus blur, frost, elastic transform).
 
-Table 3. Accuracy (%) by severity, shown as original SURE / Clean-APR + SIRC-Norm.
+| Method (passes) | Blind accuracy | Error AUROC | ECE | AURC | Risk@90 |
+| --- | --- | --- | --- | --- | --- |
+| Single-model MSP (1) | 74.736% | 0.83607 | 16.581% | 0.12258 | 21.307% |
+| Deep ensemble (3) | 76.275% | 0.84757 | 10.398% | 0.11069 | 19.820% |
+| Original SURE (1) | 78.388% | 0.87898 | 6.333% | 0.08856 | 17.328% |
+| Original SURE + SIRC-Norm (1) | 78.388% | 0.88124 | 6.333% | 0.08752 | 17.279% |
+| Clean-APR with MSP (1) | 80.511% | 0.88766 | 5.713% | 0.06913 | 15.119% |
+| Clean-APR + SIRC-Norm (1) | 80.511% | 0.88937 | 5.713% | 0.06836 | 15.097% |
+
+On the blind set, Clean-APR + SIRC-Norm lowered risk@90 by 2.2311 percentage points versus original SURE (95% CI [-2.3451, -2.1083]) and 4.7230 points versus the ensemble ([-4.8759, -4.5653]), while improving error AUROC by +0.01039 ([+0.00882, +0.01195]) and +0.04180 ([+0.03948, +0.04413]), respectively. SIRC-Norm added +0.00170 error AUROC over Clean-APR with MSP ([+0.00125, +0.00212]). Gains were largest on shot noise severity 3 (risk@90 33.85% vs 42.85% for SURE) and defocus blur severity 5 (23.96% vs 29.42%), whereas on frost severity 5 original SURE retained slightly lower risk@90 (19.67% vs 20.35%) with lower AUROC (0.8655 vs 0.8707).
+
+![Selective risk by corruption and severity on historical benchmark](assets/r27-corruption-comparison.png)
+
+Figure 2. Five-seed risk@90 across the four historical corruption families at severities 1, 3 and 5. On fog severity 1, SURE retains the lower risk@90 (1.10% versus 1.19%). The largest accuracy gain is on Gaussian noise severity 3 (Table 4).
+
+![Selective risk on unseen confirmatory blind CIFAR-10-C](assets/r27-blind-corruption-comparison.png)
+
+Figure 2b. Confirmatory single-shot five-seed risk@90 across the four unseen CIFAR-10-C corruptions. Clean-APR + SIRC-Norm lowers selective risk on shot noise, defocus blur and elastic transform while remaining competitive on frost.
+
+Table 4. Historical benchmark accuracy (%) by severity, shown as original SURE / Clean-APR + SIRC-Norm.
 
 | Corruption | Severity 1 | Severity 3 | Severity 5 |
 | --- | --- | --- | --- |
@@ -85,7 +104,7 @@ On Gaussian noise severity 3, Clean-APR raised accuracy from 36.630% to 50.128%.
 
 Figure 3. Selected examples from seed 142. On Gaussian noise severity 3, the MSP baseline called image 50089 a frog at 99.3% confidence. Clean-APR classified it as a truck at 98.0%. On image 50028, Clean-APR still predicted the wrong class and the combined risk score ranked it in the highest-risk 10%, so it was rejected at 90% coverage. These examples illustrate correction and abstention.
 
-Table 4. Mean GPU latency, throughput and peak memory under the shared timing protocol.
+Table 5. Mean GPU latency, throughput and peak memory under the shared timing protocol.
 
 | Method | Batch-1 mean / p95 | Batch-128 throughput | Peak memory |
 | --- | --- | --- | --- |
@@ -105,11 +124,11 @@ Figure 4. The combined method trades a small increase in single-image latency ov
 
 Clean test accuracy fell by 0.166 percentage points relative to original SURE. The clean risk@90 difference of +0.0756 points had a 95% interval of [-0.0133, +0.1799]. The FriendlyLookSAM and zero-CRL ablation shortened two-seed training by 37.80% relative to Clean-APR, while increasing corrupted MSP risk@90 by 0.3213 points. Its clean accuracy was 0.665 points below SURE. We retained Clean-APR as the main training recipe.
 
-The results cover one backbone and four historical corruption families. They do not estimate performance on the remaining CIFAR-10-C corruptions or on deployment data. The repeated-view design and paired analysis provide a controlled comparison on these conditions. Within that scope, the main result is that clean-source amplitude mixing reduced error and selective risk at one forward pass. The feature-norm gate added a smaller, measurable improvement in error ranking.
+The results cover one ResNet-18 backbone and eight CIFAR-10-C corruption families (four in the historical diagnostic benchmark and four in the confirmatory single-shot blind evaluation). They do not estimate performance on the remaining CIFAR-10-C corruptions or on real-world deployment shifts. Across both the historical and blind evaluations, clean-source amplitude mixing consistently reduced error and selective risk at one forward pass, while the feature-norm gate added a smaller, measurable improvement in error ranking.
 
 ## 6. Reproducibility and disclosures
 
-Use the course README and reproduction checklist in docs/course for data access, settings, commands and saved outputs. The Round 27 audit replayed checkpoint selection and clean-validation gate calibration, recomputed 195 evaluation rows, and re-aggregated 196,575 saved timing requests. The maximum recorded numeric differences for the evaluation and timing summaries were both 0.0. The timing audit verifies aggregation of the original measurements. Report scripts, implementation and compact evidence are included with the repository. See the accompanying AI-use statement and individual contribution record.
+Use the course README and reproduction checklist in docs/course for data access, settings, commands and saved outputs. The Round 27 audits replayed checkpoint selection and clean-validation gate calibration, recomputed all 195 historical and 360 confirmatory blind evaluation rows, and re-aggregated 196,575 saved timing requests. The maximum recorded numeric differences for both evaluation audits and the timing summary were 0.0. Report scripts, implementation and compact evidence are included with the repository. See the accompanying AI-use statement and individual contribution record.
 
 <!-- pagebreak -->
 

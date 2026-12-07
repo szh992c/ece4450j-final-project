@@ -239,6 +239,34 @@ class TestRound27Mechanisms(unittest.TestCase):
         self.assertEqual(audit_m['hc99_errors'], v['high_confidence']['errors'])
         self.assertEqual(audit_m['hc99_predictions'], v['high_confidence']['predictions'])
 
+    def test_blind_eval_contracts_disjoint_overwrite_and_gate_check(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from scripts.eval_blind_round27 import (
+            BLIND_CORRUPTIONS, BLIND_DOMAINS, _verify_frozen_gate, evaluate_blind_round27
+        )
+        from src.final_data import CORRUPTIONS as HIST_CORRUPTIONS
+        from src.sure_round23 import KINDS as EXT_CORRUPTIONS
+
+        self.assertEqual(len(BLIND_CORRUPTIONS), 4)
+        self.assertEqual(len(BLIND_DOMAINS), 12)
+        self.assertTrue(set(BLIND_CORRUPTIONS).isdisjoint(set(HIST_CORRUPTIONS)))
+        self.assertTrue(set(BLIND_CORRUPTIONS).isdisjoint(set(EXT_CORRUPTIONS)))
+
+        # Gate drift rejection
+        frozen = {'sure_apr_seed_142': {'checkpoint_sha256': 'abc', 'gates': {'sirc_norm': {'a': 1.0, 'b': 2.0}}}}
+        _verify_frozen_gate(frozen, 'sure_apr_seed_142', 'abc', {'sirc_norm': {'a': 1.0, 'b': 2.0}})
+        with self.assertRaises(ValueError):
+            _verify_frozen_gate(frozen, 'sure_apr_seed_142', 'abc', {'sirc_norm': {'a': 1.5, 'b': 2.0}})
+
+        # Overwrite guard for single-shot evaluation
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            (out_dir / 'summary.json').write_text(json.dumps({'ok': True}), encoding='utf-8')
+            with self.assertRaises(FileExistsError):
+                evaluate_blind_round27(output_dir=out_dir)
+
 
 if __name__ == '__main__':
     unittest.main()

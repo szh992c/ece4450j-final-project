@@ -4,13 +4,15 @@
 
 | 任务 | 入口 |
 | --- | --- |
-| Phase 0 · 零训练 SIRC 双评分评估 | [eval_round27_sirc.py](eval_round27_sirc.py) |
+| Phase 0 · 零训练 SIRC 双评分评估 | [eval_sirc_round27.py](eval_sirc_round27.py) |
 | Phase 1 · 2 种子 `sure_apr` / `sure_apr_fast` 流程 | [run_phase1_round27.py](run_phase1_round27.py) |
 | Phase 2 · 5 种子补训、评估、GPU 计时与审计串行入口 | [run_phase2_round27.py](run_phase2_round27.py) |
-| 单种子训练 / 5 种子评估 / GPU 计时 / 独立审计 / 出图 | [train_round27.py](train_round27.py) · [eval_round27.py](eval_round27.py) · [benchmark_round27.py](benchmark_round27.py) · [audit_round27.py](audit_round27.py) · [plot_round27.py](plot_round27.py) |
+| 单种子训练 / 5 种子评估 / 盲测单次评估 / GPU 计时 / 独立审计 / 出图 | [train_round27.py](train_round27.py) · [eval_round27.py](eval_round27.py) · [eval_blind_round27.py](eval_blind_round27.py) · [benchmark_round27.py](benchmark_round27.py) · [audit_round27.py](audit_round27.py) · [audit_blind_round27.py](audit_blind_round27.py) · [plot_round27.py](plot_round27.py) |
 | 课程交付件配图、英文 PPTX 构建与原生导出核验 | [build_round27_course_assets.py](build_round27_course_assets.py) · [build_round27_english_presentation.py](build_round27_english_presentation.py) · [render_presentation_native.py](render_presentation_native.py) |
 
 对应结果见 [Round 27 索引](../docs/experiments/round27/README.md)。
+
+课程提交成品摘要和 Round 27 保存指标的标准库核验入口为 `python -B -m scripts.verify_course_submission`。该检查支持独立目录中的轻量材料复核。
 
 英文报告、附件和演示的重建命令见[课程复现清单](../docs/course/reproduction-checklist.md#4-build-the-english-submission-pdfs-and-slides)。演示构建的 `--output` 接受新路径，可先在 `outputs/` 中生成和渲染，再更新课程目录中的成品。
 

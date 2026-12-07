@@ -291,10 +291,11 @@ def build_deck(output: Path = OUT_PPTX):
         ('   - Zero corruption images, noise priors, or test labels in training.', False),
         ('   - SIRC-Norm gate (a, b) frozen strictly on the 3,901 Clean Val set.', False),
         ('   - Split & initial weight SHA-256 bound per seed (142, 242, 342, 442, 542).', False),
-        ('3. Test Benchmark (650,000 Aligned Events Across 5 Seeds):', True),
-        ('   - Clean Test (10,000/seed) + 12 historical CIFAR-10-C domains:', False),
-        ('     gaussian_noise, motion_blur, fog, jpeg_compression @ sev 1, 3, 5.', False),
-    ], accent=NAVY_MID, fill=CARD_BG, body_size=9.7)
+        ('3. Two-Tier Test Benchmark (5 Seeds, 1.25M Total Events):', True),
+        ('   - Historical Diagnostic (12-C): gaussian_noise, motion_blur, fog, jpeg.', False),
+        ('   - Confirmatory Blind (12-C, Evaluate Once): shot_noise, defocus_blur,', False),
+        ('     frost, elastic_transform @ sev 1, 3, 5 (zero retraining/tuning).', False),
+    ], accent=NAVY_MID, fill=CARD_BG, body_size=9.5)
 
     add_card(s3, 490, 86, 434, 344, 'Justified Evolution From Nov 17 Proposal', [
         ('Nov 17 B3 Proposal Baseline:', True),
@@ -310,8 +311,8 @@ def build_deck(output: Path = OUT_PPTX):
         ('     retrain, RTX 5070 Ti GPU latency benchmark, and zero-diff audit.', False),
     ], accent=TEAL, fill=TEAL_BG, body_size=9.7)
 
-    add_card(s3, 36, 444, 888, 60, 'Historical Test Domain Transparency Disclosure', [
-        ('Historical CIFAR-10-C results informed the noise diagnosis and the decision to expand Clean-APR from two to five seeds. Checkpoints and the SIRC gate used clean validation data.', False),
+    add_card(s3, 36, 444, 888, 60, 'Historical Diagnostic vs Confirmatory Single-Shot Protocol', [
+        ('Historical 12-C informed diagnosis & expansion; checkpoints & SIRC gates stayed Clean-Val frozen and were evaluated once with zero retraining on 12 unseen blind CIFAR-10-C conditions.', False),
     ], accent=AMBER, fill=AMBER_BG, body_size=9.6)
     set_notes(s3, '[Lin Duo | 1:00-1:30] Every claim depends on clean separation. We cluster CIFAR-10 near-duplicates via pHash+dHash so Clean Train (38,992) and Clean Val (3,901) are physically disjoint and SHA-256 verified. Following the rubric rule allowing justified proposal revisions, we upgraded our Nov 17 B3 plan after diagnosing why earlier literature and fusion baselines stalled, culminating in the 3-phase Round 27 protocol. The 12 conditions were already examined and informed which recipe to expand. Checkpoint and SIRC gate selection used clean validation.')
 
@@ -405,17 +406,15 @@ def build_deck(output: Path = OUT_PPTX):
         [136, 62, 62, 62, 61, 61], highlight_row=4, font_size=9.1
     )
 
-    add_card(s7, 36, 306, 444, 198, '2,000-Draw Stratified Bootstrap (600,000 Events)', [
-        ('1. Beat 3x Deep Ensemble Decisively:', True),
-        ('   - risk@90: -5.5628 pp  (95% CI [-5.7343, -5.3931] pp)', True),
-        ('   - AUROC: +0.04552  [+0.04313, +0.04786] | ECE-15: 12.52% -> 6.73%', False),
-        ('2. Break Original SURE Bottleneck:', True),
-        ('   - risk@90: -3.7094 pp  (95% CI [-3.8377, -3.5920] pp)', True),
-        ('   - AUROC: +0.01676  [+0.01509, +0.01841] | AURC: 0.1158 -> 0.0819', False),
-        ('3. Marginal M2 Gain Over Clean-APR MSP Alone:', True),
-        ('   - AUROC +0.00210 [+0.00166, +0.00253] (consistent ranking gain)', False),
-        ('   - Outperforms 3x Ensemble across all 12 corruption conditions.', False),
-    ], accent=TEAL, fill=TEAL_BG, title_size=10.6, body_size=9.0)
+    add_card(s7, 36, 306, 444, 198, 'Paired Bootstrap (Historical & Confirmatory Blind)', [
+        ('1. Historical 12-C (600k events):', True),
+        ('   - risk@90: -5.56 pp vs Ensemble [-5.73, -5.39] | -3.71 pp vs SURE', True),
+        ('   - AUROC: +0.0455 vs Ensemble | +0.0168 vs SURE | SIRC +0.0021', False),
+        ('2. Confirmatory Blind 12-C (Unseen, Zero Retrain, 600k events):', True),
+        ('   - Acc 80.51% (SURE 78.39%, Ens 76.28%) | AUROC 0.8894 | r90 15.10%', True),
+        ('   - risk@90: -4.72 pp vs Ensemble [-4.88, -4.57] | -2.23 pp vs SURE', True),
+        ('   - SIRC-Norm adds +0.00170 AUROC [+0.00125, +0.00212] on blind.', False),
+    ], accent=TEAL, fill=TEAL_BG, title_size=10.4, body_size=8.8)
 
     add_image_fit(s7, ASSETS / 'r27-corruption-comparison.png', 494, 84, 430, 326, border=True)
     add_card(s7, 494, 418, 430, 86, 'Per-Family Takeaways Across Severities 1 -> 5', [
@@ -517,21 +516,21 @@ def build_deck(output: Path = OUT_PPTX):
         ('     contributes ranking separation (AUROC +0.00210 on top of APR).', True),
     ], accent=BLUE, fill=BLUE_BG, body_size=9.7)
 
-    add_card(s10, 36, 300, 434, 202, '3. Single Backbone & Historical 4-Corruption Scope', [
+    add_card(s10, 36, 300, 434, 202, '3. Single Backbone & 8-Corruption Scope (4 Hist + 4 Blind)', [
         ('Generalization & Domain Coverage Limits:', True),
-        ('   - 5-seed Round 27 proof covers ResNet-18 on Clean + 4 corruptions', False),
-        ('     x 3 severities (12 historical conditions) = 650,000 events.', False),
-        ('   - Remaining 11 CIFAR-10-C corruptions, CINIC-10, and STL-10 are', False),
-        ('     outside Round 27 5-seed verification and left for future work.', False),
+        ('   - 5-seed Round 27 proof covers ResNet-18 on Clean + 4 historical', False),
+        ('     and 4 unseen blind corruptions (1.25M total events).', False),
+        ('   - Remaining 7 CIFAR-10-C types and real-world deployment shifts', False),
+        ('     remain outside this single-backbone study.', False),
     ], accent=NAVY_MID, fill=CARD_BG, body_size=9.7)
 
-    add_card(s10, 490, 300, 434, 202, '4. Historical Benchmark and Model Selection', [
-        ('Evaluation Scope:', True),
-        ('   - The 12 historical conditions informed the diagnosis and phase promotion.', False),
-        ('   - Negative outcomes (Phase 0 SIRC-Centroid +0.062 pp, Phase 1 M3', False),
-        ('     -0.665 pp Clean, and Rounds 18-26 failures) preserved in full.', False),
-        ('   - Final audit re-computes every metric directly from checkpoints.', True),
-    ], accent=TEAL, fill=TEAL_BG, body_size=9.7)
+    add_card(s10, 490, 300, 434, 202, '4. Historical Diagnosis vs Single-Shot Blind Confirmation', [
+        ('Evaluation Hygiene:', True),
+        ('   - Historical 12-C informed diagnosis; blind 12-C ran once frozen.', False),
+        ('   - Negative outcomes (SIRC-Centroid, M3, Rounds 18-26, and frost-5', False),
+        ('     where SURE had lower risk@90: 19.67% vs 20.35%) reported in full.', False),
+        ('   - Independent audits recompute all 555 rows with 0.0 diff.', True),
+    ], accent=TEAL, fill=TEAL_BG, body_size=9.6)
     set_notes(s10, '[Shao Ziheng | 5:35-6:05] We note four concrete limitations. First, Clean accuracy slips slightly by 0.166 pp vs Original SURE and Clean risk@90 CI crosses zero, though we still beat the 3x Ensemble cleanly. Second, SIRC-Norm only updates continuous selective ranking rather than fixed MSP thresholds. Third, 5-seed proof is scoped to ResNet-18 and the 4 aligned historical corruptions; 11 other CIFAR-10-C types and CINIC/STL remain untested here. Fourth, all negative diagnostics are preserved transparently.')
 
     # -----------------------------------------------------------------------
@@ -562,19 +561,19 @@ def build_deck(output: Path = OUT_PPTX):
     ], accent=TEAL, fill=TEAL_BG, body_size=9.8)
 
     add_card(s11, 640, 86, 284, 250, '3. 5-Seed Pareto Victory', [
-        ('All Metrics Verified @ 1x:', True),
-        ('   - 79.34% Acc (+13.50 pp GN-3).', True),
-        ('   - 16.46% risk@90 (-5.56 pp vs', True),
-        ('     Ensemble, -3.71 pp vs SURE).', False),
-        ('   - 2.912 ms latency (2.42x faster)', False),
-        ('     & 7,091 img/s (3.14x b128).', False),
-    ], accent=BLUE, fill=BLUE_BG, body_size=9.8)
+        ('Verified @ 1x (Hist & Blind):', True),
+        ('   - Hist: 79.34% Acc | 16.46% r90', True),
+        ('     (-5.56 pp Ens, -3.71 pp SURE).', False),
+        ('   - Blind: 80.51% Acc | 15.10% r90', True),
+        ('     (-4.72 pp Ens, -2.23 pp SURE).', False),
+        ('   - 2.912 ms (2.42x) / 3.14x b128.', False),
+    ], accent=BLUE, fill=BLUE_BG, body_size=9.6)
 
-    add_card(s11, 36, 352, 888, 150, 'Zero-Tolerance Independent Recomputation Audit (phase2-audit-20261206.json -> PASS)', [
-        ('- Provenance: All 5 matched seeds (142..542) pass clean_training_only=True, test_data_used=False, split SHA-256, initial weight SHA-256, and val replay <= 1e-12.', True),
-        ('- Metrics Audit: Recomputed all 195 rows of metrics.csv from raw best.pt + Clean Val SIRC gates -> max float diff = 0.0, integer mismatches = 0.', False),
+    add_card(s11, 36, 352, 888, 150, 'Zero-Tolerance Independent Audits (phase2-audit & phase2-blind-audit -> PASS)', [
+        ('- Provenance: All 25 frozen checkpoints (5 seeds) pass clean_training_only=True, test_data_used=False, split/weight SHA-256, and val replay <= 1e-12.', True),
+        ('- Metrics Audits: Recomputed 195 historical + 360 blind rows from raw best.pt + Clean Val SIRC gates -> max float diff = 0.0, integer mismatches = 0.', False),
         ('- Timing Audit: Re-aggregated all 196,575 timing requests on RTX 5070 Ti -> max diff = 0.0.  Submission files, source and evidence are indexed in docs/course/README.md.', False),
-    ], accent=AMBER, fill=AMBER_BG, title_size=11.0, body_size=9.5)
+    ], accent=AMBER, fill=AMBER_BG, title_size=10.8, body_size=9.4)
     set_notes(s11, '[Shao Ziheng | 6:05-6:30] To conclude: by diagnosing why ensembles fail on shared errors and why Original SURE fails on high-frequency Gaussian noise, Clean-APR + SIRC-Norm delivers 79.34% corruption accuracy and 16.46% risk@90 in a single 2.912 ms forward pass - beating a 3x Ensemble by 5.56 pp risk and 2.42x speed, with every metric independently re-verified to 0.0 difference. Thank you, and we welcome your questions.')
 
     # -----------------------------------------------------------------------
@@ -736,11 +735,45 @@ def build_deck(output: Path = OUT_PPTX):
     ], accent=TEAL, fill=TEAL_BG, body_size=9.3)
     set_notes(a5, '[Q&A Appendix A5] Full per-seed provenance, training hours (16.57 h total vs 16.72 h Orig. SURE), CPU-to-CPU GPU timing protocol, and independent audit verification results.')
 
+    # -----------------------------------------------------------------------
+    # HIDDEN APPENDIX A6 (Slide 17): Confirmatory Single-Shot Blind Evaluation
+    # -----------------------------------------------------------------------
+    a6 = new_slide(hidden=True)
+    add_header(a6, 'APPENDIX A6 (HIDDEN QA)',
+               'Confirmatory Single-Shot Blind Evaluation: 12 Unseen CIFAR-10-C Conditions', 'Appendix A6', is_appendix=True)
+
+    add_styled_table(
+        a6, 36, 80, 444, 210,
+        ['Method (Pass)', 'Blind Acc', 'AUROC', 'ECE-15', 'risk@90'],
+        [
+            ['r16_msp (1x)', '74.74%', '0.8361', '16.58%', '21.31%'],
+            ['r16_ensemble (3x)', '76.28%', '0.8476', '10.40%', '19.82%'],
+            ['r16_sure (1x)', '78.39%', '0.8790', '6.33%', '17.33%'],
+            ['r16_sure+SIRC (1x)', '78.39%', '0.8812', '6.33%', '17.28%'],
+            ['sure_apr_msp (1x)', '80.51%', '0.8877', '5.71%', '15.12%'],
+            ['sure_apr_sirc_norm', '80.51%', '0.8894', '5.71%', '15.10%'],
+        ],
+        [152, 74, 72, 72, 74], highlight_row=5, font_size=9.0
+    )
+
+    add_card(a6, 36, 302, 444, 202, 'Zero-Retraining Single-Shot Highlights & Audit', [
+        ('1. Cross-Corruption Generalization (2,000-draw CI):', True),
+        ('   - risk@90: -2.23 pp vs SURE [-2.35, -2.11] | -4.72 pp vs Ens [-4.88, -4.57]', True),
+        ('   - Shot Noise-3: 61.65% Acc (SURE 53.33%) | risk@90 33.85% vs 42.85%', False),
+        ('   - Defocus Blur-5: 71.67% Acc (SURE 66.40%) | risk@90 23.96% vs 29.42%', False),
+        ('   - Frost-5: SURE 75.25% / 19.67% r90 vs Ours 74.48% / 20.35% (AUROC 0.8707)', False),
+        ('2. Independent Audit (phase2-blind-audit-20261207.json):', True),
+        ('   - 25 checkpoints + 360 rows recomputed -> max diff = 0.0 (PASS).', True),
+    ], accent=TEAL, fill=TEAL_BG, title_size=10.3, body_size=8.6)
+
+    add_image_fit(a6, ASSETS / 'r27-blind-corruption-comparison.png', 494, 80, 430, 424, border=True)
+    set_notes(a6, '[Q&A Appendix A6] Confirmatory single-shot blind evaluation on shot_noise, defocus_blur, frost, and elastic_transform (12 unseen conditions, zero retraining, zero gate re-tuning). Clean-APR + SIRC-Norm reaches 80.51% accuracy and 15.10% risk@90, beating Original SURE by 2.23 pp and 3x Ensemble by 4.72 pp, with 360/360 rows independently verified to 0.0 difference.')
+
     prs.SaveAs(str(output))
     prs.Close()
     ppt_app.Quit()
     time.sleep(0.5)
-    print(f'Saved English 16-slide PPTX: {output}')
+    print(f'Saved English 17-slide PPTX: {output}')
 
 
 if __name__ == '__main__':

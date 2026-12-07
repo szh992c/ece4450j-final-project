@@ -72,7 +72,7 @@ def selected_slices(data_dir, source, corruptions=CORRUPTIONS, output_name='cifa
             return
     url = source['links']['self']
     members, position = {}, 0
-    while position < source['size'] and len(members) < len(FILES):
+    while position < source['size'] and len(members) < len(selected_files):
         header = read_range(url, position, 512)
         if not any(header):
             break
@@ -174,7 +174,11 @@ def main():
         source = next(item for item in record['files'] if item['key'] == 'CIFAR-10-C.tar')
     if not args.full_archive:
         kinds = tuple(kind.strip() for kind in args.corruptions.split(',') if kind.strip())
-        if any(kind not in {'impulse_noise', 'snow', 'contrast', 'pixelate'} for kind in kinds):
+        approved_kinds = {
+            'impulse_noise', 'snow', 'contrast', 'pixelate',
+            'shot_noise', 'defocus_blur', 'frost', 'elastic_transform',
+        }
+        if any(kind not in approved_kinds for kind in kinds):
             raise ValueError('Range downloads allow only explicitly approved corruption kinds.')
         selected_slices(args.data_dir, source, kinds, args.output_name)
         return

@@ -1,7 +1,7 @@
 {
   "course": "ECE4450J",
-  "project_title": "图像干扰下的分类可靠性：学习型评分与三模型对照",
-  "language": "zh-CN",
+  "project_title": "Selective Image Classification under Corruption",
+  "language": "en",
   "proposal_language": "en",
   "members": [
     {"name": "Duo Lin", "student_id": "524370910195"},
@@ -39,5 +39,6 @@
   },
   "individual_contribution_record_required": true,
   "submission_status": "未知；尚未核验课程平台提交记录。",
-  "status": "三模型ensemble历史测试扩展与严格审计已完成；两位团队成员为Duo Lin和Ziheng Shao，姓名／学号由用户提供。当前英文Proposal及署名材料位于docs/course，成品由outputs/course-delivery-20261117收录；实际贡献证据、人工核验与排练待补，平台提交未知。旧技术快照保留于outputs/course-materials。"
+  "status": "英文报告、演示和复现说明已具备；2026-12-07收尾复核通过当前成品摘要、保存指标、原始计时复算与8项Round27测试。贡献与AI确认模板已更新，实际填写、排练、最新Canvas安排、扩展范围确认与完整复现交付待补。",
+  "experimental_scope_confirmation": "Round27诊断与扩训使用历史CIFAR-10-C结果，报告已披露；任务书要求避免测试集调参，尚无教师确认扩展范围的本地记录。"
 }

@@ -1,25 +1,49 @@
 # Individual Contribution Record
 
-ECE4450J Final Project, Track B3. December 6, 2026.
+ECE4450J Final Project, Track B3. Updated December 7, 2026.
 
-Each member should record a substantive technical or analytical artifact, the work they personally performed and a verifiable path or commit. Complete this record together before submitting.
+Both members should complete their own record and review it together. Describe a substantive technical or analytical artifact, the actions personally performed, and evidence that connects the member to those actions. A file path identifies an artifact. Add a commit, dated run record, annotated review or other record of personal involvement. Joint work may appear in both records with each person's role specified.
 
-| Member | Student ID | Technical or analytical contribution | Artifact and evidence |
-| --- | --- | --- | --- |
-| Duo Lin | 524370910195 | Pending member confirmation | Pending member confirmation |
-| Ziheng Shao | 524370910255 | Pending member confirmation | Pending member confirmation |
+## Duo Lin
 
-## Evidence available for attribution
+Student ID 524370910195. Confirmation pending.
 
-| Project work | Evidence |
+| Field | Member entry |
 | --- | --- |
-| Original B3 protocol and ensemble baselines | docs/course/proposal.md and docs/experiments/b3-ensemble/results.md |
-| Fixed-answer and ensemble member analysis | docs/experiments/b3-ensemble/fixed-answer.md and member-scaling.md |
-| Round 27 augmentation and feature-norm scoring | src/round27_mechanisms.py and src/round27_training.py |
-| Round 27 evaluation, timing and independent audit | scripts/audit_round27.py and docs/experiments/round27/evidence/phase2-audit.json |
+| Technical or analytical task and result | [Fill in] |
+| Actions I personally performed | [Fill in design, implementation, execution, analysis or review actions] |
+| Artifact path and section | [Fill in repository path and relevant function, table or figure] |
+| Evidence of my involvement | [Fill in commit SHA, dated log, annotated review or other evidence] |
+| Verification I personally completed | [Fill in date, command or inspection, observed result and unresolved issue] |
+| AI assistance for this task and my review | [Fill in tool, assisted part, and what I checked or changed] |
+| Joint work and collaborator's role | [Fill in when applicable] |
+| Contribution share, if the team uses shares | [Fill in when applicable] |
+| Member sign-off and date | [Fill in after checking the entry] |
 
-## Member confirmation
+Suggested evidence locations for actual attribution include [the B3 analysis](../experiments/b3-ensemble/fixed-answer.md), [member scaling](../experiments/b3-ensemble/member-scaling.md), [augmentation and scoring code](../../src/round27_mechanisms.py), [training code](../../src/round27_training.py), and [the audit implementation](../../scripts/audit_round27.py). Select the artifacts relevant to your own work.
 
-Duo Lin. Contribution share (if used), sign-off and date ____________________
+<!-- pagebreak -->
 
-Ziheng Shao. Contribution share (if used), sign-off and date ____________________
+## Ziheng Shao
+
+Student ID 524370910255. Confirmation pending.
+
+| Field | Member entry |
+| --- | --- |
+| Technical or analytical task and result | [Fill in] |
+| Actions I personally performed | [Fill in design, implementation, execution, analysis or review actions] |
+| Artifact path and section | [Fill in repository path and relevant function, table or figure] |
+| Evidence of my involvement | [Fill in commit SHA, dated log, annotated review or other evidence] |
+| Verification I personally completed | [Fill in date, command or inspection, observed result and unresolved issue] |
+| AI assistance for this task and my review | [Fill in tool, assisted part, and what I checked or changed] |
+| Joint work and collaborator's role | [Fill in when applicable] |
+| Contribution share, if the team uses shares | [Fill in when applicable] |
+| Member sign-off and date | [Fill in after checking the entry] |
+
+Suggested evidence locations for actual attribution include [the B3 analysis](../experiments/b3-ensemble/fixed-answer.md), [member scaling](../experiments/b3-ensemble/member-scaling.md), [augmentation and scoring code](../../src/round27_mechanisms.py), [training code](../../src/round27_training.py), and [the audit implementation](../../scripts/audit_round27.py). Select the artifacts relevant to your own work.
+
+## Team review
+
+Both members should be prepared to explain data splits, validation-based checkpoint selection, the historical benchmark's role in method development, the two main experiments, metric definitions and inference timing. Record a timed rehearsal in [the rehearsal log](rehearsal-log.md).
+
+Joint review date and both members' confirmation [Fill in].

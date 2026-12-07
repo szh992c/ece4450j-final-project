@@ -1,0 +1,12 @@
+{
+  "kind": "round27-phase2-confirmatory-blind-audit-v1",
+  "pass": true,
+  "rows_verified": 360,
+  "checkpoints_verified": 25,
+  "max_metric_abs_diff": 0.0,
+  "max_sirc_gate_abs_diff": 0.0,
+  "max_summary_agg_abs_diff": 0.0,
+  "integer_mismatches": 0,
+  "eval_summary_sha256": "dec4fc66960d898f269c987466247365abd2a3ee856a8e49c67573543e60bfbc",
+  "eval_metrics_sha256": "654eddbd8b3fe5af1fc1c68c4810706f89419106a8118e2aa5bb1fff73804291"
+}

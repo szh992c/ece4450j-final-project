@@ -1,6 +1,6 @@
 # IntroML Final Project Presentation (English)
 
-Updated: 2026-12-06 | Format: **11 Main Slides (7:00) + 5 Hidden Q&A Appendix Slides (3:00 Q&A)** | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`) | Native File: `deliverables/presentation-final.pptx` (`deliverables/presentation.pdf`)
+Updated: 2026-12-07 | Format: **11 Main Slides (7:00) + 6 Hidden Q&A Appendix Slides (3:00 Q&A)** | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`) | Native File: `deliverables/presentation-final.pptx` (`deliverables/presentation.pdf`)
 
 ## Talk Pacing & Division (7 Minutes Total)
 
@@ -24,8 +24,9 @@ Updated: 2026-12-06 | Format: **11 Main Slides (7:00) + 5 Hidden Q&A Appendix Sl
   - Appendix A3 (Slide 14): B3 Course Baseline Fixed-Answer Decomposition (`B - A = -0.7225 pp`) & Member Scaling Context
   - Appendix A4 (Slide 15): Negative Diagnostics Archive (`Rounds 18-26` & `M3 FriendlyLookSAM + CRL=0`)
   - Appendix A5 (Slide 16): Compute Budget, Hardware Measurement Contract & Audit Invariants (`phase2-audit-20261206.json`)
+  - Appendix A6 (Slide 17): Confirmatory Single-Shot Blind Evaluation (12 Unseen Conditions, `phase2-blind-audit-20261207.json`)
 
 ## Slide Visual & Audit Guarantees
 
-- All plots and tables strictly match `docs/experiments/round27/evidence/` (`phase2-summary.json`, `phase2-timing-summary.json`, `phase2-audit.json`), `docs/experiments/round27/phase0-sirc-results.md`, `phase1-results.md`, `outputs/course-materials/case-study-20261206.json`, and `docs/experiments/b3-ensemble/results.md`.
+- All plots and tables strictly match `docs/experiments/round27/evidence/` (`phase2-summary.json`, `phase2-timing-summary.json`, `phase2-audit.json`, `phase2-blind-summary.json`, `phase2-blind-audit.json`), `docs/experiments/round27/phase0-sirc-results.md`, `phase1-results.md`, `outputs/course-materials/case-study-20261206.json`, and `docs/experiments/b3-ensemble/results.md`.
 - Real CIFAR-10 / CIFAR-10-C sample inspection figure (`assets/r27-corruption-cases-en.png`) executes actual `seed 142` checkpoints (`#50003`, `#50089`, `#50028`, `#50026`) without synthetic editing.

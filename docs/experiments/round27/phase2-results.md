@@ -1,6 +1,8 @@
-# Round 27 · Phase 2：五种子对齐结果、同合同 GPU 计时与独立审计
+# Round 27 · Phase 2：五种子对齐结果（历史开发与诊断基准）、同合同 GPU 计时与独立审计
 
-完成日期：2026-12-06。本阶段按 [Round 27 协议](plan.md) 补齐胜出主方案 `sure_apr`（M1 Clean-APR）在 `seed 342, 442, 542` 的 200 轮全量干净训练（与 Phase 1 的 `seed 142, 242` 合并构成完整五种子），联合 M2 `SIRC-Norm` 在 Clean CIFAR-10（10,000 张）与 12 个历史 CIFAR-10-C 条件上同口径对齐 Round 16 的 `MSP`、`3-member Deep Ensemble`、`原版 SURE` 与 `原版 SURE + SIRC-Norm`，并完成统一 CPU-to-CPU GPU 计时及独立全量复算审计。
+完成日期：2026-12-06。本阶段按 [Round 27 协议](plan.md) 补齐胜出主方案 `sure_apr`（M1 Clean-APR）在 `seed 342, 442, 542` 的 200 轮全量干净训练（与 Phase 1 的 `seed 142, 242` 合并构成完整五种子），联合 M2 `SIRC-Norm` 在 Clean CIFAR-10（10,000 张）与 **12 个历史开发与诊断基准（Historical Diagnostic Benchmark）CIFAR-10-C 条件**上同口径对齐 Round 16 的 `MSP`、`3-member Deep Ensemble`、`原版 SURE` 与 `原版 SURE + SIRC-Norm`，并完成统一 CPU-to-CPU GPU 计时及独立全量复算审计。
+
+> **2026-12-07 合规闭环补充**：为补齐未曝光测试集单次评估（*Evaluate Once*），已使用完全冻结的同一批 25 份 5 种子权重与 Clean Val 门控，在 4 类全新 CIFAR-10-C 腐败（`shot_noise`、`defocus_blur`、`frost`、`elastic_transform`，12 条件）完成 **严格一次性独立验证（Confirmatory Single-Shot Evaluation）**：`sure_apr + SIRC-Norm` 达 `80.511%` 准确率、`0.88937` AUROC 与 `15.097%` `risk@90`（相对原版 SURE `-2.231 pp`，相对 3 成员 Ensemble `-4.723 pp`），独立复算审计 `max_diff = 0.0`。详见 [盲测验证结果](blind-evaluation-results.md)。
 
 原始产物位置：`outputs/experiments/round27/runs/phase2-eval-20261206/summary.json`、`metrics.csv`、`outputs/experiments/round27/runs/phase2-timing-20261206/timing-summary.json`、`outputs/experiments/round27/runs/phase2-audit-20261206.json`。仓库内轻量副本与图：[phase2-summary.json](evidence/phase2-summary.json) · [phase2-metrics.csv](evidence/phase2-metrics.csv) · [phase2-timing-summary.json](evidence/phase2-timing-summary.json) · [phase2-audit.json](evidence/phase2-audit.json)。
 

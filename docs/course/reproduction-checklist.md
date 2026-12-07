@@ -4,7 +4,10 @@
 
 From the repository root, use Python 3.11 and install the appropriate PyTorch and Torchvision build before the pinned project dependencies. The original timed runs used CUDA on a GeForce RTX 5070 Ti Laptop GPU.
 
+Activate the project environment first. The original machine uses the Conda environment ece4450j. A shell's default Python and the local .venv may point to another environment.
+
 ```powershell
+conda activate ece4450j
 python -m pip install -r requirements.txt
 python -m pip check
 python -m scripts.repository check --metadata-only
@@ -22,6 +25,12 @@ python -m scripts.download_cifar10c --full-archive
 
 Start with the [five-seed metrics CSV](../experiments/round27/evidence/phase2-metrics.csv), [evaluation summary](../experiments/round27/evidence/phase2-summary.json), [timing summary](../experiments/round27/evidence/phase2-timing-summary.json) and [audit receipt](../experiments/round27/evidence/phase2-audit.json). The CSV has per-seed and per-condition totals. The summaries hold equal-weight means and paired intervals. The B3 comparison is recorded in the [ensemble results](../experiments/b3-ensemble/results.md) and [fixed-answer analysis](../experiments/b3-ensemble/fixed-answer.md).
 
+This standard-library command verifies saved metric aggregates, high-confidence counts and the deliverable manifest. It can run with Python 3.11 before installing the model dependencies. It checks 455 historical metric rows (seven methods, five seeds, 13 conditions) and 360 confirmatory blind metric rows (six methods, five seeds, 12 unseen conditions). The saved full-model audits separately record 195 historical and 360 blind recomputed rows.
+
+```powershell
+python -B -m scripts.verify_course_submission
+```
+
 With the original B3 decision caches and verified audit directory available, replay the B3 comparison and fixed-answer analysis without training or GPU inference. Choose fresh output directories.
 
 ```powershell
@@ -32,6 +41,19 @@ python -m scripts.analyze_b3_fixed_answer --output outputs/course-b3-fixed-answe
 ## 3. Reproduce the Round 27 experiments
 
 The full chain requires CUDA, local datasets, the Round 14 split and initialization files, and the saved Round 16 reference checkpoints and decision caches. The [Round 16 setup and runner](../experiments/round16/README.md) and [Round 27 protocol](../experiments/round27/plan.md) describe these inputs. The lightweight repository evidence supports review of the reported numbers. Full replay requires restoring or rebuilding the run directories.
+
+Preserve these paths relative to the repository root when distributing the original-run prerequisites. Group g is 1 through 5 and principal seed s is 142, 242, 342, 442 or 542, respectively.
+
+| Runtime input | Required path |
+| --- | --- |
+| Group-isolated split, original pixels, labels, groups and source bindings | outputs/experiments/round14/runs/sources-20261121, including split-manifest.json, manifest.json, summary.json, cifar-pixels.npy and cifar-origins.npz |
+| Initialization records and three-member reference weights | outputs/experiments/round14/runs/pipelines-20261121/group-g/main-s/config.json and best.pt, aux-A-(s+1)/best.pt and aux-B-(s+2)/best.pt |
+| Original SURE reference weights | outputs/experiments/round16/runs/training-20261125/seed-s/best.pt |
+| Reference decisions for clean and 12 corruption conditions | outputs/experiments/round16/runs/comparison-20261126/evaluation/domain/group-g, including MSP-decisions.npz, Deep Ensemble-decisions.npz and SURE-decisions.npz |
+| Saved Round 27 model replay | outputs/experiments/round27/runs/phase1-20261205 and phase2-20261206, including each sure_apr-seed-s run's config.json, history.json, summary.json and best.pt |
+| Saved evaluation and timing audit | outputs/experiments/round27/runs/phase2-eval-20261206 and phase2-timing-20261206 |
+
+The source bindings verify file hashes. Keep the source directory's manifest and referenced files together. A fresh clone includes compact evidence, while these original runtime directories are stored locally. The historical ZIPs under outputs/course-materials predate Round 27. Packaging the current source and documents still requires adding these runtime inputs for full replay. A relocated full-model run has yet to be verified.
 
 Run the two-seed phase before the five-seed phase. Phase 1 compares Clean-APR with the training-speed ablation. Phase 2 loads Phase 1, trains the remaining three Clean-APR seeds, then runs evaluation, timing and the audit. The optional Phase 0 gate experiment uses the archived SURE models.
 
@@ -50,6 +72,14 @@ python -B -m scripts.audit_round27 `
   --eval-dir outputs/experiments/round27/runs/phase2-eval-20261206 `
   --timing-dir outputs/experiments/round27/runs/phase2-timing-20261206 `
   --output outputs/experiments/round27/runs/phase2-audit-replay.json
+```
+
+To fetch the unseen confirmatory blind slices (`shot_noise`, `defocus_blur`, `frost`, `elastic_transform`) and run the single-shot blind evaluation and audit:
+
+```powershell
+python -u -m scripts.download_cifar10c --source-file data/cifar10-c/source.json --corruptions shot_noise,defocus_blur,frost,elastic_transform --output-name cifar10-c-blind
+python -u -m scripts.eval_blind_round27
+python -u -m scripts.audit_blind_round27
 ```
 
 ## 4. Build the English submission PDFs and slides

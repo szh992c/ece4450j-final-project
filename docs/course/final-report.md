@@ -57,6 +57,7 @@ Table 2. Five-seed mean performance on clean CIFAR-10 and the 12-condition Histo
 | Single-model MSP (1) | 94.728% | 72.625% | 0.82174 | 18.767% | 23.589% |
 | Deep ensemble (3) | 95.548% | 74.165% | 0.83328 | 12.518% | 22.023% |
 | Original SURE (1) | 95.800% | 75.813% | 0.86205 | 8.128% | 20.169% |
+| Original SURE + SIRC-Norm (1) | 95.800% | 75.813% | 0.86491 | 8.128% | 20.101% |
 | Clean-APR with MSP (1) | 95.634% | 79.344% | 0.87671 | 6.725% | 16.475% |
 | Clean-APR + SIRC-Norm (1) | 95.634% | 79.344% | 0.87881 | 6.725% | 16.460% |
 

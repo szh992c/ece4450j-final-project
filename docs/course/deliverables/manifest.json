@@ -30,9 +30,9 @@
     },
     {
       "file": "final-report.pdf",
-      "source": "outputs/course-materials/blind-update-20261207/pdf2/final-report.pdf",
-      "sha256": "bc1000193d46b77d7414cb3d4bf7233dd42cefcd1007eb48d29ee878ac50f16e",
-      "bytes": 1567000,
+      "source": "outputs/course-materials/blind-update-20261207/pdf3/final-report.pdf",
+      "sha256": "5e6a00dd6e4b31f4b2a224d94cae36f40e6c2602603abd444a43613328eb9cd9",
+      "bytes": 1567073,
       "version": "round27-en-blind-20261207",
       "pages": 9,
       "mainline": "B3 Deep Ensemble baseline, SURE bottleneck diagnosis, Round 27 Clean-APR + SIRC-Norm, and Confirmatory Single-Shot Blind Evaluation",

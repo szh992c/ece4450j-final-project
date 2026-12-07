@@ -1,5 +1,7 @@
 # 任务变更记录
 
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-07 23:10 +08:00 | 在根目录 `README.md` 表 1 与 `docs/course/final-report.md` Table 2 补齐 5 种子 `原版 SURE + SIRC-Norm` 消融行构成完整 `2×2` 对照，重编译 `final-report.pdf`（9 页）并更新 `manifest.json`；`verify_course_submission` 与 `git diff --check` 通过。
+
 - Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-07 22:52 +08:00 | 在根目录 `README.md` 的 `数据与评价方式` 与 B3 基线小节明确区分早期 B3（`40,000 / 6,000 / 4,000`）与 Round 16–27 五种子主线（`38,992 / 3,901` pHash 近重复隔离划分）以及历史诊断基准 vs 盲测集定位；`git diff --check` 通过。
 
 - Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-07 21:14 +08:00 | 填写并确认 `docs/course/individual-contributions.md` 与 `docs/course/ai-use-statement.md`（明确林铎负责数据划分/基线/方法/5种子实验/GPU计时/盲测评估，邵子恒负责实验复现/代码核对/零信任独立审计，工具清单仅含 OpenAI Codex 与 Antigravity，2026-12-07 双方确认）；重编译 `individual-contributions.pdf`（4 页）与 `ai-use-statement.pdf`（2 页）并同步 `manifest.json`；`verify_course_submission`、`repository check --metadata-only` 与 `git diff --check` 全部通过。

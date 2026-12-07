@@ -8,7 +8,9 @@
 
 ## 核心主结果（5 种子对齐，seed `142, 242, 342, 442, 542`）
 
-| 方法 | 前向 | Clean Acc ↑ | 12 条件 Acc ↑ | 12 条件 AUROC ↑ | 12 条件 ECE15 ↓ | 12 条件 `risk@90` ↓ | `gaussian_noise-3` Acc ↑ | GPU `batch 1` 延迟 ↓ | `batch 128` 吞吐 ↑ |
+### 1. 历史开发与诊断基准（Clean + 12 历史 CIFAR-10-C 条件）与 GPU 推理效率
+
+| 方法 | 前向 | Clean Acc ↑ | 12 历史条件 Acc ↑ | 12 历史条件 AUROC ↑ | 12 历史条件 ECE15 ↓ | 12 历史条件 `risk@90` ↓ | `gaussian_noise-3` Acc ↑ | GPU `batch 1` 延迟 ↓ | `batch 128` 吞吐 ↑ |
 | --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Round 16 `MSP` | 1× | 94.728% | 72.625% | 0.82174 | 18.767% | 23.589% | 38.422% | 2.737 ms | 7,142.7 img/s |
 | Round 16 `Deep Ensemble` | **3×** | 95.548% | 74.165% | 0.83328 | 12.518% | 22.023% | 39.336% | 7.058 ms | 2,256.0 img/s |
@@ -16,12 +18,28 @@
 | `sure_apr` (Clean-APR) | 1× | 95.634% | **79.344%** | 0.87671 | **6.725%** | 16.475% | **50.128%** | **2.825 ms** | 7,050.8 img/s |
 | **`sure_apr + SIRC-Norm`** | **1×** | 95.634% | **79.344%** | **0.87881** | **6.725%** | **16.460%** | **50.128%** | 2.912 ms | **7,091.4 img/s** |
 
-- **显著性检验**（2,000 次分层近重复组 Paired Bootstrap，12 条件宏平均）：相对原版 SURE `risk@90` 降低 **`−3.7094 pp`**（95% CI `[−3.8377, −3.5920] pp`），相对 3 成员 Deep Ensemble 降低 **`−5.5628 pp`**（95% CI `[−5.7343, −5.3931] pp`）。
+- **历史基准配对检验**（2,000 次分层近重复组 Paired Bootstrap）：相对原版 SURE `risk@90` 降低 **`−3.7094 pp`**（95% CI `[−3.8377, −3.5920] pp`），相对 3 成员 Deep Ensemble 降低 **`−5.5628 pp`**（95% CI `[−5.7343, −5.3931] pp`）。
 - **推理效率**（同合同 CPU-to-CPU GPU 实测，196,575 条请求）：`sure_apr + SIRC-Norm` 单图 `batch 1` 延迟比 3 成员集成快 **`2.42×`（`−4.1460 ms`）**，`batch 128` 吞吐达集成的 **`3.14×`**，独立全量复算审计（195 行评测与 196,575 条计时）最大差 **`0.0`**。
-- **详细文档**：[Round 27 协议](docs/experiments/round27/plan.md) · [Phase 0 零训练 SIRC](docs/experiments/round27/phase0-sirc-results.md) · [Phase 1 消融](docs/experiments/round27/phase1-results.md) · [Phase 2 五种子与计时审计](docs/experiments/round27/phase2-results.md) · [研究与交付状态](docs/project-status.md)
 
-![CIFAR-10-C 各扰动对比](docs/experiments/round27/corruption-comparison.png)
+### 2. 严格一次性独立盲测（12 未曝光 CIFAR-10-C 条件，零重训 · 5 种子均值）
+
+> 为满足 *"evaluate once on unseen corrupted test sets"* 合规要求，直接复用上述完全冻结的 25 份 5 种子权重与 Clean Validation 标定 `SIRC-Norm` 门控，在 4 类零历史曝光腐败（`shot_noise`、`defocus_blur`、`frost`、`elastic_transform` × severity `1, 3, 5`）上执行严格单次前向推理（600,000 次预测事件，无任何调参）：
+
+| 方法 | 前向 | 12 盲测 Acc ↑ | 12 盲测 AUROC ↑ | 12 盲测 ECE15 ↓ | 12 盲测 AURC ↓ | 12 盲测 `risk@90` ↓ | `MSP ≥ 0.95` 错误率 ↓ |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Round 16 `MSP` | 1× | 74.736% | 0.83607 | 16.581% | 0.12258 | 21.307% | 11.176% (`46,998/420,513`) |
+| Round 16 `Deep Ensemble` | **3×** | 76.275% | 0.84757 | 10.398% | 0.11069 | 19.820% | 5.805% (`20,797/358,254`) |
+| Round 16 原版 `SURE` | 1× | 78.388% | 0.87898 | 6.333% | 0.08856 | 17.328% | 1.670% (`5,261/315,025`) |
+| 原版 `SURE + SIRC-Norm` | 1× | 78.388% | 0.88124 | 6.333% | 0.08752 | 17.279% | 1.670% (`5,261/315,025`) |
+| `sure_apr` (Clean-APR) | 1× | **80.511%** | 0.88766 | **5.713%** | 0.06913 | 15.119% | **1.550%** (`5,193/334,953`) |
+| **`sure_apr + SIRC-Norm`** | **1×** | **80.511%** | **0.88937** | **5.713%** | **0.06836** | **15.097%** | **1.550%** (`5,193/334,953`) |
+
+- **盲测配对检验与独立审计**：`sure_apr + SIRC-Norm` 相对原版 SURE `risk@90` 降低 **`−2.2311 pp`**（95% CI `[−2.3451, −2.1083] pp`），相对 3 成员 Deep Ensemble 降低 **`−4.7230 pp`**（95% CI `[−4.8759, −4.5653] pp`）；`SIRC-Norm` 贡献 `+0.00170` Error AUROC（`[+0.00125, +0.00212]`）。独立零信任复算审计（360 行明细与 25 份权重哈希）最大差 **`0.0`**。
+- **详细文档**：[Round 27 协议](docs/experiments/round27/plan.md) · [Phase 0 零训练 SIRC](docs/experiments/round27/phase0-sirc-results.md) · [Phase 1 消融](docs/experiments/round27/phase1-results.md) · [Phase 2 历史基准与计时审计](docs/experiments/round27/phase2-results.md) · [Confirmatory 单次盲测验证](docs/experiments/round27/blind-evaluation-results.md) · [研究与交付状态](docs/project-status.md)
+
 ![质量—推理效率帕累托前沿](docs/experiments/round27/latency-vs-risk-pareto.png)
+![未曝光盲测 CIFAR-10-C 各扰动对比](docs/experiments/round27/blind-corruption-comparison.png)
+![历史诊断基准 CIFAR-10-C 各扰动对比](docs/experiments/round27/corruption-comparison.png)
 
 ### 课程 B3 基线对照（seed `42, 43, 44`）
 
@@ -39,9 +57,13 @@
 
 B3 主实验使用 CIFAR-10 的十类图像。训练数据按原图分为 40,000 张分类器训练集、6,000 张可靠性模型训练集和 4,000 张验证集；分类器根据验证集准确率选择训练轮次。测试时使用 10,000 张干净原图，以及这些原图在 CIFAR-10-C 上的四种扰动：Gaussian Noise、Motion Blur、Fog 和 JPEG Compression。每种扰动选强度 1、3、5，因此有 12 个受扰条件。我们先分别计算各条件的指标，再做等权平均。
 
-### 指标与口径
+### 核心指标与关键图表（按重要性排序）
 
-本项目核心报告 Accuracy、Error-detection AUROC、15 分箱 ECE15、90% 覆盖率下的选择性风险 `risk@90`、高置信错误事件（`MSP ≥ 0.95` / `≥ 0.99`）及同合同 `batch 1 / batch 128` 推理成本；配对差值使用分层近重复组 bootstrap 计算 95% 区间。各指标的直观举例与边界说明已拆分为独立文档：[评价指标解释与计算口径](docs/guides/metrics.md)。
+- **第一主指标 — `risk@90` ↓（90% 覆盖率下的选择性风险）**：直接衡量“只保留 90% 最有把握的预测时，已接受样本中仍有多大比例出错”，是 Track B3 拒答任务的首要决策指标；配对显著性以 2,000 次分层近重复组 Bootstrap 95% 置信区间判定。
+- **全局排序与校准指标 — `Error AUROC` ↑ / `AURC` ↓ / `ECE15` ↓**：不依赖单一覆盖率阈值，检验风险分数把错例排到拒答队列前端的能力（用于隔离 `SIRC-Norm` 等纯重排信号的净增益）以及概率校准质量。
+- **基础能力与安全边界 — `Accuracy` ↑ 与 `MSP ≥ 0.95` 高置信错误率 ↓**：区分模型究竟是把受扰样本改对了，还是仅靠拒答掩盖错误；同时监控 Clean 域指标避免以干净精度换取受扰收益。
+- **推理成本合同 — GPU `batch 1` 延迟 (ms) ↓ 与 `batch 128` 吞吐 (img/s) ↑**：验证单模型 `1×` 前向是否真正兑现相对 `3×` Deep Ensemble 的部署优势。
+- **三张核心图**：① **帕累托前沿图**（`latency-vs-risk-pareto.png`，一图同时展示质量与延迟/吞吐双优势）；② **未曝光盲测对比图**（`blind-corruption-comparison.png`，零调参一次性验证的泛化证据）；③ **历史诊断对比图**（`corruption-comparison.png`，揭示并修复 `gaussian_noise-3` 瓶颈）。各指标计算口径与示例见：[评价指标解释与计算口径](docs/guides/metrics.md)。
 
 ### 早期实验：学习可靠性分数与模拟增强
 
@@ -92,7 +114,7 @@ B 的受扰 accuracy 比 A 平均高 0.0396 个百分点，95% 区间为 [−0.7
 
 | 目录 | 内容 |
 | --- | --- |
-| [scripts/rounds/](scripts/rounds/README.md) | Round 01–26 子目录，每轮提供命令入口和相关代码、测试及报告链接；Round 27 入口位于 `scripts/train_round27.py` 与 `scripts/eval_round27.py` |
+| [scripts/rounds/](scripts/rounds/README.md) | Round 01–26 子目录，每轮提供命令入口和相关代码、测试及报告链接；Round 27 入口位于 `scripts/train_round27.py`、`scripts/eval_round27.py` 与 `scripts/eval_blind_round27.py` |
 | [docs/experiments/](docs/experiments/README.md) | 按实验分组的协议、结果、分析和运行登记；B3 主实验单独列出 |
 | [src/](src/README.md) · [scripts/](scripts/README.md) · `tests/` | 原始实现、命令和自动化测试；共享模块也在这里 |
 | [docs/course/](docs/course/README.md) | 课程报告、演示、AI 使用声明和复现清单 |

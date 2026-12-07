@@ -1,5 +1,7 @@
 # 任务变更记录
 
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-07 20:59 +08:00 | 在根目录 `README.md` 补充“严格一次性独立盲测（12 未曝光 CIFAR-10-C 条件，5 种子均值）”主表、配对检验与盲测对比图，并在 `README.md` 与 `docs/course/final-report.md`（重编译 `final-report.pdf`、同步 `manifest.json`）明确核心指标优先级与三张核心图表定位；`verify_course_submission`、`repository check --metadata-only` 与 `git diff --check` 全部通过。
+
 - Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-07 20:31 +08:00 | 完成 Round 27 零重训单次独立盲测验证（Confirmatory Single-Shot Evaluation）：完善 `scripts/download_cifar10c.py` 与 `tests/test_download_cifar10c.py` 并拉取 4 类零历史曝光 CIFAR-10-C 切片（`shot_noise`、`defocus_blur`、`frost`、`elastic_transform` × sev 1/3/5，13 文件至 `data/cifar10-c-blind`）；新增 `scripts/eval_blind_round27.py` 与 `scripts/audit_blind_round27.py` 复用 25 份冻结 5 种子权重及 Clean Val SIRC-Norm 门控完成单次前向评估与零信任独立复算审计（`sure_apr + SIRC-Norm` 盲测 12 条件 Acc `80.511%`、AUROC `0.88937`、`risk@90` `15.097%`，相对原 SURE `−2.231 pp`、3 成员 Ensemble `−4.723 pp`；360 行全量复算 `max_diff = 0.0`）；更新 `scripts/plot_round27.py`、`docs/experiments/round27/blind-evaluation-results.md`、`phase2-results.md`、`docs/project-status.md`、英文 `final-report.md`/PDF（8 页）、英文 17 页 PPTX/PDF（11 主讲 + 6 附录，原生渲染核查无重叠）及 `verify_course_submission.py`/`manifest.json`；15 项单元测试、`verify_course_submission`、`repository check --metadata-only` 与 `git diff --check` 全部通过。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-07 14:54 +08:00 | 复核收尾条件，更新英文贡献／AI确认表及PDF、排练模板、复现依赖清单与状态，新增轻量核验入口（docs/course、docs/project-status.md、scripts）；455行指标及8份成品摘要、独立目录轻量核验、196,575条计时复算、8项Round27测试、依赖／元数据／链接／渲染检查通过。未重跑训练或完整迁移复现，成员填写及Canvas／扩展范围确认待补。

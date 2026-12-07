@@ -3,13 +3,13 @@
   "files": [
     {
       "file": "ai-use-statement.pdf",
-      "source": "outputs/course-materials/closeout-review-20261207/pdf-reviewed/ai-use-statement.pdf",
-      "sha256": "dfb9cfebaab12733bd7572a5b48773498d7e37dcf784bde5d04b3400cc2a8b73",
-      "bytes": 92532,
-      "version": "round27-en-confirmation-20261207",
-      "pages": 1,
+      "source": "outputs/course-materials/blind-update-20261207/forms-pdf/ai-use-statement.pdf",
+      "sha256": "2505bc1fc989893d463b45b32dec80e5c51b04fd2f65786e884e487944f5ea5e",
+      "bytes": 93938,
+      "version": "round27-en-confirmed-20261207",
+      "pages": 2,
       "language": "en",
-      "status": "pending-member-input-and-confirmation"
+      "status": "confirmed-20261207"
     },
     {
       "file": "baseline-checkpoint.pdf",
@@ -40,12 +40,12 @@
     },
     {
       "file": "individual-contributions.pdf",
-      "source": "outputs/course-materials/closeout-review-20261207/pdf-reviewed/individual-contributions.pdf",
-      "sha256": "05bc96621cfb8620806f11d9626e16a6bb388422a659101a92855bacc62eac27",
-      "bytes": 93859,
-      "version": "round27-en-confirmation-20261207",
-      "pages": 2,
-      "status": "pending-member-input-and-confirmation",
+      "source": "outputs/course-materials/blind-update-20261207/forms-pdf/individual-contributions.pdf",
+      "sha256": "2788a41b5352b699aa57414421b24dc1b53289a20ee2f2d6a40db31333cae6a2",
+      "bytes": 97812,
+      "version": "round27-en-confirmed-20261207",
+      "pages": 4,
+      "status": "confirmed-20261207",
       "language": "en"
     },
     {

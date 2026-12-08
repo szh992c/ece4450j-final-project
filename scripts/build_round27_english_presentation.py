@@ -1,4 +1,4 @@
-"""Build the 16-slide English PowerPoint deck (11 main + 5 hidden Q&A) via Windows PowerPoint COM."""
+"""Build the 18-slide English PowerPoint deck (11 main + 7 hidden Q&A) via Windows PowerPoint COM."""
 
 import argparse
 from pathlib import Path
@@ -244,337 +244,338 @@ def build_deck(output: Path = OUT_PPTX):
     add_rect(s1, 0, 355, SLIDE_W, SLIDE_H - 355, fill=WHITE, line=None)
     add_rect(s1, 0, 351, SLIDE_W, 5, fill=TEAL, line=None)
 
-    add_textbox(s1, 48, 36, 864, 24, 'ECE4450J INTRO TO MACHINE LEARNING  |  FINAL PROJECT PRESENTATION (2026-12-06)',
+    add_textbox(s1, 48, 36, 864, 24, 'ECE4450J INTRO TO MACHINE LEARNING  |  FINAL PROJECT PRESENTATION (2026-12-08)',
                 size=10.5, bold=True, color=rgb(110, 231, 183), margin=(0, 0, 0, 0))
     add_textbox(s1, 48, 78, 864, 118,
                 'Selective Image Classification under Corruption:\nClean-APR and SIRC-Norm for Corruption-Robust Selective Prediction',
                 size=27.0, bold=True, color=WHITE, margin=(0, 0, 0, 0))
     add_textbox(s1, 48, 206, 864, 52,
-                'Diagnosing the Frequency-Noise Bottleneck of SURE and Replacing Multi-Model Ensembles with Spectral Amplitude-Phase Recombination + Zero-Pass Feature-Norm Gating',
+                'Diagnosing the Mixed-Label Noise Bottleneck of SURE and Surpassing 3x Deep Ensembles in a Single 1x Pass via Clean Spectral Recombination + Feature-Norm Gating',
                 size=13.0, color=rgb(203, 213, 225), margin=(0, 0, 0, 0))
     add_textbox(s1, 48, 276, 864, 48,
-                'Team: Lin Duo (524370910195)  |  Shao Ziheng (524370910255)\nArchitecture: ResNet-18 on CIFAR-10 (38,992 Train / 3,901 Val) & 12 CIFAR-10-C Corruption Conditions (5 Matched Seeds)',
+                'Team: Lin Duo (524370910195)  |  Shao Ziheng (524370910255)\nBackbone: ResNet-18 on Clean CIFAR-10 (38,992 / 3,901) | 12 Historical + 12 Unseen Blind CIFAR-10-C Shifts (5 Seeds)',
                 size=11.0, bold=False, color=rgb(226, 232, 240), margin=(0, 0, 0, 0))
 
-    add_kpi_card(s1, 48, 378, 204, 126, '79.34%', '12-Cond Accuracy', '+5.18 pp vs 3x Ensemble\n+13.50 pp on GN-3 vs SURE', accent=TEAL, fill=TEAL_BG)
-    add_kpi_card(s1, 268, 378, 204, 126, '16.46%', '12-Cond risk@90', '-5.56 pp [-5.73, -5.39] vs 3x Ens\n-3.71 pp [-3.84, -3.59] vs SURE', accent=BLUE, fill=BLUE_BG)
-    add_kpi_card(s1, 488, 378, 204, 126, '2.912 ms', 'GPU Batch-1 Latency', '2.42x Faster than 3x Ensemble\n3.14x Throughput (7,091 img/s)', accent=NAVY_MID, fill=CARD_BG)
-    add_kpi_card(s1, 708, 378, 204, 126, '0.0 Diff', 'Recomputation Audit', '195 Eval Rows & 196,575 Calls\nClean-Only Train/Val SHA-256', accent=AMBER, fill=AMBER_BG)
-    set_notes(s1, '[Lin Duo | 0:00-0:25] Welcome. We ask a practical deployment question for B3 selective classification: can a single 1x forward-pass ResNet-18 beat a 3x Deep Ensemble under CIFAR-10-C corruption shifts? With Clean-APR and SIRC-Norm across 5 matched seeds, we reach 79.34% corruption accuracy and 16.46% risk@90 while cutting end-to-end GPU latency 2.42x to 2.912 ms, independently audited to zero floating-point error.')
+    add_kpi_card(s1, 48, 378, 204, 126, '79.34%', 'Hist 12-C Acc (Blind: 80.51%)', '+5.18 pp vs 3x Ens (Blind +4.24 pp)\n+13.50 pp on GN-3 vs Orig. SURE', accent=TEAL, fill=TEAL_BG)
+    add_kpi_card(s1, 268, 378, 204, 126, '16.46%', 'Hist risk@90 (Blind: 15.10%)', '-5.56 pp vs 3x Ens (Blind -4.72 pp)\n-3.71 pp vs SURE (Blind -2.23 pp)', accent=BLUE, fill=BLUE_BG)
+    add_kpi_card(s1, 488, 378, 204, 126, '2.912 ms', 'GPU Batch-1 Latency (1x)', '2.42x Faster than 3x Ensemble\n3.14x Throughput (7,091 img/s)', accent=NAVY_MID, fill=CARD_BG)
+    add_kpi_card(s1, 708, 378, 204, 126, '0.0 Diff', 'Zero-Trust Audits (Hist+Blind)', '195 Hist + 360 Blind + 750 R28 Rows\n196,575 Calls | Clean SHA-256', accent=AMBER, fill=AMBER_BG)
+    set_notes(s1, '[Lin Duo | 0:00-0:25] Hello everyone. For Track B3 selective image classification under corruption, deployment asks a concrete question: can a single 1x forward-pass ResNet-18 match or beat a 3x Deep Ensemble when input images are corrupted? Across five matched seeds, our clean-trained Clean-APR plus SIRC-Norm reaches 79.34% accuracy and 16.46% risk@90 on 12 historical shifts, holds 80.51% accuracy and 15.10% risk@90 on 12 unseen blind shifts, and runs 2.42x faster at 2.912 ms per image with zero audit discrepancy.')
 
     # -----------------------------------------------------------------------
-    # SLIDE 2: Problem & Real Failure Cases
+    # SLIDE 2: Problem, Motivation & Zero-Leakage Protocol
     # -----------------------------------------------------------------------
     s2 = new_slide()
-    add_header(s2, '01 PROBLEM & MOTIVATION',
-               'Why Accuracy Fails Alone: Silent High-Confidence Errors Under Shift', 'Slide 2 / 11')
-    add_kpi_card(s2, 36, 82, 284, 78, '48.92%', 'Single MSP (1x) GN-3 Error @hc95', '11,879 wrong predictions above 95% MSP', accent=RED, fill=RED_BG)
-    add_kpi_card(s2, 338, 82, 284, 78, '40.83%', '3x Ensemble GN-3 Error @hc95', '6,679 silent failures despite 3x GPU cost', accent=AMBER, fill=AMBER_BG)
-    add_kpi_card(s2, 640, 82, 284, 78, '11.70%', 'SURE-APR + SIRC-Norm @hc95', 'Halves Orig. SURE (22.73%) + Flags Risk', accent=TEAL, fill=TEAL_BG)
+    add_header(s2, '01 PROBLEM, MOTIVATION & PROTOCOL',
+               'Why Accuracy Fails Alone Under Shift & Our Clean-Only Protocol', 'Slide 2 / 11')
+    add_kpi_card(s2, 36, 80, 284, 76, '48.92%', 'Plain ResNet-18 (1x) GN-3 @hc95', '11,879 / 24,283 confident preds wrong', accent=RED, fill=RED_BG)
+    add_kpi_card(s2, 338, 80, 284, 76, '40.83%', '3x Deep Ensemble GN-3 @hc95', '6,679 / 16,357 wrong despite 3x cost', accent=AMBER, fill=AMBER_BG)
+    add_kpi_card(s2, 640, 80, 284, 76, '11.70%', 'SURE-APR + SIRC-Norm (1x) @hc95', 'Halves Orig. SURE (22.73%): 1,386 / 11,848', accent=TEAL, fill=TEAL_BG)
 
-    add_image_fit(s2, ASSETS / 'r27-corruption-cases-en.png', 48, 168, 864, 338, border=True)
-    set_notes(s2, '[Lin Duo | 0:25-1:00] Under real corruptions like Gaussian noise and motion blur, classifiers do not merely lose accuracy - they become silently overconfident. On Gaussian Noise 3, nearly half (48.92%) of Single MSP >=95% confident predictions are wrong, and even a 3x Deep Ensemble leaves 40.83% wrong. Look at actual seed-142 test samples: on truck #50089, MSP says frog at 99.3% while SURE-APR recovers truck at 98.0%. When blur/noise makes prediction impossible (#50028), SIRC-Norm places it in the 96.1% risk percentile and safely abstains at 90% coverage.')
+    add_card(s2, 36, 166, 434, 240, 'Selective Classification & Track B3 Objective', [
+        ('1. Beyond Plain Top-1 Accuracy:', True),
+        ('   - Model outputs both class y_hat and selective risk score R(x)', False),
+        ('     so uncertain corrupted inputs can abstain rather than fail.', False),
+        ('   - On Gaussian Noise 3, plain ResNet-18 makes 48.92% errors even', False),
+        ('     above 95% confidence (MSP) — unsafe for deployment.', True),
+        ('2. Core Track B3 Evaluation Dimensions:', True),
+        ('   - Accuracy, risk@90 (error rate among top-90% kept predictions),', False),
+        ('     Error AUROC (ranking separation), and ECE-15 calibration.', False),
+    ], accent=BLUE, fill=BLUE_BG, body_size=9.5)
 
-    # -----------------------------------------------------------------------
-    # SLIDE 3: Zero-Leakage Protocol & Proposal Evolution
-    # -----------------------------------------------------------------------
-    s3 = new_slide()
-    add_header(s3, '02 PROTOCOL & PROPOSAL EVOLUTION',
-               'Data Splits, Proposal Revisions and Evaluation Scope', 'Slide 3 / 11')
-
-    add_card(s3, 36, 86, 434, 344, 'Clean Training and Validation Splits', [
+    add_card(s2, 490, 166, 434, 240, 'Zero-Leakage Splits & Clean-Only Discipline', [
         ('1. Near-Duplicate Isolation Before Splitting:', True),
-        ('   - 50,000 raw CIFAR-10 train images grouped via pHash + dHash', False),
-        ('     (88.9% clustering threshold) so near-duplicates never cross splits.', False),
-        ('   - Clean Train: 38,992  |  Clean Val: 3,901  |  Isolated remainder.', True),
-        ('2. Strict Clean-Only Training & Gate Calibration:', True),
-        ('   - Zero corruption images, noise priors, or test labels in training.', False),
-        ('   - SIRC-Norm gate (a, b) frozen strictly on the 3,901 Clean Val set.', False),
-        ('   - Split & initial weight SHA-256 bound per seed (142, 242, 342, 442, 542).', False),
-        ('3. Two-Tier Test Benchmark (5 Seeds, 1.25M Total Events):', True),
-        ('   - Historical Diagnostic (12-C): gaussian_noise, motion_blur, fog, jpeg.', False),
-        ('   - Confirmatory Blind (12-C, Evaluate Once): shot_noise, defocus_blur,', False),
-        ('     frost, elastic_transform @ sev 1, 3, 5 (zero retraining/tuning).', False),
+        ('   - 50,000 raw CIFAR-10 train images clustered via pHash + dHash', False),
+        ('     (88.9% similarity) so near-duplicates never cross splits.', False),
+        ('   - Clean Train: 38,992  |  Clean Val: 3,901  |  Remainder isolated.', True),
+        ('2. Strictly Clean Training & Frozen Gates:', True),
+        ('   - Zero corruption pixels, noise priors, or test labels in training.', False),
+        ('   - Five matched seeds (142, 242, 342, 442, 542), 200 epochs each;', False),
+        ('     SIRC-Norm gate (a, b) frozen strictly on the 3,901 Clean Val set.', False),
     ], accent=NAVY_MID, fill=CARD_BG, body_size=9.5)
 
-    add_card(s3, 490, 86, 434, 344, 'Justified Evolution From Nov 17 Proposal', [
-        ('Nov 17 B3 Proposal Baseline:', True),
-        ('   - Compare ResNet-18 Single MSP vs 3-Member Deep Ensemble', False),
-        ('     on Clean + CIFAR-10-C risk-coverage, ECE-15, and AUROC.', False),
-        ('Evidence-Driven Revisions (Aligned With Rubric Policy):', True),
-        ('   - Step A (Round 16): Established 5-seed SURE strong single-model', False),
-        ('     literature baseline alongside 3x Ensemble & B3 mechanism split.', False),
-        ('   - Step B (Round 18-26): Audited complex routing/head fusion failures', False),
-        ('     and uncovered SURE\'s severe Gaussian-noise degradation bottleneck.', False),
-        ('   - Step C (Round 27 3-Phase): Phase 0 frozen SIRC ablation ->', True),
-        ('     Phase 1 2-seed Clean-APR vs FriendlyLookSAM -> Phase 2 full 5-seed', False),
-        ('     retrain, RTX 5070 Ti GPU latency benchmark, and zero-diff audit.', False),
-    ], accent=TEAL, fill=TEAL_BG, body_size=9.7)
-
-    add_card(s3, 36, 444, 888, 60, 'Historical Diagnostic vs Confirmatory Single-Shot Protocol', [
-        ('Historical 12-C informed diagnosis & expansion; checkpoints & SIRC gates stayed Clean-Val frozen and were evaluated once with zero retraining on 12 unseen blind CIFAR-10-C conditions.', False),
-    ], accent=AMBER, fill=AMBER_BG, body_size=9.6)
-    set_notes(s3, '[Lin Duo | 1:00-1:30] Every claim depends on clean separation. We cluster CIFAR-10 near-duplicates via pHash+dHash so Clean Train (38,992) and Clean Val (3,901) are physically disjoint and SHA-256 verified. Following the rubric rule allowing justified proposal revisions, we upgraded our Nov 17 B3 plan after diagnosing why earlier literature and fusion baselines stalled, culminating in the 3-phase Round 27 protocol. The 12 conditions were already examined and informed which recipe to expand. Checkpoint and SIRC gate selection used clean validation.')
+    add_card(s2, 36, 416, 888, 88, 'Two-Tier CIFAR-10-C Benchmark (5 Seeds, 1.25M Test Events, SHA-256 Bound)', [
+        ('Historical Diagnostic 12-C: gaussian_noise, motion_blur, fog, jpeg_compression (severities 1, 3, 5) — guided failure diagnosis & phase promotion.', False),
+        ('Confirmatory Blind 12-C (Single-Shot): shot_noise, defocus_blur, frost, elastic_transform — evaluated ONCE on frozen weights & gates (0 retraining).', True),
+    ], accent=TEAL, fill=TEAL_BG, title_size=10.3, body_size=9.2)
+    set_notes(s2, '[Lin Duo | 0:25-1:00] Why does standard accuracy miss the real failure mode? Under Gaussian Noise 3, a plain single-pass ResNet-18 gets 48.92% of its >=95%-confident predictions wrong, and even a 3x Deep Ensemble still leaves 40.83% wrong. Selective classification pairs prediction y_hat with risk score R(x) so low-confidence corrupted samples abstain, scored by Accuracy, risk@90, Error AUROC, and ECE-15. To keep every gain leak-free, we first remove near-duplicates via pHash and dHash, splitting CIFAR-10 cleanly into 38,992 train and 3,901 validation images with zero corruption exposure, and verify generalization on both 12 historical shifts and a single-shot blind set of 12 unseen shifts.')
 
     # -----------------------------------------------------------------------
-    # SLIDE 4: Course B3 Baseline Mechanism
+    # SLIDE 3: Baselines Progression & Original SURE Architecture
+    # -----------------------------------------------------------------------
+    s3 = new_slide()
+    add_header(s3, '02 BASELINES & SURE ARCHITECTURE',
+               'Progression of Baselines: Plain ResNet-18, 3x Ensemble & SURE Architecture', 'Slide 3 / 11')
+
+    add_styled_table(
+        s3, 36, 76, 888, 112,
+        ['Baseline (5 Seeds)', 'Passes', 'Hist Acc', 'risk@90', 'ECE-15', 'Batch-1', 'Mechanism / Diagnostic Role'],
+        [
+            ['Plain ResNet-18 (r16_msp)', '1x', '72.63%', '23.59%', '18.77%', '2.737 ms', 'Silent overconfidence under shift (48.92% GN-3 hc95)'],
+            ['B3 3x Deep Ensemble', '3x', '74.17%', '22.02%', '12.52%', '7.058 ms', 'Fixed-ans B-A=-0.72 pp (14.1% disagr. vs 0.37% unan.); 2.58x cost'],
+            ['Orig. SURE (CVPR 2024)', '1x', '75.81%', '20.17%', '8.13%', '2.935 ms', 'Strong SOTA stack, yet collapses on GN-3 (36.63% Acc, 61.13% r90)'],
+        ],
+        [172, 50, 66, 66, 64, 70, 400], font_size=8.6
+    )
+
+    add_image_fit(s3, ASSETS / 'r27-sure-architecture-en.png', 36, 212, 888, 294, border=True)
+    set_notes(s3, '[Lin Duo | 1:00-1:40] Look at the baseline progression in the table. Plain ResNet-18 gives 72.63% shifted accuracy and 23.59% risk@90. The course B3 3x Deep Ensemble drops risk@90 to 22.02%; in our fixed-answer mechanism check (seeds 42-44), ensemble confidence alone cuts risk by 0.7225 pp by filtering 14.12% of member-disagreement errors, yet catches only 0.37% of unanimous errors and costs 7.058 ms per image. Turning to the single-pass literature SOTA, Original SURE (CVPR 2024) combines RegMixup, a Cosine Classifier, Correctness Ranking Loss, SAM, and SWA to hit 75.81% accuracy and 8.13% ECE. Look at the architecture diagram below: we pinpoint two surgical interfaces — highlighted in red on Branch B RegMixup, and in green on the pre-head feature norm dropped by the Cosine head.')
+
+    # -----------------------------------------------------------------------
+    # SLIDE 4: Bottleneck Diagnosis: Mixed Images/Labels & Gaussian Noise
     # -----------------------------------------------------------------------
     s4 = new_slide()
-    add_header(s4, '03 COURSE B3 BASELINE',
-               'What 3-Member Deep Ensembles Actually Buy (and Their 3x Cost)', 'Slide 4 / 11')
+    add_header(s4, '03 BOTTLENECK DIAGNOSIS',
+               'Why Mixed Images & Soft Labels Hurt Gaussian Noise: The SURE Paradox', 'Slide 4 / 11')
 
-    add_styled_table(
-        s4, 36, 86, 888, 160,
-        ['B3 Baseline Stage (Seeds 42, 43, 44)', 'Passes', 'Accuracy', 'Error AUROC', 'risk@90 (12-Cond)', 'High-Conf Err / Mechanism Role'],
-        [
-            ['A. Single-Member Seed 42 (MSP)', '1x', '72.3792%', '0.82395', '23.8611%', 'Reference single ResNet-18 risk baseline'],
-            ['B. Fixed-Answer Ensemble Score', '3x', '72.3792% (fixed)', '0.84774', '23.1435%', 'Pure risk re-ranking gain: B - A = -0.7225 pp'],
-            ['C. Full 3-Member Deep Ensemble', '3x', '73.4475%', '0.83328', '22.8222%', 'Accuracy voting + confidence averaging @ 3x cost'],
-        ],
-        [235, 58, 105, 105, 118, 267], font_size=9.6
-    )
+    add_card(s4, 36, 80, 434, 114, 'Bottleneck 1: RegMixup Pixel + Soft-Label Blending', [
+        ('lam*x_i + (1-lam)*x_p, lam~Beta(10,10) blurs local edges -> helps Motion Blur 5 (74.85% vs 66.99% Ens).', False),
+        ('Yet pixel smoothing suppresses high-frequency robustness & teaches soft-target ambiguity -> Gaussian Noise 3 collapses to 36.63% Acc / 61.13% risk@90 (below Plain MSP 38.42%!).', True),
+    ], accent=RED, fill=RED_BG, title_size=10.4, body_size=8.7)
 
-    add_card(s4, 36, 264, 434, 238, 'Disagreement Filtering vs Unanimous Blind Spots', [
-        ('Fixed-Answer Isolation (Paired 2,000-Draw Bootstrap):', True),
-        ('   - Replacing single MSP with ensemble mean MSP cuts risk@90', False),
-        ('     by -0.7225 pp [-0.8241, -0.6203] pp.', True),
-        ('   - Catches 583 new errors while losing only 7 prior catches.', False),
-        ('Structural Limitation of Ensembles:', True),
-        ('   - Intercepts 14.12% (1,644 / 11,646) of member-disagreement errors.', False),
-        ('   - Intercepts only 0.37% (84 / 22,792) of unanimous shared errors!', True),
-        ('   - Shared clean training bias makes all 3 members wrong together.', False),
-    ], accent=BLUE, fill=BLUE_BG, body_size=9.9)
+    add_card(s4, 490, 80, 434, 114, 'Bottleneck 2: Cosine Head Discards Radial Norm', [
+        ('SURE replaces the linear head with CosineClassifier(scale=8.0), L2-normalizing pre-head feature h(x) and weights W.', False),
+        ('Feature magnitude ||h(x)||_2 shrinks under distribution shift; discarding it hides an extra clean-shift risk signal accessible with zero extra passes.', True),
+    ], accent=AMBER, fill=AMBER_BG, title_size=10.4, body_size=8.7)
 
-    add_card(s4, 490, 264, 434, 238, '3x Deployment Cost Bottleneck (5-Seed Matched R16)', [
-        ('RTX 5070 Ti End-to-End Inference Cost:', True),
-        ('   - Batch-1 Latency: 7.058 ms vs 2.737 ms Single MSP (2.58x slower).', False),
-        ('   - Batch-128 Throughput: 2,256 img/s vs 7,143 img/s (-68.4%).', False),
-        ('   - Peak GPU Memory: 518.6 MiB vs 431.6 MiB (+87 MiB).', False),
-        ('Why Move Beyond Standard Ensembles:', True),
-        ('   - Running three backbone passes still leaves 12-Cond risk@90 at', False),
-        ('     22.023% (5-seed R16) and GN-3 Accuracy stuck at 39.34%.', False),
-        ('   - We need better single-model spectral & geometric risk signals.', True),
-    ], accent=AMBER, fill=AMBER_BG, body_size=9.9)
-    set_notes(s4, '[Lin Duo | 1:30-2:05] First we completed the required B3 analysis across seeds 42-44. By holding predicted answers fixed (Row B vs A), ensemble confidence alone cuts risk@90 by 0.7225 pp, catching 583 new errors while losing 7. Yet ensembles only catch 14.12% of disagreement errors and fail almost completely (0.37%, 84 of 22,792) when all three members share the same wrong bias - all while running three passes (7.058 ms mean batch-1 latency in the five-seed timing study).')
+    add_image_fit(s4, ASSETS / 'r27-sure-paradox-en.png', 48, 200, 864, 306, border=True)
+    set_notes(s4, '[Lin Duo | 1:40-2:25] This reveals a striking paradox inside Original SURE across five seeds. On Motion Blur 5 (left), SURE outperforms the 3x Ensemble by +7.86 pp (74.85% vs 66.99%) because RegMixup pixel interpolation acts like spatial smoothing. Yet on Gaussian Noise 3 (right), that exact same recipe collapses: accuracy drops to 36.63% and risk@90 worsens to 61.13%, actually losing to plain single-model MSP! Linear pixel and soft-label mixing distorts clean foreground semantics without forcing invariance to high-frequency amplitude perturbations. At the same time, SURE cosine normalization discards pre-head norm ||h(x)||_2 — leaving valuable shift magnitude unused.')
 
     # -----------------------------------------------------------------------
-    # SLIDE 5: SURE Literature Baseline & Diagnosis
+    # SLIDE 5: Proposed Fixes: M1 Clean-APR + M2 SIRC-Norm
     # -----------------------------------------------------------------------
     s5 = new_slide()
-    add_header(s5, '04 LITERATURE BASELINE & BOTTLENECK DIAGNOSIS',
-               'The Original SURE Paradox: Strong on Motion Blur, Collapses on Gaussian Noise', 'Slide 5 / 11')
+    add_header(s5, '04 OUR METHOD (ROUND 27)',
+               'Clean-APR Spectral Mixing & Zero-Pass Feature-Norm Gating', 'Slide 5 / 11')
 
-    add_card(s5, 36, 80, 888, 66, 'SURE Reproduction (Li et al., CVPR 2024: RegMixup + CRL + SAM + SWA)', [
-        ('1. Sensitivity to Gaussian noise: SURE reached 36.63% accuracy and 61.13% risk@90 at severity 3. The ensemble reached 39.34% accuracy.', False),
-        ('2. Feature norm: The cosine classifier normalizes away ||h(x)||_2. SIRC-Norm uses that magnitude as a separate risk signal.', False),
-    ], accent=RED, fill=RED_BG, title_size=10.8, body_size=9.1)
+    add_image_fit(s5, ASSETS / 'r27-regmixup-vs-apr-en.png', 36, 78, 420, 148, border=True)
 
-    add_image_fit(s5, ASSETS / 'r27-sure-paradox-en.png', 48, 152, 864, 354, border=True)
-    set_notes(s5, '[Lin Duo | 2:05-2:50] Turning to the literature baseline Original SURE, we hit a surprising paradox across 5 seeds. On Motion Blur 5 (left bars), SURE dominates Ensemble by +7.86 pp (74.85% vs 66.99%). Yet on Gaussian Noise 3 (right bars), SURE actually loses to both 3x Ensemble and Single MSP (36.63% Acc, 61.13% risk@90). The contrast motivated frequency-domain training. The cosine head normalizes the pre-head vector, so we test its magnitude separately. Our Clean-APR + SIRC-Norm breaks this exact bottleneck: +13.50 pp accuracy and -14.62 pp risk@90.')
+    add_card(s5, 468, 78, 456, 152, 'Two Surgical Upgrades (0 Extra Passes, 0 Corruption Data)', [
+        ('M1 Clean-APR (Train, 50% Aux): 2D rfft2 mixes clean amplitudes while keeping Phase P(x_i) & label y_i (16.57h vs 16.72h SURE).', True),
+        ('M2 SIRC-Norm (Test, 1x Pass): Scales base risk (1-MSP) by Clean-Val ||h(x)||_2 norm gate; top-1 classes unchanged.', True),
+        ('M3 Fast Ablation (Neg.): LookSAM+CRL=0 cuts train -37.8%, but drops Clean -0.665 pp (not promoted).', False),
+    ], accent=TEAL, fill=TEAL_BG, title_size=10.0, body_size=8.3)
+
+    add_image_fit(s5, ASSETS / 'r27-method-diagram-en.png', 36, 236, 888, 270, border=True)
+    set_notes(s5, '[Lin Duo | 2:25-3:15] Here is our targeted fix. Look at the real CIFAR-10 truck #50089 at top-left: RegMixup ghosts two images with soft labels, whereas M1 Clean-APR transforms inputs via 2D real-FFT, linearly mixes only the amplitude spectra with a clean batch partner, and keeps the object exact phase P(x_i) and hard label y_i intact. In training (diagram bottom-top), replacing half of RegMixup with Clean-APR adds zero extra forward passes (16.57 hours vs 16.72 for SURE). At test time (bottom), M2 SIRC-Norm reads the pre-head norm s2 = ||h(x)||_2 from that same 1x forward pass using a gate (a, b) frozen on the 3,901 Clean Val set. I will now hand over to Shao Ziheng for the five-seed results and visual case analysis.')
 
     # -----------------------------------------------------------------------
-    # SLIDE 6: Method Diagram & M1 / M2 / M3
+    # SLIDE 6: Main 5-Seed Quantitative Results (Historical & Blind)
     # -----------------------------------------------------------------------
     s6 = new_slide()
-    add_header(s6, '05 PROPOSED METHOD (ROUND 27)',
-               'M1 Clean-APR + M2 SIRC-Norm: Zero Extra Inference Forwards', 'Slide 6 / 11')
-
-    add_image_fit(s6, ASSETS / 'r27-method-diagram-en.png', 48, 80, 864, 368, border=True)
-
-    add_card(s6, 36, 453, 888, 54, 'Negative Efficiency Ablation Tested Alongside Mainline (M3: sure_apr_fast on Seeds 142, 242)', [
-        ('M3 replaced SAM with FriendlyLookSAM(period=5, alpha=0.1) + CRL=0: cut 200-epoch training time -37.80% (2.88h -> 1.79h), but degraded Clean Acc (-0.665 pp) and MSP risk@90 (+0.3213 pp), failing lossless promotion gates and remaining an honest efficiency-vs-accuracy trade-off.', False),
-    ], accent=AMBER, fill=AMBER_BG, title_size=10.0, body_size=8.8)
-    set_notes(s6, '[Lin Duo | 2:50-3:35] Slide 6 summarizes our two clean fixes plus one honest ablation. In training (top), M1 Clean-APR replaces half of the RegMixup auxiliary batch with 2D real-FFT amplitude mixing while preserving exact object phase P(x_i) and clean labels - adding zero extra forward passes and keeping training time at 16.57 hours vs 16.72 for SURE. At test time (bottom), M2 SIRC-Norm reads pre-head norm s2 = ||h(x)||_2 from the exact same forward pass using gates frozen on Clean Val 3,901. Now Shao Ziheng will present the 5-seed results.')
-
-    # -----------------------------------------------------------------------
-    # SLIDE 7: Main 5-Seed Quantitative Results
-    # -----------------------------------------------------------------------
-    s7 = new_slide()
-    add_header(s7, '06 MAIN 5-SEED RESULTS',
-               'Five-Seed Accuracy, Selective Risk and Error AUROC', 'Slide 7 / 11')
+    add_header(s6, '05 MAIN 5-SEED RESULTS',
+               'Five-Seed Generalization on Historical Diagnostic & Unseen Blind Shifts', 'Slide 6 / 11')
 
     add_styled_table(
-        s7, 36, 84, 444, 210,
-        ['Method (Pass)', 'Clean Acc', '12-C Acc', 'AUROC', 'risk@90', 'GN-3 Acc'],
+        s6, 36, 82, 460, 184,
+        ['Method', 'Hist Acc / r90', 'H-AUC', 'Blind Acc / r90', 'B-AUC'],
         [
-            ['r16_msp (1x)', '94.73%', '72.63%', '0.8217', '23.59%', '38.42%'],
-            ['r16_ensemble (3x)', '95.55%', '74.17%', '0.8333', '22.02%', '39.34%'],
-            ['r16_sure (1x)', '95.80%', '75.81%', '0.8621', '20.17%', '36.63%'],
-            ['sure_apr_msp (1x)', '95.63%', '79.34%', '0.8767', '16.48%', '50.13%'],
-            ['sure_apr_sirc_norm', '95.63%', '79.34%', '0.8788', '16.46%', '50.13%'],
+            ['r16_msp (1x)', '72.63%/23.59%', '0.8217', '74.74%/21.31%', '0.8361'],
+            ['r16_ens (3x)', '74.17%/22.02%', '0.8333', '76.28%/19.82%', '0.8476'],
+            ['r16_sure (1x)', '75.81%/20.17%', '0.8621', '78.39%/17.33%', '0.8790'],
+            ['apr_msp (1x)', '79.34%/16.48%', '0.8767', '80.51%/15.12%', '0.8877'],
+            ['apr_sirc (1x)', '79.34%/16.46%', '0.8788', '80.51%/15.10%', '0.8894'],
         ],
-        [136, 62, 62, 62, 61, 61], highlight_row=4, font_size=9.1
+        [102, 108, 64, 122, 64], highlight_row=4, font_size=8.3
     )
 
-    add_card(s7, 36, 306, 444, 198, 'Paired Bootstrap (Historical & Confirmatory Blind)', [
-        ('1. Historical 12-C (600k events):', True),
-        ('   - risk@90: -5.56 pp vs Ensemble [-5.73, -5.39] | -3.71 pp vs SURE', True),
-        ('   - AUROC: +0.0455 vs Ensemble | +0.0168 vs SURE | SIRC +0.0021', False),
-        ('2. Confirmatory Blind 12-C (Unseen, Zero Retrain, 600k events):', True),
-        ('   - Acc 80.51% (SURE 78.39%, Ens 76.28%) | AUROC 0.8894 | r90 15.10%', True),
-        ('   - risk@90: -4.72 pp vs Ensemble [-4.88, -4.57] | -2.23 pp vs SURE', True),
-        ('   - SIRC-Norm adds +0.00170 AUROC [+0.00125, +0.00212] on blind.', False),
-    ], accent=TEAL, fill=TEAL_BG, title_size=10.4, body_size=8.8)
+    add_card(s6, 36, 286, 460, 218, 'Paired Stratified Bootstrap CIs (600k Hist + 600k Blind)', [
+        ('1. Historical 12-C (ECE-15: 12.52% Ens / 8.13% SURE -> 6.73%):', True),
+        ('   - risk@90: -5.56 pp vs Ens [-5.73, -5.39] | -3.71 pp vs SURE [-3.84, -3.59]', True),
+        ('   - AUROC: +0.0455 vs Ens | +0.0168 vs SURE | SIRC adds +0.00210', False),
+        ('2. Confirmatory Single-Shot Blind 12-C (Zero Retrain, ECE 5.71%):', True),
+        ('   - risk@90: -4.72 pp vs Ens [-4.88, -4.57] | -2.23 pp vs SURE [-2.35, -2.11]', True),
+        ('   - SIRC-Norm adds +0.00170 AUROC [+0.00125, +0.00212] on unseen shifts.', False),
+    ], accent=TEAL, fill=TEAL_BG, title_size=10.1, body_size=8.4)
 
-    add_image_fit(s7, ASSETS / 'r27-corruption-comparison.png', 494, 84, 430, 326, border=True)
-    add_card(s7, 494, 418, 430, 86, 'Per-Family Takeaways Across Severities 1 -> 5', [
-        ('GN-3 gains +13.50 pp Acc / -14.62 pp risk@90 vs Orig. SURE; Motion Blur 5 rises to 78.98% (from 74.85%); Fog 5 reaches 82.08% (from 79.54%). Improves risk@90 versus SURE in 11 of 12 conditions.', False),
-    ], accent=BLUE, fill=BLUE_BG, title_size=10.2, body_size=8.8)
-    set_notes(s7, '[Shao Ziheng | 3:35-4:20] Across all 5 matched seeds and 600,000 corrupted test predictions, SURE-APR + SIRC-Norm raises 12-condition mean accuracy from 74.17% (Ensemble) and 75.81% (Original SURE) to 79.34%, cuts ECE-15 in half from 12.52% to 6.73%, and lowers macro risk@90 to 16.46%. Paired stratified bootstrap confirms a -5.56 pp gain over 3x Ensemble and -3.71 pp over Original SURE, while SIRC-Norm adds a statistically reliable +0.00210 AUROC boost.')
+    add_image_fit(s6, ASSETS / 'r27-corruption-comparison.png', 506, 82, 418, 318, border=True)
+    add_card(s6, 506, 408, 418, 96, 'Per-Condition Gains Across Severities 1 -> 5', [
+        ('GN-3 gains +13.50 pp Acc / -14.62 pp r90 vs SURE; MB-5 rises to 78.98% (from 74.85%); Fog-5 reaches 82.08%.', False),
+        ('Beats 3x Ens in risk@90 on 12/12 Hist & 12/12 Blind; beats Orig. SURE on 11/12 Hist & 9/12 Blind (App. A2/A6).', True),
+    ], accent=BLUE, fill=BLUE_BG, title_size=9.8, body_size=8.3)
+    set_notes(s6, '[Shao Ziheng | 3:15-4:00] Thank you. Across all 5 matched seeds, SURE-APR + SIRC-Norm advances every B3 metric in a single pass. On the historical 12 conditions (600,000 events), macro accuracy climbs from 74.17% Ensemble and 75.81% SURE to 79.34%, ECE-15 drops to 6.73%, and risk@90 improves by 5.56 pp over Ensemble and 3.71 pp over SURE. Crucially, to rule out overfitting to historical Gaussian noise, we evaluated frozen checkpoints and Clean-Val gates once on 12 completely unseen blind conditions: accuracy reaches 80.51%, risk@90 drops to 15.10% (-4.72 pp vs Ensemble, -2.23 pp vs SURE), and we win all 12 conditions against the 3x Ensemble on both sets.')
 
     # -----------------------------------------------------------------------
-    # SLIDE 8: GPU Latency, Pareto Frontier & M3 Ablation
+    # SLIDE 7: 2x2 Component Ablation & High-Confidence Safety
+    # -----------------------------------------------------------------------
+    s7 = new_slide()
+    add_header(s7, '06 COMPONENT ABLATION & SAFETY',
+               'Decoupling M1 Clean-APR vs M2 SIRC-Norm & High-Confidence Error Suppression', 'Slide 7 / 11')
+
+    add_styled_table(
+        s7, 36, 80, 888, 162,
+        ['2x2 Ablation Variant (5 Seeds)', 'Clean Acc', 'Hist Acc / r90', 'Hist AUROC', 'Blind Acc / r90', 'Blind AUROC', 'GN-3 Acc / hc95 Err'],
+        [
+            ['Orig. SURE + MSP', '95.80%', '75.81% / 20.17%', '0.86205', '78.39% / 17.33%', '0.87898', '36.63% / 22.73%'],
+            ['Orig. SURE + SIRC-Norm (M2)', '95.80%', '75.81% / 20.10%', '0.86491', '78.39% / 17.28%', '0.88124', '36.63% / 22.73%'],
+            ['SURE-APR + MSP (M1 only)', '95.63%', '79.34% / 16.48%', '0.87671', '80.51% / 15.12%', '0.88766', '50.13% / 11.70%'],
+            ['SURE-APR + SIRC-Norm (M1+M2)', '95.63%', '79.34% / 16.46%', '0.87881', '80.51% / 15.10%', '0.88937', '50.13% / 11.70%'],
+        ],
+        [218, 70, 120, 84, 120, 84, 192], highlight_row=3, font_size=8.7
+    )
+
+    add_card(s7, 36, 272, 434, 232, 'Clean-APR vs SIRC-Norm: Orthogonal Contributions', [
+        ('1. M1 Clean-APR Drives Representation & Calibration:', True),
+        ('   - Restores spectral invariance -> +13.50 pp GN-3 Acc, -3.70 pp Hist r90,', False),
+        ('     and lowers Hist ECE-15 from 8.13% (SURE) to 6.73%.', False),
+        ('2. M2 SIRC-Norm Adds Zero-Pass Ranking Separation:', True),
+        ('   - Improves AUROC & risk@90 on BOTH Orig. SURE (+0.00286 Hist /', False),
+        ('     +0.00226 Blind) and SURE-APR (+0.00210 Hist / +0.00170 Blind).', False),
+        ('   - By contrast, nearest Clean-Centroid distance degrades both (App. A1).', False),
+    ], accent=TEAL, fill=TEAL_BG, body_size=9.2)
+
+    add_card(s7, 490, 272, 434, 232, 'High-Confidence Error Suppression (5-Seed Totals)', [
+        ('1. Historical 12-C (600,000 test events):', True),
+        ('   - @ MSP >= 0.99: MSP 8.13% -> Ens 3.86% -> SURE 0.174% -> Ours 0.169%', False),
+        ('   - @ MSP >= 0.95: MSP 13.60% -> Ens 7.80% -> SURE 2.14% -> Ours 1.94%', True),
+        ('     (331,091 confident calls accepted vs 303,324 SURE, fewer errors).', False),
+        ('2. Gaussian Noise 3 (50,000 events @ MSP >= 0.95):', True),
+        ('   - Confident volume expands 7,089 -> 11,848 while errors drop (1,611 ->', False),
+        ('     1,386), cutting hc95 error rate nearly in half: 22.73% -> 11.70%!', True),
+    ], accent=BLUE, fill=BLUE_BG, body_size=9.2)
+    set_notes(s7, '[Shao Ziheng | 4:00-4:40] Our complete 2x2 ablation separates what each module buys. Comparing rows 1 vs 3, M1 Clean-APR drives the accuracy leap (+13.50 pp on GN-3), cuts ECE-15, and slashes >=95% confident silent errors on GN-3 from 22.73% down to 11.70% even as confident acceptance grows from 7,089 to 11,848 predictions! Comparing rows 1 vs 2 and 3 vs 4, M2 SIRC-Norm consistently boosts Error AUROC on both Original SURE (+0.00286 Hist, +0.00226 Blind) and SURE-APR (+0.00210 Hist, +0.00170 Blind) without touching test forward passes — whereas clean centroid distance degraded performance in Appendix A1.')
+
+    # -----------------------------------------------------------------------
+    # SLIDE 8: Qualitative Visual Analysis (Real Image Case Study)
     # -----------------------------------------------------------------------
     s8 = new_slide()
-    add_header(s8, '07 EFFICIENCY & PARETO DOMINANCE',
-               'Unified GPU Timing: 2.42x Faster Latency & 3.14x Throughput vs 3x Ensemble', 'Slide 8 / 11')
+    add_header(s8, '07 QUALITATIVE VISUAL ANALYSIS',
+               'Real Seed-142 Image Analysis: Where M1 Corrects Predictions & M2 Flags Risk', 'Slide 8 / 11')
 
-    add_image_fit(s8, ASSETS / 'r27-latency-pareto.png', 48, 78, 864, 344, border=True)
+    add_image_fit(s8, ASSETS / 'r27-corruption-cases-en.png', 48, 78, 864, 304, border=True)
 
-    add_card(s8, 36, 428, 286, 78, 'Single-Image Latency (Batch 1)', [
+    add_card(s8, 36, 390, 284, 116, '#50089 GN-3: M1 Recovers Label', [
+        ('Plain MSP predicts frog (99.3% [ERR]);', False),
+        ('Orig. SURE still fails: frog (74.7%).', False),
+        ('SURE-APR restores phase cues ->', True),
+        ('truck (98.0% [OK], risk pct 15.5%).', True),
+    ], accent=TEAL, fill=TEAL_BG, title_size=9.9, body_size=8.6)
+
+    add_card(s8, 338, 390, 284, 116, '#50028 GN-3: M2 Rejects Failure', [
+        ('Severe noise defeats all models:', False),
+        ('MSP trusts frog at 96.5% (42.4% pct);', False),
+        ('SIRC-Norm ranks ||h||_2 + MSP at', True),
+        ('96.1% risk pct -> REJECT (@90%).', True),
+    ], accent=RED, fill=RED_BG, title_size=9.9, body_size=8.6)
+
+    add_card(s8, 640, 390, 284, 116, '#50003 & #50026: Clean & Blur Safe', [
+        ('Clean #50003: airplane 98.3% [OK].', False),
+        ('Motion Blur 5 #50026: Plain MSP picks', False),
+        ('cat (91.8% [ERR]), Ours hits deer', True),
+        ('93.0% [OK] (78.98% MB-5 vs 74.85% SURE).', False),
+    ], accent=BLUE, fill=BLUE_BG, title_size=9.9, body_size=8.6)
+    set_notes(s8, '[Shao Ziheng | 4:40-5:20] Looking at real seed-142 CIFAR-10-C test images makes both mechanisms tangible. On #50089 under Gaussian Noise 3, plain MSP confidently misclassifies a truck as a frog at 99.3%, and Original SURE also fails at 74.7%. Our M1 Clean-APR preserves spatial phase during training and cleanly recovers truck at 98.0% confidence. Next on #50028, when heavy noise corrupts the object beyond all models, plain MSP silently accepts the wrong frog prediction, while M2 SIRC-Norm detects the shrunken feature norm, pushes #50028 into the 96.1% risk percentile, and triggers rejection at 90% coverage — all while preserving clean accuracy (#50003) and sharpening Motion Blur 5 (#50026, 93.0% deer).')
+
+    # -----------------------------------------------------------------------
+    # SLIDE 9: GPU Latency, Pareto Frontier & M3 Ablation
+    # -----------------------------------------------------------------------
+    s9 = new_slide()
+    add_header(s9, '08 GPU EFFICIENCY PARETO',
+               'Unified GPU Timing: 2.42x Faster Latency & 3.14x Throughput vs 3x Ensemble', 'Slide 9 / 11')
+
+    add_image_fit(s9, ASSETS / 'r27-latency-pareto.png', 48, 78, 864, 344, border=True)
+
+    add_card(s9, 36, 428, 286, 78, 'Single-Image Latency (Batch 1)', [
         ('2.912 ms vs 7.058 ms (3x Ensemble)', True),
         ('Paired diff: -4.1460 ms (-58.74%, 2.42x).', False),
         ('vs Orig. SURE (2.935 ms): -0.0230 ms (CI crosses 0).', False),
     ], accent=TEAL, fill=TEAL_BG, title_size=10.0, body_size=8.7)
 
-    add_card(s8, 337, 428, 286, 78, 'Throughput & Memory (Batch 128)', [
+    add_card(s9, 337, 428, 286, 78, 'Throughput & Memory (Batch 128)', [
         ('7,091.4 img/s vs 2,256.0 img/s (3.14x)', True),
         ('Batch-128: 17.487 ms vs 54.964 ms (RTX 5070 Ti).', False),
         ('Peak GPU RAM: 463.6 MiB vs 518.6 MiB.', False),
     ], accent=BLUE, fill=BLUE_BG, title_size=10.0, body_size=8.7)
 
-    add_card(s8, 638, 428, 286, 78, 'M3 Training-Speed Ablation (Negative)', [
+    add_card(s9, 638, 428, 286, 78, 'M3 Training-Speed Ablation (Negative)', [
         ('FriendlyLookSAM + CRL=0 (2-Seed):', True),
         ('Train time -37.80% (2.88h -> 1.79h),', False),
         ('but Clean -0.665 pp & +0.321 pp MSP risk.', False),
     ], accent=AMBER, fill=AMBER_BG, title_size=10.0, body_size=8.7)
-    set_notes(s8, '[Shao Ziheng | 4:20-5:00] Efficiency was measured under a strict end-to-end CPU-to-CPU contract on RTX 5070 Ti in float32 across 196,575 requests. SURE-APR + SIRC-Norm improves the latency-risk trade-off versus the ensemble: 2.912 ms Batch-1 latency vs 7.058 ms for the 3x Ensemble (-58.74%, 2.42x faster), with the latency difference versus SURE (2.935 ms) spanning zero, and 3.14x throughput at Batch 128. Meanwhile, M3 FriendlyLookSAM proves a clean negative trade-off: 37.8% faster training at the cost of Clean accuracy.')
+    set_notes(s9, '[Shao Ziheng | 5:20-5:55] On deployment speed, every timing figure follows a unified CPU-to-CPU float32 contract on an RTX 5070 Ti across 196,575 requests. SURE-APR + SIRC-Norm dominates the Pareto frontier: Batch-1 latency drops 58.74% from 7.058 ms to 2.912 ms (2.42x faster than the 3x Ensemble), with practically zero overhead relative to Original SURE (2.935 ms), while Batch-128 throughput jumps 3.14x to 7,091 images per second. On the negative ablation side, M3 FriendlyLookSAM cuts training wall-clock 37.8% but hurts clean accuracy by 0.665 pp, so we cleanly rejected it.')
 
     # -----------------------------------------------------------------------
-    # SLIDE 9: Error & High-Confidence Safety Analysis
-    # -----------------------------------------------------------------------
-    s9 = new_slide()
-    add_header(s9, '08 ERROR & SAFETY MECHANISM',
-               'High-Confidence Silent Failures Cut by Half on Gaussian Noise 3', 'Slide 9 / 11')
-
-    add_styled_table(
-        s9, 36, 84, 888, 184,
-        ['Domain & Threshold (5-Seed Totals)', 'r16_msp (1x)', 'r16_ensemble (3x)', 'r16_sure (1x)', 'sure_apr_sirc_norm (1x)'],
-        [
-            ['Clean (50k) @ MSP >= 0.99', '476 / 42,952 (1.108%)', '180 / 40,913 (0.440%)', '17 / 29,189 (0.058%)', '22 / 30,202 (0.073%)'],
-            ['Clean (50k) @ MSP >= 0.95', '929 / 45,761 (2.030%)', '402 / 43,925 (0.915%)', '159 / 41,430 (0.384%)', '165 / 41,533 (0.397%)'],
-            ['12-Cond (600k) @ MSP >= 0.99', '27,748 / 341,405 (8.128%)', '11,099 / 287,608 (3.859%)', '264 / 151,373 (0.174%)', '307 / 181,375 (0.169%)'],
-            ['12-Cond (600k) @ MSP >= 0.95', '56,995 / 419,052 (13.601%)', '27,672 / 354,946 (7.796%)', '6,482 / 303,324 (2.137%)', '6,430 / 331,091 (1.942%)'],
-            ['GN-3 (50k) @ MSP >= 0.95', '11,879 / 24,283 (48.919%)', '6,679 / 16,357 (40.833%)', '1,611 / 7,089 (22.725%)', '1,386 / 11,848 (11.698%)'],
-        ],
-        [212, 169, 169, 169, 169], highlight_row=4, font_size=9.2
-    )
-
-    add_card(s9, 36, 286, 434, 214, 'Why High-Confidence Failures Collapse', [
-        ('1. Larger Coverage With Lower Error Rate on GN-3:', True),
-        ('   - Compared to Orig. SURE, high-confidence volume (>=0.95) grows', False),
-        ('     from 7,089 to 11,848 predictions while errors drop (1,611 -> 1,386),', False),
-        ('     cutting hc95 error rate nearly in half: 22.73% -> 11.70%.', True),
-        ('2. Feature-Norm Risk Ranking:', True),
-        ('   - SIRC-Norm adds the pre-head norm to the risk score.', False),
-        ('   - Error AUROC rises by 0.00210 over Clean-APR with MSP.', False),
-        ('   - Example 50028 ranks at the 96.1st risk percentile.', False),
-    ], accent=TEAL, fill=TEAL_BG, body_size=9.6)
-
-    add_card(s9, 490, 286, 434, 214, 'Physical Failure Boundary Under Extreme SNR Loss', [
-        ('1. Phase Destruction Limit (gaussian_noise-5):', True),
-        ('   - When heavy additive noise destroys spatial phase structure, Clean-APR', False),
-        ('     cannot reconstruct lost object geometry: Acc reaches 35.25% and', False),
-        ('     risk@90 remains high at 62.56% (vs 26.37% / 72.82% Ensemble).', True),
-        ('2. Ranking Gate vs Hard Logit Threshold:', True),
-        ('   - SIRC-Norm modifies the selective risk score R_SIRC(x) rather than', False),
-        ('     rewriting softmax logits, so raw hc95 counts match sure_apr_msp.', False),
-        ('   - Deployment would require validating a fixed threshold.', False),
-    ], accent=RED, fill=RED_BG, body_size=9.6)
-    set_notes(s9, '[Shao Ziheng | 5:00-5:35] Looking inside the errors explains both wins and physical limits. Across all 600,000 corrupted events, our high-confidence >=95% acceptance rises from 303k to 331k while errors shrink, cutting error rate to 1.94% vs 7.80% for Deep Ensemble. On Gaussian Noise 3, the >=95% error rate halves from 22.73% to 11.70%. Honestly, when noise severity reaches level 5 and destroys image phase itself, accuracy caps at 35.25% because spectral phase retention has no geometry left to rescue.')
-
-    # -----------------------------------------------------------------------
-    # SLIDE 10: Limitations & Threats to Validity
+    # SLIDE 10: Limitations, Boundaries & Zero-Diff Audits
     # -----------------------------------------------------------------------
     s10 = new_slide()
-    add_header(s10, '09 LIMITATIONS & VALIDITY THREATS',
-               'Honest Trade-Offs, Method Boundaries & Benchmark Scope', 'Slide 10 / 11')
+    add_header(s10, '09 LIMITATIONS & AUDIT',
+               'Honest Trade-Offs, Physical Failure Boundaries & Zero-Diff Audits', 'Slide 10 / 11')
 
-    add_card(s10, 36, 86, 434, 198, '1. Minor In-Distribution Clean Trade-Off', [
-        ('Clean CIFAR-10 Accuracy & Selective Risk:', True),
-        ('   - Acc: 95.634% vs 95.800% Original SURE (-0.166 pp).', False),
-        ('   - risk@90: 1.089% vs 1.013% (+0.0756 pp; 95% CI [-0.013, +0.180]', False),
-        ('     crosses zero), while Clean ECE-15 improves (0.936% -> 0.827%).', False),
-        ('   - Still beats 3x Ensemble on Clean (95.548%, 1.207% risk@90).', True),
-    ], accent=AMBER, fill=AMBER_BG, body_size=9.7)
+    add_card(s10, 36, 84, 434, 198, '1. Minor Clean Trade-Off & Frost-5 Caveat', [
+        ('Clean CIFAR-10: 95.634% vs 95.800% Orig. SURE (-0.166 pp).', False),
+        ('Clean risk@90: 1.089% vs 1.013% (CI crosses zero), while Clean ECE-15 improves (0.936% -> 0.827%) and still beats 3x Ens (95.548%, 1.207%).', False),
+        ('Blind frost-5: Orig. SURE has lower risk@90 (19.67% vs 20.35%), though SURE-APR + SIRC-Norm still achieves higher AUROC (0.8707 vs 0.8655).', True),
+    ], accent=AMBER, fill=AMBER_BG, body_size=9.3)
 
-    add_card(s10, 490, 86, 434, 198, '2. SIRC-Norm Re-Ranks Coverage, Not Logit Thresholds', [
-        ('Fixed MSP Threshold Invariance:', True),
-        ('   - SIRC-Norm multiplies base risk (1 - MSP) by a Clean-Val feature', False),
-        ('     norm penalty, preserving top-1 classes and raw softmax MSP.', False),
-        ('   - Hence hc95 error reductions come from Clean-APR, while SIRC-Norm', False),
-        ('     contributes ranking separation (AUROC +0.00210 on top of APR).', True),
-    ], accent=BLUE, fill=BLUE_BG, body_size=9.7)
+    add_card(s10, 490, 84, 434, 198, '2. Extreme-Noise Phase Limit & Threshold Scope', [
+        ('Phase Destruction Boundary (gaussian_noise-5): heavy noise destroys spatial phase, capping Acc at 35.25% & risk@90 at 62.56% (still +8.88 pp vs 3x Ens).', False),
+        ('SIRC-Norm updates continuous risk R_SIRC(x) without altering raw logits or MSP; deploying a fixed cutoff still requires Clean/Shift threshold validation.', True),
+    ], accent=RED, fill=RED_BG, body_size=9.3)
 
-    add_card(s10, 36, 300, 434, 202, '3. Single Backbone & 8-Corruption Scope (4 Hist + 4 Blind)', [
-        ('Generalization & Domain Coverage Limits:', True),
-        ('   - 5-seed Round 27 proof covers ResNet-18 on Clean + 4 historical', False),
-        ('     and 4 unseen blind corruptions (1.25M total events).', False),
-        ('   - Remaining 7 CIFAR-10-C types and real-world deployment shifts', False),
-        ('     remain outside this single-backbone study.', False),
-    ], accent=NAVY_MID, fill=CARD_BG, body_size=9.7)
+    add_card(s10, 36, 298, 434, 206, '3. Scope & Round 28 Orthogonal Post-Hoc Check', [
+        ('Evaluated on ResNet-18 across Clean + 8 of 15 CIFAR-10-C corruptions (other backbones/real-world datasets remain future work).', False),
+        ('Round 28 (App. A7) tested SURE+ (2026) contrast + Clean-Val TempScale & PCA residual: improves global AURC (0.0805) & GN-3 AUROC (0.801), yet T*<1 hurts shifted ECE (8.35%) & worsens risk@90 (16.81%) -> kept as negative/ablation.', True),
+    ], accent=NAVY_MID, fill=CARD_BG, body_size=9.1)
 
-    add_card(s10, 490, 300, 434, 202, '4. Historical Diagnosis vs Single-Shot Blind Confirmation', [
-        ('Evaluation Hygiene:', True),
-        ('   - Historical 12-C informed diagnosis; blind 12-C ran once frozen.', False),
-        ('   - Negative outcomes (SIRC-Centroid, M3, Rounds 18-26, and frost-5', False),
-        ('     where SURE had lower risk@90: 19.67% vs 20.35%) reported in full.', False),
-        ('   - Independent audits recompute all 555 rows with 0.0 diff.', True),
-    ], accent=TEAL, fill=TEAL_BG, body_size=9.6)
-    set_notes(s10, '[Shao Ziheng | 5:35-6:05] We note four concrete limitations. First, Clean accuracy slips slightly by 0.166 pp vs Original SURE and Clean risk@90 CI crosses zero, though we still beat the 3x Ensemble cleanly. Second, SIRC-Norm only updates continuous selective ranking rather than fixed MSP thresholds. Third, 5-seed proof is scoped to ResNet-18 and the 4 aligned historical corruptions; 11 other CIFAR-10-C types and CINIC/STL remain untested here. Fourth, all negative diagnostics are preserved transparently.')
+    add_card(s10, 490, 298, 434, 206, '4. Independent Zero-Trust Audits (All 0.0 Diff)', [
+        ('Clean-Only Provenance: all 25 checkpoints pass split & init SHA-256.', False),
+        ('Historical Audit (195 rows): raw best.pt replay -> 0.0 max float diff.', False),
+        ('Blind Audit (360 rows) & Round 28 Audit (750 rows): 0.0 max diff (PASS).', True),
+        ('Timing Audit: all 196,575 RTX 5070 Ti requests re-aggregated -> 0.0 diff.', False),
+    ], accent=TEAL, fill=TEAL_BG, body_size=9.3)
+    set_notes(s10, '[Shao Ziheng | 5:55-6:25] Before wrapping up, we highlight four honest boundaries. First, clean accuracy slips by 0.166 pp vs Original SURE (though still ahead of 3x Ensemble), and on blind frost-5 Original SURE retains a slightly lower risk@90 despite our higher AUROC. Second, when gaussian_noise-5 destroys phase geometry itself, accuracy caps at 35.25%, and SIRC-Norm alters risk ranking rather than hard logit thresholds. Third, our 5-seed proof covers ResNet-18 on 8 corruptions; our Round 28 post-hoc check (Appendix A7) also explains why Clean-Val Temperature Scaling plus PCA residuals was NOT promoted over SIRC-Norm. Fourth, every single row across Historical, Blind, Round 28, and Timing is independently audited to 0.0 difference.')
 
     # -----------------------------------------------------------------------
-    # SLIDE 11: Conclusion & Reproducibility
+    # SLIDE 11: Summary & Q&A Method Overview (Anchor Slide for Q&A)
     # -----------------------------------------------------------------------
     s11 = new_slide()
-    add_header(s11, '10 CONCLUSION & REPRODUCIBILITY',
-               'Takeaways: Verified 1x Corruption Robustness Outperforming 3x Ensembles', 'Slide 11 / 11')
+    add_header(s11, '10 SUMMARY & Q&A OVERVIEW',
+               'Method-at-a-Glance & Verified Takeaways (Q&A Quick Reference)', 'Slide 11 / 11')
 
-    add_card(s11, 36, 86, 284, 250, '1. Bottleneck Diagnosed', [
-        ('Why Prior Baselines Stalled:', True),
-        ('   - 3x Deep Ensemble catches only', False),
-        ('     0.37% of unanimous errors and', False),
-        ('     pays 7.058 ms inference cost.', False),
-        ('   - Orig. SURE wins blur (74.85%)', False),
-        ('     but drops below MSP on', False),
-        ('     gaussian_noise-3 (36.63%).', False),
-    ], accent=NAVY_MID, fill=CARD_BG, body_size=9.8)
+    add_card(s11, 36, 82, 284, 334, '1. Why Prior Baselines Stalled', [
+        ('Plain ResNet-18 (1x):', True),
+        ('  72.63% Hist Acc | 48.92% GN-3 hc95.', False),
+        ('Course B3 3x Deep Ensemble:', True),
+        ('  Catches 14.12% disagreement errors', False),
+        ('  but only 0.37% unanimous blind spots;', False),
+        ('  pays 7.058 ms (2.58x) GPU latency.', False),
+        ('Original SURE (CVPR 2024, 1x):', True),
+        ('  RegMixup aids blur (74.85% MB-5)', False),
+        ('  yet collapses on GN-3 (36.63% Acc);', False),
+        ('  Cosine head drops norm ||h(x)||_2.', False),
+    ], accent=NAVY_MID, fill=CARD_BG, title_size=10.8, body_size=9.7)
 
-    add_card(s11, 338, 86, 284, 250, '2. Spectral + Feature Fix', [
-        ('Clean-APR + SIRC-Norm:', True),
-        ('   - M1 mixes 2D FFT amplitudes', False),
-        ('     with clean partners inside 50%', False),
-        ('     of aux batch (0 extra fwds).', False),
-        ('   - M2 gates risk via Clean-Val', False),
-        ('     pre-head norm ||h||_2 with', False),
-        ('     zero extra test forward passes.', False),
-    ], accent=TEAL, fill=TEAL_BG, body_size=9.8)
+    add_card(s11, 338, 82, 284, 334, '2. Our Two Zero-Pass Fixes', [
+        ('M1 Clean-APR (Train, 50% Aux):', True),
+        ('  Mix 2D FFT amplitudes (1-a)|F_i|+a|F_p|;', False),
+        ('  preserve exact Phase P(x_i) & label y_i.', False),
+        ('  0 corruption data, 0 extra fwds (16.57h).', False),
+        ('  +13.50 pp GN-3 Acc | +3.53 pp Hist.', True),
+        ('M2 SIRC-Norm (Test, 1x Pass):', True),
+        ('  R = max(1-MSP,1e-12)*(1+exp(-a(s2-b)))', False),
+        ('  s2 = ||h(x)||_2; (a,b) Clean-Val frozen.', False),
+        ('  Top-1 unchanged; +0.00210 AUROC Hist,', False),
+        ('  +0.00170 AUROC Blind at 2.912 ms.', True),
+    ], accent=TEAL, fill=TEAL_BG, title_size=10.8, body_size=9.6)
 
-    add_card(s11, 640, 86, 284, 250, '3. 5-Seed Pareto Victory', [
-        ('Verified @ 1x (Hist & Blind):', True),
-        ('   - Hist: 79.34% Acc | 16.46% r90', True),
-        ('     (-5.56 pp Ens, -3.71 pp SURE).', False),
-        ('   - Blind: 80.51% Acc | 15.10% r90', True),
-        ('     (-4.72 pp Ens, -2.23 pp SURE).', False),
-        ('   - 2.912 ms (2.42x) / 3.14x b128.', False),
-    ], accent=BLUE, fill=BLUE_BG, body_size=9.6)
+    add_card(s11, 640, 82, 284, 334, '3. 5-Seed Impact & Audits', [
+        ('Historical 12-C (600k Events):', True),
+        ('  79.34% Acc | 16.46% r90 (-5.56 Ens)', False),
+        ('  0.8788 AUROC | 6.73% ECE | 11.7% hc95', False),
+        ('Confirmatory Blind 12-C (Unseen):', True),
+        ('  80.51% Acc | 15.10% r90 (-4.72 Ens)', False),
+        ('  0.8894 AUROC | 5.71% ECE (0 retrain)', False),
+        ('RTX 5070 Ti & Zero-Diff Audits:', True),
+        ('  2.912 ms (2.42x) | 7,091 img/s (3.14x)', False),
+        ('  Hist (195) + Blind (360) + R28 (750)', False),
+        ('  + 196k Timing Calls = 0.0 Diff (PASS).', True),
+    ], accent=BLUE, fill=BLUE_BG, title_size=10.8, body_size=9.6)
 
-    add_card(s11, 36, 352, 888, 150, 'Zero-Tolerance Independent Audits (phase2-audit & phase2-blind-audit -> PASS)', [
-        ('- Provenance: All 25 frozen checkpoints (5 seeds) pass clean_training_only=True, test_data_used=False, split/weight SHA-256, and val replay <= 1e-12.', True),
-        ('- Metrics Audits: Recomputed 195 historical + 360 blind rows from raw best.pt + Clean Val SIRC gates -> max float diff = 0.0, integer mismatches = 0.', False),
-        ('- Timing Audit: Re-aggregated all 196,575 timing requests on RTX 5070 Ti -> max diff = 0.0.  Submission files, source and evidence are indexed in docs/course/README.md.', False),
-    ], accent=AMBER, fill=AMBER_BG, title_size=10.8, body_size=9.4)
-    set_notes(s11, '[Shao Ziheng | 6:05-6:30] To conclude: by diagnosing why ensembles fail on shared errors and why Original SURE fails on high-frequency Gaussian noise, Clean-APR + SIRC-Norm delivers 79.34% corruption accuracy and 16.46% risk@90 in a single 2.912 ms forward pass - beating a 3x Ensemble by 5.56 pp risk and 2.42x speed, with every metric independently re-verified to 0.0 difference. Thank you, and we welcome your questions.')
+    add_card(s11, 36, 424, 888, 82, 'Hidden Q&A Backup Slides (Slides 12–18 Included in presentation.pdf / Slide Show)', [
+        ('[A1] SIRC-Norm vs Rejected Centroid  |  [A2] Complete Historical 12-C Table  |  [A3] B3 Fixed-Answer Decomposition (B - A)', False),
+        ('[A4] Negative Diagnostics (R18-26 & M3 LookSAM)  |  [A5] Compute & 196k Timing Audit  |  [A6] Blind 12-C Breakdown  |  [A7] SURE+ & Round 28', False),
+    ], accent=AMBER, fill=AMBER_BG, title_size=10.0, body_size=8.8)
+    set_notes(s11, '[Shao Ziheng | 6:25-7:00] To leave a clear one-page anchor for Q&A: Standard ensembles catch only 0.37% of unanimous errors at 3x cost, while Original SURE collapses on Gaussian noise because RegMixup mixes pixels with soft labels and Cosine normalization discards ||h(x)||_2. Our Clean-APR fixes high-frequency generalization in training with zero corruption exposure, and SIRC-Norm recovers radial shift risk in the exact same 2.912 ms pass — delivering 79.34% Historical and 80.51% Blind accuracy while beating 3x Ensembles on every B3 metric, all verified to 0.0 diff. Thank you, and we welcome your questions on any module or backup slide A1 through A7.')
 
     # -----------------------------------------------------------------------
     # HIDDEN APPENDIX A1 (Slide 12): Phase 0 Zero-Training SIRC Gate Ablation

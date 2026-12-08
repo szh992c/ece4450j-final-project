@@ -1,5 +1,7 @@
 # 任务变更记录
 
+- Antigravity (Gemini 4 Hydrogen High) | 2026-12-08 22:44 +08:00 | 按“问题与协议→基线与 SURE 架构→RegMixup 高斯瓶颈→M1 Clean-APR + M2 SIRC-Norm 改进→主结果（历史+盲测）与 2×2 消融→真实图片案例→GPU 效率→局限与审计→Q&A 方法总览页”重构 `scripts/build_round27_english_presentation.py`（11 页主线 + 7 页隐藏 Q&A 附录）与完整英文讲稿（`docs/course/presentation.md` 及内嵌 Presenter Notes），新增高清矢量架构图 `docs/course/assets/r27-sure-architecture-en.png` 与样本谱混合对比图 `docs/course/assets/r27-regmixup-vs-apr-en.png`（`scripts/build_round27_course_assets.py`），重导出并逐页目视检查 `deliverables/presentation-final.pptx` 与 `deliverables/presentation.pdf`（18 页）且同步 `manifest.json` 与 `rehearsal-log.md`；`verify_course_submission`、`repository check --metadata-only` 与 `git diff --check` 全部通过。
+
 - Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-08 01:48 +08:00 | 新增 Round 28 无重训练正交后验消融与 `SURE+`（arXiv:2603.03903）机制对照（`src/round28_posthoc.py`、`scripts/eval_round28.py`、`scripts/audit_round28.py`、`docs/experiments/round28/`），并在 `.gitignore` 放行 Round 14 划分与 15 个主线配置等 19 个小体积复现元数据文件；增量更新 `README.md`、`docs/course/final-report.md`、`presentation-final.pptx`（新增隐藏附录 A7 第 18 页）、`deliverables`（`final-report.pdf` 10 页、`presentation.pdf` 18 页）与 `verify_course_submission.py`。5 种子 GPU 评估（750 行）与零信任复算审计（`0.0` 最大指标差）、单元测试、交付清单校验及 `repository check --metadata-only` 全部通过。
 
 - Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-07 23:10 +08:00 | 在根目录 `README.md` 表 1 与 `docs/course/final-report.md` Table 2 补齐 5 种子 `原版 SURE + SIRC-Norm` 消融行构成完整 `2×2` 对照，重编译 `final-report.pdf`（9 页）并更新 `manifest.json`；`verify_course_submission` 与 `git diff --check` 通过。

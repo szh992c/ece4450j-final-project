@@ -7,7 +7,7 @@ Record rehearsals that actually took place. The empty table indicates that a tim
 
 ## Rehearsal checklist
 
-- [ ] Compare the current PDF with the PowerPoint's 11 visible slides and five hidden Q&A slides.
+- [ ] Compare the current PDF with the PowerPoint's 11 visible slides and seven hidden Q&A slides.
 - [ ] Check the B3 fixed-answer comparison and the five-seed Round 27 results against their evidence.
 - [ ] Explain Clean-APR's training contribution and SIRC-Norm's incremental error-ranking contribution.
 - [ ] Explain how historical CIFAR-10-C results informed method development and phase promotion.

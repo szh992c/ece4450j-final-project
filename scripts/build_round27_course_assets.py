@@ -1,5 +1,6 @@
 """Generate verified English visual assets in docs/course/assets/ for the Round 27 presentation and final report."""
 
+import argparse
 from pathlib import Path
 import json
 import os
@@ -24,6 +25,7 @@ from src.models import build_classifier
 from src.round14_data import read_json, verify_split
 from src.round15_execution import SOURCES, TRAINING
 from src.round16_evaluation import domain_rows
+from src.round27_mechanisms import clean_apr_mix
 from src.round27_sirc_eval import ROUND16_TRAINING
 from src.round27_training import build_variant_model
 from src.sure_training import build_sure
@@ -382,19 +384,174 @@ def build_corruption_cases(out_path: Path, case_json_path: Path) -> None:
     case_json_path.write_text(json.dumps({'seed': seed, 'a_gate': a_gate, 'b_gate': b_gate, 'cases': saved_records}, indent=2), encoding='utf-8')
 
 
+def build_sure_architecture_diagram(out_path: Path) -> None:
+    """Vector diagram of Original SURE (CVPR 2024) highlighting the two modified interfaces."""
+    fig, ax = plt.subplots(figsize=(11.6, 4.35), dpi=220)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 44)
+    ax.axis('off')
+
+    def box(x, y, w, h, title, body, fc='#ffffff', ec='#1e3a5f', title_color='#0f172a', lw=1.5, ls='-'):
+        patch = FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.35,rounding_size=1.0',
+                               facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls)
+        ax.add_patch(patch)
+        title_lines = title.count('\n') + 1
+        ax.text(x + w / 2.0, y + h - 0.9, title, ha='center', va='top',
+                fontsize=9.3, fontweight='bold', color=title_color)
+        body_top = y + h - (1.0 + 2.05 * title_lines)
+        ax.text(x + w / 2.0, (y + body_top) / 2.0, body, ha='center', va='center',
+                fontsize=8.0, color='#334155', linespacing=1.28)
+
+    def arrow(x1, y1, x2, y2, color='#475569', lw=1.7):
+        ax.annotate('', xy=(x2, y2), xytext=(x1, y1),
+                    arrowprops=dict(arrowstyle='-|>', color=color, lw=lw, mutation_scale=12))
+
+    # Top title banner inside figure
+    ax.text(1.5, 42.3, 'Original SURE Architecture (Adapted from Li et al., CVPR 2024)  —  Highlighting Our Two Surgical Modifications',
+            fontsize=10.0, fontweight='bold', color='#0f2537')
+
+    # Input Clean Batch
+    box(1.5, 19.0, 15.5, 16.5,
+        'Clean Batch\n(x_i, y_i)',
+        'Clean Train\n38,992 images\n+ Batch partner x_p',
+        fc='#f8fafc', ec='#1e3a5f')
+
+    # Clean branch
+    box(20.5, 30.2, 23.0, 9.0,
+        'Branch A: Clean Images',
+        'Standard normalization (x_i, y_i)\nCE(Clean) + Correctness Ranking',
+        fc='#ffffff', ec='#2563eb')
+
+    # RegMixup branch with RED highlight (Modification #1)
+    mod1_outer = FancyBboxPatch((19.3, 13.0), 25.4, 14.8, boxstyle='round,pad=0.3,rounding_size=1.2',
+                                facecolor='#fef2f2', edgecolor='#dc2626', linewidth=1.8, linestyle='--')
+    ax.add_patch(mod1_outer)
+    ax.text(32.0, 26.8, '[MODIFIED #1] Bottleneck on Gaussian Noise', ha='center', va='top',
+            fontsize=7.6, fontweight='bold', color='#b91c1c')
+    box(20.5, 13.8, 23.0, 10.6,
+        'Branch B: RegMixup Aux',
+        'lam*x_i + (1-lam)*x_p, lam~Beta(10,10)\nSoft labels -> Replace 50% w/ M1 Clean-APR',
+        fc='#ffffff', ec='#dc2626', title_color='#991b1b', lw=1.4)
+
+    # Shared ResNet-18 Backbone
+    box(47.5, 19.0, 17.5, 18.0,
+        'Shared ResNet-18\nBackbone (1x Pass)',
+        'Conv1 (3x3) + 4 ResBlocks\n-> AvgPool feature\nh(x) in R^512',
+        fc='#f8fafc', ec='#0f2537', lw=1.7)
+
+    # Cosine Classifier
+    box(69.0, 24.8, 17.0, 12.2,
+        'Cosine Classifier\n(scale = 8.0)',
+        'L2-normalizes h(x) & W\n(Drops feature norm ||h||_2!)\nLogits z -> Softmax p',
+        fc='#eff6ff', ec='#2563eb', title_color='#1e3a8a')
+
+    # SIRC-Norm Modification #2 callout below Cosine head
+    mod2_outer = FancyBboxPatch((68.2, 10.2), 30.3, 12.0, boxstyle='round,pad=0.3,rounding_size=1.2',
+                                facecolor='#ecfdf5', edgecolor='#059669', linewidth=1.8, linestyle='--')
+    ax.add_patch(mod2_outer)
+    ax.text(83.35, 21.3, '[MODIFIED #2] M2 SIRC-Norm (0 Extra Passes)', ha='center', va='top',
+            fontsize=8.1, fontweight='bold', color='#065f46')
+    box(69.0, 11.0, 28.7, 8.2,
+        'Read Pre-Head Norm s2 = ||h(x)||_2',
+        'Gate calibrated strictly on Clean Val 3,901\nR_SIRC(x) = max(1-MSP, 1e-12)*(1+exp(-a(s2-b)))',
+        fc='#ffffff', ec='#059669', title_color='#065f46', lw=1.4)
+
+    # Output MSP
+    box(88.5, 25.8, 10.0, 10.2,
+        '1x Output',
+        'y_hat = argmax\nMSP = max(p)\n(Used w/ R_SIRC)',
+        fc='#f8fafc', ec='#1e3a5f')
+
+    # Training stack bar at bottom
+    box(1.5, 1.8, 97.0, 6.4,
+        'SURE Training Stack (Kept in Clean-APR, 0 Corruption Exposure)',
+        'L_total = CE(Clean) + CE(Aux) + Correctness Ranking Loss (CRL)  |  SAM Optimizer (rho = 0.05)  |  SWA Averaging (epochs >= 120, 200 ep total)',
+        fc='#fffbeb', ec='#d97706', title_color='#92400e', lw=1.4)
+
+    # Arrows
+    arrow(17.3, 30.5, 20.2, 34.5, color='#2563eb')
+    arrow(17.3, 24.0, 20.2, 19.5, color='#dc2626')
+    arrow(43.8, 34.5, 47.2, 30.5, color='#2563eb')
+    arrow(43.8, 19.5, 47.2, 24.5, color='#dc2626')
+    arrow(65.3, 30.5, 68.7, 30.8, color='#2563eb')
+    arrow(65.3, 23.0, 68.7, 16.0, color='#059669')
+    arrow(86.3, 30.8, 88.2, 30.8, color='#1e3a5f')
+
+    fig.tight_layout(pad=0.25)
+    fig.savefig(out_path, dpi=220)
+    plt.close(fig)
+
+
+def build_regmixup_vs_apr_figure(out_path: Path) -> None:
+    """Real CIFAR-10 sample comparison: RegMixup pixel/soft-label blend vs M1 Clean-APR FFT amplitude mix."""
+    px, ids, targets, _ = domain_rows('cifar-clean')
+    # Index 89 (#50089, truck) matches our Slide 8 case study; index 3 (#50003, airplane) is partner
+    idx_src, idx_ref = 89, 3
+    img_src = px[idx_src]
+    img_ref = px[idx_ref]
+    lbl_src = CIFAR10_CLASSES[int(targets[idx_src])]
+    lbl_ref = CIFAR10_CLASSES[int(targets[idx_ref])]
+
+    # Exact RegMixup (lam = 0.50) and exact Clean-APR (alpha = 0.70) via clean_apr_mix
+    t_src = torch.from_numpy(img_src.transpose(2, 0, 1)).float().unsqueeze(0) / 255.0 * 2.0 - 1.0
+    t_ref = torch.from_numpy(img_ref.transpose(2, 0, 1)).float().unsqueeze(0) / 255.0 * 2.0 - 1.0
+    regmix = ((0.5 * t_src + 0.5 * t_ref) * 0.5 + 0.5).clamp(0.0, 1.0).squeeze(0).permute(1, 2, 0).numpy()
+
+    src_01 = (t_src * 0.5 + 0.5).clamp(0.0, 1.0)
+    ref_01 = (t_ref * 0.5 + 0.5).clamp(0.0, 1.0)
+    f_src = torch.fft.rfft2(src_01, norm='ortho')
+    f_ref = torch.fft.rfft2(ref_01, norm='ortho')
+    amp_src = torch.abs(f_src)
+    amp_ref = torch.abs(f_ref)
+    unit_phase = f_src / (amp_src + 1e-8)
+    alpha = 0.70
+    amp_mix = (1.0 - alpha) * amp_src + alpha * amp_ref
+    apr_01 = torch.fft.irfft2(amp_mix * unit_phase, s=(32, 32), norm='ortho').clamp(0.0, 1.0)
+    apr_img = apr_01.squeeze(0).permute(1, 2, 0).numpy()
+
+    panels = [
+        (img_src, f'Clean x_i (#{int(ids[idx_src])})', f'True y_i = {lbl_src}\nIntact phase & edges', '#1e3a5f'),
+        (regmix, 'SURE: RegMixup (lam=0.5)', f'Pixel mix + soft {lbl_src[:3]}/{lbl_ref[:3]}\nWeak vs GN-3 (36.6%)', '#dc2626'),
+        (apr_img, 'M1: Clean-APR (alpha=0.7)', f'Mix FFT Amp, keep Phase\nHard y_i={lbl_src} (50.1%)', '#059669'),
+    ]
+
+    fig, axes = plt.subplots(1, 3, figsize=(6.4, 2.28), dpi=220)
+    for ax, (im, title, cap, col) in zip(axes, panels):
+        ax.imshow(im, interpolation='nearest')
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_edgecolor(col)
+            sp.set_linewidth(2.2)
+        ax.set_title(title, fontsize=8.3, fontweight='bold', color='#0f172a', pad=4)
+        ax.set_xlabel(cap, fontsize=7.5, color='#1e293b', linespacing=1.25, labelpad=4)
+
+    fig.subplots_adjust(left=0.05, right=0.95, top=0.84, bottom=0.26, wspace=0.24)
+    fig.savefig(out_path, dpi=220)
+    plt.close(fig)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--new-only', action='store_true',
+                        help='Only generate the two new presentation diagrams without rerunning existing assets.')
+    args = parser.parse_args()
+
     assets_dir = ROOT / 'docs/course/assets'
     assets_dir.mkdir(parents=True, exist_ok=True)
-    eval_sum = read_json(ROOT / 'docs/experiments/round27/evidence/phase2-summary.json')
+    build_sure_architecture_diagram(assets_dir / 'r27-sure-architecture-en.png')
+    build_regmixup_vs_apr_figure(assets_dir / 'r27-regmixup-vs-apr-en.png')
 
-    copy_phase2_figures(assets_dir)
-    build_sure_paradox_chart(eval_sum, assets_dir / 'r27-sure-paradox-en.png')
-    build_method_diagram(assets_dir / 'r27-method-diagram-en.png')
-    build_corruption_cases(
-        assets_dir / 'r27-corruption-cases-en.png',
-        ROOT / 'outputs/course-materials/case-study-20261206.json',
-    )
-    print('Generated all 5 English course visual assets in docs/course/assets/.')
+    if not args.new_only:
+        eval_sum = read_json(ROOT / 'docs/experiments/round27/evidence/phase2-summary.json')
+        copy_phase2_figures(assets_dir)
+        build_sure_paradox_chart(eval_sum, assets_dir / 'r27-sure-paradox-en.png')
+        build_method_diagram(assets_dir / 'r27-method-diagram-en.png')
+        build_corruption_cases(
+            assets_dir / 'r27-corruption-cases-en.png',
+            ROOT / 'outputs/course-materials/case-study-20261206.json',
+        )
+    print('Generated English course visual assets in docs/course/assets/.')
     sys.stdout.flush()
     os._exit(0)
 

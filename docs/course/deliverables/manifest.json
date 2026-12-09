@@ -50,10 +50,10 @@
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/presentation-revamp-20261208-v2/presentation-render/presentation.pdf",
-      "sha256": "6b45795335dc9e24522c7468f522b3f6f96a44f22a5ae0d42e13ba6574bc4aa0",
-      "bytes": 1881044,
-      "version": "round28-en-revamp-20261208",
+      "source": "outputs/course-materials/presentation-m2-update-20261209/presentation-render/presentation.pdf",
+      "sha256": "ca6cf4fe31161edcbf45e512c4694029af13c0ac94e0f489496f037d8826962a",
+      "bytes": 1891355,
+      "version": "round28-en-m2-focus-20261209",
       "language": "en",
       "pages": 18,
       "main_slides": 11,
@@ -78,9 +78,9 @@
     {
       "file": "presentation-final.pptx",
       "source": "scripts/build_round27_english_presentation.py",
-      "sha256": "8a79d294eef55f1aeac0af7c9edf0dd42c04af4c6125cc9b82d63ba716c561b3",
-      "bytes": 2585379,
-      "version": "round28-en-revamp-20261208",
+      "sha256": "5eaa8f67c9ee70f7ce8b9df24d460b1bd78137dd1e625b80a95aff6eb00468d9",
+      "bytes": 2586484,
+      "version": "round28-en-m2-focus-20261209",
       "language": "en",
       "pages": 18,
       "main_slides": 11,
@@ -96,8 +96,8 @@
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-08T22:44:00+08:00",
-  "presentation_version": "round28-en-revamp-20261208",
+  "updated_at": "2026-12-09T00:46:00+08:00",
+  "presentation_version": "round28-en-m2-focus-20261209",
   "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
@@ -105,7 +105,7 @@
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/presentation-revamp-20261208-v2/presentation-render/render-receipt.json",
+    "path": "outputs/course-materials/presentation-m2-update-20261209/presentation-render/render-receipt.json",
     "slides": 18,
     "status": "passed"
   },

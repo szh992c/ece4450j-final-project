@@ -352,8 +352,8 @@ def build_deck(output: Path = OUT_PPTX):
 
     add_card(s5, 468, 78, 456, 152, 'Two Surgical Upgrades (0 Extra Passes, 0 Corruption Data)', [
         ('M1 Clean-APR (Train, 50% Aux): 2D rfft2 mixes clean amplitudes while keeping Phase P(x_i) & label y_i (16.57h vs 16.72h SURE).', True),
-        ('M2 SIRC-Norm (Test, 1x Pass): Scales base risk (1-MSP) by Clean-Val ||h(x)||_2 norm gate; top-1 classes unchanged.', True),
-        ('M3 Fast Ablation (Neg.): LookSAM+CRL=0 cuts train -37.8%, but drops Clean -0.665 pp (not promoted).', False),
+        ('M2 SIRC-Norm (Test, 1x Pass): Scales (1-MSP) by Clean-Val ||h(x)||_2 gate (a=1/s, b=mu-s); top-1 & ECE unchanged.', True),
+        ('Auto-Gating & Scope: Dormant on clean images, activates under heavy shift (rejected M3 speedup ablation -> App. A4).', False),
     ], accent=TEAL, fill=TEAL_BG, title_size=10.0, body_size=8.3)
 
     add_image_fit(s5, ASSETS / 'r27-method-diagram-en.png', 36, 236, 888, 270, border=True)
@@ -415,14 +415,16 @@ def build_deck(output: Path = OUT_PPTX):
     )
 
     add_card(s7, 36, 272, 434, 232, 'Clean-APR vs SIRC-Norm: Orthogonal Contributions', [
-        ('1. M1 Clean-APR Drives Representation & Calibration:', True),
-        ('   - Restores spectral invariance -> +13.50 pp GN-3 Acc, -3.70 pp Hist r90,', False),
-        ('     and lowers Hist ECE-15 from 8.13% (SURE) to 6.73%.', False),
-        ('2. M2 SIRC-Norm Adds Zero-Pass Ranking Separation:', True),
-        ('   - Improves AUROC & risk@90 on BOTH Orig. SURE (+0.00286 Hist /', False),
-        ('     +0.00226 Blind) and SURE-APR (+0.00210 Hist / +0.00170 Blind).', False),
-        ('   - By contrast, nearest Clean-Centroid distance degrades both (App. A1).', False),
-    ], accent=TEAL, fill=TEAL_BG, body_size=9.2)
+        ('1. M1 Clean-APR Drives Accuracy & Calibration:', True),
+        ('   - +13.50 pp GN-3 Acc, -3.70 pp Hist r90, ECE 8.13% -> 6.73%.', False),
+        ('2. M2 SIRC-Norm (0 Extra Passes, 24/24 Shift AURC Wins):', True),
+        ('   - Boosts AUROC on BOTH Orig. SURE (+0.00286/+0.00226) and', False),
+        ('     SURE-APR (+0.00210 Hist / +0.00170 Blind); 24/24 AURC wins.', False),
+        ('   - Auto-scales with severity: GN-5 +0.00875, Shot-5 +0.00714,', True),
+        ('     Frost-5 +0.00393 AUROC (compensating M1 only weak shift).', False),
+        ('   - 3-4x larger risk@80 vs risk@90 gain (Shot-3 -0.373 pp, GN-3', False),
+        ('     -0.257 pp); beats Centroid & PCA residual (see App. A1).', False),
+    ], accent=TEAL, fill=TEAL_BG, body_size=8.6)
 
     add_card(s7, 490, 272, 434, 232, 'High-Confidence Error Suppression (5-Seed Totals)', [
         ('1. Historical 12-C (600,000 test events):', True),
@@ -433,7 +435,7 @@ def build_deck(output: Path = OUT_PPTX):
         ('   - Confident volume expands 7,089 -> 11,848 while errors drop (1,611 ->', False),
         ('     1,386), cutting hc95 error rate nearly in half: 22.73% -> 11.70%!', True),
     ], accent=BLUE, fill=BLUE_BG, body_size=9.2)
-    set_notes(s7, '[Shao Ziheng | 4:00-4:40] Our complete 2x2 ablation separates what each module buys. Comparing rows 1 vs 3, M1 Clean-APR drives the accuracy leap (+13.50 pp on GN-3), cuts ECE-15, and slashes >=95% confident silent errors on GN-3 from 22.73% down to 11.70% even as confident acceptance grows from 7,089 to 11,848 predictions! Comparing rows 1 vs 2 and 3 vs 4, M2 SIRC-Norm consistently boosts Error AUROC on both Original SURE (+0.00286 Hist, +0.00226 Blind) and SURE-APR (+0.00210 Hist, +0.00170 Blind) without touching test forward passes — whereas clean centroid distance degraded performance in Appendix A1.')
+    set_notes(s7, '[Shao Ziheng | 4:00-4:40] Our complete 2x2 ablation separates what each module buys. Comparing rows 1 vs 3, M1 Clean-APR drives the accuracy leap (+13.50 pp on GN-3), cuts ECE-15, and slashes >=95% confident silent errors on GN-3 from 22.73% down to 11.70% even as confident acceptance grows from 7,089 to 11,848 predictions. Comparing rows 1 vs 2 and 3 vs 4, M2 SIRC-Norm achieves 24 out of 24 shift AURC wins on both Original SURE and SURE-APR without extra forward passes. Crucially, its norm gate scales with corruption severity — adding +0.00875 AUROC on GN-5, +0.00714 on Shot-5, and +0.00393 on Frost-5 — and delivers 3 to 4 times larger risk reductions at risk@80 (Shot-3 -0.373 pp, GN-3 -0.257 pp) than at risk@90, outperforming Centroid and PCA residuals in Appendix A1.')
 
     # -----------------------------------------------------------------------
     # SLIDE 8: Qualitative Visual Analysis (Real Image Case Study)
@@ -487,12 +489,12 @@ def build_deck(output: Path = OUT_PPTX):
         ('Peak GPU RAM: 463.6 MiB vs 518.6 MiB.', False),
     ], accent=BLUE, fill=BLUE_BG, title_size=10.0, body_size=8.7)
 
-    add_card(s9, 638, 428, 286, 78, 'M3 Training-Speed Ablation (Negative)', [
-        ('FriendlyLookSAM + CRL=0 (2-Seed):', True),
-        ('Train time -37.80% (2.88h -> 1.79h),', False),
-        ('but Clean -0.665 pp & +0.321 pp MSP risk.', False),
+    add_card(s9, 638, 428, 286, 78, 'M2 Gate Overhead & Train Budget', [
+        ('M2 SIRC-Norm Cost: +0.087 ms (Batch 1)', True),
+        ('5-Seed Train: 16.57h vs 16.72h Orig. SURE.', False),
+        ('Rejected M3 speedup (-37.8%) -> App. A4.', False),
     ], accent=AMBER, fill=AMBER_BG, title_size=10.0, body_size=8.7)
-    set_notes(s9, '[Shao Ziheng | 5:20-5:55] On deployment speed, every timing figure follows a unified CPU-to-CPU float32 contract on an RTX 5070 Ti across 196,575 requests. SURE-APR + SIRC-Norm dominates the Pareto frontier: Batch-1 latency drops 58.74% from 7.058 ms to 2.912 ms (2.42x faster than the 3x Ensemble), with practically zero overhead relative to Original SURE (2.935 ms), while Batch-128 throughput jumps 3.14x to 7,091 images per second. On the negative ablation side, M3 FriendlyLookSAM cuts training wall-clock 37.8% but hurts clean accuracy by 0.665 pp, so we cleanly rejected it.')
+    set_notes(s9, '[Shao Ziheng | 5:20-5:55] On deployment speed, every timing figure follows a unified CPU-to-CPU float32 contract on an RTX 5070 Ti across 196,575 requests. SURE-APR + SIRC-Norm dominates the Pareto frontier: Batch-1 latency drops 58.74% from 7.058 ms to 2.912 ms (2.42x faster than the 3x Ensemble), adding only 0.087 ms over SURE-APR MSP and matching Original SURE (2.935 ms), while Batch-128 throughput jumps 3.14x to 7,091 images per second. Offline 5-seed training stays matched at 16.57 hours vs 16.72 for SURE, with our rejected M3 speedup ablation archived in Appendix A4.')
 
     # -----------------------------------------------------------------------
     # SLIDE 10: Limitations, Boundaries & Zero-Diff Audits
@@ -578,15 +580,15 @@ def build_deck(output: Path = OUT_PPTX):
     set_notes(s11, '[Shao Ziheng | 6:25-7:00] To leave a clear one-page anchor for Q&A: Standard ensembles catch only 0.37% of unanimous errors at 3x cost, while Original SURE collapses on Gaussian noise because RegMixup mixes pixels with soft labels and Cosine normalization discards ||h(x)||_2. Our Clean-APR fixes high-frequency generalization in training with zero corruption exposure, and SIRC-Norm recovers radial shift risk in the exact same 2.912 ms pass — delivering 79.34% Historical and 80.51% Blind accuracy while beating 3x Ensembles on every B3 metric, all verified to 0.0 diff. Thank you, and we welcome your questions on any module or backup slide A1 through A7.')
 
     # -----------------------------------------------------------------------
-    # HIDDEN APPENDIX A1 (Slide 12): Phase 0 Zero-Training SIRC Gate Ablation
+    # HIDDEN APPENDIX A1 (Slide 12): M2 SIRC-Norm Deep Dive & Signal Choice
     # -----------------------------------------------------------------------
     a1 = new_slide(hidden=True)
     add_header(a1, 'APPENDIX A1 (HIDDEN QA)',
-               'Phase 0 Zero-Training SIRC Ablation: Why Norm Passed & Centroid Failed', 'Appendix A1', is_appendix=True)
+               'M2 (SIRC-Norm) Deep Dive: Phase 0 Gate, Severity Scaling & Signal Choice', 'Appendix A1', is_appendix=True)
 
     add_styled_table(
-        a1, 36, 86, 888, 185,
-        ['Domain & Method (Frozen 5-Seed R16 SURE)', 'Accuracy', 'Error AUROC', 'AURC', 'risk@90', 'Gate Promotion Status'],
+        a1, 36, 78, 888, 148,
+        ['Phase 0 Zero-Training Gate (Frozen 5-Seed R16 SURE)', 'Accuracy', 'Error AUROC', 'AURC', 'risk@90', 'Promotion Decision'],
         [
             ['Clean CIFAR-10 | SURE MSP (Ref)', '95.800%', '0.94942', '0.003304', '1.013%', 'Baseline'],
             ['Clean CIFAR-10 | SURE + SIRC-Norm', '95.800%', '0.94925', '0.003296', '1.024%', 'PASS (+AURC Gain)'],
@@ -595,19 +597,27 @@ def build_deck(output: Path = OUT_PPTX):
             ['12-Cond Macro | SURE + SIRC-Norm', '75.813%', '0.86491', '0.114509', '20.101%', 'PROMOTED (-0.0685 pp)'],
             ['12-Cond Macro | SURE + SIRC-Centroid', '75.813%', '0.86009', '0.116069', '20.231%', 'REJECTED (+0.0619 pp)'],
         ],
-        [240, 95, 110, 105, 105, 233], highlight_row=4, font_size=9.2
+        [264, 82, 102, 98, 96, 246], highlight_row=4, font_size=8.3
     )
 
-    add_card(a1, 36, 288, 888, 214, 'Why Feature L2 Norm Beats Nearest Clean Centroid Distance', [
-        ('1. Frozen Zero-Training Bootstrap CIs (12-Condition Macro, 2,000 Stratified Draws):', True),
-        ('   - SIRC-Norm - SURE MSP:   risk@90 = -0.0685 pp [-0.0902, -0.0452]  |  AUROC = +0.00286 [+0.00250, +0.00320]', True),
-        ('   - SIRC-Centroid - SURE:   risk@90 = +0.0619 pp [+0.0433, +0.0844]  |  AUROC = -0.00196 [-0.00231, -0.00158] (Degrades)', False),
-        ('2. Confirmed Again on Phase 2 SURE-APR Weights (5-Seed 12-Condition Macro):', True),
-        ('   - SIRC-Norm improves over sure_apr_msp (AUROC 0.87671 -> 0.87881; risk@90 16.475% -> 16.460%),', False),
-        ('     whereas SIRC-Centroid degrades both (AUROC 0.87525; risk@90 16.528%).', False),
-        ('3. Intuition: CosineClassifier discards embedding magnitude ||h||_2, which tracks noise-driven feature shrinkage robustly across classes without rigid class-center assumptions under shift.', False),
-    ], accent=TEAL, fill=TEAL_BG, body_size=9.5)
-    set_notes(a1, '[Q&A Appendix A1] If asked why we chose L2 feature norm over class centroids or Mahalanobis-style distance: Phase 0 tested both zero-training on frozen Round 16 SURE weights. SIRC-Norm improved 11 of 12 corruptions and passed both gates; Centroid degraded AUROC and risk@90 on both frozen SURE and Phase 2 SURE-APR.')
+    add_styled_table(
+        a1, 36, 234, 888, 150,
+        ['SURE-APR M2 Delta (SIRC-Norm - MSP, 5 Seeds)', 'dAUROC (Sev 1 -> 3 -> 5)', 'dAURC (Sev 1 -> 3 -> 5)', 'drisk@80 (Sev 3 / 5)', 'drisk@90 (Sev 3 / 5)'],
+        [
+            ['Gaussian Noise (Historical)', '+0.0011 -> +0.0069 -> +0.0088', '-0.0002 -> -0.0041 -> -0.0053', '-0.257 / -0.178 pp', '-0.064 / -0.073 pp'],
+            ['Shot Noise (Blind)', '+0.0008 -> +0.0060 -> +0.0071', '-0.0001 -> -0.0026 -> -0.0041', '-0.373 / -0.280 pp', '-0.133 / -0.122 pp'],
+            ['Frost (Blind, cures M1 weak shift)', '+0.0001 -> +0.0010 -> +0.0039', '-0.0000 -> -0.0003 -> -0.0014', '+0.002 / -0.203 pp', '-0.047 / -0.109 pp'],
+            ['Fog (Historical)', '+0.0001 -> +0.0005 -> +0.0025', '0.0000 -> -0.0000 -> -0.0005', '-0.017 / -0.085 pp', '-0.044 / -0.118 pp'],
+            ['12-C Macro (Hist | Blind)', '+0.00210 | +0.00170 (22/24)', '-0.00099 | -0.00077 (24/24)', '-0.067 | -0.083 pp', '-0.015 | -0.022 pp'],
+        ],
+        [218, 198, 198, 138, 136], highlight_row=4, font_size=8.1
+    )
+
+    add_card(a1, 36, 392, 888, 114, 'Why SIRC-Norm Beats Centroid & PCA Residual (Q&A Takeaways)', [
+        ('1. Coverage Depth (risk@80 vs risk@90): M2 flags norm-collapsed silent errors inside high-confidence zones, yielding 3-4x larger drops at risk@80 (Shot-3 -0.373 pp, GN-3 -0.257 pp) & 24/24 AURC wins while staying dormant on clean inputs.', True),
+        ('2. Signal Choice (Norm vs Centroid & PCA): Centroid breaks under rigid shift (-0.00196 AUROC); PCA residual (App. A7) hurts blur/frost-5 & risk@90 (16.81% vs 16.46%); radial ||h||_2 recovers the exact dimension dropped by Cosine(8.0).', True),
+    ], accent=TEAL, fill=TEAL_BG, title_size=9.7, body_size=8.6)
+    set_notes(a1, '[Q&A Appendix A1] Deep dive on M2 SIRC-Norm. Top table: Phase 0 zero-training check on frozen R16 SURE shows SIRC-Norm passes both gates (-0.0685 pp risk@90, +0.00286 AUROC) while Centroid degrades both. Bottom table: on 5-seed SURE-APR, M2 wins AURC on 24/24 shifts, auto-scales with severity (GN-5 +0.00875, Shot-5 +0.00714, Frost-5 +0.00393 AUROC — directly compensating M1 only weak shift), and delivers 3-4x larger reductions at risk@80 than risk@90. One-liner vs Centroid & PCA: Centroid relies on rigid clean centers that break under shift, PCA residual (App. A7) penalizes blur/frost-5 and worsens risk@90, whereas radial ||h||_2 recovers the exact magnitude discarded by Cosine(8.0).')
 
     # -----------------------------------------------------------------------
     # HIDDEN APPENDIX A2 (Slide 13): Full 12-Condition Per-Corruption Table

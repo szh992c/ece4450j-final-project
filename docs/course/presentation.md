@@ -9,16 +9,16 @@ Updated: 2026-12-08 | Format: **11 Main Slides (7:00) + 7 Hidden Q&A Appendix Sl
   - Slide 2 (`0:25–1:00`, `0:35`): Problem Motivation, Silent `@hc95` Failures (`48.92%` / `40.83%` -> `11.70%`), Selective Classification Metrics & Zero-Leakage Protocol (`38,992 / 3,901`, Hist + Blind 12-C)
   - Slide 3 (`1:00–1:40`, `0:40`): Baseline Progression (`ResNet-18 1x` -> `B3 3x Deep Ensemble` -> `Original SURE 1x`) + SURE Architecture Diagram Highlighting Modified Interfaces (`r27-sure-architecture-en.png`)
   - Slide 4 (`1:40–2:25`, `0:45`): Bottleneck Diagnosis — Why Mixed Images & Soft Labels (`RegMixup`) Hurt Gaussian Noise + Dropped Cosine Feature Norm (`r27-sure-paradox-en.png`)
-  - Slide 5 (`2:25–3:15`, `0:50`): Proposed Method (`M1 Clean-APR` + `M2 SIRC-Norm`) with Real `RegMixup` vs `Clean-APR` Sample Comparison (`r27-regmixup-vs-apr-en.png`, `r27-method-diagram-en.png`) + `M3` Negative Ablation & Speaker Handoff
+  - Slide 5 (`2:25–3:15`, `0:50`): Proposed Method (`M1 Clean-APR` + `M2 SIRC-Norm`) with Real `RegMixup` vs `Clean-APR` Sample Comparison (`r27-regmixup-vs-apr-en.png`, `r27-method-diagram-en.png`) & Speaker Handoff (rejected `M3` archived in App. A4)
 - **Part II — Quantitative Results, Visual Case Study, Efficiency, Limitations & Q&A Overview (Slides 6–11, 3:45 | Shao Ziheng)**:
   - Slide 6 (`3:15–4:00`, `0:45`): Main 5-Seed Quantitative Results across Historical 12-C & Confirmatory Single-Shot Blind 12-C + Paired Stratified Bootstrap CIs (`r27-corruption-comparison.png`)
   - Slide 7 (`4:00–4:40`, `0:40`): Complete `2x2` Component Ablation (`M1 Clean-APR` vs `M2 SIRC-Norm`) & High-Confidence Error Suppression (`@hc95` / `@hc99`)
   - Slide 8 (`4:40–5:20`, `0:40`): Qualitative Visual Case Analysis on Real `seed 142` CIFAR-10 / CIFAR-10-C Samples (`#50089`, `#50028`, `#50003`, `#50026`, `r27-corruption-cases-en.png`)
-  - Slide 9 (`5:20–5:55`, `0:35`): End-to-End RTX 5070 Ti GPU Latency Pareto Frontier (`2.42x` Batch-1, `3.14x` Batch-128) & `M3` Trade-Off (`r27-latency-pareto.png`)
+  - Slide 9 (`5:20–5:55`, `0:35`): End-to-End RTX 5070 Ti GPU Latency Pareto Frontier (`2.42x` Batch-1, `3.14x` Batch-128) & `M2` Overhead / Train Budget Parity (`r27-latency-pareto.png`)
   - Slide 10 (`5:55–6:25`, `0:30`): Honest Limitations (`-0.166 pp` Clean trade-off, `frost-5`, `gn-5` phase limit, Round 28 check) & Zero-Trust Audits (`0.0` Diff)
   - Slide 11 (`6:25–7:00`, `0:35`): **Summary & Q&A Method Overview (Anchor Slide)** — Concise 3-Column Recap (Bottlenecks / `M1+M2` Formulas / 5-Seed Impact) + Hidden Appendix A1–A7 Quick Index
 - **Hidden Appendix for Q&A (Slides 12–18, `Hidden = True` in PowerPoint Show Mode, Included in `presentation.pdf`)**:
-  - Appendix A1 (Slide 12): Phase 0 Zero-Training SIRC Gate Ablation (`SIRC-Norm` vs rejected `SIRC-Centroid`)
+  - Appendix A1 (Slide 12): Deep Dive on `M2 (SIRC-Norm)` — Phase 0 Gate (`Norm` vs `Centroid`), Severity 1→3→5 & `risk@80` vs `risk@90` vs `AURC` Breakdown, and Signal Choice vs `Centroid` / `PCA` Residual
   - Appendix A2 (Slide 13): Complete Historical 12-Condition Per-Corruption & Severity Quantitative Table
   - Appendix A3 (Slide 14): B3 Course Baseline Fixed-Answer Decomposition (`B - A = -0.7225 pp`) & Disagreement Filtering
   - Appendix A4 (Slide 15): Negative Diagnostics Archive (`Rounds 18-26` & `M3 FriendlyLookSAM + CRL=0`)
@@ -69,19 +69,19 @@ Updated: 2026-12-08 | Format: **11 Main Slides (7:00) + 7 Hidden Q&A Appendix Sl
   > Thank you. Across all 5 matched seeds, SURE-APR + SIRC-Norm advances every B3 metric in a single pass. On the historical 12 conditions (600,000 events), macro accuracy climbs from 74.17% Ensemble and 75.81% SURE to 79.34%, ECE-15 drops to 6.73%, and risk@90 improves by 5.56 pp over Ensemble and 3.71 pp over SURE. Crucially, to rule out overfitting to historical Gaussian noise, we evaluated frozen checkpoints and Clean-Val gates once on 12 completely unseen blind conditions: accuracy reaches 80.51%, risk@90 drops to 15.10% (-4.72 pp vs Ensemble, -2.23 pp vs SURE), and we win all 12 conditions against the 3x Ensemble on both sets.
 
 - **Slide 7 (`4:00–4:40`) — Complete `2x2` Ablation & High-Confidence Safety**
-  > *要点提示：逐行指明 Row 1->3 归因 M1 Clean-APR（大幅提准、GN-3 高置信错判率腰斩），Row 1->2 和 3->4 归因 M2 SIRC-Norm（双线正交拉升 AUROC 且降 risk@90）。*
+  > *要点提示：逐行指明 Row 1->3 归因 M1 Clean-APR（大幅提准、GN-3 高置信错判率腰斩），Row 1->2 和 3->4 归因 M2 SIRC-Norm（24/24 AURC 全胜、重度偏移自动放大、`risk@80` 增益是 `risk@90` 的 3–4 倍）。*
   >
-  > Our complete 2x2 ablation separates what each module buys. Comparing rows 1 vs 3, M1 Clean-APR drives the accuracy leap (+13.50 pp on GN-3), cuts ECE-15, and slashes >=95% confident silent errors on GN-3 from 22.73% down to 11.70% even as confident acceptance grows from 7,089 to 11,848 predictions! Comparing rows 1 vs 2 and 3 vs 4, M2 SIRC-Norm consistently boosts Error AUROC on both Original SURE (+0.00286 Hist, +0.00226 Blind) and SURE-APR (+0.00210 Hist, +0.00170 Blind) without touching test forward passes — whereas clean centroid distance degraded performance in Appendix A1.
+  > Our complete 2x2 ablation separates what each module buys. Comparing rows 1 vs 3, M1 Clean-APR drives the accuracy leap (+13.50 pp on GN-3), cuts ECE-15, and slashes >=95% confident silent errors on GN-3 from 22.73% down to 11.70% even as confident acceptance grows from 7,089 to 11,848 predictions. Comparing rows 1 vs 2 and 3 vs 4, M2 SIRC-Norm achieves 24 out of 24 shift AURC wins on both Original SURE and SURE-APR without extra forward passes. Crucially, its norm gate scales with corruption severity — adding +0.00875 AUROC on GN-5, +0.00714 on Shot-5, and +0.00393 on Frost-5 — and delivers 3 to 4 times larger risk reductions at risk@80 (Shot-3 -0.373 pp, GN-3 -0.257 pp) than at risk@90, outperforming Centroid and PCA residuals in Appendix A1.
 
 - **Slide 8 (`4:40–5:20`) — Qualitative Visual Case Analysis (`seed 142`)**
   > *要点提示：对应下方三张总结卡片依次点图讲解：`#50089` 展示 M1 纠偏，`#50028` 展示 M2 在无法挽救的高噪下成功拒答，最后带过 `#50003` 与 `#50026` 模糊保持优势。*
   >
   > Looking at real seed-142 CIFAR-10-C test images makes both mechanisms tangible. On #50089 under Gaussian Noise 3, plain MSP confidently misclassifies a truck as a frog at 99.3%, and Original SURE also fails at 74.7%. Our M1 Clean-APR preserves spatial phase during training and cleanly recovers truck at 98.0% confidence. Next on #50028, when heavy noise corrupts the object beyond all models, plain MSP silently accepts the wrong frog prediction, while M2 SIRC-Norm detects the shrunken feature norm, pushes #50028 into the 96.1% risk percentile, and triggers rejection at 90% coverage — all while preserving clean accuracy (#50003) and sharpening Motion Blur 5 (#50026, 93.0% deer).
 
-- **Slide 9 (`5:20–5:55`) — End-to-End GPU Efficiency & M3 Negative Ablation**
-  > *要点提示：强调严格端到端 CPU-to-CPU RTX 5070 Ti 计时口径，`2.42x` 提速与 `3.14x` 吞吐量帕累托支配，并诚实一笔带过 M3 训练提速消融为何被拒。*
+- **Slide 9 (`5:20–5:55`) — End-to-End GPU Efficiency & M2 Gate Overhead**
+  > *要点提示：强调严格端到端 CPU-to-CPU RTX 5070 Ti 计时口径，`2.42x` 提速与 `3.14x` 吞吐量帕累托支配，并点出 M2 仅增 `+0.087 ms` 与训练总时长持平（`16.57h` vs `16.72h`），M3 负消融归档至附录 A4。*
   >
-  > On deployment speed, every timing figure follows a unified CPU-to-CPU float32 contract on an RTX 5070 Ti across 196,575 requests. SURE-APR + SIRC-Norm dominates the Pareto frontier: Batch-1 latency drops 58.74% from 7.058 ms to 2.912 ms (2.42x faster than the 3x Ensemble), with practically zero overhead relative to Original SURE (2.935 ms), while Batch-128 throughput jumps 3.14x to 7,091 images per second. On the negative ablation side, M3 FriendlyLookSAM cuts training wall-clock 37.8% but hurts clean accuracy by 0.665 pp, so we cleanly rejected it.
+  > On deployment speed, every timing figure follows a unified CPU-to-CPU float32 contract on an RTX 5070 Ti across 196,575 requests. SURE-APR + SIRC-Norm dominates the Pareto frontier: Batch-1 latency drops 58.74% from 7.058 ms to 2.912 ms (2.42x faster than the 3x Ensemble), adding only 0.087 ms over SURE-APR MSP and matching Original SURE (2.935 ms), while Batch-128 throughput jumps 3.14x to 7,091 images per second. Offline 5-seed training stays matched at 16.57 hours vs 16.72 for SURE, with our rejected M3 speedup ablation archived in Appendix A4.
 
 - **Slide 10 (`5:55–6:25`) — Honest Limitations, Boundaries & Independent Audits**
   > *要点提示：快速、坦诚地列出四点边界（Clean 微降、`frost-5`、`gn-5` 物理相位毁损上限、Round 28 实验结论），并用 4 个 `0.0` Diff 审计收尾建立最高可信度。*
@@ -99,7 +99,7 @@ Updated: 2026-12-08 | Format: **11 Main Slides (7:00) + 7 Hidden Q&A Appendix Sl
 
 | Likely Judge Question | Jump To | Core Grounded Response |
 | --- | --- | --- |
-| 为什么用 `||h(x)||_2`（SIRC-Norm）而不用类别质心距离或 Mahalanobis？ | **Appendix A1 (Slide 12)** | Phase 0 在冻结 SURE 权重上实测：SIRC-Norm 提升 11/12 条件并降 `risk@90`；SIRC-Centroid 在 SURE 与 SURE-APR 上均恶化 AUROC 与 `risk@90`。 |
+| 为什么用 `||h(x)||_2`（SIRC-Norm）而不用质心距离或 PCA 残差？为什么 `risk@90` 降幅不如 AUROC/`risk@80`？ | **Appendix A1 (Slide 12)** | 24/24 扰动 AURC 全胜、随强度自动放大（GN-5 +0.00875 / Shot-5 +0.00714 / Frost-5 +0.00393），`risk@80` 降幅是 `risk@90` 的 3–4 倍；Centroid 全面退化，PCA 残差伤模糊/`frost-5` 与 `risk@90`。 |
 | Historical 12 个条件每一项的具体指标和负向/边际表现？ | **Appendix A2 (Slide 13)** | 12/12 条件全部击败 3× Ensemble，11/12 在 `risk@90`、12/12 在 AUROC 上击败原版 SURE。 |
 | 课程 B3 固定答案（Fixed-Answer）实验具体怎么做？ | **Appendix A3 (Slide 14)** | 固定成员 1 的预测类别，仅替换置信度得分：`B - A = -0.7225 pp`，拦截 14.12% 分歧错误 vs 仅 0.37% 一致共享错误。 |
 | Round 18–26 复杂多头路由 / M3 提速消融为何被淘汰？ | **Appendix A4 (Slide 15)** | R18–26 多头打分增延迟且无 Clean-Val 稳定收益；M3 `FriendlyLookSAM+CRL=0` 虽省 37.8% 训练时间，但 Clean 掉 0.665 pp。 |

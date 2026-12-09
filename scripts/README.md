@@ -9,7 +9,7 @@
 | Phase 2 · 5 种子补训、评估、GPU 计时与审计串行入口 | [run_phase2_round27.py](run_phase2_round27.py) |
 | 单种子训练 / 5 种子评估 / 盲测单次评估 / GPU 计时 / 独立审计 / 出图 | [train_round27.py](train_round27.py) · [eval_round27.py](eval_round27.py) · [eval_blind_round27.py](eval_blind_round27.py) · [benchmark_round27.py](benchmark_round27.py) · [audit_round27.py](audit_round27.py) · [audit_blind_round27.py](audit_blind_round27.py) · [plot_round27.py](plot_round27.py) |
 | Round 28 · 零重训正交后处理与温度缩放评估 / 独立审计 | [eval_round28.py](eval_round28.py) · [audit_round28.py](audit_round28.py) |
-| 课程交付件配图、英文 PPTX 构建与原生导出核验 | [build_round27_course_assets.py](build_round27_course_assets.py) · [build_round27_english_presentation.py](build_round27_english_presentation.py) · [render_presentation_native.py](render_presentation_native.py) |
+| 课程交付件配图、英文 PPTX 构建与原生导出核验 | [build_round27_course_assets.py](build_round27_course_assets.py) · [当前英文构建](build_round27_english_presentation.mjs) · [原生保存](save_presentation_native.py) · [render_presentation_native.py](render_presentation_native.py) |
 
 对应结果见 [Round 27 索引](../docs/experiments/round27/README.md)。
 

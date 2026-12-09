@@ -84,10 +84,14 @@ python -u -m scripts.audit_blind_round27
 
 ## 4. Build the English submission PDFs and slides
 
-Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. Slide generation uses Python, Pillow, pywin32 and desktop PowerPoint on Windows. Use fresh output paths for each build. Compare the rendered figures, tables, text and notes with the sources before replacing the indexed files.
+Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. The current slide revision uses the bundled Node.js Artifact Tool, Python with pywin32, and desktop PowerPoint on Windows. The JavaScript builder reads the existing 18-slide deck, sealed Round 27 evidence and the spoken paragraphs in presentation.md. It rebuilds the 11 main slides, keeps the seven hidden appendix pages and serializes the draft through PowerPoint without opening a window. Use fresh output paths for each build. Compare rendered figures, tables, text and notes with the sources before replacing indexed files.
 
 ```powershell
 python -B -m scripts.build_course_pdfs --output outputs/course-pdf-rebuild --sources final-report ai-use-statement individual-contributions baseline-checkpoint
-python -B -m scripts.build_round27_english_presentation --output outputs/course-ppt-rebuild/presentation-final.pptx
-python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 16
+$runtimeRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Get-Command pdftoppm).Source))))
+& "$runtimeRoot/node/bin/node.exe" --check scripts/build_round27_english_presentation.mjs
+& "$runtimeRoot/node/bin/node.exe" scripts/build_round27_english_presentation.mjs --runtime-root $runtimeRoot --output outputs/course-ppt-rebuild/presentation-final.pptx
+python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 18
 ```
+
+The runtime-root command assumes the bundled Poppler layout `dependencies/native/poppler/Library/bin/pdftoppm.exe`. If using a separate Poppler installation, supply the actual bundled `dependencies` directory as `--runtime-root`. The historical Python builder remains available for older revisions; current speaker notes come from the Markdown script.

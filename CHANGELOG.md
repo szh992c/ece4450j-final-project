@@ -212,3 +212,11 @@
 - GPT-6、思考强度未提供、harness codex | 2026-12-02 15:12 +08:00 | 新增 Round 22 训练与推理实际开销测量（scripts/measure_sure_round22_cost.py、docs/experiments/round22/cost.md）；修复配对区间归一并从原始计时恢复，323 项测试通过，正式产物 manifest 核验通过。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-02 16:18 +08:00 | 实现 Round 23 新增扰动收尾实验与官方分片扩展下载（scripts/run_sure_round23.py、src/sure_round23.py、docs/experiments/round23）；完成四组八权重评价与计时，326 项测试通过，v9 manifest 核验通过，保留门槛均未通过。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-09 22:38 +08:00 | 按 presentation rubric 压缩并用 humanizer 润色 718 词讲稿，同步备注及主讲页、修正评测归因和问答（docs/course、scripts）；18 页原生渲染、结构字体图表与提交检查通过，未实测排练用时。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-09 22:38 +08:00 | 按补充要求保留第 3 页 SURE 架构图及第 5 页真实增强对比和改进流程图，调整指图口播（presentation.md、PPTX/PDF、构建脚本）；图像存在、备注同步及最终 PDF 18 页检查通过。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-09 22:51 +08:00 | 为第 7 页 Variant 列标注 Baseline、M2 only、M1 only、M1+M2，同步构建脚本、PPTX/PDF 和 manifest；原生渲染及提交检查通过，数值与全部备注未变，其余 17 页像素一致。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-09 22:56 +08:00 | 按要求将此前 presentation 修改及相关文档、构建脚本纳入 Git 提交并上传 GitHub（docs/course、scripts）；提交前语法、交付件摘要及保存数据复算检查通过，未重跑模型评估。

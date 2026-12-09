@@ -50,10 +50,10 @@
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/presentation-m2-update-20261209/presentation-render/presentation.pdf",
-      "sha256": "ca6cf4fe31161edcbf45e512c4694029af13c0ac94e0f489496f037d8826962a",
-      "bytes": 1891355,
-      "version": "round28-en-m2-focus-20261209",
+      "source": "outputs/course-materials/presentation-module-labels-20261209/final-review/presentation.pdf",
+      "sha256": "784434f99ab1afcd5e5ba74fc2e497142de9de352a3a70c1205e8620a15daae1",
+      "bytes": 1240916,
+      "version": "round27-rubric-humanized-diagrams-module-labels-20261209",
       "language": "en",
       "pages": 18,
       "main_slides": 11,
@@ -77,10 +77,10 @@
     },
     {
       "file": "presentation-final.pptx",
-      "source": "scripts/build_round27_english_presentation.py",
-      "sha256": "5eaa8f67c9ee70f7ce8b9df24d460b1bd78137dd1e625b80a95aff6eb00468d9",
-      "bytes": 2586484,
-      "version": "round28-en-m2-focus-20261209",
+      "source": "scripts/build_round27_english_presentation.mjs",
+      "sha256": "591362d40758fadd872cef0b1eda132d307938a9818308f0a1e9a62260e7cbec",
+      "bytes": 1664756,
+      "version": "round27-rubric-humanized-diagrams-module-labels-20261209",
       "language": "en",
       "pages": 18,
       "main_slides": 11,
@@ -96,8 +96,8 @@
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-09T00:46:00+08:00",
-  "presentation_version": "round28-en-m2-focus-20261209",
+  "updated_at": "2026-12-09T22:50:56+08:00",
+  "presentation_version": "round27-rubric-humanized-diagrams-module-labels-20261209",
   "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
@@ -105,12 +105,16 @@
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/presentation-m2-update-20261209/presentation-render/render-receipt.json",
+    "path": "outputs/course-materials/presentation-module-labels-20261209/final-review/render-receipt.json",
     "slides": 18,
-    "status": "passed"
+    "status": "passed",
+    "package_validation": "outputs/course-materials/presentation-module-labels-20261209/final.validation.json",
+    "module_labels": "outputs/course-materials/presentation-module-labels-20261209/module-label-verification.json"
   },
   "presentation_method_name": {
     "zh": "B3 集成基线诊断与 Round 27 Clean-APR + SIRC-Norm",
     "en": "Clean-APR and SIRC-Norm for Corruption-Robust Selective Prediction"
-  }
+  },
+  "presentation_pre_rubric_archive": "outputs/course-materials/rubric-presentation-20261209/previous-deliverables",
+  "presentation_pre_module_labels_archive": "outputs/course-materials/presentation-module-labels-20261209/previous-deliverables"
 }

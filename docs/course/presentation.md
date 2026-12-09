@@ -1,113 +1,121 @@
 # IntroML Final Project Presentation (English)
 
-Updated: 2026-12-08 | Format: **11 Main Slides (7:00) + 7 Hidden Q&A Appendix Slides (3:00 Q&A)** | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`) | Native File: `deliverables/presentation-final.pptx` (`deliverables/presentation.pdf`)
+Updated: 2026-12-09 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`)
 
-## Talk Pacing & Division (7 Minutes Total + 3 Minutes Q&A)
+[PowerPoint](deliverables/presentation-final.pptx) · [Slide PDF](deliverables/presentation.pdf)
 
-- **Part I — Problem, Protocol, Baselines & Bottleneck -> Proposed Method (Slides 1–5, 3:15 | Lin Duo)**:
-  - Slide 1 (`0:00–0:25`, `0:25`): Title, Core Deployment Question & Verified Headline KPIs (`79.34%` Hist / `80.51%` Blind Acc, `16.46%` / `15.10%` `risk@90`, `2.912 ms` `2.42x`, `0.0 Diff`)
-  - Slide 2 (`0:25–1:00`, `0:35`): Problem Motivation, Silent `@hc95` Failures (`48.92%` / `40.83%` -> `11.70%`), Selective Classification Metrics & Zero-Leakage Protocol (`38,992 / 3,901`, Hist + Blind 12-C)
-  - Slide 3 (`1:00–1:40`, `0:40`): Baseline Progression (`ResNet-18 1x` -> `B3 3x Deep Ensemble` -> `Original SURE 1x`) + SURE Architecture Diagram Highlighting Modified Interfaces (`r27-sure-architecture-en.png`)
-  - Slide 4 (`1:40–2:25`, `0:45`): Bottleneck Diagnosis — Why Mixed Images & Soft Labels (`RegMixup`) Hurt Gaussian Noise + Dropped Cosine Feature Norm (`r27-sure-paradox-en.png`)
-  - Slide 5 (`2:25–3:15`, `0:50`): Proposed Method (`M1 Clean-APR` + `M2 SIRC-Norm`) with Real `RegMixup` vs `Clean-APR` Sample Comparison (`r27-regmixup-vs-apr-en.png`, `r27-method-diagram-en.png`) & Speaker Handoff (rejected `M3` archived in App. A4)
-- **Part II — Quantitative Results, Visual Case Study, Efficiency, Limitations & Q&A Overview (Slides 6–11, 3:45 | Shao Ziheng)**:
-  - Slide 6 (`3:15–4:00`, `0:45`): Main 5-Seed Quantitative Results across Historical 12-C & Confirmatory Single-Shot Blind 12-C + Paired Stratified Bootstrap CIs (`r27-corruption-comparison.png`)
-  - Slide 7 (`4:00–4:40`, `0:40`): Complete `2x2` Component Ablation (`M1 Clean-APR` vs `M2 SIRC-Norm`) & High-Confidence Error Suppression (`@hc95` / `@hc99`)
-  - Slide 8 (`4:40–5:20`, `0:40`): Qualitative Visual Case Analysis on Real `seed 142` CIFAR-10 / CIFAR-10-C Samples (`#50089`, `#50028`, `#50003`, `#50026`, `r27-corruption-cases-en.png`)
-  - Slide 9 (`5:20–5:55`, `0:35`): End-to-End RTX 5070 Ti GPU Latency Pareto Frontier (`2.42x` Batch-1, `3.14x` Batch-128) & `M2` Overhead / Train Budget Parity (`r27-latency-pareto.png`)
-  - Slide 10 (`5:55–6:25`, `0:30`): Honest Limitations (`-0.166 pp` Clean trade-off, `frost-5`, `gn-5` phase limit, Round 28 check) & Zero-Trust Audits (`0.0` Diff)
-  - Slide 11 (`6:25–7:00`, `0:35`): **Summary & Q&A Method Overview (Anchor Slide)** — Concise 3-Column Recap (Bottlenecks / `M1+M2` Formulas / 5-Seed Impact) + Hidden Appendix A1–A7 Quick Index
-- **Hidden Appendix for Q&A (Slides 12–18, `Hidden = True` in PowerPoint Show Mode, Included in `presentation.pdf`)**:
-  - Appendix A1 (Slide 12): Deep Dive on `M2 (SIRC-Norm)` — Phase 0 Gate (`Norm` vs `Centroid`), Severity 1→3→5 & `risk@80` vs `risk@90` vs `AURC` Breakdown, and Signal Choice vs `Centroid` / `PCA` Residual
-  - Appendix A2 (Slide 13): Complete Historical 12-Condition Per-Corruption & Severity Quantitative Table
-  - Appendix A3 (Slide 14): B3 Course Baseline Fixed-Answer Decomposition (`B - A = -0.7225 pp`) & Disagreement Filtering
-  - Appendix A4 (Slide 15): Negative Diagnostics Archive (`Rounds 18-26` & `M3 FriendlyLookSAM + CRL=0`)
-  - Appendix A5 (Slide 16): Compute Budget, Hardware Measurement Contract & Audit Invariants (`phase2-audit.json`)
-  - Appendix A6 (Slide 17): Confirmatory Single-Shot Blind Evaluation Details (12 Unseen Conditions, `phase2-blind-audit.json`)
-  - Appendix A7 (Slide 18): Comparison with `SURE+` (2026, arXiv:2603.03903) & Round 28 Post-Hoc Orthogonal Ablation (`round28-audit.json`)
+## 口播与排练安排
 
----
+英文引用段落为最终口播正文，也是 PowerPoint 主讲备注的唯一正文来源。中文提示、来源和问答不计入口播字数。已按 humanizer 流程删去夸张评价、重复报数和模板化过渡，保留已核验结论及必要边界。
 
-## Word-for-Word Timed Spoken Script (Synced With PowerPoint Presenter Notes)
+正文按空白分词为 718 词（Part I 330，Part II 388），按 130 词/分钟估算纯口播约 5 分 31 秒。数字、缩写的实际读法会影响用时，估算不是实测。课程要求 7 分钟展示、3 分钟问答；下表包含停顿、指图和交接，计划在 6:40 收束，留 20 秒余量。完整排练后请在 [rehearsal log](rehearsal-log.md) 记录真实用时。
 
-> **节奏提醒**：按 130 词/分钟（偏清晰从容的教室口播语速）设计，Part I 约 420 词（`3:15`），Part II 约 490 词（`3:45`），合计正好 `7:00`。
+| Slide | 主题 | 主讲人 | 目标时段 | 秒数 |
+| --- | --- | --- | --- | ---: |
+| 1 | Research question | Lin Duo | 0:00–0:25 | 25 |
+| 2 | Task, metrics and protocol | Lin Duo | 0:25–1:10 | 45 |
+| 3 | Baselines and SURE architecture | Lin Duo | 1:10–1:45 | 35 |
+| 4 | Bottleneck and hypothesis | Lin Duo | 1:45–2:25 | 40 |
+| 5 | Method visualization and handoff | Lin Duo | 2:25–3:10 | 45 |
+| 6 | Main results | Shao Ziheng | 3:10–3:55 | 45 |
+| 7 | Component ablation | Shao Ziheng | 3:55–4:40 | 45 |
+| 8 | Image cases | Shao Ziheng | 4:40–5:15 | 35 |
+| 9 | Efficiency | Shao Ziheng | 5:15–5:45 | 30 |
+| 10 | Limitations | Shao Ziheng | 5:45–6:15 | 30 |
+| 11 | Conclusion | Shao Ziheng | 6:15–6:40 | 25 |
 
-### Part I — Lin Duo (`0:00–3:15`)
+## Final spoken script
 
-- **Slide 1 (`0:00–0:25`) — Title & Headline KPIs**
-  > *要点提示：自信破题，抛出“1x 单模型能否超越 3x Deep Ensemble”的核心问题，快速点出右下角 4 个顶层指标。*
-  >
-  > Hello everyone. For Track B3 selective image classification under corruption, deployment asks a concrete question: can a single 1x forward-pass ResNet-18 match or beat a 3x Deep Ensemble when input images are corrupted? Across five matched seeds, our clean-trained Clean-APR plus SIRC-Norm reaches 79.34% accuracy and 16.46% risk@90 on 12 historical shifts, holds 80.51% accuracy and 15.10% risk@90 on 12 unseen blind shifts, and runs 2.42x faster at 2.912 ms per image with zero audit discrepancy.
+### Slide 1 | Research question
 
-- **Slide 2 (`0:25–1:00`) — Problem, Motivation & Clean-Only Protocol**
-  > *要点提示：先用 `48.92%` / `40.83%` 的高置信错判冲击力解释为什么不能只看 Top-1 Accuracy，再简要带过底部的防泄漏划分与两层评测设计。*
-  >
-  > Why does standard accuracy miss the real failure mode? Under Gaussian Noise 3, a plain single-pass ResNet-18 gets 48.92% of its >=95%-confident predictions wrong, and even a 3x Deep Ensemble still leaves 40.83% wrong. Selective classification pairs prediction y_hat with risk score R(x) so low-confidence corrupted samples abstain, scored by Accuracy, risk@90, Error AUROC, and ECE-15. To keep every gain leak-free, we first remove near-duplicates via pHash and dHash, splitting CIFAR-10 cleanly into 38,992 train and 3,901 validation images with zero corruption exposure, and verify generalization on both 12 historical shifts and a single-shot blind set of 12 unseen shifts.
+提示：先说清研究问题，不读封面的所有数字。
 
-- **Slide 3 (`1:00–1:40`) — Baselines & Original SURE Architecture**
-  > *要点提示：按上表从 Plain ResNet-18 -> B3 3x Deep Ensemble（重点提 `0.37%` 一致误判与 `7.058 ms` 开销）-> Original SURE 递进，然后手指向下方架构图的红框（RegMixup）和绿框（Cosine 丢弃的特征范数）。*
-  >
-  > Look at the baseline progression in the table. Plain ResNet-18 gives 72.63% shifted accuracy and 23.59% risk@90. The course B3 3x Deep Ensemble drops risk@90 to 22.02%; in our fixed-answer mechanism check (seeds 42-44), ensemble confidence alone cuts risk by 0.7225 pp by filtering 14.12% of member-disagreement errors, yet catches only 0.37% of unanimous errors and costs 7.058 ms per image. Turning to the single-pass literature SOTA, Original SURE (CVPR 2024) combines RegMixup, a Cosine Classifier, Correctness Ranking Loss, SAM, and SWA to hit 75.81% accuracy and 8.13% ECE. Look at the architecture diagram below: we pinpoint two surgical interfaces — highlighted in red on Branch B RegMixup, and in green on the pre-head feature norm dropped by the Cosine head.
+> Hello everyone. Our project asks whether a classifier can recognize unreliable predictions when images are corrupted, using just one forward pass. We compare a ResNet-18 with a three-member ensemble, then improve a single-model SURE baseline. Our method combines Clean-APR during training with SIRC-Norm at inference.
 
-- **Slide 4 (`1:40–2:25`) — Bottleneck Diagnosis: Mixed Images/Soft Labels & Gaussian Noise**
-  > *要点提示：用左右柱状反差（Motion Blur 5 暴涨 vs Gaussian Noise 3 倒退）解释 RegMixup 像素线性混合 + 软标签为什么伤高频噪声，同时引出 Cosine 头丢弃径向范数的问题。*
-  >
-  > This reveals a striking paradox inside Original SURE across five seeds. On Motion Blur 5 (left), SURE outperforms the 3x Ensemble by +7.86 pp (74.85% vs 66.99%) because RegMixup pixel interpolation acts like spatial smoothing. Yet on Gaussian Noise 3 (right), that exact same recipe collapses: accuracy drops to 36.63% and risk@90 worsens to 61.13%, actually losing to plain single-model MSP! Linear pixel and soft-label mixing distorts clean foreground semantics without forcing invariance to high-frequency amplitude perturbations. At the same time, SURE cosine normalization discards pre-head norm ||h(x)||_2 — leaving valuable shift magnitude unused.
+### Slide 2 | Task, metrics and protocol
 
-- **Slide 5 (`2:25–3:15`) — Our Method (`M1 Clean-APR` + `M2 SIRC-Norm`) & Handoff**
-  > *要点提示：先看左上角真实卡车图 `#50089` 的三联对比（直觉 5 秒讲清“保留相位+混幅值+硬标签”），再顺着下方流程图讲训练和推理两路 0 额外前向开销，最后自然交接给 Shao Ziheng。*
-  >
-  > Here is our targeted fix. Look at the real CIFAR-10 truck #50089 at top-left: RegMixup ghosts two images with soft labels, whereas M1 Clean-APR transforms inputs via 2D real-FFT, linearly mixes only the amplitude spectra with a clean batch partner, and keeps the object exact phase P(x_i) and hard label y_i intact. In training (diagram bottom-top), replacing half of RegMixup with Clean-APR adds zero extra forward passes (16.57 hours vs 16.72 for SURE). At test time (bottom), M2 SIRC-Norm reads the pre-head norm s2 = ||h(x)||_2 from that same 1x forward pass using a gate (a, b) frozen on the 3,901 Clean Val set. I will now hand over to Shao Ziheng for the five-seed results and visual case analysis.
+提示：解释 risk@90；明确历史条件参与开发，未曝光条件用于确认验证。
 
----
+> Accuracy alone misses confident mistakes. Under Gaussian Noise 3, almost half of the plain model's predictions above 95 percent confidence are wrong. We evaluate risk at 90 percent coverage: the error rate among the 90 percent lowest-risk predictions. Error AUROC measures ranking, and ECE measures calibration. Models train on clean CIFAR-10; checkpoints and scoring parameters use clean validation. Historical corruptions guided development. We then froze the models and tested 12 previously unseen conditions without further tuning.
 
-### Part II — Shao Ziheng (`3:15–7:00`)
+### Slide 3 | Baselines and SURE architecture
 
-- **Slide 6 (`3:15–4:00`) — Main 5-Seed Quantitative Results (Historical & Blind)**
-  > *要点提示：承接交接，先报 Historical 12-C 全项胜出，再重点强调 Confirmatory Blind 12-C 零重训一次盲测同样全面领先（直接回应过拟合质疑）。*
-  >
-  > Thank you. Across all 5 matched seeds, SURE-APR + SIRC-Norm advances every B3 metric in a single pass. On the historical 12 conditions (600,000 events), macro accuracy climbs from 74.17% Ensemble and 75.81% SURE to 79.34%, ECE-15 drops to 6.73%, and risk@90 improves by 5.56 pp over Ensemble and 3.71 pp over SURE. Crucially, to rule out overfitting to historical Gaussian noise, we evaluated frozen checkpoints and Clean-Val gates once on 12 completely unseen blind conditions: accuracy reaches 80.51%, risk@90 drops to 15.10% (-4.72 pp vs Ensemble, -2.23 pp vs SURE), and we win all 12 conditions against the 3x Ensemble on both sets.
+提示：读 risk@90 一列，再指 SURE 架构图的红、绿框；固定答案分解留到 A3。
 
-- **Slide 7 (`4:00–4:40`) — Complete `2x2` Ablation & High-Confidence Safety**
-  > *要点提示：逐行指明 Row 1->3 归因 M1 Clean-APR（大幅提准、GN-3 高置信错判率腰斩），Row 1->2 和 3->4 归因 M2 SIRC-Norm（24/24 AURC 全胜、重度偏移自动放大、`risk@80` 增益是 `risk@90` 的 3–4 倍）。*
-  >
-  > Our complete 2x2 ablation separates what each module buys. Comparing rows 1 vs 3, M1 Clean-APR drives the accuracy leap (+13.50 pp on GN-3), cuts ECE-15, and slashes >=95% confident silent errors on GN-3 from 22.73% down to 11.70% even as confident acceptance grows from 7,089 to 11,848 predictions. Comparing rows 1 vs 2 and 3 vs 4, M2 SIRC-Norm achieves 24 out of 24 shift AURC wins on both Original SURE and SURE-APR without extra forward passes. Crucially, its norm gate scales with corruption severity — adding +0.00875 AUROC on GN-5, +0.00714 on Shot-5, and +0.00393 on Frost-5 — and delivers 3 to 4 times larger risk reductions at risk@80 (Shot-3 -0.373 pp, GN-3 -0.257 pp) than at risk@90, outperforming Centroid and PCA residuals in Appendix A1.
+> All three baselines use ResNet-18 and the same evaluation conditions. On the historical benchmark, selective risk falls from 23.59 percent for the plain model to 22.02 for the ensemble and 20.17 for SURE. In the architecture diagram, the red box marks the auxiliary training images we modify. The green box shows where we recover the feature magnitude discarded by the cosine classifier, using the same backbone pass.
 
-- **Slide 8 (`4:40–5:20`) — Qualitative Visual Case Analysis (`seed 142`)**
-  > *要点提示：对应下方三张总结卡片依次点图讲解：`#50089` 展示 M1 纠偏，`#50028` 展示 M2 在无法挽救的高噪下成功拒答，最后带过 `#50003` 与 `#50026` 模糊保持优势。*
-  >
-  > Looking at real seed-142 CIFAR-10-C test images makes both mechanisms tangible. On #50089 under Gaussian Noise 3, plain MSP confidently misclassifies a truck as a frog at 99.3%, and Original SURE also fails at 74.7%. Our M1 Clean-APR preserves spatial phase during training and cleanly recovers truck at 98.0% confidence. Next on #50028, when heavy noise corrupts the object beyond all models, plain MSP silently accepts the wrong frog prediction, while M2 SIRC-Norm detects the shrunken feature norm, pushes #50028 into the 96.1% risk percentile, and triggers rejection at 90% coverage — all while preserving clean accuracy (#50003) and sharpening Motion Blur 5 (#50026, 93.0% deer).
+### Slide 4 | Bottleneck and hypothesis
 
-- **Slide 9 (`5:20–5:55`) — End-to-End GPU Efficiency & M2 Gate Overhead**
-  > *要点提示：强调严格端到端 CPU-to-CPU RTX 5070 Ti 计时口径，`2.42x` 提速与 `3.14x` 吞吐量帕累托支配，并点出 M2 仅增 `+0.087 ms` 与训练总时长持平（`16.57h` vs `16.72h`），M3 负消融归档至附录 A4。*
-  >
-  > On deployment speed, every timing figure follows a unified CPU-to-CPU float32 contract on an RTX 5070 Ti across 196,575 requests. SURE-APR + SIRC-Norm dominates the Pareto frontier: Batch-1 latency drops 58.74% from 7.058 ms to 2.912 ms (2.42x faster than the 3x Ensemble), adding only 0.087 ms over SURE-APR MSP and matching Original SURE (2.935 ms), while Batch-128 throughput jumps 3.14x to 7,091 images per second. Offline 5-seed training stays matched at 16.57 hours vs 16.72 for SURE, with our rejected M3 speedup ablation archived in Appendix A4.
+提示：先讲观测差异，再明确区分设计假设与已测结果。
 
-- **Slide 10 (`5:55–6:25`) — Honest Limitations, Boundaries & Independent Audits**
-  > *要点提示：快速、坦诚地列出四点边界（Clean 微降、`frost-5`、`gn-5` 物理相位毁损上限、Round 28 实验结论），并用 4 个 `0.0` Diff 审计收尾建立最高可信度。*
-  >
-  > Before wrapping up, we highlight four honest boundaries. First, clean accuracy slips by 0.166 pp vs Original SURE (though still ahead of 3x Ensemble), and on blind frost-5 Original SURE retains a slightly lower risk@90 despite our higher AUROC. Second, when gaussian_noise-5 destroys phase geometry itself, accuracy caps at 35.25%, and SIRC-Norm alters risk ranking rather than hard logit thresholds. Third, our 5-seed proof covers ResNet-18 on 8 corruptions; our Round 28 post-hoc check (Appendix A7) also explains why Clean-Val Temperature Scaling plus PCA residuals was NOT promoted over SIRC-Norm. Fourth, every single row across Historical, Blind, Round 28, and Timing is independently audited to 0.0 difference.
+> SURE performs well on motion blur, but struggles with Gaussian noise. At severity three, its accuracy is 36.63 percent, below both simpler baselines. We hypothesize that changing the augmentation can improve noise robustness: RegMixup blends pixels and labels, while our alternative changes Fourier amplitudes and retains the source label. Separately, the cosine head normalizes feature magnitude away. We test whether that unused magnitude can help rank unreliable predictions.
 
-- **Slide 11 (`6:25–7:00`) — Summary & Q&A Method Overview (Anchor Slide)**
-  > *要点提示：收束全场并把这一页留在屏幕上进入 3 分钟 Q&A：左列背景痛点、中列 `M1+M2` 公式与零额外开销、右列双集与延迟战绩、底部是 A1–A7 备用页索引。*
-  >
-  > To leave a clear one-page anchor for Q&A: Standard ensembles catch only 0.37% of unanimous errors at 3x cost, while Original SURE collapses on Gaussian noise because RegMixup mixes pixels with soft labels and Cosine normalization discards ||h(x)||_2. Our Clean-APR fixes high-frequency generalization in training with zero corruption exposure, and SIRC-Norm recovers radial shift risk in the exact same 2.912 ms pass — delivering 79.34% Historical and 80.51% Blind accuracy while beating 3x Ensembles on every B3 metric, all verified to 0.0 diff. Thank you, and we welcome your questions on any module or backup slide A1 through A7.
+### Slide 5 | Method visualization and handoff
 
----
+提示：先指真实 RegMixup / Clean-APR 对比，再沿改进流程图的训练、推理两路讲；不声称最终裁剪图片严格保持相位。
 
-## Q&A Rapid-Response Guide (Slides 12–18)
+> Clean-APR replaces half of SURE's auxiliary RegMixup batch. It mixes Fourier amplitudes from two clean images, uses the source image's phase for reconstruction, and keeps its hard label. The batch size and forward-pass count stay unchanged. At inference, SIRC-Norm combines softmax confidence with the pre-head feature norm from the same pass. Its parameters come from clean validation, and it leaves class predictions unchanged. Shao Ziheng will explain the results and what each component contributes.
 
-| Likely Judge Question | Jump To | Core Grounded Response |
-| --- | --- | --- |
-| 为什么用 `||h(x)||_2`（SIRC-Norm）而不用质心距离或 PCA 残差？为什么 `risk@90` 降幅不如 AUROC/`risk@80`？ | **Appendix A1 (Slide 12)** | 24/24 扰动 AURC 全胜、随强度自动放大（GN-5 +0.00875 / Shot-5 +0.00714 / Frost-5 +0.00393），`risk@80` 降幅是 `risk@90` 的 3–4 倍；Centroid 全面退化，PCA 残差伤模糊/`frost-5` 与 `risk@90`。 |
-| Historical 12 个条件每一项的具体指标和负向/边际表现？ | **Appendix A2 (Slide 13)** | 12/12 条件全部击败 3× Ensemble，11/12 在 `risk@90`、12/12 在 AUROC 上击败原版 SURE。 |
-| 课程 B3 固定答案（Fixed-Answer）实验具体怎么做？ | **Appendix A3 (Slide 14)** | 固定成员 1 的预测类别，仅替换置信度得分：`B - A = -0.7225 pp`，拦截 14.12% 分歧错误 vs 仅 0.37% 一致共享错误。 |
-| Round 18–26 复杂多头路由 / M3 提速消融为何被淘汰？ | **Appendix A4 (Slide 15)** | R18–26 多头打分增延迟且无 Clean-Val 稳定收益；M3 `FriendlyLookSAM+CRL=0` 虽省 37.8% 训练时间，但 Clean 掉 0.665 pp。 |
-| 16.57h 训练预算、RTX 5070 Ti 计时口径和零误差审计如何验证？ | **Appendix A5 (Slide 16)** | 5 种子 16.57h（比原版 SURE 16.72h 更短），统一 CPU->GPU->CPU float32 边界 196,575 次请求，4 类审计均为 `0.0` 最大浮点误差。 |
-| 是否针对高斯噪声过拟合调参？Blind 12-C 明细如何？ | **Appendix A6 (Slide 17)** | 冻结权重与 Clean-Val 门控在 4 类未曝光盲测上零重训一次评估：`80.51%` Acc、`15.10%` `risk@90`（`shot_noise-3` `53.3% -> 61.7%`）。 |
-| 与 2026 新论文 `SURE+` 相比有何区别？后验温度缩放+PCA 有效吗？ | **Appendix A7 (Slide 18)** | `SURE+` 依赖外部纹理与多 50% SAM 前向；Round 28 证实正交 PCA 残差提升噪声 AUROC（`0.801`）与 AURC，但 `T*<1` 恶化偏移 ECE 与 `risk@90`。 |
+### Slide 6 | Main results
 
-## Slide Visual & Audit Guarantees
+提示：历史集与未曝光条件各读一组结果；区间细节留在 A6。
 
-- All plots and tables strictly match `docs/experiments/round27/evidence/` (`phase2-summary.json`, `phase2-timing-summary.json`, `phase2-audit.json`, `phase2-blind-summary.json`, `phase2-blind-audit.json`), `docs/experiments/round28/evidence/` (`round28-summary.json`, `round28-audit.json`), `outputs/course-materials/case-study-20261206.json`, and `docs/experiments/b3-ensemble/results.md`.
-- Real CIFAR-10 / CIFAR-10-C sample inspection figures (`assets/r27-corruption-cases-en.png` and `assets/r27-regmixup-vs-apr-en.png`) execute/transform actual CIFAR-10 samples (`seed 142` checkpoints `#50003`, `#50089`, `#50028`, `#50026`) without synthetic editing.
+> Thank you. These results average five matched seeds and weight each corruption condition equally. On the historical benchmark, our method reaches 79.34 percent accuracy and 16.46 percent selective risk, 5.56 percentage points below the ensemble. On the 12 unseen conditions, accuracy is 80.51 percent and risk is 15.10 percent, 4.72 points below the ensemble. Paired bootstrap intervals support both risk reductions. The unseen-condition result provides evidence that the improvement extends beyond the corruptions used during development.
+
+### Slide 7 | Component ablation
+
+提示：M1 提供主要收益，M2 的可靠增量证据是 AUROC；risk@90 区间跨零。
+
+> The four-row ablation separates the contributions. Clean-APR drives most of the gain: Gaussian Noise 3 accuracy rises from 36.63 to 50.13 percent, and historical selective risk falls to 16.48 percent before adding SIRC-Norm. SIRC-Norm then improves error AUROC by 0.00210 on historical conditions and 0.00170 on unseen conditions, with intervals above zero. Its incremental risk-at-90 intervals cross zero. We therefore describe its contribution as a modest improvement in error ranking. It also lowers mean AURC in all 24 evaluated corruption conditions.
+
+### Slide 8 | Image cases
+
+提示：只指两张 Gaussian Noise 图片；组合方法的拒答不能单独归因为 M2。
+
+> These are real test images from seed 142. For the first truck, the plain model confidently predicts frog, and SURE also gets it wrong. Clean-APR predicts truck correctly at 98 percent confidence. For the second truck, our combined method is still wrong, but ranks it in the highest-risk four percent, so it is rejected at 90 percent coverage. This shows a remaining error that the combined score flags; the ablation establishes SIRC-Norm's separate contribution.
+
+### Slide 9 | Efficiency
+
+提示：读延迟柱和计时边界；不声称与 SURE 通过统计等价检验。
+
+> We measured inference on an RTX 5070 Ti Laptop GPU, including input transfer, preprocessing, prediction, and returning the score to the CPU. Mean single-image latency is 2.912 milliseconds, compared with 7.058 for the ensemble, a 2.42-fold speedup. SIRC-Norm adds 0.087 milliseconds over Clean-APR alone. Five-seed training takes 16.57 hours, close to SURE's 16.72 hours.
+
+### Slide 10 | Limitations
+
+提示：保留两点局限；固定部署阈值需要另行验证。
+
+> There are two main limitations. Clean accuracy is 0.166 percentage points below SURE, and strong corruption remains difficult: Gaussian Noise 5 accuracy is only 35.25 percent. We tested one backbone and eight corruption families. Also, 90 percent coverage is imposed within each test condition. A deployed system would need to validate a fixed rejection threshold separately.
+
+### Slide 11 | Conclusion
+
+提示：直接回答开场问题；留此页进入问答，不读附录索引。
+
+> In this evaluation, one backbone pass can outperform a three-member ensemble under corruption. Clean-APR provides most of the improvement, and SIRC-Norm adds a small gain in error ranking. The gains extend to previously unseen conditions, with lower inference latency. Thank you. We're happy to take your questions.
+
+## Q&A preparation
+
+每位成员都应能解释完整流程，并以本人真实技术产物说明贡献。以下不属于 7 分钟正文。第 12–18 页在正常放映时隐藏，PDF 保留全部 18 页。
+
+| 问题 / 跳转 | 建议英文回答 |
+| --- | --- |
+| Historical 数据是否用于开发？A6 | The historical conditions informed method development and the decision to expand training. Checkpoints and SIRC parameters used clean validation. The confirmatory evaluation used frozen models on 12 previously unseen conditions. Round 28 replays are post-hoc diagnostics, not a new blind test. |
+| risk@90 是固定部署阈值吗？A5 | We rank each condition's 10,000 predictions and retain the 9,000 lowest-risk ones. This is a common-coverage benchmark comparison. It does not establish a fixed threshold for deployment. |
+| M2 有多少独立贡献？A1 | On Clean-APR checkpoints, SIRC-Norm adds 0.00210 historical and 0.00170 blind error AUROC; both intervals exclude zero. Incremental risk@90 reductions are only 0.015 and 0.022 percentage points, and both intervals cross zero. Class predictions and calibration stay unchanged. |
+| 为什么选 norm？A1 / A7 | The norm is available from the same forward pass. Centroid scoring worsened macro AUROC in the historical comparison. The later PCA ablation improved AURC but worsened macro risk@90. These results support our choice for this evaluation. |
+| 全部条件都胜出吗？A2 / A6 | Against the ensemble, our method improves mean accuracy, risk@90 and error AUROC in all 12 historical and all 12 confirmatory conditions. Against SURE, risk@90 improves in 11 of 12 historical and 9 of 12 blind conditions. Frost severity five is one exception. These counts describe condition means, not individual significance tests. |
+| Fixed-answer 实验是什么意思？A3 | We keep a member's class prediction fixed and replace only its confidence score with ensemble scoring for that class. Risk falls by 0.7225 percentage points. In the rotated-member analysis, scoring newly rejects 14.12 percent of high-confidence disagreement errors and 0.37 percent of high-confidence unanimous errors. This isolates ranking from changes in the predicted class. |
+| 图片能证明 M2 新增拦截吗？A1 | The example compares different predictors and illustrates the combined system. It does not isolate an additional rejection caused by M2 on the same checkpoint. The matched scoring ablation provides the independent evidence. |
+| 600,000 events 是独立图片吗？A5 | Each condition has 10,000 views of CIFAR-10 test originals. Twelve conditions and five seeds give 600,000 prediction events per method, with repeated originals. The bootstrap resamples original near-duplicate groups with class stratification and pairs methods and conditions. Its intervals describe image-level uncertainty for the evaluated checkpoints. |
+| 训练比较是否公平？A5 | SURE and Clean-APR use the same split, backbone, 200-epoch budget and auxiliary batch size. Clean-APR replaces half the auxiliary views without adding forward calls. Five-seed wall-clock totals are close, although laptop power conditions vary. The ensemble requires three backbone evaluations at inference. |
+| 为什么不保留 M3 / Round 28？A4 / A7 | M3 shortened two-seed training by 37.8 percent but failed the quality gates. Round 28's temperature and PCA combination improved some ranking measures but worsened macro risk@90 and shifted calibration. We report these as ablations. |
+| 0.0 difference 说明什么？A5 | Saved audits recomputed metrics and scoring parameters and reaggregated timing records without a numeric discrepancy. This verifies consistency with those artifacts; it does not establish generalization or a causal mechanism. |
+
+个人贡献回答应依据 [individual contribution record](individual-contributions.md) 中本人实际完成的工作，准备约 20 秒：做了什么、对应代码或分析产物、本人怎样验证。两人各准备至少一轮关于对方工作和整个流程的问答。
+
+## Evidence and regeneration
+
+- 主结果与区间：[Historical summary](../experiments/round27/evidence/phase2-summary.json) · [Confirmatory summary](../experiments/round27/evidence/phase2-blind-summary.json)。条件均值胜负与配对统计区间是不同证据。
+- 效率：[Timing summary](../experiments/round27/evidence/phase2-timing-summary.json)。与 SURE 的延迟差区间跨零，不能据此声称统计等价。
+- 案例：`outputs/course-materials/case-study-20261206.json`；展示为真实 CIFAR-10 / CIFAR-10-C 图片，增强示意使用实际变换。
+- 第 3 页保留 SURE 架构图，第 5 页保留真实增强对比和改进流程图，用于讲清修改位置及训练、推理路径。
+- 构建：[Builder](../../scripts/build_round27_english_presentation.mjs) 从本讲稿生成主讲备注并读取封存指标。环境和命令见 [reproduction checklist](reproduction-checklist.md#4-build-the-english-submission-pdfs-and-slides)。

@@ -90,24 +90,25 @@ function bars(slide, name, categories, series, x, y, w, h, max, unit = '0.0') {
   chart.name = name;
   return chart;
 }
-async function image(slide, name, filename, x, y, w, h) {
+async function image(slide, name, filename, x, y, w, h, crop) {
   const bytes = await fs.readFile(path.join(ROOT, 'docs/course/assets', filename));
   slide.images.add({ name, blob: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
-    contentType: 'image/png', alt: name, fit: 'contain', position: { left: x, top: y, width: w, height: h } });
+    contentType: 'image/png', alt: name, fit: 'contain', ...(crop ? { crop } : {}),
+    position: { left: x, top: y, width: w, height: h } });
 }
 const timings = ['0:00-0:25', '0:25-1:10', '1:10-1:45', '1:45-2:25', '2:25-3:10',
   '3:10-3:55', '3:55-4:40', '4:40-5:15', '5:15-5:45', '5:45-6:15', '6:15-6:40'];
 const sourceNotes = [
   'Round 27 historical and confirmatory summaries; project question is Track B3.',
   'docs/course/final-report.md, Problem and data; round27/plan.md. risk@90 retains 9,000 of 10,000 views within each condition. Historical conditions informed development; confirmatory models and gates were frozen.',
-  'round27/evidence/phase2-summary.json, corrupted_12_macro. All baseline numbers are five-seed means. The earlier fixed-answer study uses seeds 42-44 and is separate from this comparison.',
-  'round27/evidence/phase2-summary.json, per_corruption. The augmentation explanation is a design hypothesis, not a proven unique cause.',
-  'src/round27_mechanisms.py, clean_apr_mix and calibrate_sirc_gate. Phase is used before reconstruction and pixel clipping. Half the auxiliary batch is replaced. SIRC changes ranking, not class predictions or raw softmax calibration.',
+  'round27/evidence/phase2-summary.json, corrupted_12_macro. All baseline numbers are five-seed means. SURE (arXiv:2403.00543), Eq. (1)-(5) and Appendix A; src/sure_training.py, RECIPE and sure_loss: CE + 0.5 RegMixup + 0.5 CRL. Beta(10,10), cosine scale 8, SAM rho 0.05, SWA start 120. The cropped architecture omits its simplified unweighted training bar, replaced by the exact editable formula. The earlier fixed-answer study uses seeds 42-44 and is separate.',
+  'round27/evidence/phase2-summary.json, per_corruption, five-seed means. Illustrative RegMixup: lambda=0.5 pixel blend of CIFAR-10 test truck #50089 and airplane #50003, with a 50/50 label target. src/sure_training.py actually samples Beta(10,10); test images here only illustrate the transform and were not training inputs. Gaussian Noise 3 is the corresponding official benchmark slice, not noise added to the mixed image. Pixel mixing differs from random perturbation of one image; this comparison motivates an amplitude-augmentation hypothesis but does not establish the unique cause of SURE weakness.',
+  'src/round27_training.py, _hybrid_aux_loss and sure_apr_loss: auxiliary CE is summed over both subsets then divided by full batch size. For an even batch, L_aux = 0.5 L_mix + 0.5 L_APR, and L = L_CE + 0.5 L_aux + 0.5 L_CRL. Five-seed config.json files confirm the weights and apr_fraction=0.5. src/round27_mechanisms.py, clean_apr_mix: source phase precedes reconstruction and clipping. SIRC changes inference ranking only. SAM repeats two forwards at original and perturbed weights, four forwards per update; inference remains one.',
   'round27/evidence/phase2-summary.json and phase2-blind-summary.json. Paired class-stratified near-duplicate-group bootstrap, 2,000 draws; checkpoint-conditioned image-level intervals. Historical vs ensemble risk difference CI: [-5.7343,-5.3931] pp; blind: [-4.8759,-4.5653] pp. 600,000 events per method in each benchmark reuse 10,000 originals.',
   'round27 summaries, sure_apr_sirc_norm_minus_sure_apr_msp: historical AUROC +0.0021003 [0.0016575,0.0025320], blind +0.0017036 [0.0012495,0.0021185]. Incremental risk@90: historical -0.01537 pp [-0.04496,+0.00926], blind -0.02204 pp [-0.05221,+0.00241]. AURC wins count 24 condition means, not 24 significance tests.',
   'outputs/course-materials/case-study-20261206.json, seed 142, IDs 50089 and 50028. Case 50028 compares different predictors; it does not isolate M2 versus MSP on the same checkpoint. Risk percentile 96.0796 is evaluated within Gaussian Noise 3.',
   'round27/evidence/phase2-timing-summary.json, method_means. RTX 5070 Ti Laptop GPU, float32, CPU uint8 input through GPU normalization/forward to CPU prediction/risk. 196,575 recorded requests. Training totals in phase2-summary.json. A CI crossing zero for the difference from SURE does not establish equivalence.',
-  'round27 summaries: clean accuracy 95.634% vs 95.800% SURE; Gaussian Noise 5 accuracy 35.246%. Confirmatory frost-5 risk 20.349% vs 19.669% SURE. One backbone and 8 corruption families; fixed deployment threshold remains unvalidated.',
+  'round27 summaries: clean accuracy 95.634% vs 95.800% SURE; Gaussian Noise 5 accuracy 35.246%. One backbone and 8 corruption families. SURE (arXiv:2403.00543), Sections 4.1/4.4: Animal-10N and Food-101N are noisy-training-label experiments with different class definitions. No dataset-specific training or evaluation was performed here. Cross-dataset generalization, label-noise robustness and a fixed deployment threshold remain unvalidated.',
   'Round 27 five-seed historical, confirmatory and latency summaries. Conclusion is limited to these evaluated conditions. M1 drives the risk reduction; M2 provides a smaller independent ranking gain.'
 ];
 for (let i = 0; i < 11; i++) {
@@ -144,24 +145,40 @@ table(s, 'Baseline comparison', [['Five-seed mean', 'Passes', 'Accuracy ↑', 'r
   ...[['Plain ResNet-18', 'r16_msp', '1'], ['Deep ensemble', 'r16_ensemble', '3'], ['Original SURE', 'r16_sure', '1']]
     .map(([label, m, passes]) => [label, passes, percent(H[m].accuracy), percent(H[m].risk_at_90), percent(H[m].ece_15_bins)])],
   48, 142, 1184, 168, [368, 128, 230, 230, 228]);
-await image(s, 'SURE architecture and modified interfaces', 'r27-sure-architecture-en.png', 48, 330, 1184, 300);
-text(s, 'Architecture takeaway', 'Red: change the auxiliary training views   |   Green: reuse the pre-head feature norm', 48, 638, 1184, 32, 14, C.teal, true);
+await image(s, 'SURE architecture and modified interfaces', 'r27-sure-architecture-en.png', 48, 318, 1184, 272,
+  { left: 0, top: 0.075, right: 0, bottom: 0.205 });
+text(s, 'SURE loss formula', 'L_SURE = L_CE + 0.5 L_RegMixup + 0.5 L_CRL', 48, 598, 1184, 38, 21, C.navy, true);
+text(s, 'Loss roles', 'CE: classification   |   RegMixup: mixed soft labels   |   CRL: confidence ranked by training correctness', 48, 639, 1184, 30, 14, C.teal);
 
 s = deck.slides.items[3];
-header(s, 4, 'Observed weakness: Gaussian noise', 'Source: Round 27 per-condition means; augmentation explanation is a design hypothesis');
+header(s, 4, 'Observed weakness: Gaussian noise', 'Source: CIFAR-10 / CIFAR-10-C; Round 27 five-seed means; hypotheses tested by ablation');
 text(s, 'Chart heading', 'Classification accuracy (%)', 48, 145, 790, 38, 18, C.navy, true);
 bars(s, 'Noise and blur accuracy', ['Motion Blur 5', 'Gaussian Noise 3'], [
   { name: 'Ensemble', values: ['motion_blur-5', 'gaussian_noise-3'].map(c => historical.per_corruption[c].r16_ensemble.accuracy * 100), fill: C.amber },
   { name: 'SURE', values: ['motion_blur-5', 'gaussian_noise-3'].map(c => historical.per_corruption[c].r16_sure.accuracy * 100), fill: C.blue }
 ], 48, 190, 730, 438, 90);
-panel(s, 'Hypothesis', 'Our design hypothesis', 'Amplitude augmentation may improve noise robustness.\n\nFeature magnitude may add a useful risk signal.\n\nWe test both changes in an ablation.', 816, 160, 416, 468, C.teal, 18);
+text(s, 'Example heading', 'RegMixup and Gaussian noise differ', 816, 154, 416, 55, 18, C.navy, true);
+text(s, 'Clean image label', 'Clean\nsource', 816, 220, 128, 48, 14, C.navy, true);
+text(s, 'Mixup image label', 'RegMixup\nillustration', 960, 220, 128, 48, 14, C.navy, true);
+text(s, 'Noisy image label', 'Gaussian\nNoise 3', 1104, 220, 128, 48, 14, C.navy, true);
+await image(s, 'Clean CIFAR-10 truck #50089', 'r27-noise-example-clean-id50089.png', 816, 282, 128, 128);
+await image(s, 'RegMixup illustration: half truck, half airplane', 'r27-noise-example-regmixup-id50089.png', 960, 282, 128, 128);
+await image(s, 'Gaussian Noise 3 truck #50089', 'r27-noise-example-gaussian-noise-3-id50089.png', 1104, 282, 128, 128);
+text(s, 'Source label', '100% truck', 816, 422, 128, 52, 12, C.navy);
+text(s, 'Mixup target', '50% truck\n50% airplane', 960, 422, 128, 52, 12, C.red);
+text(s, 'Noise target', '100% truck', 1104, 422, 128, 52, 12, C.navy);
+text(s, 'Transform comparison', 'RegMixup: blend two images and labels\nGaussian: add pixel noise, keep the label', 816, 484, 416, 64, 14, C.navy);
+rect(s, 'Hypothesis background', 816, 560, 416, 98, C.light, C.border);
+text(s, 'Panel heading', 'Design hypothesis', 832, 570, 384, 32, 18, C.teal, true);
+text(s, 'Hypothesis body', 'Amplitude mixing may improve\nrobustness to Gaussian noise', 832, 608, 384, 46, 14, C.navy);
 
 s = deck.slides.items[4];
 header(s, 5, 'Two changes within the same inference pass', 'Source: Clean-APR implementation; APR (ICCV 2021); SIRC (ACCV 2022)');
 await image(s, 'Real RegMixup and Clean-APR comparison', 'r27-regmixup-vs-apr-en.png', 48, 138, 480, 132);
-text(s, 'M1 takeaway', 'M1: mix clean amplitudes; keep the source label', 560, 154, 672, 60, 19, C.teal, true);
-text(s, 'M2 takeaway', 'M2: add a norm-based risk score in the same pass', 560, 218, 672, 58, 19, C.blue, true);
-await image(s, 'Clean-APR training and SIRC-Norm inference diagram', 'r27-method-diagram-en.png', 48, 282, 1184, 352);
+text(s, 'Hybrid loss formula', 'L_aux = 0.5 L_RegMixup + 0.5 L_APR\nL = L_CE + 0.5 L_aux + 0.5 L_CRL', 560, 142, 672, 72, 19, C.navy, true);
+text(s, 'Hybrid target roles', 'RegMixup: soft labels   |   APR: source hard label', 560, 222, 672, 30, 16, C.teal);
+text(s, 'Inference scoring boundary', 'CE and CRL retained; SIRC-Norm is inference scoring only', 560, 263, 672, 30, 15, C.blue, true);
+await image(s, 'Clean-APR training and SIRC-Norm inference diagram', 'r27-method-diagram-en.png', 48, 304, 1184, 328);
 text(s, 'Method takeaway', 'Same auxiliary batch size   |   One inference pass   |   Clean-validation gate', 48, 640, 1184, 30, 14, C.teal, true);
 
 s = deck.slides.items[5];
@@ -198,10 +215,11 @@ panel(s, 'Scoring overhead', 'SIRC scoring overhead', '+0.087 ms over Clean-APR 
 panel(s, 'Training budget', 'Five-seed training time', 'Clean-APR: 16.57 hours\nSURE: 16.72 hours\nSame 200-epoch budget', 840, 404, 392, 224, C.teal, 18);
 
 s = deck.slides.items[9];
-header(s, 10, 'Small clean trade-off; strong corruption remains difficult', 'Source: Round 27 clean and per-condition means; one backbone and eight corruption families');
+header(s, 10, 'Small clean trade-off; strong corruption remains difficult', 'Source: Round 27 clean and per-condition means; SURE (CVPR 2024), Sections 4.1 / 4.4');
 panel(s, 'Clean trade-off', 'Clean accuracy trade-off', '95.634% vs 95.800% for SURE\n\nA decrease of 0.166 percentage points', 48, 160, 568, 294, C.amber, 22);
 panel(s, 'Strong noise', 'Extreme noise remains hard', 'Gaussian Noise 5\n\nOnly 35.25% accuracy', 640, 160, 592, 294, C.red, 22);
-text(s, 'Threshold scope', 'risk@90 is a benchmark operating point.\nA fixed deployment threshold still needs validation.', 48, 506, 1184, 126, 23, C.navy, true);
+text(s, 'Threshold scope', 'risk@90 sets coverage within each test condition.\nA fixed deployment threshold still needs validation.', 48, 482, 1184, 86, 21, C.navy, true);
+text(s, 'Dataset scope', 'Not yet tested: label-noise robustness or cross-dataset generalization\nAnimal-10N / Food-101N would require dataset-specific training', 48, 584, 1184, 72, 18, C.muted);
 
 s = deck.slides.items[10];
 header(s, 11, 'One model can outperform the ensemble in this evaluation', 'Source: Round 27 historical, confirmatory and latency summaries; conclusions limited to evaluated shifts');
@@ -215,6 +233,24 @@ deck.slides.items[11].speakerNotes.text = 'M2 scoring details. On Clean-APR, AUR
 deck.slides.items[13].speakerNotes.append('\nThe 0.37% figure is the newly rejected fraction of high-confidence unanimous errors in the rotated-member fixed-answer analysis. It is not the correction rate of a full ensemble.');
 deck.slides.items[16].speakerNotes.append('\nAgainst SURE, combined risk@90 improves in 9/12 blind conditions, with exceptions defocus_blur-1, frost-5 and elastic_transform-1. Against the ensemble, mean accuracy, risk@90 and AUROC improve in 12/12. Counts are descriptive, not per-condition significance tests.');
 deck.slides.items[17].speakerNotes.append('\nRound 28 is a post-hoc replay. Its reused blind conditions are diagnostic, not a new untouched confirmatory test. The norm recipe performs better on macro risk@90 in these comparisons; no universal optimality claim is established.');
+// Keep A5's provenance table and replace the lower explanation with loss/compute details.
+s = deck.slides.items[15];
+const a5Body = await deck.inspect({ select: '$.slides[15].elements[*]', include: ['id', 'kind', 'text', 'position'] });
+const a5Title = a5Body.records.filter(item => ['Training Cost Breakdown, GPU Measurement Contract & Audit Binding',
+  'Training objective, optimization and cost'].includes(item.text));
+if (a5Title.length !== 1) throw new Error('Expected the existing A5 title exactly once.');
+deck.resolve(a5Title[0].id).text = 'Training objective, optimization and cost';
+for (const item of a5Body.records) {
+  if (item.position?.top >= 390 && item.position.top < 670) deck.delete(item.id);
+}
+rect(s, 'A5 loss and compute background', 48, 398, 1184, 272, C.light, C.border);
+text(s, 'A5 loss heading', 'Loss and correctness ranking', 64, 407, 570, 30, 17, C.navy, true);
+text(s, 'A5 exact objectives', 'SURE: L_CE + 0.5 L_mix + 0.5 L_CRL\nOurs: L_CE + 0.5 L_aux + 0.5 L_CRL\nL_aux = 0.5 L_mix + 0.5 L_APR (even batch)', 64, 446, 570, 77, 14, C.navy);
+text(s, 'A5 CRL formula', 'L_CRL(i,j) = max(0, |c_i - c_j|\n  - sign(c_i - c_j) (s_i - s_j))\nc: normalized training correctness, s: MSP', 64, 534, 570, 77, 14, C.navy);
+text(s, 'A5 loss source', 'SURE Eq. (1)-(5), Appendix A; sure_training.py\nround27_training.py; soft-label mix / hard-label APR', 64, 622, 570, 42, 10.5, C.muted);
+text(s, 'A5 compute heading', 'Optimization and measurement', 658, 407, 556, 30, 17, C.navy, true);
+text(s, 'A5 compute detail', 'SAM (rho=0.05): 2 forwards at each of 2 weights\n4 training forwards/update, 1 at inference\nSWA: weight averaging from epoch 120\nCosine head: scale 8.0, SIRC: inference-only\n\nRTX 5070 Ti Laptop GPU, float32\nCPU uint8 input to CPU prediction and risk\n196,575 requests, 5 seeds, 3 repeats\nSaved 195-row/timing audit: max difference 0.0', 658, 446, 556, 215, 14, C.navy);
+s.speakerNotes.text = '[Q&A Appendix A5] The original SURE objective is CE + 0.5 RegMixup + 0.5 CRL. Our mainline retains CE and CRL and replaces half the auxiliary batch with source-hard-label APR. Auxiliary losses are summed over their subsets and divided by total batch size; the 50/50 formula applies to an even batch. CRL follows SURE Eq. (5): c is normalized historical training correctness and s is maximum softmax confidence. The implementation retains the author\'s global-min normalization and 1e-7 numerical offset. Cosine(8.0) defines logits; SAM(rho=0.05) optimizes the objective at original and perturbed weights, each with clean and auxiliary forwards, four forwards per update. SWA starts at epoch 120. SIRC-Norm adds inference risk scoring, no loss term or extra backbone pass. Table provenance and compute figures retain the sealed Round 27 summaries. Animal-10N / Food-101N are dataset-specific noisy-label training tasks in SURE Sections 4.1/4.4, untested in this project. Sources: docs/references/2403.00543v1.pdf; src/sure_training.py; src/round27_training.py; round27 evidence and scripts/audit_round27.py.';
 const rawOutput = output.replace(/\.pptx$/i, '.artifact.pptx');
 try { await fs.access(rawOutput); throw new Error(`Raw output already exists: ${rawOutput}`); }
 catch (error) { if (error.code !== 'ENOENT') throw error; }

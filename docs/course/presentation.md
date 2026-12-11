@@ -1,6 +1,6 @@
 # IntroML Final Project Presentation (English)
 
-Updated: 2026-12-09 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`)
+Updated: 2026-12-11 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`)
 
 [PowerPoint](deliverables/presentation-final.pptx) · [Slide PDF](deliverables/presentation.pdf)
 
@@ -8,7 +8,7 @@ Updated: 2026-12-09 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524
 
 英文引用段落为最终口播正文，也是 PowerPoint 主讲备注的唯一正文来源。中文提示、来源和问答不计入口播字数。已按 humanizer 流程删去夸张评价、重复报数和模板化过渡，保留已核验结论及必要边界。
 
-正文按空白分词为 718 词（Part I 330，Part II 388），按 130 词/分钟估算纯口播约 5 分 31 秒。数字、缩写的实际读法会影响用时，估算不是实测。课程要求 7 分钟展示、3 分钟问答；下表包含停顿、指图和交接，计划在 6:40 收束，留 20 秒余量。完整排练后请在 [rehearsal log](rehearsal-log.md) 记录真实用时。
+正文按空白分词为 717 词（Part I 326，Part II 391），按 130 词/分钟估算纯口播约 5 分 31 秒。第 4 页为 61 词，纯口播约 28 秒，连同指图按 40 秒安排。数字、缩写的实际读法会影响用时，估算不是实测。课程要求 7 分钟展示、3 分钟问答；下表包含停顿、指图和交接，计划在 6:40 收束，留 20 秒余量。完整排练后请在 [rehearsal log](rehearsal-log.md) 记录真实用时。
 
 | Slide | 主题 | 主讲人 | 目标时段 | 秒数 |
 | --- | --- | --- | --- | ---: |
@@ -40,21 +40,21 @@ Updated: 2026-12-09 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524
 
 ### Slide 3 | Baselines and SURE architecture
 
-提示：读 risk@90 一列，再指 SURE 架构图的红、绿框；固定答案分解留到 A3。
+提示：先读 risk@90，再指损失公式：CE 学分类、RegMixup 学混合软标签、CRL 按训练历史正确性约束置信度。红框是辅助训练视图，绿框是推理时读取特征范数的位置；详细公式与 SAM／SWA 留到 A5。
 
-> All three baselines use ResNet-18 and the same evaluation conditions. On the historical benchmark, selective risk falls from 23.59 percent for the plain model to 22.02 for the ensemble and 20.17 for SURE. In the architecture diagram, the red box marks the auxiliary training images we modify. The green box shows where we recover the feature magnitude discarded by the cosine classifier, using the same backbone pass.
+> All three baselines use ResNet-18. Historical selective risk falls from 23.59 percent for the plain model to 22.02 for the ensemble and 20.17 for SURE. SURE combines clean cross-entropy with RegMixup and correctness ranking, each weighted by 0.5. RegMixup supervises mixed images with soft labels. Ranking encourages higher confidence for historically more reliable training samples. The red box marks auxiliary images. The green box recovers feature magnitude before the cosine classifier.
 
 ### Slide 4 | Bottleneck and hypothesis
 
-提示：先讲观测差异，再明确区分设计假设与已测结果。
+提示：依次指干净卡车、与飞机 50/50 混合的 RegMixup 示意、Gaussian Noise 3；用标签区别讲清训练增强与测试扰动的差别，再读 36.63%。这是改进动机，不能把示意图当作已证明的因果机制。按约 40 秒讲完，M2 接在第 5 页。
 
-> SURE performs well on motion blur, but struggles with Gaussian noise. At severity three, its accuracy is 36.63 percent, below both simpler baselines. We hypothesize that changing the augmentation can improve noise robustness: RegMixup blends pixels and labels, while our alternative changes Fourier amplitudes and retains the source label. Separately, the cosine head normalizes feature magnitude away. We test whether that unused magnitude can help rank unreliable predictions.
+> RegMixup blends this truck with an airplane and mixes their labels. Gaussian noise adds random pixel perturbations, while the label remains truck. These transformations differ. Across five seeds, SURE reaches only 36.63 percent accuracy on Gaussian Noise 3, below the ensemble, despite better performance on motion blur. This motivates our hypothesis: replacing pixel mixing with amplitude mixing may improve noise robustness.
 
 ### Slide 5 | Method visualization and handoff
 
-提示：先指真实 RegMixup / Clean-APR 对比，再沿改进流程图的训练、推理两路讲；不声称最终裁剪图片严格保持相位。
+提示：先指真实增强对比，再沿训练／推理流程图讲。右上公式说明辅助损失按半个 batch 的 RegMixup 与 APR 平均，外层权重仍为 0.5，普通 CE 与 CRL 保留。APR 用源图硬标签；SIRC 不参与训练 loss。重建后有像素裁剪，不声称最终图严格保持相位。
 
-> Clean-APR replaces half of SURE's auxiliary RegMixup batch. It mixes Fourier amplitudes from two clean images, uses the source image's phase for reconstruction, and keeps its hard label. The batch size and forward-pass count stay unchanged. At inference, SIRC-Norm combines softmax confidence with the pre-head feature norm from the same pass. Its parameters come from clean validation, and it leaves class predictions unchanged. Shao Ziheng will explain the results and what each component contributes.
+> Clean-APR replaces half the auxiliary batch. It mixes Fourier amplitudes, reconstructs with the source phase, and keeps the source hard label. The auxiliary loss averages RegMixup and APR, while clean cross-entropy and correctness ranking stay unchanged. Batch size and forward calls stay the same. SIRC-Norm is inference-only scoring: it combines softmax confidence with the pre-head feature norm. Its gate uses clean validation, and class predictions stay unchanged. Shao Ziheng will explain the results.
 
 ### Slide 6 | Main results
 
@@ -82,9 +82,9 @@ Updated: 2026-12-09 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524
 
 ### Slide 10 | Limitations
 
-提示：保留两点局限；固定部署阈值需要另行验证。
+提示：保留干净精度、强噪声与固定部署阈值的局限；补充未验证标签噪声及跨数据集泛化。Animal-10N／Food-101N 是论文中的带噪声标签训练任务，不能直接用 CIFAR-10 权重复现。
 
-> There are two main limitations. Clean accuracy is 0.166 percentage points below SURE, and strong corruption remains difficult: Gaussian Noise 5 accuracy is only 35.25 percent. We tested one backbone and eight corruption families. Also, 90 percent coverage is imposed within each test condition. A deployed system would need to validate a fixed rejection threshold separately.
+> Clean accuracy is 0.166 percentage points below SURE, and Gaussian Noise 5 accuracy is only 35.25 percent. Evidence covers one backbone and eight corruption families. Label-noise robustness and cross-dataset generalization remain untested. SURE's Animal-10N and Food-101N experiments require training on their own noisy datasets. Our risk-at-90 comparison also sets coverage within each condition, so deployment needs separate fixed-threshold validation.
 
 ### Slide 11 | Conclusion
 
@@ -98,7 +98,11 @@ Updated: 2026-12-09 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524
 
 | 问题 / 跳转 | 建议英文回答 |
 | --- | --- |
+| SURE 的 loss 怎么设计？Slide 3 / A5 | The loss is clean cross-entropy plus 0.5 times RegMixup cross-entropy and 0.5 times correctness ranking loss. RegMixup uses soft targets with a mixing coefficient sampled from Beta(10,10). CRL aligns maximum-softmax confidence with normalized historical training correctness. The cosine classifier defines the logits, SAM optimizes the loss in a weight neighborhood, and SWA averages weights. |
+| Clean-APR 是额外增加一项完整 loss 吗？Slide 5 / A5 | It replaces half the existing auxiliary batch. The auxiliary loss is the sample-weighted mean of soft-label RegMixup cross-entropy and source-hard-label APR cross-entropy. On an even batch, each contributes half of that auxiliary mean, which retains the outer 0.5 weight. Clean cross-entropy and the 0.5 CRL term remain. SIRC-Norm changes inference risk scores only. |
+| 为什么不补 Animal-10N／Food-101N？Slide 10 / A5 | SURE uses these datasets to study learning with noisy training labels. Their classes differ from CIFAR-10, so our frozen CIFAR-10 classifier cannot reproduce those experiments. We have not validated label-noise robustness or cross-dataset generalization. Those are future extensions requiring dataset-specific training and matched baselines. |
 | Historical 数据是否用于开发？A6 | The historical conditions informed method development and the decision to expand training. Checkpoints and SIRC parameters used clean validation. The confirmatory evaluation used frozen models on 12 previously unseen conditions. Round 28 replays are post-hoc diagnostics, not a new blind test. |
+| RegMixup 图是否证明 Gaussian 弱点的原因？Slide 4 / A1 | The illustration compares transformations. RegMixup blends pixels and label targets from two images, while Gaussian noise perturbs one image without changing its label. This motivates our augmentation hypothesis. It does not isolate a causal mechanism. Original SURE also trains on clean images; the component ablation measures the effect of replacing half its auxiliary batch. |
 | risk@90 是固定部署阈值吗？A5 | We rank each condition's 10,000 predictions and retain the 9,000 lowest-risk ones. This is a common-coverage benchmark comparison. It does not establish a fixed threshold for deployment. |
 | M2 有多少独立贡献？A1 | On Clean-APR checkpoints, SIRC-Norm adds 0.00210 historical and 0.00170 blind error AUROC; both intervals exclude zero. Incremental risk@90 reductions are only 0.015 and 0.022 percentage points, and both intervals cross zero. Class predictions and calibration stay unchanged. |
 | 为什么选 norm？A1 / A7 | The norm is available from the same forward pass. Centroid scoring worsened macro AUROC in the historical comparison. The later PCA ablation improved AURC but worsened macro risk@90. These results support our choice for this evaluation. |
@@ -114,8 +118,11 @@ Updated: 2026-12-09 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524
 
 ## Evidence and regeneration
 
+- 损失与论文范围：[SURE 原论文](../references/2403.00543v1.pdf) §3.1、公式 (1)–(5)、附录 A 及 §4.1／§4.4；[原版实现](../../src/sure_training.py)、[Clean-APR 实现](../../src/round27_training.py)。本次核对五种子实际 `config.json`：`mixup_weight=0.5`、`crl_weight=0.5`、`apr_fraction=0.5`、`mixup_beta=10.0`。只补充说明，未训练或新增模型评测。
+- 第 3 页用可编辑公式补全实际权重；第 5 页解释辅助损失替换及 SIRC 推理评分；A5 补充 CRL、SAM／SWA 与四次训练前向的边界。第 10 页明确未验证标签噪声与跨数据集泛化。Animal-10N 与 CIFAR-10 虽同为十类，类别语义不同，Food-101N 为 101 类。
 - 主结果与区间：[Historical summary](../experiments/round27/evidence/phase2-summary.json) · [Confirmatory summary](../experiments/round27/evidence/phase2-blind-summary.json)。条件均值胜负与配对统计区间是不同证据。
 - 效率：[Timing summary](../experiments/round27/evidence/phase2-timing-summary.json)。与 SURE 的延迟差区间跨零，不能据此声称统计等价。
 - 案例：`outputs/course-materials/case-study-20261206.json`；展示为真实 CIFAR-10 / CIFAR-10-C 图片，增强示意使用实际变换。
 - 第 3 页保留 SURE 架构图，第 5 页保留真实增强对比和改进流程图，用于讲清修改位置及训练、推理路径。
+- 第 4 页展示 truck #50089、与 airplane #50003 的 50/50 RegMixup 示意及对应 Gaussian Noise 3 图。干净／噪声 PNG 与数据逐像素一致；RegMixup 用实际像素混合公式生成、仅为变换示意，未用于训练。实际训练的 lambda 来自 Beta(10,10)，并保留干净图分支；图示差别不单独证明噪声弱点的原因。用 `python -B -m scripts.extract_presentation_noise_example` 重建图片。
 - 构建：[Builder](../../scripts/build_round27_english_presentation.mjs) 从本讲稿生成主讲备注并读取封存指标。环境和命令见 [reproduction checklist](reproduction-checklist.md#4-build-the-english-submission-pdfs-and-slides)。

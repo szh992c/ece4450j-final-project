@@ -177,6 +177,57 @@
       "sha256": "3de8d23d8c1e986555802efee6bfb05a8619e4267bc808031af03936fe0b13b0",
       "bytes": 18441,
       "kind": "summary-data"
+    },
+    {
+      "source": "data/cifar-10-batches-py/test_batch",
+      "source_sha256": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+      "file": "docs/course/assets/r27-noise-example-clean-id50089.png",
+      "sha256": "20f744920dd21021f680ab1c3ba251bf77a625a6ee99790c97b92f9d31d41164",
+      "bytes": 2396,
+      "kind": "benchmark-image-extraction",
+      "sample_index": 89,
+      "image_id": 50089,
+      "true_label": "truck",
+      "generation": "python -B -m scripts.extract_presentation_noise_example",
+      "verification": "Exact saved PNG pixels equal the aligned source array."
+    },
+    {
+      "source": "data/cifar10-c/gaussian_noise-3.npy",
+      "source_sha256": "788d8f63511425bc1e14cec4d0d2f2907707ce846c1496f3c0701d2ff4ff469c",
+      "file": "docs/course/assets/r27-noise-example-gaussian-noise-3-id50089.png",
+      "sha256": "12e9d95743b106bf856ae3a59244d519c806fb2e03ba296d5993e80e5c252f7c",
+      "bytes": 2927,
+      "kind": "benchmark-image-extraction",
+      "sample_index": 89,
+      "image_id": 50089,
+      "true_label": "truck",
+      "generation": "python -B -m scripts.extract_presentation_noise_example",
+      "verification": "Exact saved PNG pixels equal the aligned source array."
+    },
+    {
+      "source": "data/cifar-10-batches-py/test_batch",
+      "source_sha256": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+      "file": "docs/course/assets/r27-noise-example-regmixup-id50089.png",
+      "sha256": "9f4cc78bb5caee8ec9bae65342127187981aa564c5743d5092dfdbdd73814e8b",
+      "bytes": 2248,
+      "kind": "transform-illustration",
+      "source_image_ids": [
+        50089,
+        50003
+      ],
+      "source_classes": [
+        "truck",
+        "airplane"
+      ],
+      "lambda": 0.5,
+      "target_weights": {
+        "truck": 0.5,
+        "airplane": 0.5
+      },
+      "generation": "python -B -m scripts.extract_presentation_noise_example",
+      "verification": "RGB and normalized-input mixtures agree before quantization (atol=1e-12); PNG half-to-even rounding verified using integer arithmetic.",
+      "training_inputs": false,
+      "causal_explanation_proven": false
     }
   ]
 }

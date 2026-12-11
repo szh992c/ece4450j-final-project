@@ -220,3 +220,9 @@
 - GPT-6、思考强度未提供、harness codex | 2026-12-09 22:51 +08:00 | 为第 7 页 Variant 列标注 Baseline、M2 only、M1 only、M1+M2，同步构建脚本、PPTX/PDF 和 manifest；原生渲染及提交检查通过，数值与全部备注未变，其余 17 页像素一致。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-09 22:56 +08:00 | 按要求将此前 presentation 修改及相关文档、构建脚本纳入 Git 提交并上传 GitHub（docs/course、scripts）；提交前语法、交付件摘要及保存数据复算检查通过，未重跑模型评估。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-10 00:58 +08:00 | 第 4 页加入真实干净／Gaussian Noise 3 卡车对照及错误预测，同步 724 词讲稿、备注、PPTX/PDF、来源清单与提取脚本（docs/course、scripts）；像素与五种子准确率复算、18 页原生渲染和提交检查通过，其余 17 页像素一致，未实测排练用时。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-10 01:17 +08:00 | 第 4 页加入 RegMixup 像素／软标签混合与 Gaussian 扰动三图对照，同步构建、来源、问答及 711 词讲稿（docs/course、scripts）；混合公式及舍入复算、备注、18 页原生渲染和提交检查通过，其余 17 页像素一致，因果机制仍为假设，未实测排练。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-11 22:34 +08:00 | 补充 SURE／Clean-APR 损失、CRL 与 SAM／SWA 边界及 Animal-10N／Food-101N 未验证范围，同步 717 词讲稿、PPTX/PDF、构建脚本、清单与排练提示（docs/course、scripts）；18 页原生渲染及提交检查通过，11 页备注一致、其余 14 页像素一致，未额外训练或评测、未实测排练。

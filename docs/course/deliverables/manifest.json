@@ -50,10 +50,10 @@
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/presentation-module-labels-20261209/final-review/presentation.pdf",
-      "sha256": "784434f99ab1afcd5e5ba74fc2e497142de9de352a3a70c1205e8620a15daae1",
-      "bytes": 1240916,
-      "version": "round27-rubric-humanized-diagrams-module-labels-20261209",
+      "source": "outputs/course-materials/presentation-loss-20261211/final-review/presentation.pdf",
+      "sha256": "3685e4748b8ea0304403dd625e78611a3eb098ae479b20626832c58213c6eb94",
+      "bytes": 1175306,
+      "version": "round27-loss-and-dataset-scope-20261211",
       "language": "en",
       "pages": 18,
       "main_slides": 11,
@@ -77,10 +77,10 @@
     },
     {
       "file": "presentation-final.pptx",
-      "source": "scripts/build_round27_english_presentation.mjs",
-      "sha256": "591362d40758fadd872cef0b1eda132d307938a9818308f0a1e9a62260e7cbec",
-      "bytes": 1664756,
-      "version": "round27-rubric-humanized-diagrams-module-labels-20261209",
+      "source": "outputs/course-materials/presentation-loss-20261211/delivery/presentation-final.pptx",
+      "sha256": "22217d1e19a1497845b3cb92ee8be637bb3866b0c193dd8ae7e7a30ddc1998b4",
+      "bytes": 1676078,
+      "version": "round27-loss-and-dataset-scope-20261211",
       "language": "en",
       "pages": 18,
       "main_slides": 11,
@@ -96,8 +96,8 @@
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-09T22:50:56+08:00",
-  "presentation_version": "round27-rubric-humanized-diagrams-module-labels-20261209",
+  "updated_at": "2026-12-11T22:34:00+08:00",
+  "presentation_version": "round27-loss-and-dataset-scope-20261211",
   "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
@@ -105,16 +105,20 @@
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/presentation-module-labels-20261209/final-review/render-receipt.json",
+    "path": "outputs/course-materials/presentation-loss-20261211/final-review/render-receipt.json",
     "slides": 18,
     "status": "passed",
-    "package_validation": "outputs/course-materials/presentation-module-labels-20261209/final.validation.json",
-    "module_labels": "outputs/course-materials/presentation-module-labels-20261209/module-label-verification.json"
+    "package_validation": "outputs/course-materials/presentation-loss-20261211/final.validation.json",
+    "content_verification": "outputs/course-materials/presentation-loss-20261211/content-verification.json",
+    "loss_source_check": "outputs/course-materials/presentation-loss-20261211/loss-source-check.json"
   },
   "presentation_method_name": {
     "zh": "B3 集成基线诊断与 Round 27 Clean-APR + SIRC-Norm",
     "en": "Clean-APR and SIRC-Norm for Corruption-Robust Selective Prediction"
   },
   "presentation_pre_rubric_archive": "outputs/course-materials/rubric-presentation-20261209/previous-deliverables",
-  "presentation_pre_module_labels_archive": "outputs/course-materials/presentation-module-labels-20261209/previous-deliverables"
+  "presentation_pre_module_labels_archive": "outputs/course-materials/presentation-module-labels-20261209/previous-deliverables",
+  "presentation_pre_gaussian_example_archive": "outputs/course-materials/presentation-gaussian-example-20261210/previous-deliverables",
+  "presentation_pre_regmixup_visual_archive": "outputs/course-materials/presentation-regmixup-visual-20261210/previous-deliverables",
+  "presentation_pre_loss_scope_archive": "outputs/course-materials/presentation-loss-20261211/previous-deliverables"
 }

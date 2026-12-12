@@ -51,12 +51,12 @@
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/cifar10n-appendix-20261212/render/presentation.pdf",
-      "sha256": "e8692fa10e8be4bb99b2e74f9781a0939556b5896434a2216b0562c992f19798",
-      "bytes": 1184924,
-      "version": "round29-cifar10n-appendix-20261212",
+      "source": "outputs/course-materials/rq-cifar-transition-20261212/render/presentation.pdf",
+      "sha256": "695782992ddd5b5cda699f63a6ef0b6137ceea231d35614c00f21272a2924428",
+      "bytes": 1043919,
+      "version": "rq-cifar-training-test-transition-20261212",
       "language": "en",
-      "pages": 19,
+      "pages": 20,
       "main_slides": 11,
       "hidden_slides": [
         12,
@@ -66,7 +66,8 @@
         16,
         17,
         18,
-        19
+        19,
+        20
       ]
     },
     {
@@ -79,12 +80,12 @@
     },
     {
       "file": "presentation-final.pptx",
-      "source": "outputs/course-materials/cifar10n-appendix-20261212/roundtrip/exports/roundtrip_20261212_180308_native_charts_tables.pptx",
-      "sha256": "11a8757cd5767985b768a1de88e0e345d3254f47555365bd8d2dbb2ad2c14896",
-      "bytes": 1597323,
-      "version": "round29-cifar10n-appendix-20261212",
+      "source": "outputs/course-materials/rq-cifar-transition-20261212/roundtrip/exports/roundtrip_20261212_213814_native_charts_tables.pptx",
+      "sha256": "052d459015b93e184f3eee8ce35f4b4b098669d213304faad6d58250aa331c8d",
+      "bytes": 1439861,
+      "version": "rq-cifar-training-test-transition-20261212",
       "language": "en",
-      "pages": 19,
+      "pages": 20,
       "main_slides": 11,
       "hidden_slides": [
         12,
@@ -94,13 +95,14 @@
         16,
         17,
         18,
-        19
+        19,
+        20
       ]
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-12T18:09:51+08:00",
-  "presentation_version": "round29-cifar10n-appendix-20261212",
+  "updated_at": "2026-12-12T21:41:14+08:00",
+  "presentation_version": "rq-cifar-training-test-transition-20261212",
   "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
@@ -108,11 +110,11 @@
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/cifar10n-appendix-20261212/render/render-receipt.json",
-    "slides": 19,
+    "path": "outputs/course-materials/rq-cifar-transition-20261212/render/render-receipt.json",
+    "slides": 20,
     "status": "passed",
-    "package_validation": "outputs/course-materials/cifar10n-appendix-20261212/roundtrip/validation/delivery.json",
-    "content_verification": "docs/course/data/cifar10n-appendix-verification.json"
+    "package_validation": "outputs/course-materials/rq-cifar-transition-20261212/roundtrip/validation/delivery.json",
+    "content_verification": "docs/course/data/rq-cifar-transition-verification.json"
   },
   "presentation_method_name": {
     "zh": "B3 集成基线诊断与 Round 27 Clean-APR + SIRC-Norm",
@@ -129,5 +131,8 @@
     "path": "docs/course/data/cifar10n-appendix-verification.json",
     "sha256": "ba3ca5db2fb013a7bb0cf4c9c3e4ad2ba94eb240f8fe3e6205655b70b78ca666",
     "status": "passed"
-  }
+  },
+  "presentation_pre_cifar10c_overview_archive": "outputs/course-materials/cifar10c-overview-20261212/previous-deliverables",
+  "cifar10c_overview_evidence": "docs/course/data/cifar10c-overview-evidence.json",
+  "presentation_pre_rq_cifar_transition_archive": "outputs/course-materials/rq-cifar-transition-20261212/previous-deliverables"
 }

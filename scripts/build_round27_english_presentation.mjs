@@ -25,7 +25,7 @@ const spoken = [...scriptText.split('## Final spoken script')[1].split('## Q&A p
   .matchAll(/^> (.+)$/gm)].map(match => match[1]);
 if (spoken.length !== 11) throw new Error('Expected exactly 11 spoken paragraphs.');
 const deck = await PresentationFile.importPptx(await FileBlob.load(source));
-if (![18, 19].includes(deck.slides.items.length)) throw new Error('Source must have 11 main and 7 or 8 appendix slides.');
+if (![18, 19, 20].includes(deck.slides.items.length)) throw new Error('Source must have 11 main and 7 to 9 appendix slides.');
 const slideCount = deck.slides.items.length;
 const C = { navy: '#0f2537', teal: '#059669', blue: '#2563eb', red: '#dc2626',
   amber: '#b45309', muted: '#475569', light: '#f8fafc', border: '#cbd5e1' };
@@ -114,6 +114,11 @@ const sourceNotes = [
 ];
 for (let i = 0; i < 11; i++) {
   const slide = deck.slides.items[i];
+  if (slideCount === 20 && [1, 7].includes(i)) {
+    // Preserve the native dataset overview and pixel-verified case comparison.
+    slide.speakerNotes.text = spoken[i];
+    continue;
+  }
   const elements = await deck.inspect({ select: `$.slides[${i}].elements[*]`, include: ['id'] });
   for (const item of elements.records) deck.delete(item.id);
   const owner = i < 5 ? 'Lin Duo' : 'Shao Ziheng';
@@ -133,12 +138,14 @@ text(s, 'Subtitle', 'Clean-APR training + SIRC-Norm risk scoring', 80, 444, 1100
 text(s, 'Team', 'Lin Duo (524370910195)  |  Shao Ziheng (524370910255)', 80, 575, 1110, 50, 16, '#ffffff');
 text(s, 'Study scope', 'ResNet-18  |  CIFAR-10 / CIFAR-10-C  |  Five matched seeds', 80, 644, 1110, 40, 13, '#cbd5e1');
 
+if (slideCount !== 20) {
 s = deck.slides.items[1];
 header(s, 2, 'Confident mistakes motivate selective prediction', 'Source: CIFAR-10 / CIFAR-10-C; Round 27 protocol and high-confidence totals');
 panel(s, 'Motivation', '48.92% confident errors', 'Plain model on Gaussian Noise 3\nAmong predictions with MSP ≥ 0.95\n11,879 errors / 24,283 predictions', 48, 154, 562, 192, C.red, 17);
 panel(s, 'Metrics', 'What we measure', 'risk@90: error rate in the lowest-risk 90%\nError AUROC: separation of errors\nECE: probability calibration', 636, 154, 596, 192, C.blue, 17);
 panel(s, 'Development', 'Clean training and validation', '38,992 training / 3,901 validation images\nNear-duplicate groups kept apart\nCheckpoint and gate fitting: clean validation', 48, 370, 562, 260, C.teal, 17);
 panel(s, 'Evaluation', 'Development → confirmation', 'Historical: 12 conditions guided development\nConfirmatory: 12 unseen conditions\nFrozen weights and gates; no further tuning', 636, 370, 596, 260, C.teal, 17);
+}
 
 s = deck.slides.items[2];
 header(s, 3, 'SURE is a stronger baseline at one backbone pass', 'Source: Round 27 historical summary; original SURE (CVPR 2024)');
@@ -202,11 +209,13 @@ table(s, 'Component ablation', [['Variant', 'Hist. Acc ↑', 'Hist. r90 ↓', 'H
 panel(s, 'M1 contribution', 'M1: most of the improvement', 'GN-3 accuracy: 36.63% → 50.13%\nHist. risk@90: 20.17% → 16.48%', 48, 446, 568, 186, C.teal, 18);
 panel(s, 'M2 contribution', 'M2: modest ranking gain', 'AUROC: +0.00210 Hist / +0.00170 Blind\nBoth AUROC intervals above zero\nIncremental risk@90 intervals cross zero', 640, 446, 592, 186, C.blue, 17);
 
+if (slideCount !== 20) {
 s = deck.slides.items[7];
 header(s, 8, 'A corrected prediction and a remaining error', 'Source: Real seed-142 CIFAR-10-C cases; combined rejection example does not isolate M2');
 await image(s, 'Real test image comparison', 'r27-corruption-cases-en.png', 48, 142, 1184, 286);
 panel(s, 'Corrected case', 'Truck #50089: corrected', 'Plain model: frog at 99.3%\nSURE: frog at 74.7%\nClean-APR: truck at 98.0%', 48, 436, 568, 202, C.teal, 18);
 panel(s, 'Remaining error', 'Truck #50028: flagged', 'Combined prediction is still wrong.\nRisk percentile: 96.1%\nRejected at 90% coverage', 640, 436, 592, 202, C.red, 18);
+}
 
 s = deck.slides.items[8];
 header(s, 9, '2.42-fold lower single-image latency than the ensemble', 'Source: RTX 5070 Ti Laptop GPU; float32; CPU input → GPU inference → CPU prediction and score');
@@ -227,7 +236,7 @@ header(s, 11, 'One model can outperform the ensemble in this evaluation', 'Sourc
 panel(s, 'Conclusion method', 'What improved', 'Clean-APR provides most of the gain.\n\nSIRC-Norm adds a small error-ranking gain.', 48, 162, 568, 290, C.teal, 22);
 panel(s, 'Conclusion evidence', 'What the evidence shows', 'Gains extend to unseen conditions.\n\nSingle-image inference is 2.42× faster than the ensemble.', 640, 162, 592, 290, C.blue, 22);
 text(s, 'Q&A', 'Thank you. Questions?', 48, 516, 1184, 76, 30, C.teal, true);
-text(s, 'Appendix navigation', 'Backup: A1 Scores | A2 Conditions | A3 Fixed-answer | A4 Ablations | A5 Compute | A6 Blind | A7 Round 28 | A8 Label noise', 48, 620, 1184, 40, 10, C.muted);
+text(s, 'Appendix navigation', 'Backup: A1 Scores | A2 Conditions | A3 Fixed-answer | A4 Ablations | A5 Compute | A6 Blind | A7 Round 28 | A8 Label noise' + (slideCount === 20 ? ' | A9 Data' : ''), 48, 620, 1184, 40, 10, C.muted);
 
 // Retain appendix exhibits and add the corrections needed to interpret them.
 deck.slides.items[11].speakerNotes.text = 'M2 scoring details. On Clean-APR, AUROC improves by 0.00210 historical and 0.00170 blind; the paired intervals exclude zero. Incremental risk@90 intervals cross zero. The 24/24 AURC wins refer to condition means. Norm scoring can change clean ordering as well. See the sealed summary files for exact paired intervals.';

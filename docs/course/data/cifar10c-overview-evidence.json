@@ -1,0 +1,322 @@
+{
+  "schema": "course-cifar10c-overview-v1",
+  "historical": [
+    "gaussian_noise",
+    "motion_blur",
+    "fog",
+    "jpeg_compression"
+  ],
+  "confirmatory": [
+    "shot_noise",
+    "defocus_blur",
+    "frost",
+    "elastic_transform"
+  ],
+  "severities": [
+    1,
+    3,
+    5
+  ],
+  "conditions_per_group": 12,
+  "samples_per_condition": 10000,
+  "unique_test_originals": 10000,
+  "labels_unchanged": true,
+  "assets": [
+    {
+      "file": "docs/course/assets/cifar10c-overview-clean-id50089.png",
+      "sha256": "20f744920dd21021f680ab1c3ba251bf77a625a6ee99790c97b92f9d31d41164",
+      "source": "data/cifar-10-batches-py/test_batch",
+      "source_sha256": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "clean",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-clean-id50028.png",
+      "sha256": "fdbe1b926a071a9099c34890b6992209fd991a74ae2349e3a83958f826fe4ef9",
+      "source": "data/cifar-10-batches-py/test_batch",
+      "source_sha256": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+      "sample_index": 28,
+      "image_id": 50028,
+      "label": 9,
+      "condition": "clean",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-gaussian_noise-1-id50089.png",
+      "sha256": "75741083181da87a5b5b5e9839675ad6ce4cb0b43db5e98b1d00594f70fd9976",
+      "source": "data/cifar10-c/gaussian_noise-1.npy",
+      "source_sha256": "d440ac5766be5727808bc7d163016b9472c106d15f8b69900118bd02911ef28f",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "gaussian_noise-1",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-gaussian_noise-3-id50089.png",
+      "sha256": "12e9d95743b106bf856ae3a59244d519c806fb2e03ba296d5993e80e5c252f7c",
+      "source": "data/cifar10-c/gaussian_noise-3.npy",
+      "source_sha256": "788d8f63511425bc1e14cec4d0d2f2907707ce846c1496f3c0701d2ff4ff469c",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "gaussian_noise-3",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-gaussian_noise-3-id50028.png",
+      "sha256": "644a891155a150966c46c9fcde44791b0f03474e6a3408464f3c49669362d5d3",
+      "source": "data/cifar10-c/gaussian_noise-3.npy",
+      "source_sha256": "788d8f63511425bc1e14cec4d0d2f2907707ce846c1496f3c0701d2ff4ff469c",
+      "sample_index": 28,
+      "image_id": 50028,
+      "label": 9,
+      "condition": "gaussian_noise-3",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-gaussian_noise-5-id50089.png",
+      "sha256": "47e9415565a226df06a1f120372a644338f05b59d30df0c82e5857c555fcfcbc",
+      "source": "data/cifar10-c/gaussian_noise-5.npy",
+      "source_sha256": "d36f3998043e3b8d9f5444d27323a30e7469c7fb0f22068bc76fb94bf4aa1e15",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "gaussian_noise-5",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-motion_blur-3-id50089.png",
+      "sha256": "7bc56d3dae06a25fb88bc3d697179c0c52462d4ad85cbdbad3954bbd72dc4b53",
+      "source": "data/cifar10-c/motion_blur-3.npy",
+      "source_sha256": "986d9fb943489ed21ececa778cdda04dca2019c0d9442cc44cd64425469bdb53",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "motion_blur-3",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-fog-3-id50089.png",
+      "sha256": "e53c11210b515100e49bad43bb29214fae12079e1785a03683caa812ce6c1051",
+      "source": "data/cifar10-c/fog-3.npy",
+      "source_sha256": "9dede566ca16eb7358e59bc7d2a099b9816861b26fc5dd69981528821ca48d88",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "fog-3",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-jpeg_compression-3-id50089.png",
+      "sha256": "98e12027e2014950c348b14b38c2b0318fe7c446aa3d9959807997d0f6062dc8",
+      "source": "data/cifar10-c/jpeg_compression-3.npy",
+      "source_sha256": "8b7f28f392163b4daeabd1bad05157d09d8e0e871d52489e8f69e798d8cac23a",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "jpeg_compression-3",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-shot_noise-3-id50089.png",
+      "sha256": "c8f912f5da0d2f01707f6ef34b687a671b0e0f80ca8746549aec85b4e08c97b6",
+      "source": "data/cifar10-c-blind/shot_noise-3.npy",
+      "source_sha256": "50811af606c7d08806a662de2b52b05af1687a841eeff973a3cd8ce52b1847fe",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "shot_noise-3",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-defocus_blur-3-id50089.png",
+      "sha256": "4cb8372d224de66b8cfbef449e12ef11339799d354ec50d9081a4c658d2bfa2e",
+      "source": "data/cifar10-c-blind/defocus_blur-3.npy",
+      "source_sha256": "09d0d8199189658c0336a4e82336eea40497f799e20cbb72ca5a32d003420c93",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "defocus_blur-3",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-frost-3-id50089.png",
+      "sha256": "139af7cdef4dc717e6f6fd6ce660dacd6b4d614788762c6af694de87db140efc",
+      "source": "data/cifar10-c-blind/frost-3.npy",
+      "source_sha256": "1301babd09064e4fcb64f6b2d5385ed31c755072e2869490215795f1208ce387",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "frost-3",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    },
+    {
+      "file": "docs/course/assets/cifar10c-overview-elastic_transform-3-id50089.png",
+      "sha256": "c5dccd7c018be09d6e40b5dc8df43a28eb8b4311930543ff382382b81f9a6438",
+      "source": "data/cifar10-c-blind/elastic_transform-3.npy",
+      "source_sha256": "af2481b11573374d50885f6db7d28bc0700a7524e89ff75f1bedc0c3d524df1b",
+      "sample_index": 89,
+      "image_id": 50089,
+      "label": 9,
+      "condition": "elastic_transform-3",
+      "size": [
+        32,
+        32
+      ],
+      "pixels_exact": true
+    }
+  ],
+  "case_source": "outputs/course-materials/case-study-20261206.json",
+  "case_source_sha256": "a19e9f8e7b122a6a5cd326a8711500b01f52ce6607bc7e2f75850a1b597034a4",
+  "seed": 142,
+  "cases": [
+    {
+      "case": "Gaussian Noise 3 (Accuracy Recovery)",
+      "badge": "SURE-APR Corrects Prediction",
+      "sample_index": 89,
+      "image_id": 50089,
+      "true_label": "truck",
+      "msp_1x": {
+        "pred": "frog",
+        "msp": 0.9926517647822666,
+        "correct": false,
+        "risk_pct": 26.222622262226224
+      },
+      "orig_sure_1x": {
+        "pred": "frog",
+        "msp": 0.747279075733139,
+        "correct": false
+      },
+      "sure_apr_sirc_norm": {
+        "pred": "truck",
+        "msp": 0.9800857040986611,
+        "correct": true,
+        "sirc_risk": 0.041062822770113395,
+        "risk_pct": 15.541554155415541,
+        "decision_at_90_cov": "ACCEPT (@90%)"
+      }
+    },
+    {
+      "case": "Gaussian Noise 3 (Risk Rejection @90%)",
+      "badge": "SIRC-Norm Flags & Rejects Error",
+      "sample_index": 28,
+      "image_id": 50028,
+      "true_label": "truck",
+      "msp_1x": {
+        "pred": "frog",
+        "msp": 0.9645730910568215,
+        "correct": false,
+        "risk_pct": 42.38423842384238
+      },
+      "orig_sure_1x": {
+        "pred": "frog",
+        "msp": 0.5863963368054157,
+        "correct": false
+      },
+      "sure_apr_sirc_norm": {
+        "pred": "bird",
+        "msp": 0.3129195644273519,
+        "correct": false,
+        "sirc_risk": 1.9299614365586468,
+        "risk_pct": 96.07960796079608,
+        "decision_at_90_cov": "REJECT (@90%)"
+      }
+    }
+  ],
+  "baseline_predictions_rechecked_from_saved_probabilities": true,
+  "probability_rechecks": [
+    {
+      "method": "msp_1x",
+      "image_id": 50089,
+      "saved_probability": 0.9926425903946479,
+      "case_probability": 0.9926517647822666,
+      "difference_probability": -9.174387618715585e-06,
+      "displayed_one_decimal_percent_matches": true,
+      "exact_probability_matches": false
+    },
+    {
+      "method": "msp_1x",
+      "image_id": 50028,
+      "saved_probability": 0.9645792873026366,
+      "case_probability": 0.9645730910568215,
+      "difference_probability": 6.196245815104362e-06,
+      "displayed_one_decimal_percent_matches": true,
+      "exact_probability_matches": false
+    },
+    {
+      "method": "orig_sure_1x",
+      "image_id": 50089,
+      "saved_probability": 0.7471222630034298,
+      "case_probability": 0.747279075733139,
+      "difference_probability": -0.00015681272970924365,
+      "displayed_one_decimal_percent_matches": true,
+      "exact_probability_matches": false
+    },
+    {
+      "method": "orig_sure_1x",
+      "image_id": 50028,
+      "saved_probability": 0.5864859664471599,
+      "case_probability": 0.5863963368054157,
+      "difference_probability": 8.96296417441933e-05,
+      "displayed_one_decimal_percent_matches": true,
+      "exact_probability_matches": false
+    }
+  ],
+  "apr_predictions_source": "Previously verified course case artifact; no new model inference.",
+  "dataset_reference": "https://github.com/hendrycks/robustness",
+  "dataset_download": "https://zenodo.org/records/2535967",
+  "model_evaluation_rerun": false,
+  "training_rerun": false
+}

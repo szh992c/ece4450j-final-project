@@ -17,5 +17,8 @@
 | [results-explained.json](results-explained.json) | 本次从保存预测独立复算的结果、保留比例曲线及原配对区间 |
 | [results-explained-manifest.json](results-explained-manifest.json) | 两张新解释图与复算数据的来源摘要 |
 | [cifar10n-appendix-verification.json](cifar10n-appendix-verification.json) | Round 29 课程附录核验：19 页 PPT 原生渲染、16 页像素一致、A8 可编辑表及 12 页报告；统计由提交检查独立复算，未重跑模型 |
+| [cifar10c-overview-evidence.json](cifar10c-overview-evidence.json) | 当前第 2／8 页和 A9 的官方图片像素、8 类扰动／3 档强度、两例标签与预测来源；旧记录概率的小幅差异保留，一位小数展示一致 |
+| [cifar10c-overview-verification.json](cifar10c-overview-verification.json) | 前一版 20 页课件与隐藏状态、16 页像素一致、13 张数据图片来源及讲稿备注核验 |
+| [rq-cifar-transition-verification.json](rq-cifar-transition-verification.json) | 当前第 2 页 RQ → CIFAR-10 训练／干净 Val 选模和标定 → CIFAR-10-C 仅测试的核验记录，以及其余 19 页一致性 |
 
 三模型对照使用此前已查看的测试数据，不构成新的独立确认。仓库没有完整冻结缓存，独立回放保存结果需另取得复现包。JSON中的本机路径保留原记录含义，不能直接作为其他机器上的可用路径。

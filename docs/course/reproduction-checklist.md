@@ -84,14 +84,14 @@ python -u -m scripts.audit_blind_round27
 
 ## 4. Build the English submission PDFs and slides
 
-Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. The current report includes the separately retrained CIFAR-10N Worst extension in Appendix A (pages 11–12). The current deck has 19 slides: 11 main and eight hidden appendix slides. Its latest revision uses a PPT Master native round trip to edit the dataset-scope statement and navigation, and append A8; the other 16 pages retain source slide content. The JavaScript builder can also read the current 19-slide source and preserve A8 while rebuilding the main slides. Use fresh output paths for each build. Compare rendered figures, tables, text and notes with the sources before replacing indexed files.
+Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. The current report includes the separately retrained CIFAR-10N Worst extension in Appendix A (pages 11–12). The current deck has 20 slides: 11 main and nine hidden appendix slides. The overview revision added official CIFAR-10-C images to slides 2/8/A9. The latest revision edits only slide 2 to state the RQ first and explicitly distinguish clean CIFAR-10 training, clean CIFAR-10 validation for selection/calibration, and CIFAR-10-C testing; the other 19 pages retain their rendered content. A8 retains the separate CIFAR-10N comparison. The JavaScript builder can read the current 20-slide source, preserve slides 2/8/A8/A9 and rebuild the remaining main slides. Use fresh output paths for each build. Compare rendered figures, tables, text and notes with the sources before replacing indexed files.
 
 ```powershell
 python -B -m scripts.build_course_pdfs --output outputs/course-pdf-rebuild --sources final-report ai-use-statement individual-contributions baseline-checkpoint
 $runtimeRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Get-Command pdftoppm).Source))))
 & "$runtimeRoot/node/bin/node.exe" --check scripts/build_round27_english_presentation.mjs
 & "$runtimeRoot/node/bin/node.exe" scripts/build_round27_english_presentation.mjs --runtime-root $runtimeRoot --output outputs/course-ppt-rebuild/presentation-final.pptx
-python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 19
+python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 20
 ```
 
 The runtime-root command assumes the bundled Poppler layout `dependencies/native/poppler/Library/bin/pdftoppm.exe`. If using a separate Poppler installation, supply the actual bundled `dependencies` directory as `--runtime-root`. The historical Python builder remains available for older revisions; current speaker notes come from the Markdown script.
@@ -114,3 +114,34 @@ python -B -m scripts.build_course_pdfs --output outputs/course-appendix-pdf --so
 ```
 
 The saved [Round 29 result](../experiments/round29/evidence/cifar10n-test-results.json) and [independent audit](../experiments/round29/evidence/cifar10n-independent-audit.json) record six models, 60,000 official clean-test predictions and a paired t interval across seeds 142/242. The [experiment results](../experiments/round29/cifar10n-results.md) link per-class metrics, confusion matrices and training curves. Full checkpoint/prediction replay requires the runtime directory `outputs/experiments/round29/run-v5-speed`; its commands are in [the Round 29 runner README](../../scripts/rounds/round29/README.md). Animal remains pending. No new training, model selection or test evaluation is part of course-material rebuilding.
+
+### Rebuild the CIFAR-10-C overview and visual conditions
+
+This revision uses the 19-slide source from Git commit `b551012`. The tracked 32×32 PNGs and [evidence](data/cifar10c-overview-evidence.json) allow material rebuilding without downloading data or running models. The [builder](../../scripts/add_cifar10c_presentation_overview.py) checks source PNG hashes, adds the two main-page revisions and A9, and updates slide 2's script. Omit `--use-saved-evidence` only when the official local arrays, source manifests and earlier case/decision records are present and pixel extraction is required. The historical and confirmatory sets are four types each, at severities 1/3/5; this is not evaluation on the whole corruption benchmark.
+
+```powershell
+$pptSkill = 'C:/Users/ld/.codex/skills/ppt-master'
+python -c "from pathlib import Path; import subprocess; p=Path('outputs/course-overview-source/presentation-final.pptx'); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(subprocess.check_output(['git','show','b551012:docs/course/deliverables/presentation-final.pptx']))"
+python "$pptSkill/scripts/pptx_to_svg.py" outputs/course-overview-source/presentation-final.pptx -o outputs/course-overview-rebuild --inheritance-mode both --roundtrip
+python -B -m scripts.add_cifar10c_presentation_overview --workspace outputs/course-overview-rebuild --use-saved-evidence
+python "$pptSkill/scripts/svg_authoring_view.py" outputs/course-overview-rebuild/authoring-svg-flat --refresh-summary
+python "$pptSkill/scripts/svg_quality_checker.py" outputs/course-overview-rebuild --roundtrip --json
+python "$pptSkill/scripts/svg_to_pptx.py" outputs/course-overview-rebuild --roundtrip --native-charts-and-tables --primary-language en-US
+python -B -m scripts.render_presentation_native --input <exported-pptx> --output outputs/course-overview-render --slides 20
+```
+
+Slide 8's baseline predicted classes and one-decimal confidence values were rechecked from the saved Round 16 probabilities; small raw-probability differences from the earlier case artifact are retained in the evidence rather than claimed as exact agreement. APR predictions and rejection values retain that earlier course case source; this revision performs no model inference. Cases are descriptive and do not isolate M2's contribution or establish a causal augmentation mechanism.
+
+### Revise only the RQ and CIFAR training/test transition
+
+Import the current 20-slide deck into a fresh native round trip. The same builder can update only slide 2 and its notes; this mode preserves the existing roster and avoids appending A9 again. It reuses the tracked official images and performs no model training or evaluation. The [current verification](data/rq-cifar-transition-verification.json) records the rendered comparison and unchanged source pages.
+
+```powershell
+$pptSkill = 'C:/Users/ld/.codex/skills/ppt-master'
+python "$pptSkill/scripts/pptx_to_svg.py" docs/course/deliverables/presentation-final.pptx -o outputs/course-rq-rebuild --inheritance-mode both --roundtrip
+python -B -m scripts.add_cifar10c_presentation_overview --workspace outputs/course-rq-rebuild --use-saved-evidence --rq-page-only
+python "$pptSkill/scripts/svg_authoring_view.py" outputs/course-rq-rebuild/authoring-svg-flat --refresh-summary
+python "$pptSkill/scripts/svg_quality_checker.py" outputs/course-rq-rebuild --roundtrip --json
+python "$pptSkill/scripts/svg_to_pptx.py" outputs/course-rq-rebuild --roundtrip --native-charts-and-tables --primary-language en-US
+python -B -m scripts.render_presentation_native --input <exported-pptx> --output outputs/course-rq-render --slides 20
+```

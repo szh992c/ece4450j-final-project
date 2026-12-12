@@ -80,25 +80,65 @@ def verify_round29_appendix(manifest):
     spoken = re.findall(r'^> (.+)$', script.split('## Final spoken script')[1].split('## Q&A preparation')[0], re.M)
     check(len(spoken) == 11, 'Current presentation must retain 11 spoken paragraphs.')
     drawing_ns = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
+    slide_count = next(item['pages'] for item in manifest['files'] if item['file'] == 'presentation-final.pptx')
     with zipfile.ZipFile(ROOT / 'docs/course/deliverables/presentation-final.pptx') as package:
-        slides = [ET.fromstring(package.read(f'ppt/slides/slide{i}.xml')) for i in range(1, 20)]
-        check([i for i, slide in enumerate(slides, 1) if slide.get('show', '1') == '0'] == list(range(12, 20)),
-              'A1–A8 must be hidden, while all 11 main slides remain visible.')
-        text = ' '.join(slides[-1].itertext())
+        slides = [ET.fromstring(package.read(f'ppt/slides/slide{i}.xml')) for i in range(1, slide_count+1)]
+        check([i for i, slide in enumerate(slides, 1) if slide.get('show', '1') == '0'] == list(range(12, slide_count+1)),
+              'All appendix pages must be hidden, while all 11 main slides remain visible.')
+        text = ' '.join(slides[18].itertext())
         for value in ('APPENDIX A8', '84.160', '82.140', '+2.02', '-0.013', '+4.053', 'Crosses zero'):
             check(value in text, f'A8 is missing the verified result or limit: {value}')
-        check(len(slides[-1].findall('.//a:tbl', drawing_ns)) == 1, 'A8 results must be an editable native table.')
+        check(len(slides[18].findall('.//a:tbl', drawing_ns)) == 1, 'A8 results must be an editable native table.')
         for index, paragraph in enumerate(spoken, 1):
             relations = ET.fromstring(package.read(f'ppt/slides/_rels/slide{index}.xml.rels'))
             target = next(rel.get('Target') for rel in relations if rel.get('Type', '').endswith('/notesSlide'))
             note = ET.fromstring(package.read(posixpath.normpath(posixpath.join('ppt/slides', target))))
             note_text = ' '.join(t.text or '' for t in note.findall('.//a:t', drawing_ns))
             check(paragraph in note_text, f'Slide {index} notes differ from the current spoken script.')
-    for name, count in (('final-report.pdf', 12), ('presentation.pdf', 19), ('presentation-final.pptx', 19)):
+    for name, count in (('final-report.pdf', 12), ('presentation.pdf', slide_count), ('presentation-final.pptx', slide_count)):
         entry = next(item for item in manifest['files'] if item['file'] == name)
         check(entry['pages'] == count, f'Current appendix page count differs for {name}.')
     return {'models': 6, 'prediction_records_in_saved_audit': 60000,
             'statistics_recomputed': True, 'native_table_and_notes_checked': True}
+
+
+def verify_cifar10c_overview(manifest):
+    evidence_path = ROOT / 'docs/course/data/cifar10c-overview-evidence.json'
+    evidence = read_json(evidence_path)
+    historical = {domain.rsplit('-', 1)[0] for domain in DOMAINS if domain != 'cifar-clean'}
+    blind = read_json(EVIDENCE / 'phase2-blind-summary.json')
+    check(set(evidence['historical']) == historical, 'Overview historical corruption set differs.')
+    check(set(evidence['confirmatory']) == set(blind['corruptions']), 'Overview confirmatory set differs.')
+    check(evidence['severities'] == [1, 3, 5] and evidence['conditions_per_group'] == 12,
+          'Overview must show the actual selected severities and condition count.')
+    check(evidence['labels_unchanged'] and evidence['samples_per_condition'] == 10000,
+          'Overview image-label relationship or denominator differs.')
+    for asset in evidence['assets']:
+        check(sha256(ROOT/asset['file']) == asset['sha256'] and asset['pixels_exact'],
+              f'Overview source image binding differs: {asset["file"]}')
+    with zipfile.ZipFile(ROOT/'docs/course/deliverables/presentation-final.pptx') as package:
+        ns = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
+              'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
+        for index, count in ((2, 5), (8, 4), (20, 12)):
+            slide = ET.fromstring(package.read(f'ppt/slides/slide{index}.xml'))
+            check(len(slide.findall('.//p:pic', ns)) == count, f'Slide {index} dataset images differ.')
+        a9 = ' '.join(ET.fromstring(package.read('ppt/slides/slide20.xml')).itertext())
+        for term in ('APPENDIX A9', 'Historical / development', 'Confirmatory / after freeze',
+                     'Gaussian noise', 'Motion blur', 'Fog', 'JPEG compression', 'Shot noise',
+                     'Defocus blur', 'Frost', 'Elastic transform', 'Gaussian 1', 'Gaussian 3', 'Gaussian 5'):
+            check(term in a9, f'A9 is missing a dataset condition or explanation: {term}')
+        slide2 = ' '.join(ET.fromstring(package.read('ppt/slides/slide2.xml')).itertext())
+        check('Labels stay unchanged' in slide2 and '12 conditions' in slide2,
+              'Main dataset page must explain unchanged labels and selected groups.')
+        for term in ('Research question:', 'Can one model identify unreliable predictions under corruption',
+                     'as well as a three-member ensemble, using one forward pass?',
+                     'TRAIN: clean CIFAR-10', 'TEST ONLY: CIFAR-10-C',
+                     'Clean Val selects checkpoints and calibrates scores'):
+            check(term in slide2, f'Slide 2 must state the RQ and training/test boundary: {term}')
+        check(slide2.index('Can one model') < slide2.index('TRAIN: clean CIFAR-10'),
+              'Slide 2 must introduce the research question before the dataset protocol.')
+    return {'source_images_checked': len(evidence['assets']), 'selected_conditions_checked': 24,
+            'main_and_appendix_images_checked': True}
 
 
 def main():
@@ -231,6 +271,7 @@ def main():
                          f'round28/{grp}/{method}/{metric}')
 
     round29 = verify_round29_appendix(manifest)
+    overview = verify_cifar10c_overview(manifest)
     print(json.dumps({
         'status': 'passed',
         'deliverable_digests_checked': len(files),
@@ -243,6 +284,7 @@ def main():
         'blind_conditions': len(blind_domains),
         'saved_audit_bindings_checked': True,
         'round29_appendix': round29,
+        'cifar10c_overview': overview,
         'model_evaluation_rerun': False,
         'timing_requests_reaggregated': False,
     }, indent=2))

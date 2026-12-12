@@ -242,3 +242,10 @@
 - GPT-6、思考强度未提供、harness codex | 2026-12-12 18:15 +08:00 | 将 CIFAR-10N 六模型结果写入英文报告 Appendix A 与隐藏 PPT A8，同步 PDF、讲稿、清单和复现构建（docs/course、scripts）；修正核验器备注关系定位后，统计复算、19 页原生渲染、16 页像素一致、98 处链接与提交检查通过，配对区间跨零，未训练或重跑模型评测。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-12 18:22 +08:00 | 按要求上传 GitHub，整理 Round 29 与课程附录发布，改为 Git 历史提取旧课件并保留证据原始字节（docs/guides、docs/course、.gitattributes）；25 项测试、交付统计、旧课件及暂存证据字节、链接检查通过。
+
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 21:25 +08:00 | 在 PPT 第 2／8 页及隐藏 A9 增加 CIFAR-10-C 官方图片、24 条件分组和错误案例，同步 715 词讲稿、PDF、构建与清单（docs/course、scripts）；20 页原生渲染、13 图像素、16 页一致、94 处链接及提交检查通过，保留概率微差，未训练或新增模型评测。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 21:42 +08:00 | 重写 PPT 第 2 页 RQ 并明确 CIFAR-10 训练／干净 Val 选模标定、CIFAR-10-C 仅测试，同步讲稿、PDF、构建与核验（docs/course、scripts）；修复重复构建残留后，20 页原生渲染、其余 19 页像素／XML 一致、提交及 77 处链接检查通过，未训练或新增模型评测。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 21:46 +08:00 | 按授权整理 GitHub 课件发布范围，更新上传说明并显式暂存 RQ、CIFAR 训练／测试说明、官方图片及 PPT/PDF（docs/course、docs/guides/github.md、scripts）；30 个暂存文件、8 份交付哈希、13 图来源及 113 处链接核验通过，排除正在执行的 Round 27 消融改动，按授权提交推送。

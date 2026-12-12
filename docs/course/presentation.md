@@ -1,6 +1,6 @@
 # IntroML Final Project Presentation (English)
 
-Updated: 2026-12-12 | 11 main slides + 8 hidden Q&A slides | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`)
+Updated: 2026-12-12 | 11 main slides + 9 hidden Q&A slides | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`)
 
 [PowerPoint](deliverables/presentation-final.pptx) · [Slide PDF](deliverables/presentation.pdf)
 
@@ -8,7 +8,7 @@ Updated: 2026-12-12 | 11 main slides + 8 hidden Q&A slides | Team: Lin Duo (`524
 
 英文引用段落为最终口播正文，也是 PowerPoint 主讲备注的唯一正文来源。中文提示、来源和问答不计入口播字数。已按 humanizer 流程删去夸张评价、重复报数和模板化过渡，保留已核验结论及必要边界。
 
-正文按空白分词为 716 词（Part I 326，Part II 390），按 130 词/分钟估算纯口播约 5 分 30 秒。第 4 页为 61 词，纯口播约 28 秒，连同指图按 40 秒安排。数字、缩写的实际读法会影响用时，估算不是实测。课程要求 7 分钟展示、3 分钟问答；下表包含停顿、指图和交接，计划在 6:40 收束，留 20 秒余量。完整排练后请在 [rehearsal log](rehearsal-log.md) 记录真实用时。
+正文按空白分词为 726 词（Part I 336，Part II 390），按 130 词/分钟估算纯口播约 5 分 35 秒。第 4 页为 61 词，纯口播约 28 秒，连同指图按 40 秒安排。数字、缩写的实际读法会影响用时，估算不是实测。课程要求 7 分钟展示、3 分钟问答；下表包含停顿、指图和交接，计划在 6:40 收束，留 20 秒余量。完整排练后请在 [rehearsal log](rehearsal-log.md) 记录真实用时。
 
 | Slide | 主题 | 主讲人 | 目标时段 | 秒数 |
 | --- | --- | --- | --- | ---: |
@@ -34,9 +34,9 @@ Updated: 2026-12-12 | 11 main slides + 8 hidden Q&A slides | Team: Lin Duo (`524
 
 ### Slide 2 | Task, metrics and protocol
 
-提示：解释 risk@90；明确历史条件参与开发，未曝光条件用于确认验证。
+提示：先完整读出 RQ：单模型能否在一次前向内，像三模型集成一样识别受扰图片的不可靠预测；再明确 CIFAR-10 用于训练、干净 CIFAR-10 Val 用于选模和标定，CIFAR-10-C 仅用于 TEST。指同一卡车的同标签受扰视图引出数据；两组各 12 条件，详细图示见 A9。
 
-> Accuracy alone misses confident mistakes. Under Gaussian Noise 3, almost half of the plain model's predictions above 95 percent confidence are wrong. We evaluate risk at 90 percent coverage: the error rate among the 90 percent lowest-risk predictions. Error AUROC measures ranking, and ECE measures calibration. Models train on clean CIFAR-10; checkpoints and scoring parameters use clean validation. Historical corruptions guided development. We then froze the models and tested 12 previously unseen conditions without further tuning.
+> Our question is whether one model can identify unreliable predictions under corruption as well as a three-member ensemble, using one forward pass. We train on clean CIFAR-10 and use clean CIFAR-10 validation to select checkpoints and calibrate scoring. CIFAR-10-C is used only for testing: it corrupts the same ten thousand test images while keeping labels unchanged. We evaluate four historical and four later confirmatory corruption types at severities one, three and five. We measure classification accuracy, errors among the accepted ninety percent, error ranking and calibration.
 
 ### Slide 3 | Baselines and SURE architecture
 
@@ -70,7 +70,7 @@ Updated: 2026-12-12 | 11 main slides + 8 hidden Q&A slides | Team: Lin Duo (`524
 
 ### Slide 8 | Image cases
 
-提示：只指两张 Gaussian Noise 图片；组合方法的拒答不能单独归因为 M2。
+提示：先指两张卡车的干净／Gaussian Noise 3 对照，再读真实类别 truck 与错误预测 frog／bird；区分被改正的分类与仍错误但被拒答的分类。图为描述性案例，不能代表全部图片；组合拒答不能单独归因为 M2。
 
 > These are real test images from seed 142. For the first truck, the plain model confidently predicts frog, and SURE also gets it wrong. Clean-APR predicts truck correctly at 98 percent confidence. For the second truck, our combined method is still wrong, but ranks it in the highest-risk four percent, so it is rejected at 90 percent coverage. This shows a remaining error that the combined score flags; the ablation establishes SIRC-Norm's separate contribution.
 
@@ -94,10 +94,11 @@ Updated: 2026-12-12 | 11 main slides + 8 hidden Q&A slides | Team: Lin Duo (`524
 
 ## Q&A preparation
 
-每位成员都应能解释完整流程，并以本人真实技术产物说明贡献。以下不属于 7 分钟正文。第 12–19 页在正常放映时隐藏，PDF 保留全部 19 页；A8 为 Round 29 标签噪声扩展。
+每位成员都应能解释完整流程，并以本人真实技术产物说明贡献。以下不属于 7 分钟正文。第 12–20 页在正常放映时隐藏，PDF 保留全部 20 页；A8 为 Round 29 标签噪声扩展，A9 为 CIFAR-10-C 数据、条件和错误说明。
 
 | 问题 / 跳转 | 建议英文回答 |
 | --- | --- |
+| CIFAR-10-C 与选用集合是什么？Slide 2 / A9 | CIFAR-10-C applies image corruptions to the same 10,000 test originals and keeps class labels unchanged. We use four historical development types and four later confirmatory types, each at severities 1, 3 and 5. Each group has 12 conditions, with repeated originals, not 120,000 independent images. A classification error means the predicted class differs from the original label; corruption is not a label error. CIFAR-10N instead changes training labels. |
 | SURE 的 loss 怎么设计？Slide 3 / A5 | The loss is clean cross-entropy plus 0.5 times RegMixup cross-entropy and 0.5 times correctness ranking loss. RegMixup uses soft targets with a mixing coefficient sampled from Beta(10,10). CRL aligns maximum-softmax confidence with normalized historical training correctness. The cosine classifier defines the logits, SAM optimizes the loss in a weight neighborhood, and SWA averages weights. |
 | Clean-APR 是额外增加一项完整 loss 吗？Slide 5 / A5 | It replaces half the existing auxiliary batch. The auxiliary loss is the sample-weighted mean of soft-label RegMixup cross-entropy and source-hard-label APR cross-entropy. On an even batch, each contributes half of that auxiliary mean, which retains the outer 0.5 weight. Clean cross-entropy and the 0.5 CRL term remain. SIRC-Norm changes inference risk scores only. |
 | 为什么不补 Animal-10N／Food-101N？Slide 10 / A5 | SURE uses these datasets to study learning with noisy training labels. Their classes differ from CIFAR-10, so our frozen CIFAR-10 classifier cannot reproduce those experiments. Appendix A8 reports a separately retrained two-seed CIFAR-10N comparison. Its paired interval crosses zero. Animal-10N and Food-101N remain untested; cross-dataset claims require dataset-specific training and matched baselines. |
@@ -129,3 +130,5 @@ Updated: 2026-12-12 | 11 main slides + 8 hidden Q&A slides | Team: Lin Duo (`524
 - 构建：[Builder](../../scripts/build_round27_english_presentation.mjs) 从本讲稿生成主讲备注并读取封存指标。环境和命令见 [reproduction checklist](reproduction-checklist.md#4-build-the-english-submission-pdfs-and-slides)。
 
 - A8：[Round 29 结果](../experiments/round29/cifar10n-results.md)与[独立复核](../experiments/round29/evidence/cifar10n-independent-audit.json)。六模型均已冻结后测试，均值与样本标准差按两种子计算，配对 t 区间跨零；Animal 尚未完成。使用 [附录构建器](../../scripts/append_cifar10n_course_results.py) 对原生 PPT 导入工作区追加，命令见复现清单。
+
+- CIFAR-10-C 数据说明：第 2 页为主讲概览，第 8 页为两组真实标签／预测案例，A9 为全部 8 类及强度对照。图片从官方落盘数组按原索引提取，未重新生成扰动；[像素与案例证据](data/cifar10c-overview-evidence.json)记录来源哈希。使用 [原生编辑构建器](../../scripts/add_cifar10c_presentation_overview.py) 复现，未训练或新增模型评测。

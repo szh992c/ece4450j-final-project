@@ -2,6 +2,8 @@
 
 项目仓库：[szh992c/ece4450j-final-project](https://github.com/szh992c/ece4450j-final-project)，当前分支`main`，远端`origin`为`https://github.com/szh992c/ece4450j-final-project.git`。团队：Duo Lin（524370910195）、Ziheng Shao（524370910255）。用户本次授权上传当前项目；代码、文档与小型证据一起提交，实验数据／模型／ZIP留在本地。
 
+2026-12-12 课件后续发布：更新为 20 页（11 页主讲、9 页隐藏附录），第 2 页先提出单模型受扰预测可靠性的 RQ，再明确干净 CIFAR-10 用于训练、干净 CIFAR-10 Val 用于选模与标定、CIFAR-10-C 仅用于测试。第 8 页与 A9 保留官方图片、两组各 12 条件及错误案例，A8 保留独立 CIFAR-10N 扩展。本次随 Git 上传 PPTX／PDF、讲稿、13 张小型图片、构建工具与[核验记录](../course/data/rq-cifar-transition-verification.json)；Round 27 正在执行的比例／权重消融代码和记录留在本地。20 页原生渲染、其余 19 页像素及 XML 一致性、提交统计核验通过，未新增模型训练或测试。
+
 2026-12-12 发布范围：Round 29 标签噪声入口、等价速度优化与恢复检查、CIFAR-10N 六模型结果及独立核验、Round 27 APR 比例／权重预实验计划，以及课程英文报告 Appendix A 和 PPT 隐藏 A8。课程成品为 12 页报告、19 页课件（11 页主讲）；APR 平均增益 +2.02 pp，配对区间跨零，Animal 尚未完成。源代码、测试、紧凑结果和 PDF／PPTX 随 Git 上传；逐图预测、权重和数据仍按原路径保留本地。[课程交付](../course/README.md) · [CIFAR 结果](../experiments/round29/cifar10n-results.md)。附录重建可从 Git 历史提取旧课件，不依赖未上传的本机归档。
 
 第十六轮 SURE 五种子历史比较已完成并发布。新增代码、固定计划、三份紧凑证据表和实验登记通过 Git 保存，完整预测、训练曲线、权重与计时请求位于本地 `outputs/experiments/round16/`。[结果与证据](../experiments/round16/README.md)

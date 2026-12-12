@@ -1,0 +1,75 @@
+{
+  "pass": true,
+  "dataset": "cifar10n",
+  "models": 6,
+  "prediction_rows": 60000,
+  "per_model": [
+    {
+      "method": "ce",
+      "seed": 142,
+      "correct": 7621,
+      "samples": 10000,
+      "accuracy_pct": 76.21,
+      "csv_sha256": "a64cf0d84a3b450a7c59ecc98a4f83db7c73eb0e2680774895e70684e127cd91"
+    },
+    {
+      "method": "ce",
+      "seed": 242,
+      "correct": 7702,
+      "samples": 10000,
+      "accuracy_pct": 77.02,
+      "csv_sha256": "f934f50811b40a8895c2630a8c9163298a0f164bd62b363451ff14d783830a75"
+    },
+    {
+      "method": "sure",
+      "seed": 142,
+      "correct": 8222,
+      "samples": 10000,
+      "accuracy_pct": 82.22,
+      "csv_sha256": "5c40a3601d71857869bf52be32758adbac7ccd133f8c87b1af1377b6a6ea6c7f"
+    },
+    {
+      "method": "sure",
+      "seed": 242,
+      "correct": 8206,
+      "samples": 10000,
+      "accuracy_pct": 82.06,
+      "csv_sha256": "1df9d33b3e86593fda99da6548db3a2cf67e13bf77efbf569035ad90de91bd44"
+    },
+    {
+      "method": "sure_apr",
+      "seed": 142,
+      "correct": 8440,
+      "samples": 10000,
+      "accuracy_pct": 84.39999999999999,
+      "csv_sha256": "04cca579b54b27fb70e192c0659e9fd865fc3ab3336e65e2d087c3b03b9f31cc"
+    },
+    {
+      "method": "sure_apr",
+      "seed": 242,
+      "correct": 8392,
+      "samples": 10000,
+      "accuracy_pct": 83.91999999999999,
+      "csv_sha256": "2780f7f90bbdc590b5afd2caf4edb9f02df4b9696bacf644b0995f3131b5119d"
+    }
+  ],
+  "original_official_test_images_and_labels_exact": true,
+  "confusion_and_per_class_verified": true,
+  "validation_replay_exact_all_six": true,
+  "training_costs_recomputed_from_curves": true,
+  "batch128_and_noise_recipe_verified": true,
+  "artifact_hashes_verified": 27,
+  "differences_pp": [
+    2.1799999999999926,
+    1.8599999999999852
+  ],
+  "mean_difference_pp": 2.019999999999989,
+  "sample_std_difference_pp": 0.22627416997970043,
+  "t_critical_df1": 12.706204736174694,
+  "paired_t_95_ci_pp": [
+    -0.012992757788008902,
+    4.052992757787987
+  ],
+  "audit_script_sha256": "168cd2b98aca3cf729b501cde45e4ae7e72880a889cec230b287149215f6ac27",
+  "report_sha256": "61f7f51d55f20de4a32e461a6e70f173916f8d8ab8980df8730d2eeab84140d7"
+}

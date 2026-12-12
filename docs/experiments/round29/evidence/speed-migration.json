@@ -1,0 +1,85 @@
+{
+  "schema": "round29-verified-migration-v1",
+  "recorded_at": "2026-12-12T09:50:34.975556+08:00",
+  "seeds": [
+    142,
+    242
+  ],
+  "excluded_seed": 342,
+  "excluded_legacy_files_preserved": true,
+  "test_evaluated": false,
+  "records": [
+    {
+      "method": "ce",
+      "seed": 142,
+      "epoch": 200,
+      "source": "D:\\ece4450j-final-project\\outputs\\experiments\\round29\\run-v4\\training\\cifar10n\\ce-142",
+      "source_resume_sha256": "4f0723a3232d157a7198bce265c403fa3c2e05c90f90e812a99f3d2e59f5b3f5",
+      "source_best_sha256": "3a641e14598a63bf33bcf7bebff476d1f6a73d2670ab26c0c08be33264838df9",
+      "source_config_sha256": "3b7021ce22b016f7193110624ff997933d85f4d99afc3a100b11bda1184fb63a",
+      "destination_resume_sha256": "5654a47af2bc36103b49c366824230e569e4b78e3f58db4e61ce53878f115273",
+      "semantic_config_unchanged": true,
+      "model_optimizer_swa_crl_rng_unchanged": true,
+      "verification_sha256": "42a8974ce249771b152221b822fee387e007ce5c4d15a644836267853b06689b",
+      "formal_verification_sha256": "ae31081175fcde4c7972f9ce5f187ad08c47d673a8c096479aa4caa3ed65139c"
+    },
+    {
+      "method": "ce",
+      "seed": 242,
+      "epoch": 200,
+      "source": "D:\\ece4450j-final-project\\outputs\\experiments\\round29\\run-v4\\training\\cifar10n\\ce-242",
+      "source_resume_sha256": "eeb86892b9d82a4a099a7fddb3a18632e0b2af73f32e39201f96ea3dcee92f26",
+      "source_best_sha256": "4fbb92b7159ac758407312b221012497228d6b32f8cb2f968e250d34eb34daf2",
+      "source_config_sha256": "ae0f6ce78794ed1a78bffdd28a091ca62186c18a4f2c383b47b9fa7de6b57ee3",
+      "destination_resume_sha256": "e630926e7c5105e09623129822ac839af676f19924ae951e6424d3b28df6e38b",
+      "semantic_config_unchanged": true,
+      "model_optimizer_swa_crl_rng_unchanged": true,
+      "verification_sha256": "42a8974ce249771b152221b822fee387e007ce5c4d15a644836267853b06689b",
+      "formal_verification_sha256": "ae31081175fcde4c7972f9ce5f187ad08c47d673a8c096479aa4caa3ed65139c"
+    },
+    {
+      "method": "sure",
+      "seed": 142,
+      "epoch": 200,
+      "source": "D:\\ece4450j-final-project\\outputs\\experiments\\round29\\run-v4\\training\\cifar10n\\sure-142",
+      "source_resume_sha256": "80676aea03bf8b1808a2e9bb8dda4b63cf266b3df16ffd3cb38482877d3cdea1",
+      "source_best_sha256": "820769222b7105f6d3dd69b1b96accb20f1697d0a451396b1f1979c1f899a479",
+      "source_config_sha256": "f886ea991176dd5f8a26e102e5ef49d26388d739d63863a39d785f390faac9f6",
+      "destination_resume_sha256": "1b66442d081b421f28255accdcab09ce3a1801c26b5834001ea6aec9f31c3a4a",
+      "semantic_config_unchanged": true,
+      "model_optimizer_swa_crl_rng_unchanged": true,
+      "verification_sha256": "42a8974ce249771b152221b822fee387e007ce5c4d15a644836267853b06689b",
+      "formal_verification_sha256": "ae31081175fcde4c7972f9ce5f187ad08c47d673a8c096479aa4caa3ed65139c"
+    },
+    {
+      "method": "sure",
+      "seed": 242,
+      "epoch": 66,
+      "source": "D:\\ece4450j-final-project\\outputs\\experiments\\round29\\run-v4\\training\\cifar10n\\sure-242",
+      "source_resume_sha256": "dfcdc0db22e11e2c679cdda6473f637d0c37fd4b4dc076322274c73de516a846",
+      "source_best_sha256": "9480f6c83479f0ed41e80e59400a11df15401784f94c690a6198c1a6c8fca614",
+      "source_config_sha256": "4bddad567086dad81ab27041565da80b21c30e8c5e02fa144ed6c7981a16316b",
+      "destination_resume_sha256": "63a203097f795353d8ae1b13fcd88e5c777bf3139bde8b840d7126190f709b90",
+      "semantic_config_unchanged": true,
+      "model_optimizer_swa_crl_rng_unchanged": true,
+      "verification_sha256": "42a8974ce249771b152221b822fee387e007ce5c4d15a644836267853b06689b",
+      "formal_verification_sha256": "ae31081175fcde4c7972f9ce5f187ad08c47d673a8c096479aa4caa3ed65139c"
+    }
+  ],
+  "current_source_sha256": {
+    "src/models.py": "f046198e42745a255d0acb9e9a2be19769082532e2502f80ce81088ee3f8c3fd",
+    "src/round29_data.py": "82792a94876858a347e96b9f94b9e6b92010b9b3f0bcacf8aff0994c4f845176",
+    "src/round29_training.py": "6d2e7821a94018ed8bf68e3366ca857544d059e79cb9a97b69604059654ce52d",
+    "src/sure_training.py": "f8017747f6be909483a928148c85b83c83bf332068a30ec528a55072c1d44b46",
+    "src/round27_mechanisms.py": "efcfc1e1edb1dc9876fb6c2fd85a8015dccf776dbcd7583e47c5d929a886f9a3",
+    "src/deep_ensemble.py": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e",
+    "src/cinic_confirmation.py": "5747244f5f24318abdfbe5b441b11d3ff13fedfc547a0eae5d1470df160a16c1",
+    "src/round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+    "src/round29_evaluation.py": "f80b77160bf8e1ed011104d39970ed6526d6eb2bc63f25a79f6b7ffbcdda56da",
+    "src/round15_execution.py": "316b9c5fb65eeb788907b55e0cba5141920b6a4b295b87ef7f5ac833377e44c2",
+    "scripts/rounds/round29/run_noise_round29.py": "53b137c1cb3d8e3dd75d26b1345d4d1d6c80494089fcd646aa4c2a1f7caf8b69",
+    "scripts/rounds/round29/verify_training_speed.py": "387c276874b014f22fd6668ec08921e5145ef37bf2e562945efe1b1c0fbf2e14",
+    "scripts/rounds/round29/migrate_verified_training.py": "8f5b0e6854d73bd89949d40e7e38762b0503d9a362b5ba73b227bc59c40b3cd6",
+    "docs/experiments/round29/plan.md": "3e6e8df0a8e5df78636571a4ac17e70602a6cb9bb395a36f1d249b83ee0c1c59"
+  }
+}

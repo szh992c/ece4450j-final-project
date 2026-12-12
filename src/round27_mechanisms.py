@@ -13,23 +13,30 @@ from .models import build_classifier
 # ---------------------------------------------------------------------------
 
 def clean_apr_mix(images: torch.Tensor, generator: torch.Generator | None = None,
-                  partner_images: torch.Tensor | None = None) -> torch.Tensor:
+                  partner_images: torch.Tensor | None = None,
+                  mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5)) -> torch.Tensor:
     """Recombine phase of each clean image with linearly mixed clean amplitude spectrum.
 
-    Inputs are normalized float32 NCHW tensors in [-1, 1] from clean training images only.
-    Returns float32 NCHW tensors in [-1, 1] preserving the original semantic labels.
+    Work in [0, 1] pixels, then restore the supplied channel normalization.
+    Labels belong to the phase source. Defaults preserve the historical CIFAR path.
     """
     if images.ndim != 4 or images.shape[0] == 0:
         raise ValueError('clean_apr_mix requires a nonempty 4D NCHW tensor.')
     batch_size, _, height, width = images.shape
-    src = (images * 0.5 + 0.5).clamp(0.0, 1.0)
+    channel_mean = images.new_tensor(mean).reshape(1, -1, 1, 1)
+    channel_std = images.new_tensor(std).reshape(1, -1, 1, 1)
+    if (channel_mean.shape[1] != images.shape[1] or channel_std.shape[1] != images.shape[1]
+            or not torch.isfinite(channel_mean).all() or not torch.isfinite(channel_std).all()
+            or (channel_std <= 0).any()):
+        raise ValueError('APR requires finite channel mean and positive channel std.')
+    src = (images * channel_std + channel_mean).clamp(0.0, 1.0)
     if partner_images is None:
         perm = torch.randperm(batch_size, generator=generator, device=images.device)
         ref = src[perm]
     else:
         if partner_images.shape != images.shape:
             raise ValueError('partner_images must have the same shape as images.')
-        ref = (partner_images * 0.5 + 0.5).clamp(0.0, 1.0)
+        ref = (partner_images * channel_std + channel_mean).clamp(0.0, 1.0)
 
     # 2D real FFT operates on spatial dims (-2, -1)
     freq_src = torch.fft.rfft2(src, norm='ortho')
@@ -41,12 +48,14 @@ def clean_apr_mix(images: torch.Tensor, generator: torch.Generator | None = None
     alpha = torch.rand((batch_size, 1, 1, 1), generator=generator, device=images.device, dtype=src.dtype)
     amp_mix = (1.0 - alpha) * amp_src + alpha * amp_ref
     reconstructed = torch.fft.irfft2(amp_mix * unit_phase, s=(height, width), norm='ortho')
-    return reconstructed.clamp(0.0, 1.0) * 2.0 - 1.0
+    return (reconstructed.clamp(0.0, 1.0) - channel_mean) / channel_std
 
 
 def hybrid_mixup_apr_batch(images: torch.Tensor, targets: torch.Tensor,
                            generator: torch.Generator | None = None,
-                           mixup_beta: float = 10.0):
+                           mixup_beta: float = 10.0,
+                           mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5),
+                           beta_rng=None):
     """Build a single B-sized auxiliary batch: first half RegMixup, second half Clean-APR.
 
     Keeps the exact same forward-pass count and batch size as original SURE RegMixup.
@@ -57,20 +66,21 @@ def hybrid_mixup_apr_batch(images: torch.Tensor, targets: torch.Tensor,
     split = batch_size // 2
     if split == 0:
         # Batch size 1 edge case: use Clean-APR with itself (identity)
-        apr_imgs = clean_apr_mix(images, generator=generator, partner_images=images)
+        apr_imgs = clean_apr_mix(images, generator=generator, partner_images=images, mean=mean, std=std)
         return apr_imgs, {'split': 0, 'lam': 1.0, 'other_targets': targets}
 
     # First half: RegMixup paired against randomly permuted clean images from the full batch
     perm_mix = torch.randperm(batch_size, generator=generator, device=images.device)[:split]
     # Matches src/sure_training.py:mixup_data (numpy RNG is seeded and persisted in resume.pt)
-    lam = float(np.random.beta(mixup_beta, mixup_beta))
+    lam = float((np.random if beta_rng is None else beta_rng).beta(mixup_beta, mixup_beta))
 
     mix_imgs = lam * images[:split] + (1.0 - lam) * images[perm_mix]
     other_targets = targets[perm_mix]
 
     # Second half: Clean-APR paired against randomly permuted clean images from the full batch
     perm_apr = torch.randperm(batch_size, generator=generator, device=images.device)[:batch_size - split]
-    apr_imgs = clean_apr_mix(images[split:], generator=generator, partner_images=images[perm_apr])
+    apr_imgs = clean_apr_mix(images[split:], generator=generator, partner_images=images[perm_apr],
+                             mean=mean, std=std)
 
     aux_images = torch.cat((mix_imgs, apr_imgs), dim=0)
     return aux_images, {'split': split, 'lam': lam, 'other_targets': other_targets}

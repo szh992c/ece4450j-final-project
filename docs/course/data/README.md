@@ -1,6 +1,6 @@
 # 仓库内结果表与来源
 
-本目录保存当前课程材料使用的小型CSV表和JSON汇总。文件从已完成实验逐字节复制，未重跑模型、训练或bootstrap。每个文件的原路径、大小和SHA-256见[资产清单](asset-manifest.json)。原逐图预测、模型、训练状态和抽样缓存保留本地。
+本目录保存当前课程材料使用的小型CSV表和JSON汇总。历史实验副本从已完成实验逐字节复制，未重跑模型、训练或bootstrap，其原路径、大小和SHA-256见[资产清单](asset-manifest.json)。新增的课程附录核验记录另列下表；原逐图预测、模型、训练状态和抽样缓存保留本地。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -16,5 +16,6 @@
 | [demo-cpu-audit.json](demo-cpu-audit.json) | 原CPU Demo检查，保留严格概率一致性未通过的历史结果 |
 | [results-explained.json](results-explained.json) | 本次从保存预测独立复算的结果、保留比例曲线及原配对区间 |
 | [results-explained-manifest.json](results-explained-manifest.json) | 两张新解释图与复算数据的来源摘要 |
+| [cifar10n-appendix-verification.json](cifar10n-appendix-verification.json) | Round 29 课程附录核验：19 页 PPT 原生渲染、16 页像素一致、A8 可编辑表及 12 页报告；统计由提交检查独立复算，未重跑模型 |
 
 三模型对照使用此前已查看的测试数据，不构成新的独立确认。仓库没有完整冻结缓存，独立回放保存结果需另取得复现包。JSON中的本机路径保留原记录含义，不能直接作为其他机器上的可用路径。

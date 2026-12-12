@@ -4,9 +4,13 @@ import csv
 import hashlib
 import json
 import math
+import posixpath
+import re
+import zipfile
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
-from statistics import mean
+from statistics import mean, stdev
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +44,61 @@ def check(condition, message):
 def check_number(actual, expected, label):
     check(math.isclose(actual, expected, rel_tol=0, abs_tol=1e-12),
           f'{label} differs from saved evidence: {actual} vs {expected}')
+
+
+def verify_round29_appendix(manifest):
+    evidence = ROOT / 'docs/experiments/round29/evidence'
+    result = read_json(evidence / 'cifar10n-test-results.json')
+    audit = read_json(evidence / 'cifar10n-independent-audit.json')
+    check(audit['pass'] and audit['prediction_rows'] == 60000,
+          'Round 29 independent audit must cover all six official-test predictions.')
+    check({(r['method'], r['seed']) for r in result['per_seed']} ==
+          {(method, seed) for method in ('ce', 'sure', 'sure_apr') for seed in (142, 242)},
+          'Round 29 appendix must contain three methods and exactly the two requested seeds.')
+    report = (ROOT / 'docs/course/final-report.md').read_text(encoding='utf-8')
+    for item in result['main_table']:
+        rows = [r for r in result['per_seed'] if r['method'] == item['method']]
+        values = []
+        for row in rows:
+            check(row['samples'] == 10000, 'Round 29 official test denominator differs.')
+            accuracy = 100 * row['correct'] / row['samples']
+            check_number(accuracy, row['accuracy_pct'], 'Round 29 per-seed accuracy')
+            values.append(accuracy)
+        check_number(mean(values), item['mean_accuracy_pct'], 'Round 29 mean')
+        check_number(stdev(values), item['sample_std_accuracy_pp'], 'Round 29 sample SD')
+        check(f"{item['mean_accuracy_pct']:.3f}" in report,
+              'Report appendix is missing the verified method mean.')
+    differences = [next(r['accuracy_pct'] for r in result['per_seed']
+                        if r['method'] == 'sure_apr' and r['seed'] == seed) -
+                   next(r['accuracy_pct'] for r in result['per_seed']
+                        if r['method'] == 'sure' and r['seed'] == seed) for seed in (142, 242)]
+    center = mean(differences)
+    half_width = audit['t_critical_df1'] * stdev(differences) / math.sqrt(2)
+    for actual, saved in zip((center-half_width, center+half_width), result['paired']['paired_t_95_ci_pp']):
+        check_number(actual, saved, 'Round 29 paired t interval')
+    script = (ROOT / 'docs/course/presentation.md').read_text(encoding='utf-8')
+    spoken = re.findall(r'^> (.+)$', script.split('## Final spoken script')[1].split('## Q&A preparation')[0], re.M)
+    check(len(spoken) == 11, 'Current presentation must retain 11 spoken paragraphs.')
+    drawing_ns = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
+    with zipfile.ZipFile(ROOT / 'docs/course/deliverables/presentation-final.pptx') as package:
+        slides = [ET.fromstring(package.read(f'ppt/slides/slide{i}.xml')) for i in range(1, 20)]
+        check([i for i, slide in enumerate(slides, 1) if slide.get('show', '1') == '0'] == list(range(12, 20)),
+              'A1–A8 must be hidden, while all 11 main slides remain visible.')
+        text = ' '.join(slides[-1].itertext())
+        for value in ('APPENDIX A8', '84.160', '82.140', '+2.02', '-0.013', '+4.053', 'Crosses zero'):
+            check(value in text, f'A8 is missing the verified result or limit: {value}')
+        check(len(slides[-1].findall('.//a:tbl', drawing_ns)) == 1, 'A8 results must be an editable native table.')
+        for index, paragraph in enumerate(spoken, 1):
+            relations = ET.fromstring(package.read(f'ppt/slides/_rels/slide{index}.xml.rels'))
+            target = next(rel.get('Target') for rel in relations if rel.get('Type', '').endswith('/notesSlide'))
+            note = ET.fromstring(package.read(posixpath.normpath(posixpath.join('ppt/slides', target))))
+            note_text = ' '.join(t.text or '' for t in note.findall('.//a:t', drawing_ns))
+            check(paragraph in note_text, f'Slide {index} notes differ from the current spoken script.')
+    for name, count in (('final-report.pdf', 12), ('presentation.pdf', 19), ('presentation-final.pptx', 19)):
+        entry = next(item for item in manifest['files'] if item['file'] == name)
+        check(entry['pages'] == count, f'Current appendix page count differs for {name}.')
+    return {'models': 6, 'prediction_records_in_saved_audit': 60000,
+            'statistics_recomputed': True, 'native_table_and_notes_checked': True}
 
 
 def main():
@@ -171,6 +230,7 @@ def main():
             check_number(mean(float(r[metric]) for r in sample), saved_m[metric],
                          f'round28/{grp}/{method}/{metric}')
 
+    round29 = verify_round29_appendix(manifest)
     print(json.dumps({
         'status': 'passed',
         'deliverable_digests_checked': len(files),
@@ -182,6 +242,7 @@ def main():
         'conditions': len(DOMAINS),
         'blind_conditions': len(blind_domains),
         'saved_audit_bindings_checked': True,
+        'round29_appendix': round29,
         'model_evaluation_rerun': False,
         'timing_requests_reaggregated': False,
     }, indent=2))

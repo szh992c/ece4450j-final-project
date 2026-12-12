@@ -226,3 +226,19 @@
 - GPT-6、思考强度未提供、harness codex | 2026-12-10 01:17 +08:00 | 第 4 页加入 RegMixup 像素／软标签混合与 Gaussian 扰动三图对照，同步构建、来源、问答及 711 词讲稿（docs/course、scripts）；混合公式及舍入复算、备注、18 页原生渲染和提交检查通过，其余 17 页像素一致，因果机制仍为假设，未实测排练。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-11 22:34 +08:00 | 补充 SURE／Clean-APR 损失、CRL 与 SAM／SWA 边界及 Animal-10N／Food-101N 未验证范围，同步 717 词讲稿、PPTX/PDF、构建脚本、清单与排练提示（docs/course、scripts）；18 页原生渲染及提交检查通过，11 页备注一致、其余 14 页像素一致，未额外训练或评测、未实测排练。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 00:59 +08:00 | 实现 Round 29 Animal-10N／CIFAR-10N 标签噪声五阶段入口、通用 APR、作者 VGG、恢复与冻结报告（src、scripts/rounds/round29、docs/experiments/round29）；372 项测试、真实 CIFAR 三轮 GPU 与恢复核验通过，CIFAR 九组正式训练已启动，Animal 缺数据，18 次训练及评测未完成。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 09:53 +08:00 | 优化 Round 29 GPU 缓存、轮末统计与等价 SAM，改为 142／242 并验证迁移续训（src、scripts/rounds/round29、docs/experiments/round29）；373 项测试、三方法精确恢复及真实完整轮一致性通过，吞吐实测提高 13.27%，两种子队列已恢复，Animal 仍缺数据、统一评测未完成。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 10:31 +08:00 | 审查 Round 27 并新增 APR 比例与辅助权重六格预实验计划（docs/experiments/round27/apr-ratio-aux-weight-pilot.md）；五种子划分、曲线、选轮、权重与验证正确数核对一致，导出 logits 复算 CE 最大差约 6.02e-7 待同路径核验，矩阵与预算复算通过，未训练或新增官方评测。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 10:36 +08:00 | 按 Q1A、Q2A 更新 Round 27 消融计划（docs/experiments/round27/apr-ratio-aux-weight-pilot.md），明确 Gaussian 开发集筛选与正式 8 次按条件扩至 12 次；两档运行量及 12 处链接核对通过，未改源码、未训练或评测。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 10:45 +08:00 | 将 Round 27 课程消融改为种子 142、六组各 40 轮，保留两档 SURE 对照并取消扩训（docs/experiments/round27/apr-ratio-aux-weight-pilot.md）；历史五种子曲线、约 3.13 小时外推、矩阵和链接复核通过，未改源码、未训练或新增官方评测。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 17:43 +08:00 | 按要求先完成 CIFAR 六模型冻结、官方测试、逐图复算与报告，新增独立评测／审计及补充协议（src、scripts/rounds/round29、tests、docs/experiments/round29）；修复测试缺失导入后 25 项检查、60,000 预测复核、27 产物哈希及文档链接通过，APR 均值增益 +2.02 pp、配对区间跨零，Animal 未完成。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 18:15 +08:00 | 将 CIFAR-10N 六模型结果写入英文报告 Appendix A 与隐藏 PPT A8，同步 PDF、讲稿、清单和复现构建（docs/course、scripts）；修正核验器备注关系定位后，统计复算、19 页原生渲染、16 页像素一致、98 处链接与提交检查通过，配对区间跨零，未训练或重跑模型评测。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 18:22 +08:00 | 按要求上传 GitHub，整理 Round 29 与课程附录发布，改为 Git 历史提取旧课件并保留证据原始字节（docs/guides、docs/course、.gitattributes）；25 项测试、交付统计、旧课件及暂存证据字节、链接检查通过。

@@ -25,7 +25,8 @@ const spoken = [...scriptText.split('## Final spoken script')[1].split('## Q&A p
   .matchAll(/^> (.+)$/gm)].map(match => match[1]);
 if (spoken.length !== 11) throw new Error('Expected exactly 11 spoken paragraphs.');
 const deck = await PresentationFile.importPptx(await FileBlob.load(source));
-if (deck.slides.items.length !== 18) throw new Error('Source must have 11 main and 7 appendix slides.');
+if (![18, 19].includes(deck.slides.items.length)) throw new Error('Source must have 11 main and 7 or 8 appendix slides.');
+const slideCount = deck.slides.items.length;
 const C = { navy: '#0f2537', teal: '#059669', blue: '#2563eb', red: '#dc2626',
   amber: '#b45309', muted: '#475569', light: '#f8fafc', border: '#cbd5e1' };
 const font = 'Segoe UI';
@@ -108,7 +109,7 @@ const sourceNotes = [
   'round27 summaries, sure_apr_sirc_norm_minus_sure_apr_msp: historical AUROC +0.0021003 [0.0016575,0.0025320], blind +0.0017036 [0.0012495,0.0021185]. Incremental risk@90: historical -0.01537 pp [-0.04496,+0.00926], blind -0.02204 pp [-0.05221,+0.00241]. AURC wins count 24 condition means, not 24 significance tests.',
   'outputs/course-materials/case-study-20261206.json, seed 142, IDs 50089 and 50028. Case 50028 compares different predictors; it does not isolate M2 versus MSP on the same checkpoint. Risk percentile 96.0796 is evaluated within Gaussian Noise 3.',
   'round27/evidence/phase2-timing-summary.json, method_means. RTX 5070 Ti Laptop GPU, float32, CPU uint8 input through GPU normalization/forward to CPU prediction/risk. 196,575 recorded requests. Training totals in phase2-summary.json. A CI crossing zero for the difference from SURE does not establish equivalence.',
-  'round27 summaries: clean accuracy 95.634% vs 95.800% SURE; Gaussian Noise 5 accuracy 35.246%. One backbone and 8 corruption families. SURE (arXiv:2403.00543), Sections 4.1/4.4: Animal-10N and Food-101N are noisy-training-label experiments with different class definitions. No dataset-specific training or evaluation was performed here. Cross-dataset generalization, label-noise robustness and a fixed deployment threshold remain unvalidated.',
+  'Round 27: clean accuracy 95.634% vs 95.800% SURE; Gaussian Noise 5 accuracy 35.246%. Round 29 evidence/cifar10n-test-results.json and independent audit: separate two-seed noisy-label retraining, APR mean gain +2.02 pp, paired t 95% CI [-0.013,+4.053] pp crosses zero. Animal-10N / Food-101N, cross-dataset generalization and fixed deployment thresholds remain untested.',
   'Round 27 five-seed historical, confirmatory and latency summaries. Conclusion is limited to these evaluated conditions. M1 drives the risk reduction; M2 provides a smaller independent ranking gain.'
 ];
 for (let i = 0; i < 11; i++) {
@@ -219,14 +220,14 @@ header(s, 10, 'Small clean trade-off; strong corruption remains difficult', 'Sou
 panel(s, 'Clean trade-off', 'Clean accuracy trade-off', '95.634% vs 95.800% for SURE\n\nA decrease of 0.166 percentage points', 48, 160, 568, 294, C.amber, 22);
 panel(s, 'Strong noise', 'Extreme noise remains hard', 'Gaussian Noise 5\n\nOnly 35.25% accuracy', 640, 160, 592, 294, C.red, 22);
 text(s, 'Threshold scope', 'risk@90 sets coverage within each test condition.\nA fixed deployment threshold still needs validation.', 48, 482, 1184, 86, 21, C.navy, true);
-text(s, 'Dataset scope', 'Not yet tested: label-noise robustness or cross-dataset generalization\nAnimal-10N / Food-101N would require dataset-specific training', 48, 584, 1184, 72, 18, C.muted);
+text(s, 'Dataset scope', 'CIFAR-10N: two-seed extension in A8; its gain interval crosses zero\nCross-dataset generalization remains untested (Animal / Food pending)', 48, 584, 1184, 72, 18, C.muted);
 
 s = deck.slides.items[10];
 header(s, 11, 'One model can outperform the ensemble in this evaluation', 'Source: Round 27 historical, confirmatory and latency summaries; conclusions limited to evaluated shifts');
 panel(s, 'Conclusion method', 'What improved', 'Clean-APR provides most of the gain.\n\nSIRC-Norm adds a small error-ranking gain.', 48, 162, 568, 290, C.teal, 22);
 panel(s, 'Conclusion evidence', 'What the evidence shows', 'Gains extend to unseen conditions.\n\nSingle-image inference is 2.42× faster than the ensemble.', 640, 162, 592, 290, C.blue, 22);
 text(s, 'Q&A', 'Thank you. Questions?', 48, 516, 1184, 76, 30, C.teal, true);
-text(s, 'Appendix navigation', 'Backup: A1 Scoring  |  A2 Conditions  |  A3 Fixed-answer  |  A4 Ablations  |  A5 Compute  |  A6 Blind  |  A7 Round 28', 48, 620, 1184, 40, 10, C.muted);
+text(s, 'Appendix navigation', 'Backup: A1 Scores | A2 Conditions | A3 Fixed-answer | A4 Ablations | A5 Compute | A6 Blind | A7 Round 28 | A8 Label noise', 48, 620, 1184, 40, 10, C.muted);
 
 // Retain appendix exhibits and add the corrections needed to interpret them.
 deck.slides.items[11].speakerNotes.text = 'M2 scoring details. On Clean-APR, AUROC improves by 0.00210 historical and 0.00170 blind; the paired intervals exclude zero. Incremental risk@90 intervals cross zero. The 24/24 AURC wins refer to condition means. Norm scoring can change clean ordering as well. See the sealed summary files for exact paired intervals.';
@@ -257,6 +258,6 @@ catch (error) { if (error.code !== 'ENOENT') throw error; }
 await (await PresentationFile.exportPptx(deck)).save(rawOutput);
 // Native serialization makes the generated package directly openable by desktop PowerPoint.
 const nativeSave = spawnSync(option('--python', 'python'), ['-B', '-m', 'scripts.save_presentation_native',
-  '--input', rawOutput, '--output', output], { cwd: ROOT, encoding: 'utf8' });
+  '--input', rawOutput, '--output', output, '--slides', String(slideCount)], { cwd: ROOT, encoding: 'utf8' });
 if (nativeSave.status !== 0) throw new Error(`Native save failed: ${nativeSave.stderr || nativeSave.stdout}`);
-console.log(JSON.stringify({ output, slides: 18, mainSlides: 11, spokenWords: spoken.join(' ').split(/\s+/).length }));
+console.log(JSON.stringify({ output, slides: slideCount, mainSlides: 11, spokenWords: spoken.join(' ').split(/\s+/).length }));

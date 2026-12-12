@@ -20,6 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--slides', type=int, default=18)
     args = parser.parse_args()
     source, output = args.input.resolve(), args.output.resolve()
     if not source.is_relative_to(ROOT) or not output.is_relative_to(ROOT):
@@ -29,14 +30,14 @@ def main():
     with zipfile.ZipFile(source) as package:
         expected_hidden = [
             ET.fromstring(package.read(f'ppt/slides/slide{i}.xml')).get('show', '1') == '0'
-            for i in range(1, 19)
+            for i in range(1, args.slides + 1)
         ]
     pythoncom.CoInitialize()
     app = deck = None
     try:
         app = win32com.client.DispatchEx('PowerPoint.Application')
         deck = app.Presentations.Open2007(str(source), True, False, False, True)
-        if deck.Slides.Count != 18:
+        if deck.Slides.Count != args.slides:
             raise ValueError('Native import changed the slide count.')
         for index, hidden in enumerate(expected_hidden, 1):
             deck.Slides.Item(index).SlideShowTransition.Hidden = -1 if hidden else 0
@@ -108,7 +109,7 @@ def main():
     try:
         app = win32com.client.DispatchEx('PowerPoint.Application')
         deck = app.Presentations.Open(str(output), True, False, False)
-        if deck.Slides.Count != 18:
+        if deck.Slides.Count != args.slides:
             raise ValueError('Serialized output changed the slide count.')
     finally:
         if deck is not None:

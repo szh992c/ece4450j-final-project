@@ -1,0 +1,61 @@
+{
+  "schema": "round29-formal-next-epoch-equivalence-v1",
+  "seed": 242,
+  "method": "sure",
+  "from_epoch": 66,
+  "compared_epoch": 67,
+  "batch_size": 128,
+  "train_samples": 38992,
+  "validation_samples": 3901,
+  "legacy_resume_sha256": "dfcdc0db22e11e2c679cdda6473f637d0c37fd4b4dc076322274c73de516a846",
+  "exact_state_rng_metrics_predictions": true,
+  "measurements": {
+    "legacy": {
+      "train_seconds": 52.117187800002284,
+      "gpu_utilization_samples": 103,
+      "gpu_utilization_mean_pct": 85.59223300970874,
+      "gpu_utilization_median_pct": 90.0,
+      "gpu_sampling_error": ""
+    },
+    "optimized": {
+      "train_seconds": 46.01164219999919,
+      "gpu_utilization_samples": 91,
+      "gpu_utilization_mean_pct": 94.52747252747253,
+      "gpu_utilization_median_pct": 95.0,
+      "gpu_sampling_error": ""
+    }
+  },
+  "speedup": 1.1326956680542735,
+  "current_source_sha256": {
+    "src/models.py": "f046198e42745a255d0acb9e9a2be19769082532e2502f80ce81088ee3f8c3fd",
+    "src/round29_data.py": "82792a94876858a347e96b9f94b9e6b92010b9b3f0bcacf8aff0994c4f845176",
+    "src/round29_training.py": "6d2e7821a94018ed8bf68e3366ca857544d059e79cb9a97b69604059654ce52d",
+    "src/sure_training.py": "f8017747f6be909483a928148c85b83c83bf332068a30ec528a55072c1d44b46",
+    "src/round27_mechanisms.py": "efcfc1e1edb1dc9876fb6c2fd85a8015dccf776dbcd7583e47c5d929a886f9a3",
+    "src/deep_ensemble.py": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e",
+    "src/cinic_confirmation.py": "5747244f5f24318abdfbe5b441b11d3ff13fedfc547a0eae5d1470df160a16c1",
+    "src/round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+    "src/round29_evaluation.py": "f80b77160bf8e1ed011104d39970ed6526d6eb2bc63f25a79f6b7ffbcdda56da",
+    "src/round15_execution.py": "316b9c5fb65eeb788907b55e0cba5141920b6a4b295b87ef7f5ac833377e44c2",
+    "scripts/rounds/round29/run_noise_round29.py": "53b137c1cb3d8e3dd75d26b1345d4d1d6c80494089fcd646aa4c2a1f7caf8b69",
+    "scripts/rounds/round29/verify_training_speed.py": "387c276874b014f22fd6668ec08921e5145ef37bf2e562945efe1b1c0fbf2e14",
+    "scripts/rounds/round29/migrate_verified_training.py": "8f5b0e6854d73bd89949d40e7e38762b0503d9a362b5ba73b227bc59c40b3cd6",
+    "docs/experiments/round29/plan.md": "3e6e8df0a8e5df78636571a4ac17e70602a6cb9bb395a36f1d249b83ee0c1c59"
+  },
+  "legacy_source_sha256": {
+    "src/models.py": "f046198e42745a255d0acb9e9a2be19769082532e2502f80ce81088ee3f8c3fd",
+    "src/round29_data.py": "9417074394df89721bb9f88736bc46d65ac28832b3541598d21854676a930f9b",
+    "src/round29_training.py": "9dcb5ae4e041de5ba413f9e50e7c29e22707f0fda7d10074614ca4260bdf9dac",
+    "src/sure_training.py": "f8017747f6be909483a928148c85b83c83bf332068a30ec528a55072c1d44b46",
+    "src/round27_mechanisms.py": "efcfc1e1edb1dc9876fb6c2fd85a8015dccf776dbcd7583e47c5d929a886f9a3",
+    "src/deep_ensemble.py": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e",
+    "src/cinic_confirmation.py": "5747244f5f24318abdfbe5b441b11d3ff13fedfc547a0eae5d1470df160a16c1",
+    "src/round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+    "src/round29_evaluation.py": "6464f533f80e611337a5bf20f196ca0f5f19d05c67c2e82420854b1306368b3d",
+    "src/round15_execution.py": "316b9c5fb65eeb788907b55e0cba5141920b6a4b295b87ef7f5ac833377e44c2",
+    "scripts/rounds/round29/run_noise_round29.py": "53b137c1cb3d8e3dd75d26b1345d4d1d6c80494089fcd646aa4c2a1f7caf8b69",
+    "docs/experiments/round29/plan.md": "481459f679bcbe21181ff5990c52f437c1719a62e3a25e6ce31b735aca94214a"
+  },
+  "test_evaluated": false,
+  "gpu_measurement_scope": "whole GPU sampled every 500 ms during train; includes other GPU processes"
+}

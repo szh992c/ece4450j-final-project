@@ -162,3 +162,51 @@ Use the course README and reproduction checklist in docs/course for data access,
 [12] H. Wang, Z. Li, L. Feng and W. Zhang. ViM: Out-Of-Distribution with Virtual-logit Matching. CVPR, 2022. https://arxiv.org/abs/2203.10807
 
 [13] W. Shin and S. Kim. A Canary in the Neural Mine: Catching an Image Classifier's Silent, Confident Failures. arXiv:2610.33063, 2026. https://arxiv.org/abs/2610.33063
+
+
+[14] UCSC REAL. CIFAR-10N human annotation labels and original-index alignment. https://github.com/UCSC-REAL/cifar-10-100n
+
+<!-- pagebreak -->
+
+## Appendix A. CIFAR-10N Worst label-noise extension (Round 29)
+
+This separately retrained extension asks whether M1 (SURE-APR) improves classification when training labels contain real human errors. CIFAR-10N changes training labels; CIFAR-10-C changes test images. These results extend the main clean-training study under a different, fixed recipe. Animal-10N remains pending.
+
+**Data and selection.** Official CIFAR-10N `worse_label` labels [14] were bound by original image index; `clean_label` matched the original CIFAR-10 labels item by item. The existing group-isolated split retained 38,992 Train and 3,901 Validation images. Training, CRL correctness history and checkpoint selection used noisy labels. Clean training labels were used only for alignment and noise-rate audits. The full training pool contains 20,104 incorrect labels out of 50,000 (40.208%); retained Train and Validation contain 15,719 and 1,529, respectively. Each run selected the earliest checkpoint with the highest noisy-validation accuracy. All six models were frozen before testing on the official 10,000 clean CIFAR-10 test images.
+
+**Matched training.** CE, SURE and SURE-APR used randomly initialized CIFAR ResNet-18, seeds 142/242, batch 128 and 200 epochs, with paired backbone initialization and sample order. SGD used learning rate 0.1, momentum 0.9 and weight decay 5e-4. SURE variants retained Cosine(8), Beta(10,10) RegMixup, CRL, SAM (rho=0.05) and SWA from epoch 121 (learning rate 0.05). The noisy-label objective was `CE + 1.0 Auxiliary + 0.2 CRL`, distinct from the main study's 0.5/0.5 weights. SURE-APR replaced half the auxiliary batch: `Auxiliary = 0.5 RegMixup + 0.5 APR` for an even batch. APR inherited the phase-source noisy label; augmentation and sample shuffling used independent random streams. CIFAR crop/flip and [-1,1] normalization were retained; APR operated in denormalized [0,1] pixels. Both SURE variants retained four training forwards per step. Test inference used normalization and one forward, with no APR or test-time augmentation. SIRC-Norm does not change class predictions and was not a separate accuracy comparison.
+
+Table A1. Official clean-test Top-1 accuracy after noisy-label training; sample SD uses ddof=1 across two seeds.
+
+| Method | Seed 142 (%) | Seed 242 (%) | Mean (%) | Sample SD (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| CE | 76.21 | 77.02 | 76.615 | 0.573 |
+| SURE | 82.22 | 82.06 | 82.140 | 0.113 |
+| SURE-APR | 84.40 | 83.92 | 84.160 | 0.339 |
+
+**Paired comparison and limits.** SURE-APR minus SURE was +2.18 and +1.86 percentage points for seeds 142 and 242, respectively: mean +2.02 pp, sample SD 0.226 pp. The paired t 95% interval is [-0.013, +4.053] pp (n=2, df=1). Both observed differences are positive, but the interval crosses zero; evidence is insufficient for a statistically established improvement. This is an exploratory, single-dataset method comparison. Without a matched clean-label training control, it does not quantify the loss caused by label noise, establish cross-dataset generalization, or infer Gaussian corruption robustness. Test results were not used to reselect checkpoints or change this batch's recipe or seeds.
+
+<!-- pagebreak -->
+
+## Appendix A (continued). Verification and training records
+
+Table A2. Selected checkpoints and recorded training costs. Test denominators are 10,000 per model.
+
+| Method | Seed | Correct | Best epoch | Epoch time (h) | Peak allocated (GiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CE | 142 | 7621 | 78 | 0.628 | 0.759 |
+| CE | 242 | 7702 | 85 | 0.675 | 0.758 |
+| SURE | 142 | 8222 | 136 | 4.829 | 1.407 |
+| SURE | 242 | 8206 | 185 | 3.319 | 1.531 |
+| SURE-APR | 142 | 8440 | 161 | 2.783 | 1.526 |
+| SURE-APR | 242 | 8392 | 146 | 2.764 | 1.526 |
+
+Epoch time sums training, validation, SWA batch-normalization updates and other recorded work within epochs; checkpoint writing outside epochs may be excluded. Runs span the original and optimized execution paths, so these records do not support a method-speed comparison. Memory is PyTorch peak allocated memory, not whole-device usage.
+
+![Round 29 training loss and noisy-validation accuracy](../experiments/round29/evidence/cifar10n-training-curves.png)
+
+Figure A1. All six 200-epoch training trajectories; Validation uses the original noisy labels. Checkpoints were selected using Validation, not these test results.
+
+**Verification and evidence.** All six selected checkpoints replayed their recorded validation accuracy and loss exactly. Official test pixels and labels matched item by item. Independent CSV recomputation verified 60,000 prediction records, each class's 1,000-image denominator, confusion matrices, accuracy and paired statistics; 27 evaluation-artifact hashes were checked. These checks establish consistency with the saved artifacts, not a generalization guarantee.
+
+The repository contains [results and checkpoint/configuration/prediction hashes](../experiments/round29/evidence/cifar10n-test-results.json), [independent audit](../experiments/round29/evidence/cifar10n-independent-audit.json), [per-class accuracy](../experiments/round29/evidence/cifar10n-per-class.csv), [confusion matrices](../experiments/round29/evidence/cifar10n-confusion-matrices.json) and the [single-dataset protocol amendment](../experiments/round29/dataset-evaluation-amendment.md). Per-image predictions remain under `outputs/experiments/round29/run-v5-speed/evaluation/cifar10n-six-models/`; run and audit commands are in `scripts/rounds/round29/README.md`.

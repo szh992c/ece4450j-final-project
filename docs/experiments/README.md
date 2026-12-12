@@ -1,5 +1,7 @@
 # 实验与产物索引
 
+Round 29 真实标签噪声测评固定 2 数据集 × 3 方法 × 2 种子（142、242）。按用户要求先冻结并评测已完成的 CIFAR 六组，[CIFAR 结果](round29/cifar10n-results.md)来自官方测试逐图复算；Animal 尚未完成。协议与执行状态见 [Round 29](round29/README.md)。
+
 ## 主线实验（Round 27 & B3 基准）
 
 第二十七轮（Phase 0–2 全部完成，已通过五种子独立复算审计）在严格满足“100% 干净训练 + 推理 1× 前向”约束下改进 SURE：`sure_apr + SIRC-Norm` 五种子 12 条件受扰准确率达 **79.344%**（`gaussian_noise-3` `36.630% → 50.128%`）、`risk@90` 降至 **16.460%**（相对原 SURE **−3.7094 pp**，相对 3 成员 Ensemble **−5.5628 pp**）、Error AUROC **0.87881**；GPU `batch 1` 均值 **`2.912 ms`**（对比 3 成员集成 `7.058 ms`），`batch 128` 吞吐达集成 **3.14×**。另附 2 种子 `sure_apr_fast` 训练提速 `37.80%` 权衡消融。[Round 27 索引](round27/README.md) · [Phase 2 五种子与审计](round27/phase2-results.md) · [Phase 1 消融](round27/phase1-results.md) · [Phase 0 零训练 SIRC](round27/phase0-sirc-results.md) · [固定协议](round27/plan.md)

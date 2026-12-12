@@ -2,9 +2,11 @@
 
 **Selective Image Classification under Corruption**
 
-Duo Lin and Ziheng Shao · Updated December 7, 2026
+Duo Lin and Ziheng Shao · Updated December 12, 2026
 
 We compare single-model confidence with a three-member ResNet-18 ensemble and test a single-pass SURE variant with Clean-APR and SIRC-Norm on CIFAR-10, 12 historical CIFAR-10-C diagnostic conditions, and 12 unseen confirmatory blind CIFAR-10-C conditions.
+
+The report's Appendix A and the deck's hidden A8 add a separately retrained, two-seed CIFAR-10N Worst comparison. SURE-APR achieves 84.160% mean official clean-test accuracy versus 82.140% for SURE; the paired gain is +2.02 pp with a 95% t interval of [-0.013, +4.053] pp. The interval crosses zero, so this extension is exploratory. Animal-10N remains pending. See the [Round 29 results](../experiments/round29/cifar10n-results.md) and [independent audit](../experiments/round29/evidence/cifar10n-independent-audit.json).
 
 ## Final submission files
 
@@ -23,7 +25,7 @@ Keep this README in docs/course so its relative links resolve. See the [file ind
 
 Use Python 3.11. Install the appropriate CPU or CUDA PyTorch build and the pinned dependencies in requirements.txt. Cached-result checks work without retraining. Full Round 27 training and the reported timing comparison require CUDA and the original run prerequisites.
 
-For a Python-standard-library check of the saved Round 27 metric aggregates and current deliverable digests, run from the repository root.
+For a Python-standard-library check of the saved Round 27/28 aggregates, Round 29 appendix statistics and current deliverable digests, run from the repository root.
 
 ```powershell
 python -B -m scripts.verify_course_submission
@@ -33,7 +35,7 @@ Obtain [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) and the [CIFAR-10
 
 ## Presentation and previous milestones
 
-The English [PowerPoint](deliverables/presentation-final.pptx) has 11 visible slides and seven hidden Q&A slides. The [slide PDF](deliverables/presentation.pdf) includes all 18 pages. The handbook schedules presentations for December 15 or 17, 2026, with seven minutes for the talk and three minutes for questions. It lists December 20, 2026 as the final report deadline. Canvas announcements govern the actual dates and logistics.
+The English [PowerPoint](deliverables/presentation-final.pptx) has 11 visible slides and eight hidden Q&A slides. The [slide PDF](deliverables/presentation.pdf) includes all 19 pages; A8 is page 19. The report has 12 pages, with Appendix A on pages 11–12. The handbook schedules presentations for December 15 or 17, 2026, with seven minutes for the talk and three minutes for questions. It lists December 20, 2026 as the final report deadline. Canvas announcements govern the actual dates and logistics.
 
 The [one-page proposal](deliverables/proposal.pdf) and [baseline checkpoint](deliverables/baseline-checkpoint.pdf) cover the November 17 and December 1 milestones, respectively.
 

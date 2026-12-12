@@ -1,0 +1,104 @@
+{
+  "schema": "round29-speed-equivalence-v1",
+  "samples": 1024,
+  "batch_size": 128,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "current_source_sha256": {
+    "src/models.py": "f046198e42745a255d0acb9e9a2be19769082532e2502f80ce81088ee3f8c3fd",
+    "src/round29_data.py": "82792a94876858a347e96b9f94b9e6b92010b9b3f0bcacf8aff0994c4f845176",
+    "src/round29_training.py": "6d2e7821a94018ed8bf68e3366ca857544d059e79cb9a97b69604059654ce52d",
+    "src/sure_training.py": "f8017747f6be909483a928148c85b83c83bf332068a30ec528a55072c1d44b46",
+    "src/round27_mechanisms.py": "efcfc1e1edb1dc9876fb6c2fd85a8015dccf776dbcd7583e47c5d929a886f9a3",
+    "src/deep_ensemble.py": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e",
+    "src/cinic_confirmation.py": "5747244f5f24318abdfbe5b441b11d3ff13fedfc547a0eae5d1470df160a16c1",
+    "src/round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+    "src/round29_evaluation.py": "f80b77160bf8e1ed011104d39970ed6526d6eb2bc63f25a79f6b7ffbcdda56da",
+    "src/round15_execution.py": "316b9c5fb65eeb788907b55e0cba5141920b6a4b295b87ef7f5ac833377e44c2",
+    "scripts/rounds/round29/run_noise_round29.py": "53b137c1cb3d8e3dd75d26b1345d4d1d6c80494089fcd646aa4c2a1f7caf8b69",
+    "scripts/rounds/round29/verify_training_speed.py": "387c276874b014f22fd6668ec08921e5145ef37bf2e562945efe1b1c0fbf2e14",
+    "scripts/rounds/round29/migrate_verified_training.py": "8f5b0e6854d73bd89949d40e7e38762b0503d9a362b5ba73b227bc59c40b3cd6",
+    "docs/experiments/round29/plan.md": "3e6e8df0a8e5df78636571a4ac17e70602a6cb9bb395a36f1d249b83ee0c1c59"
+  },
+  "legacy_source_sha256": {
+    "src/models.py": "f046198e42745a255d0acb9e9a2be19769082532e2502f80ce81088ee3f8c3fd",
+    "src/round29_data.py": "9417074394df89721bb9f88736bc46d65ac28832b3541598d21854676a930f9b",
+    "src/round29_training.py": "9dcb5ae4e041de5ba413f9e50e7c29e22707f0fda7d10074614ca4260bdf9dac",
+    "src/sure_training.py": "f8017747f6be909483a928148c85b83c83bf332068a30ec528a55072c1d44b46",
+    "src/round27_mechanisms.py": "efcfc1e1edb1dc9876fb6c2fd85a8015dccf776dbcd7583e47c5d929a886f9a3",
+    "src/deep_ensemble.py": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e",
+    "src/cinic_confirmation.py": "5747244f5f24318abdfbe5b441b11d3ff13fedfc547a0eae5d1470df160a16c1",
+    "src/round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+    "src/round29_evaluation.py": "6464f533f80e611337a5bf20f196ca0f5f19d05c67c2e82420854b1306368b3d",
+    "src/round15_execution.py": "316b9c5fb65eeb788907b55e0cba5141920b6a4b295b87ef7f5ac833377e44c2",
+    "scripts/rounds/round29/run_noise_round29.py": "53b137c1cb3d8e3dd75d26b1345d4d1d6c80494089fcd646aa4c2a1f7caf8b69",
+    "docs/experiments/round29/plan.md": "481459f679bcbe21181ff5990c52f437c1719a62e3a25e6ce31b735aca94214a"
+  },
+  "manifest_sha256": "4515c897c65cc4683110582ae67a88b86cda7bf4d0895518f141bc712acc532a",
+  "runs": {
+    "ce": {
+      "legacy": {
+        "train_seconds": [
+          2.0244448999874294,
+          0.28330529999220744,
+          0.2920585999963805
+        ],
+        "median_warm_train_seconds": 0.287681949994294
+      },
+      "optimized": {
+        "train_seconds": [
+          0.3322286000184249,
+          0.2625161999894772,
+          0.2613742999965325
+        ],
+        "median_warm_train_seconds": 0.26194524999300484
+      },
+      "exact_legacy_equivalence": true,
+      "exact_resume_equivalence": true,
+      "warm_speedup": 1.0982522111089108
+    },
+    "sure": {
+      "legacy": {
+        "train_seconds": [
+          2.10519399997429,
+          1.2211840999952983,
+          1.2412465999950655
+        ],
+        "median_warm_train_seconds": 1.231215349995182
+      },
+      "optimized": {
+        "train_seconds": [
+          1.1566867000074126,
+          1.1417470999876969,
+          1.1516164999920875
+        ],
+        "median_warm_train_seconds": 1.1466817999898922
+      },
+      "exact_legacy_equivalence": true,
+      "exact_resume_equivalence": true,
+      "warm_speedup": 1.073720146256821
+    },
+    "sure_apr": {
+      "legacy": {
+        "train_seconds": [
+          1.4379080999933649,
+          1.3660999000130687,
+          1.3790815999964252
+        ],
+        "median_warm_train_seconds": 1.372590750004747
+      },
+      "optimized": {
+        "train_seconds": [
+          1.2171825999976136,
+          1.1925842000055127,
+          1.2807003000052646
+        ],
+        "median_warm_train_seconds": 1.2366422500053886
+      },
+      "exact_legacy_equivalence": true,
+      "exact_resume_equivalence": true,
+      "warm_speedup": 1.1099335721375894
+    }
+  },
+  "test_evaluated": false,
+  "scope": "three real-Train epochs, all methods, Train-only SWA and noisy Val; exact tensor/metrics/RNG equality"
+}

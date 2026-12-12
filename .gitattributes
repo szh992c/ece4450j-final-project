@@ -62,6 +62,9 @@ docs/experiments/shared/data-leakage-20261121/** -text whitespace=cr-at-eol
 docs/presentations/current-method-20261120/** -text whitespace=cr-at-eol
 docs/course/data/*.json -text whitespace=cr-at-eol
 docs/course/data/*.csv -text whitespace=cr-at-eol
+# Round 29 audit evidence retains the original bytes used by its SHA-256 bindings.
+docs/experiments/round29/evidence/*.json -text whitespace=cr-at-eol
+docs/experiments/round29/evidence/*.csv -text whitespace=cr-at-eol
 docs/course/course-metadata.json -text whitespace=cr-at-eol
 docs/course/deliverables/manifest.json -text whitespace=cr-at-eol
 docs/course/proposal.md -text whitespace=cr-at-eol

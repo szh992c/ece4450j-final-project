@@ -1,0 +1,112 @@
+{
+  "recorded_at": "2026-12-12T00:58:46.945734+08:00",
+  "formal_output": "outputs\\experiments\\round29\\run-v4",
+  "formal_training_status": "CIFAR 9-run queue started; not complete",
+  "animal_status": "official original data missing",
+  "all_18_status": "not complete",
+  "test_performed": false,
+  "test_prediction_files": 0,
+  "unit_tests": {
+    "passed": 372,
+    "command": "python -m unittest discover -s tests"
+  },
+  "manifest_sha256": "4515c897c65cc4683110582ae67a88b86cda7bf4d0895518f141bc712acc532a",
+  "label_audit": {
+    "samples": 50000,
+    "mislabeled": 20104,
+    "noise_rate": 0.40208,
+    "clean_label_alignment": "elementwise exact",
+    "label_key": "worse_label",
+    "train": {
+      "samples": 38992,
+      "mislabeled": 15719,
+      "noise_rate": 0.4031339762002462
+    },
+    "validation": {
+      "samples": 3901,
+      "mislabeled": 1529,
+      "noise_rate": 0.3919507818508075
+    }
+  },
+  "batch_freeze": {
+    "schema": "round29-batch-freeze-v1",
+    "dataset": "cifar10n",
+    "batch_size": 128,
+    "manifest_sha256": "4515c897c65cc4683110582ae67a88b86cda7bf4d0895518f141bc712acc532a",
+    "source_sha256": {
+      "src/models.py": "f046198e42745a255d0acb9e9a2be19769082532e2502f80ce81088ee3f8c3fd",
+      "src/round29_data.py": "9417074394df89721bb9f88736bc46d65ac28832b3541598d21854676a930f9b",
+      "src/round29_training.py": "9dcb5ae4e041de5ba413f9e50e7c29e22707f0fda7d10074614ca4260bdf9dac",
+      "src/sure_training.py": "f8017747f6be909483a928148c85b83c83bf332068a30ec528a55072c1d44b46",
+      "src/round27_mechanisms.py": "efcfc1e1edb1dc9876fb6c2fd85a8015dccf776dbcd7583e47c5d929a886f9a3",
+      "src/deep_ensemble.py": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e",
+      "src/cinic_confirmation.py": "5747244f5f24318abdfbe5b441b11d3ff13fedfc547a0eae5d1470df160a16c1",
+      "src/round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+      "src/round29_evaluation.py": "6464f533f80e611337a5bf20f196ca0f5f19d05c67c2e82420854b1306368b3d",
+      "src/round15_execution.py": "316b9c5fb65eeb788907b55e0cba5141920b6a4b295b87ef7f5ac833377e44c2",
+      "scripts/rounds/round29/run_noise_round29.py": "53b137c1cb3d8e3dd75d26b1345d4d1d6c80494089fcd646aa4c2a1f7caf8b69",
+      "docs/experiments/round29/plan.md": "481459f679bcbe21181ff5990c52f437c1719a62e3a25e6ce31b735aca94214a"
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "attempts_sha256": "121f959eec2c2f51b2949825f7f1940450332557a9e9b9fa92fe3c495e151797",
+    "paired_backbone_and_order_verified": true,
+    "recoveries": {
+      "sure": {
+        "continuous_vs_resumed_exact": true,
+        "compared": [
+          "config",
+          "epoch",
+          "model",
+          "optimizer",
+          "cosine",
+          "swa",
+          "swa_scheduler",
+          "correctness",
+          "rng",
+          "best"
+        ],
+        "continuous_resume_sha256": "31824fa56061405c247fa3d894181f414d898e70fa8771065f3ebbd05d636247",
+        "recovered_resume_sha256": "b794bcef071e6e1d696871b1d7a0300403c36f67bf52d800caa08f602ba655cc"
+      },
+      "sure_apr": {
+        "continuous_vs_resumed_exact": true,
+        "compared": [
+          "config",
+          "epoch",
+          "model",
+          "optimizer",
+          "cosine",
+          "swa",
+          "swa_scheduler",
+          "correctness",
+          "rng",
+          "best"
+        ],
+        "continuous_resume_sha256": "275a36cc30ba82619970182ec50111d1216dbc5ea6b66a8ed5b8ee91c3c422b9",
+        "recovered_resume_sha256": "11193ad1bfe72c3d2f4deb513aaecd877d0963a8a83152124ae31d9a7c0b10cf"
+      }
+    },
+    "estimates": {
+      "sure": {
+        "estimated_train_plus_bn_hours_per_seed": 2.5316490263750087,
+        "scope": "short subset per-step extrapolation; excludes validation, checkpoint I/O, startup and thermal changes"
+      },
+      "sure_apr": {
+        "estimated_train_plus_bn_hours_per_seed": 2.7001932124340886,
+        "scope": "short subset per-step extrapolation; excludes validation, checkpoint I/O, startup and thermal changes"
+      },
+      "ce": {
+        "estimated_train_plus_bn_hours_per_seed": 0.7342527639068268,
+        "scope": "short subset per-step extrapolation; no SWA; excludes validation and checkpoint I/O"
+      }
+    }
+  },
+  "failures": [
+    {
+      "path": "outputs\\experiments\\round29\\run-v4\\failures\\20261212-005720-357713.json",
+      "sha256": "6f19a25f902733bad43099b621536d96dbdc0ae5595117c8aa17e5dfa7d097c4",
+      "type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'outputs\\\\experiments\\\\round29\\\\run-v4\\\\prepared\\\\animal10n\\\\manifest.json'"
+    }
+  ]
+}

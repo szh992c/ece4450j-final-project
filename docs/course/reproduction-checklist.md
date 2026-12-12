@@ -84,14 +84,33 @@ python -u -m scripts.audit_blind_round27
 
 ## 4. Build the English submission PDFs and slides
 
-Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. The current slide revision uses the bundled Node.js Artifact Tool, Python with pywin32, and desktop PowerPoint on Windows. The JavaScript builder reads the existing 18-slide deck, sealed Round 27 evidence and the spoken paragraphs in presentation.md. It rebuilds the 11 main slides, keeps the seven hidden appendix pages and serializes the draft through PowerPoint without opening a window. Use fresh output paths for each build. Compare rendered figures, tables, text and notes with the sources before replacing indexed files.
+Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. The current report includes the separately retrained CIFAR-10N Worst extension in Appendix A (pages 11–12). The current deck has 19 slides: 11 main and eight hidden appendix slides. Its latest revision uses a PPT Master native round trip to edit the dataset-scope statement and navigation, and append A8; the other 16 pages retain source slide content. The JavaScript builder can also read the current 19-slide source and preserve A8 while rebuilding the main slides. Use fresh output paths for each build. Compare rendered figures, tables, text and notes with the sources before replacing indexed files.
 
 ```powershell
 python -B -m scripts.build_course_pdfs --output outputs/course-pdf-rebuild --sources final-report ai-use-statement individual-contributions baseline-checkpoint
 $runtimeRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Get-Command pdftoppm).Source))))
 & "$runtimeRoot/node/bin/node.exe" --check scripts/build_round27_english_presentation.mjs
 & "$runtimeRoot/node/bin/node.exe" scripts/build_round27_english_presentation.mjs --runtime-root $runtimeRoot --output outputs/course-ppt-rebuild/presentation-final.pptx
-python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 18
+python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 19
 ```
 
 The runtime-root command assumes the bundled Poppler layout `dependencies/native/poppler/Library/bin/pdftoppm.exe`. If using a separate Poppler installation, supply the actual bundled `dependencies` directory as `--runtime-root`. The historical Python builder remains available for older revisions; current speaker notes come from the Markdown script.
+
+### Rebuild the CIFAR-10N appendix revision
+
+The following reproduces the appendix addition from the previous 18-slide source in Git commit `6f4141d`, using the installed `ppt-master` skill (Python with python-pptx and its SVG dependencies). The appendix builder reads the saved Round 29 result and independent audit, checks their statistics, updates the report source and current script, and writes the two edited pages, A8 and its notes in the imported workspace. It does not train or evaluate models. This workflow adds A8 once; use the previous source below, not the already extended 19-slide deck. The original local archive remains available under `outputs/course-materials/cifar10n-appendix-20261212/previous-deliverables/`, but is not required from a Git clone.
+
+```powershell
+$pptSkill = 'C:/Users/ld/.codex/skills/ppt-master'
+python -c "from pathlib import Path; import subprocess; p=Path('outputs/course-appendix-source/presentation-final.pptx'); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(subprocess.check_output(['git','show','6f4141d:docs/course/deliverables/presentation-final.pptx']))"
+python "$pptSkill/scripts/pptx_to_svg.py" outputs/course-appendix-source/presentation-final.pptx -o outputs/course-appendix-rebuild --inheritance-mode both --roundtrip
+python -B -m scripts.append_cifar10n_course_results --workspace outputs/course-appendix-rebuild
+python "$pptSkill/scripts/svg_authoring_view.py" outputs/course-appendix-rebuild/authoring-svg-flat --refresh-summary
+python "$pptSkill/scripts/svg_quality_checker.py" outputs/course-appendix-rebuild --roundtrip --json
+python "$pptSkill/scripts/svg_to_pptx.py" outputs/course-appendix-rebuild --roundtrip --native-charts-and-tables --primary-language en-US
+# Use the exact PPTX path printed by the exporter.
+python -B -m scripts.render_presentation_native --input <exported-pptx> --output outputs/course-appendix-render --slides 19
+python -B -m scripts.build_course_pdfs --output outputs/course-appendix-pdf --sources final-report
+```
+
+The saved [Round 29 result](../experiments/round29/evidence/cifar10n-test-results.json) and [independent audit](../experiments/round29/evidence/cifar10n-independent-audit.json) record six models, 60,000 official clean-test predictions and a paired t interval across seeds 142/242. The [experiment results](../experiments/round29/cifar10n-results.md) link per-class metrics, confusion matrices and training curves. Full checkpoint/prediction replay requires the runtime directory `outputs/experiments/round29/run-v5-speed`; its commands are in [the Round 29 runner README](../../scripts/rounds/round29/README.md). Animal remains pending. No new training, model selection or test evaluation is part of course-material rebuilding.

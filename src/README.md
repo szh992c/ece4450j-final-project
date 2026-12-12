@@ -1,5 +1,7 @@
 # 源码导航
 
+Round 29 标签噪声测评：[round29_data.py](round29_data.py) 提供官方数据与标签／稳定 ID／分组隔离，[round29_training.py](round29_training.py) 提供配对训练、显存试运行与完整恢复，[round29_evaluation.py](round29_evaluation.py) 提供 12 模型冻结、逐图复算与两种子统计；[round29_dataset_evaluation.py](round29_dataset_evaluation.py) 按用户修订提供独立六模型数据集冻结与评测。[固定协议](../docs/experiments/round29/plan.md) · [实际状态](../docs/experiments/round29/verification.md)。
+
 ## Round 27 核心改进（主线：Clean-APR + SIRC-Norm + FriendlyLookSAM 消融）
 
 | 职责 | 模块 |

@@ -1,6 +1,6 @@
 # IntroML Final Project Presentation (English)
 
-Updated: 2026-12-11 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`)
+Updated: 2026-12-12 | 11 main slides + 8 hidden Q&A slides | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`)
 
 [PowerPoint](deliverables/presentation-final.pptx) · [Slide PDF](deliverables/presentation.pdf)
 
@@ -8,7 +8,7 @@ Updated: 2026-12-11 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524
 
 英文引用段落为最终口播正文，也是 PowerPoint 主讲备注的唯一正文来源。中文提示、来源和问答不计入口播字数。已按 humanizer 流程删去夸张评价、重复报数和模板化过渡，保留已核验结论及必要边界。
 
-正文按空白分词为 717 词（Part I 326，Part II 391），按 130 词/分钟估算纯口播约 5 分 31 秒。第 4 页为 61 词，纯口播约 28 秒，连同指图按 40 秒安排。数字、缩写的实际读法会影响用时，估算不是实测。课程要求 7 分钟展示、3 分钟问答；下表包含停顿、指图和交接，计划在 6:40 收束，留 20 秒余量。完整排练后请在 [rehearsal log](rehearsal-log.md) 记录真实用时。
+正文按空白分词为 716 词（Part I 326，Part II 390），按 130 词/分钟估算纯口播约 5 分 30 秒。第 4 页为 61 词，纯口播约 28 秒，连同指图按 40 秒安排。数字、缩写的实际读法会影响用时，估算不是实测。课程要求 7 分钟展示、3 分钟问答；下表包含停顿、指图和交接，计划在 6:40 收束，留 20 秒余量。完整排练后请在 [rehearsal log](rehearsal-log.md) 记录真实用时。
 
 | Slide | 主题 | 主讲人 | 目标时段 | 秒数 |
 | --- | --- | --- | --- | ---: |
@@ -82,9 +82,9 @@ Updated: 2026-12-11 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524
 
 ### Slide 10 | Limitations
 
-提示：保留干净精度、强噪声与固定部署阈值的局限；补充未验证标签噪声及跨数据集泛化。Animal-10N／Food-101N 是论文中的带噪声标签训练任务，不能直接用 CIFAR-10 权重复现。
+提示：保留干净精度、强噪声与固定部署阈值的局限；指出 A8 的两种子标签噪声扩展及区间跨零；跨数据集仍未验证。Animal-10N／Food-101N 是论文中的带噪声标签训练任务，不能直接用 CIFAR-10 权重复现。
 
-> Clean accuracy is 0.166 percentage points below SURE, and Gaussian Noise 5 accuracy is only 35.25 percent. Evidence covers one backbone and eight corruption families. Label-noise robustness and cross-dataset generalization remain untested. SURE's Animal-10N and Food-101N experiments require training on their own noisy datasets. Our risk-at-90 comparison also sets coverage within each condition, so deployment needs separate fixed-threshold validation.
+> Clean accuracy is 0.166 percentage points below SURE, and Gaussian Noise 5 accuracy is only 35.25 percent. Evidence covers one backbone and eight corruption families. A separate two-seed CIFAR-10N experiment is in Appendix A8; its improvement interval crosses zero. Cross-dataset generalization remains untested. Our risk-at-90 comparison also sets coverage within each condition, so deployment needs separate fixed-threshold validation.
 
 ### Slide 11 | Conclusion
 
@@ -94,13 +94,14 @@ Updated: 2026-12-11 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524
 
 ## Q&A preparation
 
-每位成员都应能解释完整流程，并以本人真实技术产物说明贡献。以下不属于 7 分钟正文。第 12–18 页在正常放映时隐藏，PDF 保留全部 18 页。
+每位成员都应能解释完整流程，并以本人真实技术产物说明贡献。以下不属于 7 分钟正文。第 12–19 页在正常放映时隐藏，PDF 保留全部 19 页；A8 为 Round 29 标签噪声扩展。
 
 | 问题 / 跳转 | 建议英文回答 |
 | --- | --- |
 | SURE 的 loss 怎么设计？Slide 3 / A5 | The loss is clean cross-entropy plus 0.5 times RegMixup cross-entropy and 0.5 times correctness ranking loss. RegMixup uses soft targets with a mixing coefficient sampled from Beta(10,10). CRL aligns maximum-softmax confidence with normalized historical training correctness. The cosine classifier defines the logits, SAM optimizes the loss in a weight neighborhood, and SWA averages weights. |
 | Clean-APR 是额外增加一项完整 loss 吗？Slide 5 / A5 | It replaces half the existing auxiliary batch. The auxiliary loss is the sample-weighted mean of soft-label RegMixup cross-entropy and source-hard-label APR cross-entropy. On an even batch, each contributes half of that auxiliary mean, which retains the outer 0.5 weight. Clean cross-entropy and the 0.5 CRL term remain. SIRC-Norm changes inference risk scores only. |
-| 为什么不补 Animal-10N／Food-101N？Slide 10 / A5 | SURE uses these datasets to study learning with noisy training labels. Their classes differ from CIFAR-10, so our frozen CIFAR-10 classifier cannot reproduce those experiments. We have not validated label-noise robustness or cross-dataset generalization. Those are future extensions requiring dataset-specific training and matched baselines. |
+| 为什么不补 Animal-10N／Food-101N？Slide 10 / A5 | SURE uses these datasets to study learning with noisy training labels. Their classes differ from CIFAR-10, so our frozen CIFAR-10 classifier cannot reproduce those experiments. Appendix A8 reports a separately retrained two-seed CIFAR-10N comparison. Its paired interval crosses zero. Animal-10N and Food-101N remain untested; cross-dataset claims require dataset-specific training and matched baselines. |
+| 标签噪声扩展是否显著？A8 | SURE-APR reaches 84.160% mean accuracy versus 82.140% for SURE. Paired gains are +2.18 and +1.86 percentage points. The two-seed paired t interval is [-0.013, +4.053] points and crosses zero, so the result is exploratory. Train and validation labels are noisy; the official test labels are clean. The auxiliary and CRL weights are 1.0 and 0.2, unlike the main study. |
 | Historical 数据是否用于开发？A6 | The historical conditions informed method development and the decision to expand training. Checkpoints and SIRC parameters used clean validation. The confirmatory evaluation used frozen models on 12 previously unseen conditions. Round 28 replays are post-hoc diagnostics, not a new blind test. |
 | RegMixup 图是否证明 Gaussian 弱点的原因？Slide 4 / A1 | The illustration compares transformations. RegMixup blends pixels and label targets from two images, while Gaussian noise perturbs one image without changing its label. This motivates our augmentation hypothesis. It does not isolate a causal mechanism. Original SURE also trains on clean images; the component ablation measures the effect of replacing half its auxiliary batch. |
 | risk@90 是固定部署阈值吗？A5 | We rank each condition's 10,000 predictions and retain the 9,000 lowest-risk ones. This is a common-coverage benchmark comparison. It does not establish a fixed threshold for deployment. |
@@ -119,10 +120,12 @@ Updated: 2026-12-11 | 11 main slides + 7 hidden Q&A slides | Team: Lin Duo (`524
 ## Evidence and regeneration
 
 - 损失与论文范围：[SURE 原论文](../references/2403.00543v1.pdf) §3.1、公式 (1)–(5)、附录 A 及 §4.1／§4.4；[原版实现](../../src/sure_training.py)、[Clean-APR 实现](../../src/round27_training.py)。本次核对五种子实际 `config.json`：`mixup_weight=0.5`、`crl_weight=0.5`、`apr_fraction=0.5`、`mixup_beta=10.0`。只补充说明，未训练或新增模型评测。
-- 第 3 页用可编辑公式补全实际权重；第 5 页解释辅助损失替换及 SIRC 推理评分；A5 补充 CRL、SAM／SWA 与四次训练前向的边界。第 10 页明确未验证标签噪声与跨数据集泛化。Animal-10N 与 CIFAR-10 虽同为十类，类别语义不同，Food-101N 为 101 类。
+- 第 3 页用可编辑公式补全实际权重；第 5 页解释辅助损失替换及 SIRC 推理评分；A5 补充 CRL、SAM／SWA 与四次训练前向的边界。第 10 页指向 A8 的 CIFAR-10N 两种子结果，并保留跨数据集未验证边界。Animal-10N 与 CIFAR-10 虽同为十类，类别语义不同，Food-101N 为 101 类。
 - 主结果与区间：[Historical summary](../experiments/round27/evidence/phase2-summary.json) · [Confirmatory summary](../experiments/round27/evidence/phase2-blind-summary.json)。条件均值胜负与配对统计区间是不同证据。
 - 效率：[Timing summary](../experiments/round27/evidence/phase2-timing-summary.json)。与 SURE 的延迟差区间跨零，不能据此声称统计等价。
 - 案例：`outputs/course-materials/case-study-20261206.json`；展示为真实 CIFAR-10 / CIFAR-10-C 图片，增强示意使用实际变换。
 - 第 3 页保留 SURE 架构图，第 5 页保留真实增强对比和改进流程图，用于讲清修改位置及训练、推理路径。
 - 第 4 页展示 truck #50089、与 airplane #50003 的 50/50 RegMixup 示意及对应 Gaussian Noise 3 图。干净／噪声 PNG 与数据逐像素一致；RegMixup 用实际像素混合公式生成、仅为变换示意，未用于训练。实际训练的 lambda 来自 Beta(10,10)，并保留干净图分支；图示差别不单独证明噪声弱点的原因。用 `python -B -m scripts.extract_presentation_noise_example` 重建图片。
 - 构建：[Builder](../../scripts/build_round27_english_presentation.mjs) 从本讲稿生成主讲备注并读取封存指标。环境和命令见 [reproduction checklist](reproduction-checklist.md#4-build-the-english-submission-pdfs-and-slides)。
+
+- A8：[Round 29 结果](../experiments/round29/cifar10n-results.md)与[独立复核](../experiments/round29/evidence/cifar10n-independent-audit.json)。六模型均已冻结后测试，均值与样本标准差按两种子计算，配对 t 区间跨零；Animal 尚未完成。使用 [附录构建器](../../scripts/append_cifar10n_course_results.py) 对原生 PPT 导入工作区追加，命令见复现清单。

@@ -2,6 +2,8 @@
 
 从仓库根目录使用 `python -m scripts.rounds.roundNN.<模块名>`。分组入口调用原模块，保留历史命令、路径和源码摘要。各轮 README 链接协议、按名称识别的源码和测试；共享模块以实验文档为准。
 
+- [Round 29](round29/README.md)（标签噪声 prepare／smoke／train／evaluate／report）
+
 - [Round 01](round01/README.md)（2 个命令）
 - [Round 02](round02/README.md)（2 个命令）
 - [Round 03](round03/README.md)（2 个命令）

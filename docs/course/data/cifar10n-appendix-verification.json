@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "source_result": "docs/experiments/round29/evidence/cifar10n-test-results.json",
+  "source_audit": "docs/experiments/round29/evidence/cifar10n-independent-audit.json",
+  "unchanged_slides_pixel_identical": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "edited_main_slides": [
+    10,
+    11
+  ],
+  "added_slide": 19,
+  "main_slides": 11,
+  "hidden_slides": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "report_pages": 12,
+  "report_original_first_nine_pages_text_identical": true,
+  "a8_native_table": true,
+  "a8_table_text_fits_cells": true,
+  "appendix_render_visually_reviewed": true,
+  "model_evaluation_rerun": false,
+  "training_rerun": false
+}

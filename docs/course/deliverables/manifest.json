@@ -30,13 +30,14 @@
     },
     {
       "file": "final-report.pdf",
-      "source": "outputs/course-materials/round28-update-20261208/pdf/final-report.pdf",
-      "sha256": "89bb929c2b6ecbb6cff97062528e827c7a6ababa197c00122dd8c8c11ebf6184",
-      "bytes": 1569788,
-      "version": "round28-en-ablation-20261208",
-      "pages": 10,
+      "source": "outputs/course-materials/cifar10n-appendix-20261212/pdf/final-report.pdf",
+      "sha256": "9b6f480f1f92766f8bd091a2e0a92b5ce56c6afbb8b1b22c4732d6382cbe4518",
+      "bytes": 1877991,
+      "version": "round29-cifar10n-appendix-20261212",
+      "pages": 12,
       "mainline": "B3 Deep Ensemble baseline, SURE bottleneck diagnosis, Round 27 Clean-APR + SIRC-Norm, Confirmatory Blind Evaluation, and Round 28 Orthogonal Post-Hoc / SURE+ Comparison",
-      "language": "en"
+      "language": "en",
+      "appendix": "Round 29 CIFAR-10N Worst, two-seed noisy-label retraining; pages 11-12"
     },
     {
       "file": "individual-contributions.pdf",
@@ -50,12 +51,12 @@
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/presentation-loss-20261211/final-review/presentation.pdf",
-      "sha256": "3685e4748b8ea0304403dd625e78611a3eb098ae479b20626832c58213c6eb94",
-      "bytes": 1175306,
-      "version": "round27-loss-and-dataset-scope-20261211",
+      "source": "outputs/course-materials/cifar10n-appendix-20261212/render/presentation.pdf",
+      "sha256": "e8692fa10e8be4bb99b2e74f9781a0939556b5896434a2216b0562c992f19798",
+      "bytes": 1184924,
+      "version": "round29-cifar10n-appendix-20261212",
       "language": "en",
-      "pages": 18,
+      "pages": 19,
       "main_slides": 11,
       "hidden_slides": [
         12,
@@ -64,7 +65,8 @@
         15,
         16,
         17,
-        18
+        18,
+        19
       ]
     },
     {
@@ -77,12 +79,12 @@
     },
     {
       "file": "presentation-final.pptx",
-      "source": "outputs/course-materials/presentation-loss-20261211/delivery/presentation-final.pptx",
-      "sha256": "22217d1e19a1497845b3cb92ee8be637bb3866b0c193dd8ae7e7a30ddc1998b4",
-      "bytes": 1676078,
-      "version": "round27-loss-and-dataset-scope-20261211",
+      "source": "outputs/course-materials/cifar10n-appendix-20261212/roundtrip/exports/roundtrip_20261212_180308_native_charts_tables.pptx",
+      "sha256": "11a8757cd5767985b768a1de88e0e345d3254f47555365bd8d2dbb2ad2c14896",
+      "bytes": 1597323,
+      "version": "round29-cifar10n-appendix-20261212",
       "language": "en",
-      "pages": 18,
+      "pages": 19,
       "main_slides": 11,
       "hidden_slides": [
         12,
@@ -91,13 +93,14 @@
         15,
         16,
         17,
-        18
+        18,
+        19
       ]
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-11T22:34:00+08:00",
-  "presentation_version": "round27-loss-and-dataset-scope-20261211",
+  "updated_at": "2026-12-12T18:09:51+08:00",
+  "presentation_version": "round29-cifar10n-appendix-20261212",
   "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
@@ -105,12 +108,11 @@
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/presentation-loss-20261211/final-review/render-receipt.json",
-    "slides": 18,
+    "path": "outputs/course-materials/cifar10n-appendix-20261212/render/render-receipt.json",
+    "slides": 19,
     "status": "passed",
-    "package_validation": "outputs/course-materials/presentation-loss-20261211/final.validation.json",
-    "content_verification": "outputs/course-materials/presentation-loss-20261211/content-verification.json",
-    "loss_source_check": "outputs/course-materials/presentation-loss-20261211/loss-source-check.json"
+    "package_validation": "outputs/course-materials/cifar10n-appendix-20261212/roundtrip/validation/delivery.json",
+    "content_verification": "docs/course/data/cifar10n-appendix-verification.json"
   },
   "presentation_method_name": {
     "zh": "B3 集成基线诊断与 Round 27 Clean-APR + SIRC-Norm",
@@ -120,5 +122,12 @@
   "presentation_pre_module_labels_archive": "outputs/course-materials/presentation-module-labels-20261209/previous-deliverables",
   "presentation_pre_gaussian_example_archive": "outputs/course-materials/presentation-gaussian-example-20261210/previous-deliverables",
   "presentation_pre_regmixup_visual_archive": "outputs/course-materials/presentation-regmixup-visual-20261210/previous-deliverables",
-  "presentation_pre_loss_scope_archive": "outputs/course-materials/presentation-loss-20261211/previous-deliverables"
+  "presentation_pre_loss_scope_archive": "outputs/course-materials/presentation-loss-20261211/previous-deliverables",
+  "presentation_pre_cifar10n_appendix_archive": "outputs/course-materials/cifar10n-appendix-20261212/previous-deliverables",
+  "round29_appendix_evidence": "docs/experiments/round29/evidence/cifar10n-test-results.json",
+  "round29_appendix_verification": {
+    "path": "docs/course/data/cifar10n-appendix-verification.json",
+    "sha256": "ba3ca5db2fb013a7bb0cf4c9c3e4ad2ba94eb240f8fe3e6205655b70b78ca666",
+    "status": "passed"
+  }
 }

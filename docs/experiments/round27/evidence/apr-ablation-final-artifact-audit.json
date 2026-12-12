@@ -1,0 +1,55 @@
+{
+  "pass": true,
+  "source_and_input_hashes": true,
+  "report_file_hashes": true,
+  "checkpoint_and_selected_logits_independently_verified": [
+    {
+      "cell": "A",
+      "checkpoint_sha256": "3cbaec7a49b2f5aaa26c9adf6494bb5a813553e0cc81959322804351129f54f2",
+      "earliest_best_epoch": 40,
+      "correct": 3494,
+      "ce": 0.4487501404155525,
+      "pass": true
+    },
+    {
+      "cell": "B",
+      "checkpoint_sha256": "d23a6a299362f163d98c7fa90f904316aee5d1ee753a5d93fa2966854615e0f0",
+      "earliest_best_epoch": 40,
+      "correct": 3484,
+      "ce": 0.3370050212200208,
+      "pass": true
+    },
+    {
+      "cell": "C",
+      "checkpoint_sha256": "e2e4c70394192aafe5849cab9777475153def001ff1a4d5f4a3ad1da0f7a9227",
+      "earliest_best_epoch": 36,
+      "correct": 3506,
+      "ce": 0.30106082460324474,
+      "pass": true
+    },
+    {
+      "cell": "D",
+      "checkpoint_sha256": "762c216ffe43f810d0bb21846cd960f1228099812ebcaa4deee4b8129783f9af",
+      "earliest_best_epoch": 36,
+      "correct": 3505,
+      "ce": 0.44304663717915127,
+      "pass": true
+    },
+    {
+      "cell": "E",
+      "checkpoint_sha256": "e08e5a2597f4dbdfc82f488c1132876817ad07c009c02a5c55c004a94fae41bc",
+      "earliest_best_epoch": 36,
+      "correct": 3514,
+      "ce": 0.3202222258601301,
+      "pass": true
+    },
+    {
+      "cell": "F",
+      "checkpoint_sha256": "004c7362da4b93d470196ff876a61e8dedbcbaf74aa1b4f00ccd77bc53da6191",
+      "earliest_best_epoch": 26,
+      "correct": 3472,
+      "ce": 0.3421343058634178,
+      "pass": true
+    }
+  ]
+}

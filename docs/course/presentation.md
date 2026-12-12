@@ -1,6 +1,6 @@
 # IntroML Final Project Presentation (English)
 
-Updated: 2026-12-12 | 11 main slides + 9 hidden Q&A slides | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`)
+Updated: 2026-12-13 | 11 main slides + 11 hidden Q&A slides | Team: Lin Duo (`524370910195`), Shao Ziheng (`524370910255`)
 
 [PowerPoint](deliverables/presentation-final.pptx) · [Slide PDF](deliverables/presentation.pdf)
 
@@ -94,19 +94,29 @@ Updated: 2026-12-12 | 11 main slides + 9 hidden Q&A slides | Team: Lin Duo (`524
 
 ## Q&A preparation
 
-每位成员都应能解释完整流程，并以本人真实技术产物说明贡献。以下不属于 7 分钟正文。第 12–20 页在正常放映时隐藏，PDF 保留全部 20 页；A8 为 Round 29 标签噪声扩展，A9 为 CIFAR-10-C 数据、条件和错误说明。
+每位成员都应能解释完整流程，并以本人真实技术产物说明贡献。以下不属于 7 分钟正文。第 12–22 页在正常放映时隐藏，PDF 保留全部 22 页；A8 为 Round 29 标签噪声扩展，A9 为 CIFAR-10-C 数据、条件和错误说明，A10（第 21 页）为 Round 27 APR 比例／辅助权重的短程敏感性实验，A11（第 22 页）为原正式五种子模型的 ECE／关键指标重放复核。
 
 | 问题 / 跳转 | 建议英文回答 |
 | --- | --- |
 | CIFAR-10-C 与选用集合是什么？Slide 2 / A9 | CIFAR-10-C applies image corruptions to the same 10,000 test originals and keeps class labels unchanged. We use four historical development types and four later confirmatory types, each at severities 1, 3 and 5. Each group has 12 conditions, with repeated originals, not 120,000 independent images. A classification error means the predicted class differs from the original label; corruption is not a label error. CIFAR-10N instead changes training labels. |
 | SURE 的 loss 怎么设计？Slide 3 / A5 | The loss is clean cross-entropy plus 0.5 times RegMixup cross-entropy and 0.5 times correctness ranking loss. RegMixup uses soft targets with a mixing coefficient sampled from Beta(10,10). CRL aligns maximum-softmax confidence with normalized historical training correctness. The cosine classifier defines the logits, SAM optimizes the loss in a weight neighborhood, and SWA averages weights. |
 | Clean-APR 是额外增加一项完整 loss 吗？Slide 5 / A5 | It replaces half the existing auxiliary batch. The auxiliary loss is the sample-weighted mean of soft-label RegMixup cross-entropy and source-hard-label APR cross-entropy. On an even batch, each contributes half of that auxiliary mean, which retains the outer 0.5 weight. Clean cross-entropy and the 0.5 CRL term remain. SIRC-Norm changes inference risk scores only. |
+| 为什么选 50% APR？A10 | We fixed 50% APR and an auxiliary weight of 0.5 for the original main study. Appendix A10 is a later sensitivity check of six matched configurations at one seed for 40 epochs. B has the lowest Gaussian validation risk at 90% coverage, 48.334%, compared with 79.920% for A. Using all APR or doubling the weight does not consistently improve Gaussian robustness. This supports the recipe in this short run, but does not establish an optimum across seeds or after 200 epochs. |
+| B 就是正式实验吗？A10 / A5 | B matches the main training recipe: CE plus 0.25 RegMixup, 0.25 APR and 0.5 CRL, with the same cosine scale and SAM. This B is a new 40-epoch run at seed 142, with MSP and no SWA. The original main study used five seeds, 200 epochs, SWA and SIRC-Norm. The recipe corresponds, but the checkpoint and full experimental setting differ. |
+| 是根据这张表选择正式配方的吗？A10 | No. The 50% ratio and 0.5 auxiliary weight were fixed before the original main study. This matrix was run later as a development sensitivity check. It did not select the original recipe, and it provides no new untouched confirmatory test. |
+| 消融用测试集调参了吗？A10 | These six runs used 38,992 training and 3,901 validation images. Checkpoints were selected by the earliest highest clean-validation correct count. Gaussian evaluation used one shared fixed validation view with sigma 0.10 in [0,1] pixels, evaluated once per selected checkpoint. No official test images or SIRC scoring were used. This Gaussian view is separate from the official CIFAR-10-C severity benchmarks. |
+| B 的干净精度代价可靠吗？A10 | B's selected-checkpoint clean accuracy is 0.256 percentage points below A, but its last-ten-epoch mean is 1.251 points higher. E has the highest selected clean accuracy, 90.079%. The clean comparison depends on epoch selection, so we do not claim a stable clean-accuracy cost or that B is best on every metric. |
+| 为什么只有一个 seed、40 轮？A10 | This is a limited development sensitivity check. All six configurations share initialization, sample order and crop/flip augmentation, and retain the first 40 epochs of the original 200-epoch cosine schedule. It is enough to describe this matched short-run comparison, but not to establish significance across seeds or the best full-budget setting. That would require a separate multi-seed, full-budget experiment. |
 | 为什么不补 Animal-10N／Food-101N？Slide 10 / A5 | SURE uses these datasets to study learning with noisy training labels. Their classes differ from CIFAR-10, so our frozen CIFAR-10 classifier cannot reproduce those experiments. Appendix A8 reports a separately retrained two-seed CIFAR-10N comparison. Its paired interval crosses zero. Animal-10N and Food-101N remain untested; cross-dataset claims require dataset-specific training and matched baselines. |
 | 标签噪声扩展是否显著？A8 | SURE-APR reaches 84.160% mean accuracy versus 82.140% for SURE. Paired gains are +2.18 and +1.86 percentage points. The two-seed paired t interval is [-0.013, +4.053] points and crosses zero, so the result is exploratory. Train and validation labels are noisy; the official test labels are clean. The auxiliary and CRL weights are 1.0 and 0.2, unlike the main study. |
 | Historical 数据是否用于开发？A6 | The historical conditions informed method development and the decision to expand training. Checkpoints and SIRC parameters used clean validation. The confirmatory evaluation used frozen models on 12 previously unseen conditions. Round 28 replays are post-hoc diagnostics, not a new blind test. |
 | RegMixup 图是否证明 Gaussian 弱点的原因？Slide 4 / A1 | The illustration compares transformations. RegMixup blends pixels and label targets from two images, while Gaussian noise perturbs one image without changing its label. This motivates our augmentation hypothesis. It does not isolate a causal mechanism. Original SURE also trains on clean images; the component ablation measures the effect of replacing half its auxiliary batch. |
 | risk@90 是固定部署阈值吗？A5 | We rank each condition's 10,000 predictions and retain the 9,000 lowest-risk ones. This is a common-coverage benchmark comparison. It does not establish a fixed threshold for deployment. |
 | M2 有多少独立贡献？A1 | On Clean-APR checkpoints, SIRC-Norm adds 0.00210 historical and 0.00170 blind error AUROC; both intervals exclude zero. Incremental risk@90 reductions are only 0.015 and 0.022 percentage points, and both intervals cross zero. Class predictions and calibration stay unchanged. |
+| ECE 测的是什么？A11 | ECE measures the gap between classification confidence and observed accuracy. We use the classifier's maximum-softmax probability and 15 equal-width bins on all predictions, including the final bin for confidence one. Each condition has 10,000 images. We compute ECE separately for each condition and seed, then average equally. It is not calibration measured only after rejection, and it is not a pooled-image ECE. |
+| 主实验 ECE 有改善吗？A11 | Clean-APR has ECE of 0.827% on clean images, 6.725% on historical conditions and 5.713% on the original confirmatory-condition replay. SURE has 0.936%, 8.128% and 6.333%, respectively. These are five-seed condition means. The lower group means do not imply improvement in every corruption condition or establish significance across seeds. |
+| SIRC 能降低 ECE 吗？A11 | SIRC changes risk ranking, not the classifier's probability vector. Therefore its accuracy, ECE, NLL and Brier score are identical on the same checkpoint. The observed calibration improvement belongs to the Clean-APR classifier. SIRC's independent contribution is assessed by error AUROC, AURC and selective risk. |
+| 这次是新的盲测吗？A11 | No. We replayed the original frozen main-study checkpoints on already exposed clean, historical and original confirmatory conditions. We did not retrain, reselect checkpoints or refit gates. This checks reproducibility and saves per-image logits and calibration bins, while preserving the original confirmatory evidence. It adds no new untouched test. |
 | 为什么选 norm？A1 / A7 | The norm is available from the same forward pass. Centroid scoring worsened macro AUROC in the historical comparison. The later PCA ablation improved AURC but worsened macro risk@90. These results support our choice for this evaluation. |
 | 全部条件都胜出吗？A2 / A6 | Against the ensemble, our method improves mean accuracy, risk@90 and error AUROC in all 12 historical and all 12 confirmatory conditions. Against SURE, risk@90 improves in 11 of 12 historical and 9 of 12 blind conditions. Frost severity five is one exception. These counts describe condition means, not individual significance tests. |
 | Fixed-answer 实验是什么意思？A3 | We keep a member's class prediction fixed and replace only its confidence score with ensemble scoring for that class. Risk falls by 0.7225 percentage points. In the rotated-member analysis, scoring newly rejects 14.12 percent of high-confidence disagreement errors and 0.37 percent of high-confidence unanimous errors. This isolates ranking from changes in the predicted class. |
@@ -114,9 +124,23 @@ Updated: 2026-12-12 | 11 main slides + 9 hidden Q&A slides | Team: Lin Duo (`524
 | 600,000 events 是独立图片吗？A5 | Each condition has 10,000 views of CIFAR-10 test originals. Twelve conditions and five seeds give 600,000 prediction events per method, with repeated originals. The bootstrap resamples original near-duplicate groups with class stratification and pairs methods and conditions. Its intervals describe image-level uncertainty for the evaluated checkpoints. |
 | 训练比较是否公平？A5 | SURE and Clean-APR use the same split, backbone, 200-epoch budget and auxiliary batch size. Clean-APR replaces half the auxiliary views without adding forward calls. Five-seed wall-clock totals are close, although laptop power conditions vary. The ensemble requires three backbone evaluations at inference. |
 | 为什么不保留 M3 / Round 28？A4 / A7 | M3 shortened two-seed training by 37.8 percent but failed the quality gates. Round 28's temperature and PCA combination improved some ranking measures but worsened macro risk@90 and shifted calibration. We report these as ablations. |
-| 0.0 difference 说明什么？A5 | Saved audits recomputed metrics and scoring parameters and reaggregated timing records without a numeric discrepancy. This verifies consistency with those artifacts; it does not establish generalization or a causal mechanism. |
+| 0.0 difference 说明什么？A5 / A11 | The original saved audits reported no discrepancy for their checked artifacts. The later A11 replay records small floating-point differences and three high-confidence count differences caused by two threshold-adjacent ensemble predictions. Accuracy and risks at 80%, 90% and 95% coverage match the original values. These checks establish reproducibility for the frozen models, not generalization or a causal mechanism. |
 
 个人贡献回答应依据 [individual contribution record](individual-contributions.md) 中本人实际完成的工作，准备约 20 秒：做了什么、对应代码或分析产物、本人怎样验证。两人各准备至少一轮关于对方工作和整个流程的问答。
+
+### A10 中文答辩提示
+
+老师问“为什么 50%”时，先说这是原正式研究预先固定的配方，之后才做六组补充实验。指 B 行说明：在此次同初始化、同数据顺序、同裁剪翻转的 40 轮比较中，B 的 Gaussian 验证 risk@90 最低；保留部分 RegMixup 与部分 APR 的结果支持这一配方，但表格本身不能证明机制或全局最优。不要说“先搜索出 B，再做原正式实验”。
+
+老师问“B 是不是正式设置”时，回答“训练配方对应，完整实验不同”：B 为 `CE + 0.25 RegMixup + 0.25 APR + 0.5 CRL`；原主实验为五种子、200 轮、SWA，最终结合 SIRC-Norm，本次为新重训的单种子、40 轮、MSP、无 SWA。不要将本页 48.334% 的单视图验证风险与第 6 页官方多条件测试宏平均直接比较。
+
+老师问“有没有显著性／能否证明 50% 最优”时，明确回答没有跨种子统计证据；这里只能报告该短程设置的观测结果。若追问干净精度，说明最佳轮与末十轮均值方向不同，E 的最佳轮干净精度最高，因此没有稳定干净代价或全面最优结论。A10 是隐藏第 21 页，只在问答时跳转，不增加 726 词主讲正文。
+
+### A11 中文答辩提示
+
+老师问 ECE 时，解释“模型说自己有多大把握，与这一置信度区间里的真实正确率是否一致”。ECE15 使用分类 MSP，覆盖全部预测，15 个等宽箱的误差按样本数加权；不能把 SIRC 风险当作分类概率，也不能说是仅对保留的 90% 测 ECE。先每条件、每种子算，再等权平均；五种子 SD 是波动描述，不等于显著性。
+
+老师问重测与旧报告有何关系时，说明这次重载原冻结主实验模型，保存逐图 logits、范数和分箱记录，使用原门控；没有重新训练或选择模型。旧前向与新的特征提取／批次路径会有微小浮点差异，完整差值保留在独立结果中，不能概括为“所有原始字节都相同”。原验证集条件已经曝光，本次是重放复核，不能称为新盲测。A10 的单种子 40 轮结果和 A11 的正式五种子模型结果属于不同实验。
 
 ## Evidence and regeneration
 
@@ -132,3 +156,7 @@ Updated: 2026-12-12 | 11 main slides + 9 hidden Q&A slides | Team: Lin Duo (`524
 - A8：[Round 29 结果](../experiments/round29/cifar10n-results.md)与[独立复核](../experiments/round29/evidence/cifar10n-independent-audit.json)。六模型均已冻结后测试，均值与样本标准差按两种子计算，配对 t 区间跨零；Animal 尚未完成。使用 [附录构建器](../../scripts/append_cifar10n_course_results.py) 对原生 PPT 导入工作区追加，命令见复现清单。
 
 - CIFAR-10-C 数据说明：第 2 页为主讲概览，第 8 页为两组真实标签／预测案例，A9 为全部 8 类及强度对照。图片从官方落盘数组按原索引提取，未重新生成扰动；[像素与案例证据](data/cifar10c-overview-evidence.json)记录来源哈希。使用 [原生编辑构建器](../../scripts/add_cifar10c_presentation_overview.py) 复现，未训练或新增模型评测。
+
+- A10：[APR 六组实验结果](../experiments/round27/apr-ablation-results.md)、[冻结指标](../experiments/round27/evidence/apr-ablation-metrics.csv)、[协议](../experiments/round27/evidence/apr-ablation-protocol.json)及[独立权重／logits 复核](../experiments/round27/evidence/apr-ablation-final-artifact-audit.json)。风险分母为 `ceil(0.9 × 3,901) = 3,511`，表格以百分比展示，差值以 pp 展示。用[附录构建器](../../scripts/append_apr_ablation_presentation.py)读取冻结证据追加原生表格；[交付复核](data/apr-ablation-appendix-verification.json)记录原 20 页 XML／备注及渲染一致性。本次课件编辑未重训或运行模型评测。
+
+- A11：[主实验关键指标重测](../experiments/round27/main-remeasurement-results.md) · [750 行指标](../experiments/round27/evidence/main-remeasurement-metrics.csv) · [11,250 行 ECE 分箱](../experiments/round27/evidence/main-remeasurement-ece-bins.csv) · [独立审计](../experiments/round27/evidence/main-remeasurement-audit.json)。[评测入口](../../scripts/remeasure_round27.py)重放原冻结权重；[课件构建器](../../scripts/append_main_metrics_presentation.py)仅读取通过审计的结果。[交付复核](data/main-metrics-appendix-verification.json)记录 A11 及前 21 页一致性。此次新增原模型评测重放，未训练或重新计时。

@@ -1,0 +1,51 @@
+{
+  "run_root": "outputs\\experiments\\round27\\runs\\apr-ablation-v1-20261212-final",
+  "base_commit": "b551012e67d8354fe037a6e19efd8165f79141b0",
+  "created": "2026-12-12T23:40:12.698296+08:00",
+  "files": [
+    {
+      "original_path": "outputs\\experiments\\round27\\runs\\apr-ablation-v1-20261212-final\\analysis\\metrics.csv",
+      "published_path": "docs\\experiments\\round27\\evidence\\apr-ablation-metrics.csv",
+      "sha256": "f48269c910c006bb565c32d053a5a4f1ffbc6bd9744223b2c215a6171ef56608",
+      "byte_identical": true
+    },
+    {
+      "original_path": "outputs\\experiments\\round27\\runs\\apr-ablation-v1-20261212-final\\analysis\\contrasts.csv",
+      "published_path": "docs\\experiments\\round27\\evidence\\apr-ablation-contrasts.csv",
+      "sha256": "142c6a7960f746fb64f52e4df420cdaf8aeae440f522b9fe09235d5c7d2f1d14",
+      "byte_identical": true
+    },
+    {
+      "original_path": "outputs\\experiments\\round27\\runs\\apr-ablation-v1-20261212-final\\analysis\\validation-curves.png",
+      "published_path": "docs\\experiments\\round27\\evidence\\apr-ablation-validation-curves.png",
+      "sha256": "4f836c1b8acd0670bf917a0c7bf84bc1e9aa37d5c144401647e9dda790101a3f",
+      "byte_identical": true
+    },
+    {
+      "original_path": "outputs\\experiments\\round27\\runs\\apr-ablation-v1-20261212-final\\analysis\\audit.json",
+      "published_path": "docs\\experiments\\round27\\evidence\\apr-ablation-audit.json",
+      "sha256": "97e624a2d4e196d8767149451d44339899ce979331d12f42388004a7927848b2",
+      "byte_identical": true
+    },
+    {
+      "original_path": "outputs\\experiments\\round27\\runs\\apr-ablation-v1-20261212-final\\analysis\\final-artifact-audit.json",
+      "published_path": "docs\\experiments\\round27\\evidence\\apr-ablation-final-artifact-audit.json",
+      "sha256": "062a9cdd95965c12f152c475da1cf215a47affb2dbb26051059a3ebc833d5813",
+      "byte_identical": true
+    },
+    {
+      "original_path": "outputs\\experiments\\round27\\runs\\apr-ablation-v1-20261212-final\\protocol.json",
+      "published_path": "docs\\experiments\\round27\\evidence\\apr-ablation-protocol.json",
+      "sha256": "83d818d30ea7099402a6b94b9e43a9498be68821877648f7da17c025d2e64865",
+      "byte_identical": true
+    },
+    {
+      "original_path": "outputs\\experiments\\round27\\runs\\apr-ablation-v1-20261212-final\\smoke\\verification.json",
+      "published_path": "docs\\experiments\\round27\\evidence\\apr-ablation-smoke-verification.json",
+      "sha256": "e5502003dd88a360c8ba27c5861d25cafa1d2fd3c9d7a8565f0ceab257fea433",
+      "byte_identical": true
+    }
+  ],
+  "report": "docs/experiments/round27/apr-ablation-results.md",
+  "report_note": "Generated results copied then supplemented with interpretation and navigation; original retained unchanged."
+}

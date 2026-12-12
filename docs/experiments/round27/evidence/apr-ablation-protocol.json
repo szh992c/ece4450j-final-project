@@ -1,0 +1,124 @@
+{
+  "kind": "round27-apr-ablation-v1",
+  "created": "2026-12-12T18:35:49.802385+08:00",
+  "base_commit": "b551012e67d8354fe037a6e19efd8165f79141b0",
+  "seed": 142,
+  "matrix": {
+    "A": {
+      "apr_fraction": 0.0,
+      "aux_weight": 0.5
+    },
+    "B": {
+      "apr_fraction": 0.5,
+      "aux_weight": 0.5
+    },
+    "C": {
+      "apr_fraction": 1.0,
+      "aux_weight": 0.5
+    },
+    "D": {
+      "apr_fraction": 0.0,
+      "aux_weight": 1.0
+    },
+    "E": {
+      "apr_fraction": 0.5,
+      "aux_weight": 1.0
+    },
+    "F": {
+      "apr_fraction": 1.0,
+      "aux_weight": 1.0
+    }
+  },
+  "epochs": 40,
+  "cosine_T_max": 200,
+  "swa_start": 120,
+  "train_samples": 38992,
+  "validation_samples": 3901,
+  "selection": "earliest highest clean Validation correct count; online only",
+  "primary_development_metric": "Gaussian Validation risk@90; descriptive only",
+  "metric_definitions": {
+    "probabilities": "own logits; float64 softmax; one forward per image",
+    "risk_score": "1-MSP",
+    "risk90": "ceil(0.9*N) accepted; errors/accepted; ascending risk then round10-v1 original ID SHA256",
+    "accuracy": "correct/N",
+    "error_auroc": "error is positive",
+    "ece": "15 equal-width confidence bins",
+    "aurc": "mean cumulative errors/accepted over all N coverages",
+    "differences": "raw fractions; convert to pp only for display"
+  },
+  "official_test_accessed": false,
+  "source_sha256": {
+    "src/round27_ablation.py": "bb665d096e446da3b5beaf971c9b9cbab5094865e0a0f6cdfac0d3d33b6c887e",
+    "src/sure_training.py": "f8017747f6be909483a928148c85b83c83bf332068a30ec528a55072c1d44b46",
+    "src/models.py": "f046198e42745a255d0acb9e9a2be19769082532e2502f80ce81088ee3f8c3fd",
+    "src/round27_mechanisms.py": "efcfc1e1edb1dc9876fb6c2fd85a8015dccf776dbcd7583e47c5d929a886f9a3",
+    "src/deep_ensemble.py": "c684df15e06611152da5b64c56835e7351304d9c87982db26b5d32259729dd9e",
+    "src/round14_data.py": "5d8efcce398c5827a938fdc13880958a57542bf9d4caa2054b866c27f6338f34",
+    "src/b3_metrics.py": "363c9d81be8c8bc46b92ccb3af4434f0e5e4c95ebd33674ddd9262ccbe90ee6a",
+    "src/round16_evaluation.py": "a63b4318a52427c8d583e417c1828d46639ded2ea98fac9f167e4c1f89eefc27",
+    "src/rm_evaluation.py": "8f67c06e5f4516982bb320fb9b6746aa368a6eebd43bda735df2ccbbe8df8a42",
+    "src/cross_layer_reliability.py": "8736e45ecea8fcea8b1cb970ea79f29d47c4730f9e6a85c433d83c040c31131b",
+    "src/round15_execution.py": "316b9c5fb65eeb788907b55e0cba5141920b6a4b295b87ef7f5ac833377e44c2",
+    "src/cinic_confirmation.py": "5747244f5f24318abdfbe5b441b11d3ff13fedfc547a0eae5d1470df160a16c1",
+    "src/evaluate_baselines.py": "2869a7f07e65a43e7120afdbafa90f406960170a21a6975b1e0583279aa47904",
+    "scripts/rounds/round27/run_apr_ablation.py": "197261d6a0faa09877b1d810af8186b4bb850d4cb9e879d17bb5822bf9112299",
+    "docs/experiments/round27/apr-ratio-aux-weight-pilot.md": "788adbe00073826e07a09ed3a2835411342f7c1dfebccc4afda9c5596a744cb6"
+  },
+  "environment": {
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "torch": "2.13.0+cu130",
+    "cuda": "13.0",
+    "cudnn": 92000,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cudnn_tf32": true,
+    "matmul_tf32": false,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "split_sha256": "5a5b3344d8aa7bcc0ce1956560e8f8479db8d0dff7ea1bad142ee87926965bdd",
+  "train_ids_sha256": "100bb4ee7d85beec484122ff5eceb5f080751eeb6ed12986ca12b7f48ba7b288",
+  "validation_ids_sha256": "6a0f223b997bceb96e129d3c41185675e254a3380999735590bbd8c27cea5a95",
+  "train_targets_sha256": "45b2655619edb53b48268ee21b390c116843506a7bd2afd825a8905997a3fef7",
+  "validation_targets_sha256": "1a94de2efc192a6f61c0674a2152fd1f0965e7ec29aa12f456d0bb78ba3afbe6",
+  "stream_version": "round27-apr-stream-v1",
+  "stream_seeds": {
+    "order": 5684000855311281749,
+    "augment": 2929810938162856898,
+    "mix_partner": 5841596743414021377,
+    "beta": 624144009623883427,
+    "apr_partner": 6039945952334898440,
+    "alpha": 2720516125872417352,
+    "swa_bn": 7126355024748332741
+  },
+  "stream_devices": {
+    "order": "cpu",
+    "augment": "cuda",
+    "mix_partner": "cuda",
+    "beta": "numpy-cpu",
+    "apr_partner": "cuda",
+    "alpha": "cuda",
+    "swa_bn": "cuda"
+  },
+  "gaussian": {
+    "seed": 20261212,
+    "generator": "NumPy PCG64",
+    "sigma_pixel_units": 0.1,
+    "noise_shape": [
+      3901,
+      32,
+      32,
+      3
+    ],
+    "noise_dtype": "float32",
+    "noise_sha256": "2957e1f0b0797437daad8dc131b6ac2771c0cf8bad0239498feb37490b30b639",
+    "pixels_sha256": "e4c083cf01fa9a6274662734849c09f20f818d8e22c76323f59f34ed08384ff4",
+    "numpy": "2.4.6"
+  },
+  "inputs_sha256": {
+    "environment.json": "2950d33cb5a00069413ffd14e159f2a05c2fe5f44248aef594b162220c193474",
+    "gaussian-validation.npz": "fdf9bfa94cb22c34227870c509f9c871f88711c5d38ee903187935b9dd8d5521",
+    "split-labels.npz": "1f73a92ddf389df8c15ceccb4b2805429580327af102954c66980a0895973a2c"
+  }
+}

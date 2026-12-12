@@ -1,0 +1,228 @@
+{
+  "schema": "course-main-metrics-appendix-verification-v1",
+  "status": "passed",
+  "date": "2026-12-13T01:01:55+08:00",
+  "slides": 22,
+  "main_slides": 11,
+  "hidden_slides": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "original_21_pages_xml_notes_render_equal": true,
+  "preserved_pages": [
+    {
+      "page": 1,
+      "slide_xml_sha256": "7c04762e254b3ec0084251edc35bf0e89368b6bba7222cc5374f00683f3d5474",
+      "notes_xml_sha256": "48470aa0ffe53e157b549cbc242f1746fc4d0fa08a6cdeea11eecd01d43014fb",
+      "render_png_sha256": "ebdf4183896c692eedd11719c979aca7ebade9e0cec6b5c6dff201139ff8cc56"
+    },
+    {
+      "page": 2,
+      "slide_xml_sha256": "1068d9940ae0ab5e7aa970924e6fee956309a1ad3f7fec7ebb23ce733c679f26",
+      "notes_xml_sha256": "073a789b640a401163dde3d8803d17753df34c0076ef1b0d53ddd6122378d835",
+      "render_png_sha256": "b3ea4975c84368ace9f2eb4239bdc41bfb46b13015f6399e3216ff3385ead91d"
+    },
+    {
+      "page": 3,
+      "slide_xml_sha256": "57870371b650318698b8b709ab78978e453b7902607d0d67cf5435915ade69df",
+      "notes_xml_sha256": "cceaf2371c6ea6520e6df479bb2b0074e78131285f0613738f1bc19c6a2c5051",
+      "render_png_sha256": "ca5df0dd13495d7f5ed00c67293cffa16e86af54bb2977ef7464a73cbb7f80e6"
+    },
+    {
+      "page": 4,
+      "slide_xml_sha256": "6d3ba447780d50fe0d8f0c83cb34f09e99ff5923948e2ee55f06e5bf2c2fd30d",
+      "notes_xml_sha256": "e353ba65c0614ccba8ea72b531a61492bd2369a3b271a8b73c0110bceae8e111",
+      "render_png_sha256": "da5c60f4c08b6065c7cb195b9d667f60d319359623f347f38deb7c0547263fb6"
+    },
+    {
+      "page": 5,
+      "slide_xml_sha256": "fb0deed694bb374323a1d5244678e6dbeffe4ff6b18432a9e3af88dc72f86980",
+      "notes_xml_sha256": "1a9c9a82b9634030b07e9408023f8d0d8d61fb3316227d650928cd9a42b01424",
+      "render_png_sha256": "6a583af9209fbd4b1ffb9989f43406a3961cec410fd63ebe6f5706f7708f2492"
+    },
+    {
+      "page": 6,
+      "slide_xml_sha256": "9f40272838de08d55169b5aa2eab7477c09fa9422318d4dd80313afc1ebd9301",
+      "notes_xml_sha256": "0ba872ea9e867b88d7880495e11e2d2186801c5a28219f63d65e8928a5eaca48",
+      "render_png_sha256": "5c6b1e37aa4d9d285a0c89f18b1567ba1462edfc334d3766c2fa6621058f00de"
+    },
+    {
+      "page": 7,
+      "slide_xml_sha256": "51fbe2d70be2f73ceb61d61ac3236c8946f39bf6a1244e58b17501421848570b",
+      "notes_xml_sha256": "c446722e3d63ba87bff0137e5df0c71c3531438c0e6111f2079cb1e4656222e7",
+      "render_png_sha256": "0c7440c8a7bfd757b125ecf2f89bf23886554a0d43ea6f343698b454be61150b"
+    },
+    {
+      "page": 8,
+      "slide_xml_sha256": "17fdeca0580788f5d38f31a93a717a2921430c7d5f5ddcc799393d6cf53d761f",
+      "notes_xml_sha256": "be7a75494bd7b44b72d19ae6d05402c0a0e8d551d7402f3fe23b541849470b95",
+      "render_png_sha256": "b3e2aacbc6556ea5c85212325d936957503fb7f1366b4bdb7b42ee5077effeb7"
+    },
+    {
+      "page": 9,
+      "slide_xml_sha256": "51bafdb90d785b9572d950e862b8989699d28aa31f32a9e534d96e5af6caacba",
+      "notes_xml_sha256": "8372f19c554ad79ab7795077889f96eab995bdce8a4e5ffa140e9e0aef27cee1",
+      "render_png_sha256": "cc9f14852a0eeeee53cce0157ad0557e1e89619d5eb340715d5d45bfbca8b7d9"
+    },
+    {
+      "page": 10,
+      "slide_xml_sha256": "f5d4be62c2d2d4d986edcefddde1ed7a6114c30c5ac7623214577217ac8ca8b2",
+      "notes_xml_sha256": "6d59df12fe5fe8b09038ff7d2c4b055db77ac60b38d4e4a04bcd7b5f2c1f0b33",
+      "render_png_sha256": "05bb998ea9f7394b7461e1b5184ad2fe05e9fc5e3b3f126a5956e244fdb3c1d7"
+    },
+    {
+      "page": 11,
+      "slide_xml_sha256": "b14a89993a80757df675634aec12eedafb046fb19788d02177e8f750d44e805e",
+      "notes_xml_sha256": "9583bb1228744ca06b6df2c2fe4f11e0aec2fb424c44e3b92e1965b02455f1b5",
+      "render_png_sha256": "846626f0dddb56609bbc5f79a29670da915df382fbbe44fcd8e6b66a631e5ec1"
+    },
+    {
+      "page": 12,
+      "slide_xml_sha256": "f7faa98ccfc5f470544c7d58ede8590ab523b8308de079b544cf8865af42c8d5",
+      "notes_xml_sha256": "048052720b8d5619f7b48a6af6278c3d825f94e988f9af57e0de5449fa1ad35e",
+      "render_png_sha256": "7cedbb870700d34d004eff40002bcf34d986b922b14ea4d7aab4b9fac158b503"
+    },
+    {
+      "page": 13,
+      "slide_xml_sha256": "d5f82eb0ae44a637456188259e2d46703674e2683290085da55a1f5eadfcb2dc",
+      "notes_xml_sha256": "66c63cd78e4efa5ee023239c14f1738f18156689ac64c292fec18df71c082e90",
+      "render_png_sha256": "937ddfbd2846b447c645de88d400a6ee1229c275508efb0c78930e26377f6f82"
+    },
+    {
+      "page": 14,
+      "slide_xml_sha256": "173eba4361fe6b9c5152cc1053c83b43a74a29b79c29b8f6c690fca6d0bf1186",
+      "notes_xml_sha256": "f948d4bf97566080a759df4fd146b1e94fb3c4f59b61600d0dc1c078cbe1ffb1",
+      "render_png_sha256": "b63901a86505b7998746f872a067ba52dbb0d917027ee80637d4ce65fad37c76"
+    },
+    {
+      "page": 15,
+      "slide_xml_sha256": "b05fbfe13df13388e41c9eee8a71a95410417adcc35776d887d8479276fadf31",
+      "notes_xml_sha256": "b7035be525d7b99d762ec67869e18cbffca25d1a4a952da968ba561f9d46c4aa",
+      "render_png_sha256": "f54ac062929c953f4566c241da47b7b196e26d9d83483815661805f8485eacf5"
+    },
+    {
+      "page": 16,
+      "slide_xml_sha256": "2b2669aa6f958d7e5f358316875ce0fd646b7f1dbfdb5949be58c82a133309a3",
+      "notes_xml_sha256": "7ef95b0444ed2498ea3b8730d96556e877803f025b140dd8e4f426e78200a5af",
+      "render_png_sha256": "e7f4cd85e63253643265e64eef33c9640e280d50c886ca72bc84682fbfda53e9"
+    },
+    {
+      "page": 17,
+      "slide_xml_sha256": "99d47fc6cc145425e05c8996ddb29208ded69b99e275593e61963fd0ae0e54ad",
+      "notes_xml_sha256": "35c3aa67b69efe78a19e36a34f85c0ffbf3f6bd9ee159430f030b251e4d5c2ba",
+      "render_png_sha256": "ca1cb5ebc34e1253420909b0bba2d1ac6c27efbd0192ce8149c1cacf6818486e"
+    },
+    {
+      "page": 18,
+      "slide_xml_sha256": "9be8362d2ffe21add4fc8569a24bc62b25e627fadce66c4d5eeed57de6268ea0",
+      "notes_xml_sha256": "60c26c77c85b53d782e9de4f3d985cb6051833851a386623e213d54d8b3ed88f",
+      "render_png_sha256": "5f1bfbc332b41fdf529d9a97a67c08ca1661064be34fbe4cfb46bd69fb05590d"
+    },
+    {
+      "page": 19,
+      "slide_xml_sha256": "1f3fdb826ead97078c031f1c5010f8d1ba915b9a89977e7a77c4fec6dc076fdf",
+      "notes_xml_sha256": "4047628edb3fdb1746059b508697dc73665dc617065d080c76c663535fec434e",
+      "render_png_sha256": "0125295eaf672e7de6adb821b371e02b874373e7d7b9caaf848fb0d444e3ad86"
+    },
+    {
+      "page": 20,
+      "slide_xml_sha256": "4e975a52d0e52b4c2905d0b6e91f71334e5c1d9215a7fd47d5598f664d94be4a",
+      "notes_xml_sha256": "9d0728e0338aeeaf64ed05426eb9641b99c0437d7a3a4c8c398f1590c95b0570",
+      "render_png_sha256": "291e8f8cb50684c72033aa8647ad02a37b8acc68f68daa2b9330ae7e5793b6ad"
+    },
+    {
+      "page": 21,
+      "slide_xml_sha256": "3b93b126045d1d3c4d9e98008f79c1b16e66b36df1aaa0ab4900400b91a02e0b",
+      "notes_xml_sha256": "d504df449a891d7ac5bbce4d1ad34c2c8a4f301883057586edd15f7986ac2d5c",
+      "render_png_sha256": "8239991272098540be056be46fab18e071bb569703a47ae6f02a0abf4b7ad3d2"
+    }
+  ],
+  "a11_table": [
+    [
+      "Method",
+      "Clean ECE (%)",
+      "Historical ECE (%)",
+      "Confirmatory replay ECE (%)"
+    ],
+    [
+      "Plain MSP",
+      "3.036",
+      "18.767",
+      "16.581"
+    ],
+    [
+      "3-member ensemble",
+      "1.051",
+      "12.518",
+      "10.398"
+    ],
+    [
+      "SURE",
+      "0.936",
+      "8.128",
+      "6.333"
+    ],
+    [
+      "Clean-APR (+ SIRC)",
+      "0.827",
+      "6.725",
+      "5.713"
+    ]
+  ],
+  "a11_visual_review": "PowerPoint render inspected; no clipping or overlap.",
+  "a11_text_and_table_bounds_checked": true,
+  "source_pptx_sha256": "f515be5378a0cb48946dbc3ce2d4ef74db6390c32efaca14690f7af96fad2bc3",
+  "final_pptx_sha256": "ebe7f6295510ca922f5003b7fe69fa593aba77fbbbde903bcc1e0aa66141052a",
+  "pdf_sha256": "80aa8b327c8f510df32b819d64c2796d1e95fea8c93026dba6cb6e72e228cc15",
+  "main_spoken_words": 726,
+  "main_remeasurement_audit_sha256": "0d67bbcb435c8168b0b2f9a6937e2d6789f1f12b0d3aa10b3881b1db5696a9d5",
+  "package_errors": [],
+  "package_advisories": [
+    {
+      "code": "font_portability",
+      "message": "Some fonts declared or referenced by the presentation are outside the common Office/OS portability set; target-system availability was not verified.",
+      "faces": [
+        "游ゴシック",
+        "游ゴシック Light"
+      ]
+    },
+    {
+      "code": "hidden_slides",
+      "message": "The presentation contains hidden slides; their state was not changed.",
+      "slides": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    }
+  ],
+  "model_training": false,
+  "model_evaluation_replayed": true,
+  "new_blind_evaluation": false,
+  "javascript_builder_replay": {
+    "status": "passed",
+    "slides": 22,
+    "hidden_slides": 11,
+    "A11_table_notes_navigation_checked": true,
+    "rendered": false
+  },
+  "documentation_links_checked": 138,
+  "main_spoken_paragraphs_unchanged": true
+}

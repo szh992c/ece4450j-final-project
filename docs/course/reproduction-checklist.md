@@ -84,14 +84,14 @@ python -u -m scripts.audit_blind_round27
 
 ## 4. Build the English submission PDFs and slides
 
-Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. The current report includes the separately retrained CIFAR-10N Worst extension in Appendix A (pages 11–12). The current deck has 20 slides: 11 main and nine hidden appendix slides. The overview revision added official CIFAR-10-C images to slides 2/8/A9. The latest revision edits only slide 2 to state the RQ first and explicitly distinguish clean CIFAR-10 training, clean CIFAR-10 validation for selection/calibration, and CIFAR-10-C testing; the other 19 pages retain their rendered content. A8 retains the separate CIFAR-10N comparison. The JavaScript builder can read the current 20-slide source, preserve slides 2/8/A8/A9 and rebuild the remaining main slides. Use fresh output paths for each build. Compare rendered figures, tables, text and notes with the sources before replacing indexed files.
+Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. The current report includes the separately retrained CIFAR-10N Worst extension in Appendix A (pages 11–12). The current deck has 22 slides: 11 main and eleven hidden appendix slides. A11 adds ECE results from the original frozen main-study replay. A10 adds the later matched six-configuration APR ratio/auxiliary-weight sensitivity check, with English notes and Q&A. Its builder reads frozen evidence and does not run models. The overview revision added official CIFAR-10-C images to slides 2/8/A9. The earlier RQ revision edits only slide 2 to state the RQ first and explicitly distinguish clean CIFAR-10 training, clean CIFAR-10 validation for selection/calibration, and CIFAR-10-C testing. The A10 revision preserves all previous 20 pages and their notes. A8 retains the separate CIFAR-10N comparison. The JavaScript builder can read the current 22-slide source, preserve slides 2/8/A8/A9/A10/A11 and rebuild the remaining main slides. Use fresh output paths for each build. Compare rendered figures, tables, text and notes with the sources before replacing indexed files.
 
 ```powershell
 python -B -m scripts.build_course_pdfs --output outputs/course-pdf-rebuild --sources final-report ai-use-statement individual-contributions baseline-checkpoint
 $runtimeRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Get-Command pdftoppm).Source))))
 & "$runtimeRoot/node/bin/node.exe" --check scripts/build_round27_english_presentation.mjs
 & "$runtimeRoot/node/bin/node.exe" scripts/build_round27_english_presentation.mjs --runtime-root $runtimeRoot --output outputs/course-ppt-rebuild/presentation-final.pptx
-python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 20
+python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 22
 ```
 
 The runtime-root command assumes the bundled Poppler layout `dependencies/native/poppler/Library/bin/pdftoppm.exe`. If using a separate Poppler installation, supply the actual bundled `dependencies` directory as `--runtime-root`. The historical Python builder remains available for older revisions; current speaker notes come from the Markdown script.
@@ -134,14 +134,61 @@ Slide 8's baseline predicted classes and one-decimal confidence values were rech
 
 ### Revise only the RQ and CIFAR training/test transition
 
-Import the current 20-slide deck into a fresh native round trip. The same builder can update only slide 2 and its notes; this mode preserves the existing roster and avoids appending A9 again. It reuses the tracked official images and performs no model training or evaluation. The [current verification](data/rq-cifar-transition-verification.json) records the rendered comparison and unchanged source pages.
+Import a 20-slide source (Git commit `ed1c818`) into a fresh native round trip for the historical RQ-only workflow below. The same builder can update only slide 2 and its notes; this mode preserves the existing roster and avoids appending A9 again. It reuses the tracked official images and performs no model training or evaluation. The [current verification](data/rq-cifar-transition-verification.json) records the rendered comparison and unchanged source pages.
 
 ```powershell
 $pptSkill = 'C:/Users/ld/.codex/skills/ppt-master'
-python "$pptSkill/scripts/pptx_to_svg.py" docs/course/deliverables/presentation-final.pptx -o outputs/course-rq-rebuild --inheritance-mode both --roundtrip
+python -c "from pathlib import Path; import subprocess; p=Path('outputs/course-rq-source/presentation-final.pptx'); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(subprocess.check_output(['git','show','ed1c818:docs/course/deliverables/presentation-final.pptx']))"
+python "$pptSkill/scripts/pptx_to_svg.py" outputs/course-rq-source/presentation-final.pptx -o outputs/course-rq-rebuild --inheritance-mode both --roundtrip
 python -B -m scripts.add_cifar10c_presentation_overview --workspace outputs/course-rq-rebuild --use-saved-evidence --rq-page-only
 python "$pptSkill/scripts/svg_authoring_view.py" outputs/course-rq-rebuild/authoring-svg-flat --refresh-summary
 python "$pptSkill/scripts/svg_quality_checker.py" outputs/course-rq-rebuild --roundtrip --json
 python "$pptSkill/scripts/svg_to_pptx.py" outputs/course-rq-rebuild --roundtrip --native-charts-and-tables --primary-language en-US
 python -B -m scripts.render_presentation_native --input <exported-pptx> --output outputs/course-rq-render --slides 20
 ```
+
+
+### Rebuild the APR ratio/auxiliary-weight appendix A10
+
+Use the 20-slide source from Git commit `ed1c818`, not the current 21-slide deck. The [APR appendix builder](../../scripts/append_apr_ablation_presentation.py) verifies frozen metric/contrast hashes and independent artifact audits, recomputes accuracy and risk from counts, appends an editable six-row table and writes English notes. It preserves the existing 20 slide XML parts and notes. The matching [Q&A script](presentation.md) explains that B corresponds to the original recipe, while this later check uses one seed and 40 epochs without SWA or SIRC. The [verification receipt](data/apr-ablation-appendix-verification.json) binds evidence and records the original-page/render comparison. Rebuilding this appendix performs no training or model evaluation.
+
+```powershell
+$pptSkill = 'C:/Users/ld/.codex/skills/ppt-master'
+python -c "from pathlib import Path; import subprocess; p=Path('outputs/course-apr-source/presentation-final.pptx'); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(subprocess.check_output(['git','show','ed1c818:docs/course/deliverables/presentation-final.pptx']))"
+python "$pptSkill/scripts/pptx_to_svg.py" outputs/course-apr-source/presentation-final.pptx -o outputs/course-apr-rebuild --inheritance-mode both --roundtrip
+python -B -m scripts.append_apr_ablation_presentation --workspace outputs/course-apr-rebuild
+python "$pptSkill/scripts/svg_authoring_view.py" outputs/course-apr-rebuild/authoring-svg-flat --refresh-summary
+python "$pptSkill/scripts/svg_quality_checker.py" outputs/course-apr-rebuild --roundtrip --json
+python "$pptSkill/scripts/svg_to_pptx.py" outputs/course-apr-rebuild --roundtrip --native-charts-and-tables --primary-language en-US
+# Use the exact PPTX path printed by the exporter.
+python -B -m scripts.render_presentation_native --input <exported-pptx> --output outputs/course-apr-render --slides 21
+```
+
+Verify the source and exported page XML/notes, render the exported deck with PowerPoint and compare all 20 prior pages before replacing deliverables and updating manifest hashes. A10 is hidden page 21, with 3,901 validation images and 3,511 accepted predictions per risk@90 calculation. It uses a shared fixed Gaussian validation view with sigma 0.10 in [0,1] pixels. It does not revisit the original official test results or select the original main-study recipe.
+
+
+### Reproduce the main-study ECE replay and A11
+
+The [main remeasurement note](../experiments/round27/main-remeasurement-results.md) defines full-population ECE15, the five-seed/condition averaging and the distinction from selective risk. Model replay needs the original 25 checkpoints and source/CIFAR directories, while A11 rebuilding only needs the compact verified evidence. The [replay entry](../../scripts/remeasure_round27.py) saves each model/domain's logits and feature norm. The [independent audit](../../scripts/audit_main_remeasurement.py) rechecks 625 prediction files, 750 metric rows, 11,250 ECE bin rows and threshold-count differences. No model training, checkpoint reselection, gate fitting or new timing is part of this task. Original confirmatory conditions are already exposed, so this is not a new blind test.
+
+```powershell
+python -B -m unittest tests.test_round27_remeasurement -v
+python -u -B -m scripts.remeasure_round27 --stage smoke --output outputs/experiments/round27/runs/main-remeasurement-smoke-new
+python -u -B -m scripts.remeasure_round27 --stage full --output outputs/experiments/round27/runs/main-remeasurement-new
+python -B -m scripts.audit_main_remeasurement --directory outputs/experiments/round27/runs/main-remeasurement-new
+python -B -m scripts.publish_main_remeasurement --directory outputs/experiments/round27/runs/main-remeasurement-new
+```
+
+For A11, use the pre-A11 21-slide deck from `outputs/course-materials/main-metrics-20261213/previous-deliverables/presentation-final.pptx`. It contains the verified A10 appendix. From a fresh clone without that local archive, build A10 from the 20-slide `ed1c818` source using the previous section, then use that exported 21-slide deck as the source below. Do not append A11 to the already extended 22-slide deck. The [A11 builder](../../scripts/append_main_metrics_presentation.py) recomputes ECE means/SD from per-seed evidence and requires the independent audit bindings.
+
+```powershell
+$pptSkill = 'C:/Users/ld/.codex/skills/ppt-master'
+python "$pptSkill/scripts/pptx_to_svg.py" <pre-a11-21-slide-pptx> -o outputs/course-main-metrics-rebuild --inheritance-mode both --roundtrip
+python -B -m scripts.append_main_metrics_presentation --workspace outputs/course-main-metrics-rebuild
+python "$pptSkill/scripts/svg_authoring_view.py" outputs/course-main-metrics-rebuild/authoring-svg-flat --refresh-summary
+python "$pptSkill/scripts/svg_quality_checker.py" outputs/course-main-metrics-rebuild --roundtrip --json
+python "$pptSkill/scripts/svg_to_pptx.py" outputs/course-main-metrics-rebuild --roundtrip --native-charts-and-tables --primary-language en-US
+python -B -m scripts.render_presentation_native --input <exported-pptx> --output outputs/course-main-metrics-render --slides 22
+```
+
+The [A11 verification](data/main-metrics-appendix-verification.json) records native table values, English notes, unchanged previous 21 pages and the original/replay differences. Compare rendered pages, notes and XML before publishing new deliverables and updating manifest hashes. ECE is shown as a percentage; differences are in pp. SIRC is a risk score, not a class-probability calibration map. SD uses ddof=1 across five seed-level condition means.

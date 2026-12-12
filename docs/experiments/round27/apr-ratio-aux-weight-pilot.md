@@ -1,6 +1,6 @@
 # Round 27 课程补充消融计划｜APR 比例与辅助损失权重
 
-2026-12-12 · 仅完成审查和设计，尚未运行。本计划替代此前的双种子扩训安排，保留[原冻结协议](plan.md)、历史训练目录和报告。执行前将六组配置、随机流、选轮和指标写入独立的 `protocol.json`。
+2026-12-12 · 已按提交 `b551012` 的六组方案实现[独立入口](../../../scripts/rounds/round27/README.md)，当前处于执行前核验，实验结果待运行后补充。本计划替代此前的双种子扩训安排，保留[原冻结协议](plan.md)、历史训练目录和报告。执行前将六组配置、随机流、选轮和指标写入独立的 `protocol.json`。
 
 **只做 6 组 × 40 轮，种子 142，共 240 轮。** 预计训练与逐轮验证约 3.13 小时。两组 SURE 对照已包含在内。六组完成后汇总即止，不新增种子、不进入 200 轮扩训、不重新评测官方测试集。
 
@@ -119,9 +119,9 @@ E−A 同时改变两个因素，不能单独归因。结果反映替换辅助�
 
 ## 7. 后续实现位置与交付
 
-- 计划新增 `src/round27_ablation.py`，负责比例切分、总权重、随机流、分项记录、调度与恢复。复用原 `build_sure`、`SAM`、`CorrectnessHistory`、`ranking_loss`、`clean_apr_mix`、`update_swa_bn`，保留旧入口默认行为。不得修改 [Round 29 绑定清单](../../../src/round29_training.py) 所列源码、协议或现有配置。
-- 计划新增 `scripts/rounds/round27/run_apr_ablation.py` 与 `tests/test_round27_ablation.py`，提供准备、冒烟、六组短程训练和 Validation 汇总。课程消融只接受种子 142 和 A–F 六个配置，入口不串接官方评测。以上为拟议接口，当前没有可执行的新命令。
+- 已新增 `src/round27_ablation.py`，负责比例切分、总权重、随机流、分项记录、调度与恢复。复用原 `build_sure`、`SAM`、`CorrectnessHistory`、`ranking_loss`、`clean_apr_mix`、`update_swa_bn`，保留旧入口默认行为。不得修改 [Round 29 绑定清单](../../../src/round29_training.py) 所列源码、协议或现有配置。
+- 已新增 `scripts/rounds/round27/run_apr_ablation.py` 与 `tests/test_round27_ablation.py`，提供准备、冒烟、六组短程训练和 Validation 汇总。课程消融只接受种子 142 和 A–F 六个配置，入口不串接官方评测。命令及恢复方式见[入口说明](../../../scripts/rounds/round27/README.md)。
 - 使用独立根 `outputs/experiments/round27/runs/apr-ablation-v1-<run-id>/`。保存 `protocol.json`、`inputs/`（划分、标签、扰动、源码摘要与环境）、`smoke/`、`pilot/<ID>/seed-142/`、`analysis/`。每组保存配置、ID、初始化及顺序摘要、曲线、分支统计、计时、`best.pt`、`resume.pt`、干净与扰动 logits、重载凭证和摘要。新建目录拒绝覆盖，仅显式恢复同配置未完成任务。
 - **交付门槛。** 在 `analysis/` 交付 `metrics.csv`、`contrasts.csv`、`validation-curves.png` 和短程结论。六组各 40 轮，A、D 两条同权重基线齐全，所有配对差可由逐组结果复算。若有未完成项，明确标记为部分结果并列明缺失比较和失败原因。任何环节都不以 APR 获胜为验收条件。
 
-**待实测事项。** 新入口的随机流配对、恢复等价、同路径 CE 复算、各比例实际用时和 GPU 可用时段。当前未安排 GPU 任务。
+**待实测事项。** 新入口的 GPU 随机流配对、恢复等价、同路径 CE 复算与各比例实际用时。2026-12-12 18:24 已确认 `b551012` 到达 GitHub，Round 29 原队列进程已退出；新任务须通过冒烟后串行执行。

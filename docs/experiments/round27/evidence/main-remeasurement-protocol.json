@@ -1,0 +1,216 @@
+{
+  "kind": "round27-frozen-main-remeasurement-v1",
+  "date": "2026-12-13T00:36:25.268100+08:00",
+  "seeds": [
+    142,
+    242,
+    342,
+    442,
+    542
+  ],
+  "domains": [
+    "cifar-clean",
+    "gaussian_noise-1",
+    "gaussian_noise-3",
+    "gaussian_noise-5",
+    "motion_blur-1",
+    "motion_blur-3",
+    "motion_blur-5",
+    "fog-1",
+    "fog-3",
+    "fog-5",
+    "jpeg_compression-1",
+    "jpeg_compression-3",
+    "jpeg_compression-5",
+    "shot_noise-1",
+    "shot_noise-3",
+    "shot_noise-5",
+    "defocus_blur-1",
+    "defocus_blur-3",
+    "defocus_blur-5",
+    "frost-1",
+    "frost-3",
+    "frost-5",
+    "elastic_transform-1",
+    "elastic_transform-3",
+    "elastic_transform-5"
+  ],
+  "methods": [
+    "r16_msp",
+    "r16_ensemble",
+    "r16_sure",
+    "r16_sure_sirc_norm",
+    "sure_apr_msp",
+    "sure_apr_sirc_norm"
+  ],
+  "samples_per_domain": 10000,
+  "training_samples": 38992,
+  "validation_samples": 3901,
+  "retraining": false,
+  "new_blind_test": false,
+  "gate_refitting": false,
+  "checkpoint_reselection": false,
+  "inference_precision": {
+    "model_dtype": "float32",
+    "input_dtype": "float32",
+    "autocast": false,
+    "cudnn_allow_tf32": false,
+    "matmul_allow_tf32": false,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "batch_size": 256,
+  "checkpoint_sha256": {
+    "r16_main_seed_142": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-1/main-142/best.pt",
+      "sha256": "35fa03431a29d573fd34df0600f2c83575375abf3677b042bacc0b80ec623085"
+    },
+    "r16_aux_a_seed_142": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-1/aux-A-143/best.pt",
+      "sha256": "c53d2a8ea69465bac4a2c95fa002e40152a308165bf10066d5cb74271ac838b2"
+    },
+    "r16_aux_b_seed_142": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-1/aux-B-144/best.pt",
+      "sha256": "2a9eeddf6e0f13737ebd1ac673c0068aaefe9fe22c02c8b4f9e86377ed3d8205"
+    },
+    "r16_sure_seed_142": {
+      "path": "outputs/experiments/round16/runs/training-20261125/seed-142/best.pt",
+      "sha256": "f88f127e8a680265f5b5707008f5d821c2017f410ec03c8757a1efaf67743a7a"
+    },
+    "sure_apr_seed_142": {
+      "path": "outputs/experiments/round27/runs/phase1-20261205/sure_apr-seed-142/best.pt",
+      "sha256": "a5fb39f61010ad7e75252ae4bb39f74c39b1d595e16bbfbc3dad52b5d013a833"
+    },
+    "r16_main_seed_242": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-2/main-242/best.pt",
+      "sha256": "bb33cd21662ee294f24e81e346a0c54ad778ca3b228d1a0ca06fd8eb42b65f67"
+    },
+    "r16_aux_a_seed_242": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-2/aux-A-243/best.pt",
+      "sha256": "3c10eb57436e788e19a425fd6a8800eb6291c852ad29d3c3df518ca1f8269c60"
+    },
+    "r16_aux_b_seed_242": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-2/aux-B-244/best.pt",
+      "sha256": "6b00ecb7c64c4aa71c63baff53d22f9caa4c2a687db7cdfee4752acedf751e5b"
+    },
+    "r16_sure_seed_242": {
+      "path": "outputs/experiments/round16/runs/training-20261125/seed-242/best.pt",
+      "sha256": "8afa2b09f5264d427a20a7ae415c4c2408d953e5d0ead08cb75f4e86a7529c69"
+    },
+    "sure_apr_seed_242": {
+      "path": "outputs/experiments/round27/runs/phase1-20261205/sure_apr-seed-242/best.pt",
+      "sha256": "caeb728cd4ab64062dc5987d7bf02051dcf8c3c4c745ef8ed368c15c0e152895"
+    },
+    "r16_main_seed_342": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-3/main-342/best.pt",
+      "sha256": "42f5ec9e0c112930978fc7b40b4ae6d32474f024716171108193d88714089f10"
+    },
+    "r16_aux_a_seed_342": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-3/aux-A-343/best.pt",
+      "sha256": "09cf385ae14279142a978188d94e1f6dfa69ab0e6c1ca56d0f8572100d1ec042"
+    },
+    "r16_aux_b_seed_342": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-3/aux-B-344/best.pt",
+      "sha256": "3765cf6ab5ad523b34cc25f1caa6ad24cd9bb4fba52855272585013bca9b72d3"
+    },
+    "r16_sure_seed_342": {
+      "path": "outputs/experiments/round16/runs/training-20261125/seed-342/best.pt",
+      "sha256": "67714eee356ecccc115f2be692fbe26d9b92778c13eeb3132b51d2576afc8937"
+    },
+    "sure_apr_seed_342": {
+      "path": "outputs/experiments/round27/runs/phase2-20261206/sure_apr-seed-342/best.pt",
+      "sha256": "349e5cb8021e592437302715d15d69570c580f7c3c7e2cf86105918f2a7935aa"
+    },
+    "r16_main_seed_442": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-4/main-442/best.pt",
+      "sha256": "b40578f51292e8966b99e9a8a60fae4451a96498c3e9e2f551398b4f2e02e9fa"
+    },
+    "r16_aux_a_seed_442": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-4/aux-A-443/best.pt",
+      "sha256": "2df8adfd700891ddc370cfeb0bed75aa60199ff15155667216f60a1d900a1400"
+    },
+    "r16_aux_b_seed_442": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-4/aux-B-444/best.pt",
+      "sha256": "9aa88676be00a2647cfe1c5f19b0008467ff6b275e9b2757c9f6dddfe0fe915a"
+    },
+    "r16_sure_seed_442": {
+      "path": "outputs/experiments/round16/runs/training-20261125/seed-442/best.pt",
+      "sha256": "277699c88bf969df26b66f86a79aa0636e9875cd4b8dbfb855aab17579c30e1b"
+    },
+    "sure_apr_seed_442": {
+      "path": "outputs/experiments/round27/runs/phase2-20261206/sure_apr-seed-442/best.pt",
+      "sha256": "3fd0b745a6e35de08faa2c9a2c98be31c5945a5b0e597afb9210bc5d065a4341"
+    },
+    "r16_main_seed_542": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-5/main-542/best.pt",
+      "sha256": "4cff0915e9b0c9572dc4d5d429b85cc32a6b2169f743ad0a5a971fbf7911071b"
+    },
+    "r16_aux_a_seed_542": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-5/aux-A-543/best.pt",
+      "sha256": "13854d7081565ba62f4103fb454d14b2e8d56569a8306fd6381ba4dc84b9376f"
+    },
+    "r16_aux_b_seed_542": {
+      "path": "outputs/experiments/round14/runs/pipelines-20261121/group-5/aux-B-544/best.pt",
+      "sha256": "72a831ed1402050aa41e4df9d3eef13d3563eb162425f20d4e3f51b55a564e25"
+    },
+    "r16_sure_seed_542": {
+      "path": "outputs/experiments/round16/runs/training-20261125/seed-542/best.pt",
+      "sha256": "e3d7912a225bc3077e306ca60af00fd214d2254d2148661ce77798c584ad3aec"
+    },
+    "sure_apr_seed_542": {
+      "path": "outputs/experiments/round27/runs/phase2-20261206/sure_apr-seed-542/best.pt",
+      "sha256": "806e6d726b4627636ebccd85c0a7a605f04a7c41397ce96a29778bb43131c696"
+    }
+  },
+  "data_sha256": {
+    "outputs/experiments/round14/runs/sources-20261121/cifar-origins.npz": "c272a8b30b83d81f1aca8faa0538138ab1a908901980d1db0a499055671f8302",
+    "outputs/experiments/round14/runs/sources-20261121/cifar-pixels.npy": "18f4fd81f4f571665c251b983582325edff4e0a1a0bcf1c962351cfa067f68e8",
+    "outputs/experiments/round14/runs/sources-20261121/split-manifest.json": "5a5b3344d8aa7bcc0ce1956560e8f8479db8d0dff7ea1bad142ee87926965bdd",
+    "data/cifar10-c/fog-1.npy": "2752aecc768304f542830d9307419c912dbafafef2507c2143f483fdcb5762c4",
+    "data/cifar10-c/fog-3.npy": "9dede566ca16eb7358e59bc7d2a099b9816861b26fc5dd69981528821ca48d88",
+    "data/cifar10-c/fog-5.npy": "7e46737dc64c31280cc253f4d771193fa9e3b34779bc5081e1bf0ea48ae6dfd7",
+    "data/cifar10-c/jpeg_compression-1.npy": "6ad423a652e35a6df0f6aa9a0efff0277c6a880996db9ccafdc2534a765ca731",
+    "data/cifar10-c/jpeg_compression-3.npy": "8b7f28f392163b4daeabd1bad05157d09d8e0e871d52489e8f69e798d8cac23a",
+    "data/cifar10-c/jpeg_compression-5.npy": "9a24b535c4c9cf4feaa79c5c36bd1ed2f18502d9ba191d68e5735f74122938bd",
+    "data/cifar10-c/gaussian_noise-1.npy": "d440ac5766be5727808bc7d163016b9472c106d15f8b69900118bd02911ef28f",
+    "data/cifar10-c/gaussian_noise-3.npy": "788d8f63511425bc1e14cec4d0d2f2907707ce846c1496f3c0701d2ff4ff469c",
+    "data/cifar10-c/gaussian_noise-5.npy": "d36f3998043e3b8d9f5444d27323a30e7469c7fb0f22068bc76fb94bf4aa1e15",
+    "data/cifar10-c/motion_blur-1.npy": "5a00dd11e49ad123579d2ae797193d02dd62fa644a6e5c0e637561a5b23d2391",
+    "data/cifar10-c/motion_blur-3.npy": "986d9fb943489ed21ececa778cdda04dca2019c0d9442cc44cd64425469bdb53",
+    "data/cifar10-c/motion_blur-5.npy": "9eabbda7561f2ff88e838331002a88b649661d14e1c44eaf549cccb1d0f6d203",
+    "data/cifar10-c/labels.npy": "e6d972b1238665d8ef54aae5affe8e292dda1eb88a6840bf0f5988cdb649da7b",
+    "data/cifar10-c-blind/source.json": "f041d739a2f593a1638df3b323501315ff4628a15baf987e6233361c59f43ea0",
+    "data/cifar10-c-blind/defocus_blur-1.npy": "54df93f526b279d4be0ff370d43281c025ae440ab75085a435205fa924a3eb17",
+    "data/cifar10-c-blind/defocus_blur-3.npy": "09d0d8199189658c0336a4e82336eea40497f799e20cbb72ca5a32d003420c93",
+    "data/cifar10-c-blind/defocus_blur-5.npy": "ee53f63c59e751ce6e8fa226ab27d6ab920bfe7f4448ed232958e0f67feb2857",
+    "data/cifar10-c-blind/elastic_transform-1.npy": "d281aa75aa8fad21f4f87cfd0012bf5a3e4404b2a28f4efb208c93475b2a2230",
+    "data/cifar10-c-blind/elastic_transform-3.npy": "af2481b11573374d50885f6db7d28bc0700a7524e89ff75f1bedc0c3d524df1b",
+    "data/cifar10-c-blind/elastic_transform-5.npy": "1a212c0f8b4d110e970e1c94eb3534c778915cdbe2745433039f5718eb31fda9",
+    "data/cifar10-c-blind/frost-1.npy": "a248c1855210aa4ac450cc8fa23f876add3bd9736ad7e4963ac0568e0a90af45",
+    "data/cifar10-c-blind/frost-3.npy": "1301babd09064e4fcb64f6b2d5385ed31c755072e2869490215795f1208ce387",
+    "data/cifar10-c-blind/frost-5.npy": "6c9f7f640cf31702ffb81c4819d12fafc99b833852972092e9ef8308306cfbfc",
+    "data/cifar10-c-blind/labels.npy": "e6d972b1238665d8ef54aae5affe8e292dda1eb88a6840bf0f5988cdb649da7b",
+    "data/cifar10-c-blind/shot_noise-1.npy": "0eba787d4183c470ad1f660353a7a4917d0c066d8ac6e64c302b479bcf897149",
+    "data/cifar10-c-blind/shot_noise-3.npy": "50811af606c7d08806a662de2b52b05af1687a841eeff973a3cd8ce52b1847fe",
+    "data/cifar10-c-blind/shot_noise-5.npy": "cc753c09dd267eb705099a839638f291cf1693b3212abf8d96a7c8e2e03b904c"
+  },
+  "frozen_evidence_sha256": {
+    "phase2-metrics.csv": "2108ca50de855d6f16b9c2a504d43e3c03fbd53b6fc620312ccfb47072065348",
+    "phase2-summary.json": "1c3b85abd886143e768b9919d13b1fa9e763e1a4c39ffcc861aa0464d248cbe3",
+    "phase2-blind-metrics.csv": "654eddbd8b3fe5af1fc1c68c4810706f89419106a8118e2aa5bb1fff73804291",
+    "phase2-blind-summary.json": "dec4fc66960d898f269c987466247365abd2a3ee856a8e49c67573543e60bfbc"
+  },
+  "aligned_ids_sha256": "9ae7fbe0d3075e62ff25a249644fbc9cb9aca77622193e8f358ad69ad8840fe6",
+  "targets_sha256": "58847385deb4ccbb7c09be7f24b641c276d033ba2f054a4b528cc2cac9e2f468",
+  "groups_sha256": "e7c0c282ba2343eafb707c6825781ba8024dc6259d45d4ed486925b2fa976c54",
+  "ece_definition": "Full-population top-label ECE15: sum_b |correct_count_b - confidence_sum_b| / N; min(floor(MSP*15),14).",
+  "aggregation": "Compute each seed/condition separately, then equal-weight condition and seed means. Do not pool predictions before computing ECE.",
+  "risk_definition": "Ascending method risk, then round10-v1 ID SHA256; ceil(coverage*N) accepted.",
+  "sirc_probability_invariant": "SIRC changes ranking scores only; ECE, accuracy, NLL and Brier use unchanged classifier probabilities.",
+  "source_sha256": {
+    "scripts/remeasure_round27.py": "8e7ed51474fd1ad282666553350c3a7fcfdcda1bd2f6f7baf268bddca9704e4b",
+    "scripts/audit_round27.py": "33ea1b81c4137d1ae4d0724ae720df891a887a927cc5ccd5035530ec2882db25",
+    "src/b3_metrics.py": "363c9d81be8c8bc46b92ccb3af4434f0e5e4c95ebd33674ddd9262ccbe90ee6a",
+    "src/rm_evaluation.py": "8f67c06e5f4516982bb320fb9b6746aa368a6eebd43bda735df2ccbbe8df8a42"
+  }
+}

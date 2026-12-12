@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "time": "2026-12-12T23:37:05.273416+08:00",
+  "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "paired_initialization_order_augmentation": true,
+  "source_and_input_hashes_verified": true,
+  "independent_saved_logits_risk90_verified": true,
+  "total_epochs": 240,
+  "total_sgd_steps": 73200,
+  "total_training_forwards": 292800,
+  "official_test_accessed": false,
+  "files_sha256": {
+    "contrasts.csv": "142c6a7960f746fb64f52e4df420cdaf8aeae440f522b9fe09235d5c7d2f1d14",
+    "metrics.csv": "f48269c910c006bb565c32d053a5a4f1ffbc6bd9744223b2c215a6171ef56608",
+    "results.md": "047b0fc83ef61eef0f726ca34affe540394a86aef3fec811b882fba092ef4056",
+    "validation-curves.png": "4f836c1b8acd0670bf917a0c7bf84bc1e9aa37d5c144401647e9dda790101a3f"
+  }
+}

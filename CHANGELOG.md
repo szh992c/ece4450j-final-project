@@ -243,9 +243,16 @@
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-12 18:22 +08:00 | 按要求上传 GitHub，整理 Round 29 与课程附录发布，改为 Git 历史提取旧课件并保留证据原始字节（docs/guides、docs/course、.gitattributes）；25 项测试、交付统计、旧课件及暂存证据字节、链接检查通过。
 
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 23:39 +08:00 | 等待 GitHub b551012 后实现并完成 Round 27 APR 比例／权重六组各 40 轮实验，保留修正前试跑，新增入口、测试、结果与精简证据（src/round27_ablation.py、scripts/rounds/round27、tests、docs/experiments/round27）；378 项测试、GPU 跨进程恢复、六组配对与最佳权重／logits 独立复算通过，B 的 Gaussian risk@90 最低，训练验证实测 4.963 小时，未扩训或官方测试。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-12 21:25 +08:00 | 在 PPT 第 2／8 页及隐藏 A9 增加 CIFAR-10-C 官方图片、24 条件分组和错误案例，同步 715 词讲稿、PDF、构建与清单（docs/course、scripts）；20 页原生渲染、13 图像素、16 页一致、94 处链接及提交检查通过，保留概率微差，未训练或新增模型评测。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-12 21:42 +08:00 | 重写 PPT 第 2 页 RQ 并明确 CIFAR-10 训练／干净 Val 选模标定、CIFAR-10-C 仅测试，同步讲稿、PDF、构建与核验（docs/course、scripts）；修复重复构建残留后，20 页原生渲染、其余 19 页像素／XML 一致、提交及 77 处链接检查通过，未训练或新增模型评测。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-12 21:46 +08:00 | 按授权整理 GitHub 课件发布范围，更新上传说明并显式暂存 RQ、CIFAR 训练／测试说明、官方图片及 PPT/PDF（docs/course、docs/guides/github.md、scripts）；30 个暂存文件、8 份交付哈希、13 图来源及 113 处链接核验通过，排除正在执行的 Round 27 消融改动，按授权提交推送。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-12 23:57 +08:00 | 将 APR 六组短程结果加入隐藏 PPT A10，补充英文备注、问答和中文答辩提示，同步 21 页 PDF、清单、复现与构建核验（docs/course、scripts）；21 页 PowerPoint 渲染、原 20 页 XML／备注／图片一致、指标计数复算、JS 重建与 88 处链接检查通过，单种子结果不证明全预算最优，未重训或运行模型评测。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-13 01:07 +08:00 | 重载主实验 25 份冻结权重复测五种子关键指标，保存逐图产物、ECE 分箱与独立差值审计，并加入隐藏 A11、同步 PPT／PDF、文档及复现核验（scripts、tests、docs/experiments/round27、docs/course）；750 行指标、11,250 行分箱、5,250 项原记录差值、3 项核心测试及 22 页交付检查通过，原 21 页保持一致，3 项阈值计数微差已追溯并保留，未重训、新盲测或重新计时。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-13 01:11 +08:00 | 按授权整理并上传 APR 六组短程实验、主实验重测及 A10／A11 课件，补充发布说明、Round 27／28 字节属性并恢复 10 份旧证据原字节（docs/guides/github.md、.gitattributes、docs/experiments）；修复暂存导出发现的历史换行哈希失败后，12 项相关测试、22 页独立交付及暂存摘要核验通过，数据／权重／逐图预测留本地，正常提交推送至 main。

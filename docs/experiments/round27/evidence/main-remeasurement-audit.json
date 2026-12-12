@@ -1,0 +1,130 @@
+{
+  "kind": "round27-main-remeasurement-independent-artifact-audit-v1",
+  "pass": true,
+  "prediction_files_verified": 625,
+  "checkpoint_files_verified": 25,
+  "data_files_verified": 30,
+  "independent_metric_rows": 750,
+  "independent_ece_bin_rows": 11250,
+  "max_saved_metric_abs_diff": 5.828670879282072e-15,
+  "sirc_probability_invariance_pairs": 250,
+  "frozen_gate_replay_checks": 10,
+  "max_gate_replay_abs_diff": 0.0,
+  "original_replay_comparison": {
+    "within_declared_tolerance": false,
+    "floating_metric_differences_independently_verified": 5250,
+    "floating_metrics_within_tolerance": true,
+    "all_original_counts_equal": false,
+    "max_abs_diff_by_metric": {
+      "accuracy": 0.0,
+      "ece_15_bins": 2.8276500418922268e-08,
+      "error_auroc": 6.762620130551511e-07,
+      "aurc": 4.938088462580481e-07,
+      "risk_at_80": 0.0,
+      "risk_at_90": 0.0,
+      "risk_at_95": 0.0
+    },
+    "outside_tolerance": [],
+    "count_differences": [
+      {
+        "seed": 342,
+        "domain": "gaussian_noise-1",
+        "method": "r16_ensemble",
+        "count": "hc99_predictions",
+        "original": 5200,
+        "replay": 5201
+      },
+      {
+        "seed": 542,
+        "domain": "motion_blur-5",
+        "method": "r16_ensemble",
+        "count": "hc95_errors",
+        "original": 460,
+        "replay": 459
+      },
+      {
+        "seed": 542,
+        "domain": "motion_blur-5",
+        "method": "r16_ensemble",
+        "count": "hc95_predictions",
+        "original": 4506,
+        "replay": 4505
+      }
+    ]
+  },
+  "threshold_crossing_cases": [
+    {
+      "seed": 342,
+      "domain": "gaussian_noise-1",
+      "method": "r16_ensemble",
+      "count": "hc99_predictions",
+      "original": 5200,
+      "replay": 5201,
+      "image_id": 50227,
+      "target": 4,
+      "prediction": 4,
+      "old_msp": 0.9899999768959541,
+      "replay_msp": 0.9900000387564535,
+      "threshold": 0.99,
+      "original_probability_file": "outputs/experiments/round16/runs/comparison-20261126/evaluation/gaussian_noise-1/group-3/Deep Ensemble-decisions.npz",
+      "original_probability_sha256": "4c3f8089bd2274677e81d1d8cc340acce94b72434b1a7cefeddcd3ffc520d7f2",
+      "classification_unchanged": true
+    },
+    {
+      "seed": 542,
+      "domain": "motion_blur-5",
+      "method": "r16_ensemble",
+      "count": "hc95_errors",
+      "original": 460,
+      "replay": 459,
+      "image_id": 52495,
+      "target": 9,
+      "prediction": 3,
+      "old_msp": 0.950000016824715,
+      "replay_msp": 0.9499999531519331,
+      "threshold": 0.95,
+      "original_probability_file": "outputs/experiments/round16/runs/comparison-20261126/evaluation/motion_blur-5/group-5/Deep Ensemble-decisions.npz",
+      "original_probability_sha256": "7d3fee6f21ccff37d3e3e9ea56ed14ee57af20a4f7940b35e4ebdb84805d6b56",
+      "classification_unchanged": true
+    },
+    {
+      "seed": 542,
+      "domain": "motion_blur-5",
+      "method": "r16_ensemble",
+      "count": "hc95_predictions",
+      "original": 4506,
+      "replay": 4505,
+      "image_id": 52495,
+      "target": 9,
+      "prediction": 3,
+      "old_msp": 0.950000016824715,
+      "replay_msp": 0.9499999531519331,
+      "threshold": 0.95,
+      "original_probability_file": "outputs/experiments/round16/runs/comparison-20261126/evaluation/motion_blur-5/group-5/Deep Ensemble-decisions.npz",
+      "original_probability_sha256": "7d3fee6f21ccff37d3e3e9ea56ed14ee57af20a4f7940b35e4ebdb84805d6b56",
+      "classification_unchanged": true
+    }
+  ],
+  "all_count_differences_explained_by_threshold_crossing": true,
+  "artifact_sha256": {
+    "protocol.json": "b5db6a0acf34ed18bf1c9ebadc4892ce4d960e6ea94ead31028d7e875079dcac",
+    "summary.json": "b63c990f0d6c52ad25a55c1fac845747302eaef71fcd7a9d5dae56666865f661",
+    "metrics.csv": "518e83455c3bc20d933870201b9e62ff0d0fc5ec999e8ca85dec1c79e4f910f5",
+    "ece-bins.csv": "6de106341f3c7ff9f24f9d915d6739f2171308fe54bedae8d2b390d3494dcaaa",
+    "per-seed.csv": "4c6fdad8b0bd29da9593cb1574b98b08f6b8ba14b5c34945e4a4f95c5c021a5c",
+    "original-differences.csv": "a1502e0b8489a16db1e273057bcd61099919e54b7fac15a82dae56a3b9bc3478",
+    "gate-audit.json": "addc73ffc768b2ca90ad1e8b30b27ceeabd9abdc4828da331a86ea8a5a5798b6"
+  },
+  "new_blind_evaluation": false,
+  "training_rerun": false,
+  "published_sha256": {
+    "main-remeasurement-protocol.json": "b5db6a0acf34ed18bf1c9ebadc4892ce4d960e6ea94ead31028d7e875079dcac",
+    "main-remeasurement-summary.json": "b63c990f0d6c52ad25a55c1fac845747302eaef71fcd7a9d5dae56666865f661",
+    "main-remeasurement-metrics.csv": "518e83455c3bc20d933870201b9e62ff0d0fc5ec999e8ca85dec1c79e4f910f5",
+    "main-remeasurement-ece-bins.csv": "6de106341f3c7ff9f24f9d915d6739f2171308fe54bedae8d2b390d3494dcaaa",
+    "main-remeasurement-per-seed.csv": "4c6fdad8b0bd29da9593cb1574b98b08f6b8ba14b5c34945e4a4f95c5c021a5c",
+    "main-remeasurement-original-differences.csv": "a1502e0b8489a16db1e273057bcd61099919e54b7fac15a82dae56a3b9bc3478",
+    "main-remeasurement-gate-audit.json": "addc73ffc768b2ca90ad1e8b30b27ceeabd9abdc4828da331a86ea8a5a5798b6"
+  },
+  "runtime_directory": "outputs/experiments/round27/runs/main-remeasurement-20261213-full"
+}

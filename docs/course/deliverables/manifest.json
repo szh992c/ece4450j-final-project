@@ -51,12 +51,12 @@
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/rq-cifar-transition-20261212/render/presentation.pdf",
-      "sha256": "695782992ddd5b5cda699f63a6ef0b6137ceea231d35614c00f21272a2924428",
-      "bytes": 1043919,
-      "version": "rq-cifar-training-test-transition-20261212",
+      "source": "outputs/course-materials/main-metrics-20261213/render/presentation.pdf",
+      "sha256": "80aa8b327c8f510df32b819d64c2796d1e95fea8c93026dba6cb6e72e228cc15",
+      "bytes": 1066426,
+      "version": "round27-main-metrics-replay-20261213",
       "language": "en",
-      "pages": 20,
+      "pages": 22,
       "main_slides": 11,
       "hidden_slides": [
         12,
@@ -67,7 +67,9 @@
         17,
         18,
         19,
-        20
+        20,
+        21,
+        22
       ]
     },
     {
@@ -80,12 +82,12 @@
     },
     {
       "file": "presentation-final.pptx",
-      "source": "outputs/course-materials/rq-cifar-transition-20261212/roundtrip/exports/roundtrip_20261212_213814_native_charts_tables.pptx",
-      "sha256": "052d459015b93e184f3eee8ce35f4b4b098669d213304faad6d58250aa331c8d",
-      "bytes": 1439861,
-      "version": "rq-cifar-training-test-transition-20261212",
+      "source": "outputs/course-materials/main-metrics-20261213/roundtrip/exports/roundtrip_20261213_005930_native_charts_tables.pptx",
+      "sha256": "ebe7f6295510ca922f5003b7fe69fa593aba77fbbbde903bcc1e0aa66141052a",
+      "bytes": 1450571,
+      "version": "round27-main-metrics-replay-20261213",
       "language": "en",
-      "pages": 20,
+      "pages": 22,
       "main_slides": 11,
       "hidden_slides": [
         12,
@@ -96,13 +98,15 @@
         17,
         18,
         19,
-        20
+        20,
+        21,
+        22
       ]
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-12T21:41:14+08:00",
-  "presentation_version": "rq-cifar-training-test-transition-20261212",
+  "updated_at": "2026-12-13T01:01:55+08:00",
+  "presentation_version": "round27-main-metrics-replay-20261213",
   "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
@@ -110,11 +114,11 @@
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/rq-cifar-transition-20261212/render/render-receipt.json",
-    "slides": 20,
+    "path": "outputs/course-materials/main-metrics-20261213/render/render-receipt.json",
+    "slides": 22,
     "status": "passed",
-    "package_validation": "outputs/course-materials/rq-cifar-transition-20261212/roundtrip/validation/delivery.json",
-    "content_verification": "docs/course/data/rq-cifar-transition-verification.json"
+    "package_validation": "outputs/course-materials/main-metrics-20261213/roundtrip/validation/delivery.json",
+    "content_verification": "docs/course/data/main-metrics-appendix-verification.json"
   },
   "presentation_method_name": {
     "zh": "B3 集成基线诊断与 Round 27 Clean-APR + SIRC-Norm",
@@ -134,5 +138,19 @@
   },
   "presentation_pre_cifar10c_overview_archive": "outputs/course-materials/cifar10c-overview-20261212/previous-deliverables",
   "cifar10c_overview_evidence": "docs/course/data/cifar10c-overview-evidence.json",
-  "presentation_pre_rq_cifar_transition_archive": "outputs/course-materials/rq-cifar-transition-20261212/previous-deliverables"
+  "presentation_pre_rq_cifar_transition_archive": "outputs/course-materials/rq-cifar-transition-20261212/previous-deliverables",
+  "presentation_pre_apr_ablation_appendix_archive": "outputs/course-materials/apr-ablation-appendix-20261212/previous-deliverables",
+  "apr_ablation_appendix_evidence": "docs/experiments/round27/evidence/apr-ablation-metrics.csv",
+  "apr_ablation_appendix_verification": {
+    "path": "docs/course/data/apr-ablation-appendix-verification.json",
+    "sha256": "3aa8cc22226e8c4a395914785f77a7baaaf1a281c6be71b6f12ed4a94908fa3d",
+    "status": "passed"
+  },
+  "presentation_pre_main_metrics_archive": "outputs/course-materials/main-metrics-20261213/previous-deliverables",
+  "main_metrics_appendix_verification": {
+    "path": "docs/course/data/main-metrics-appendix-verification.json",
+    "sha256": "c58c678b55601179548a6bf3fa27c5e1276e62e76fb908b086c2f2e22b1a1d9f",
+    "status": "passed"
+  },
+  "main_metrics_remeasurement_evidence": "docs/experiments/round27/evidence/main-remeasurement-summary.json"
 }

@@ -2,6 +2,10 @@
 
 项目仓库：[szh992c/ece4450j-final-project](https://github.com/szh992c/ece4450j-final-project)，当前分支`main`，远端`origin`为`https://github.com/szh992c/ece4450j-final-project.git`。团队：Duo Lin（524370910195）、Ziheng Shao（524370910255）。用户本次授权上传当前项目；代码、文档与小型证据一起提交，实验数据／模型／ZIP留在本地。
 
+2026-12-13 发布范围：Round 27 APR 比例／辅助权重六组各 40 轮的代码、测试与[短程结果](../experiments/round27/apr-ablation-results.md)，以及原主实验 25 份冻结权重的五种子[关键指标重测](../experiments/round27/main-remeasurement-results.md)。同步 A10／A11、22 页英文 PPTX／PDF（11 页主讲、11 页隐藏附录）、讲稿、复现入口及核验凭证；750 行重测指标、11,250 行 ECE 分箱和原记录差值随 Git 保存。Round 27 JSON／CSV 证据按原字节保存，暂存后核对哈希绑定；数据、权重、625 份逐图重测预测及本机渲染归档留在本地。三项阈值计数微差已解释并保留；原验证条件重放不是新的盲测，短程 B 结果也不代表完整预算最优。
+
+本次暂存导出核验发现旧 Round 27 的 7 份及 Round 28 的 3 份公开证据在 Git 中被转换为 LF，而本机已核验原件保留 CRLF，导致克隆后审计摘要不匹配。本次恢复这 10 份文件的原字节，并补齐 Round 28 JSON／CSV 字节保留属性；逐份确认差异仅为 CRLF／LF 转换，指标值和原审计中的哈希不改写。完整课件交付核验同时在暂存文件导出的独立目录中运行。
+
 2026-12-12 课件后续发布：更新为 20 页（11 页主讲、9 页隐藏附录），第 2 页先提出单模型受扰预测可靠性的 RQ，再明确干净 CIFAR-10 用于训练、干净 CIFAR-10 Val 用于选模与标定、CIFAR-10-C 仅用于测试。第 8 页与 A9 保留官方图片、两组各 12 条件及错误案例，A8 保留独立 CIFAR-10N 扩展。本次随 Git 上传 PPTX／PDF、讲稿、13 张小型图片、构建工具与[核验记录](../course/data/rq-cifar-transition-verification.json)；Round 27 正在执行的比例／权重消融代码和记录留在本地。20 页原生渲染、其余 19 页像素及 XML 一致性、提交统计核验通过，未新增模型训练或测试。
 
 2026-12-12 发布范围：Round 29 标签噪声入口、等价速度优化与恢复检查、CIFAR-10N 六模型结果及独立核验、Round 27 APR 比例／权重预实验计划，以及课程英文报告 Appendix A 和 PPT 隐藏 A8。课程成品为 12 页报告、19 页课件（11 页主讲）；APR 平均增益 +2.02 pp，配对区间跨零，Animal 尚未完成。源代码、测试、紧凑结果和 PDF／PPTX 随 Git 上传；逐图预测、权重和数据仍按原路径保留本地。[课程交付](../course/README.md) · [CIFAR 结果](../experiments/round29/cifar10n-results.md)。附录重建可从 Git 历史提取旧课件，不依赖未上传的本机归档。

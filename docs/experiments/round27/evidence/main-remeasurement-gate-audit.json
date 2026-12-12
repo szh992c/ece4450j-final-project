@@ -1,0 +1,52 @@
+[
+  {
+    "checkpoint": "r16_sure_seed_142",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  },
+  {
+    "checkpoint": "sure_apr_seed_142",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  },
+  {
+    "checkpoint": "r16_sure_seed_242",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  },
+  {
+    "checkpoint": "sure_apr_seed_242",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  },
+  {
+    "checkpoint": "r16_sure_seed_342",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  },
+  {
+    "checkpoint": "sure_apr_seed_342",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  },
+  {
+    "checkpoint": "r16_sure_seed_442",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  },
+  {
+    "checkpoint": "sure_apr_seed_442",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  },
+  {
+    "checkpoint": "r16_sure_seed_542",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  },
+  {
+    "checkpoint": "sure_apr_seed_542",
+    "max_gate_abs_diff": 0.0,
+    "gate_used": "frozen"
+  }
+]

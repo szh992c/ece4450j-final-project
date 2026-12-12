@@ -141,6 +141,107 @@ def verify_cifar10c_overview(manifest):
             'main_and_appendix_images_checked': True}
 
 
+def verify_apr_ablation_appendix(manifest):
+    from scripts.append_apr_ablation_presentation import load_results, table_rows
+
+    rows = load_results()
+    expected = table_rows(rows)
+    verification_path = ROOT / 'docs/course/data/apr-ablation-appendix-verification.json'
+    verification = read_json(verification_path)
+    binding = manifest['apr_ablation_appendix_verification']
+    check(sha256(verification_path) == binding['sha256'] and verification['status'] == 'passed',
+          'APR appendix verification binding differs.')
+    for name in ('presentation-final.pptx', 'presentation.pdf'):
+        entry = next(item for item in manifest['files'] if item['file'] == name)
+        check(entry['pages'] >= 21 and entry['main_slides'] == 11 and entry['hidden_slides'] == list(range(12, entry['pages']+1)),
+              'APR appendix must be page 21 with 11 visible slides and all appendices hidden.')
+    for path, digest in verification['evidence_sha256'].items():
+        check(sha256(ROOT / path) == digest, f'APR appendix evidence changed: {path}')
+    ns = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
+    with zipfile.ZipFile(ROOT / 'docs/course/deliverables/presentation-final.pptx') as package:
+        for item in verification['preserved_pages']:
+            index = item['page']
+            data = package.read(f'ppt/slides/slide{index}.xml')
+            check(hashlib.sha256(data).hexdigest() == item['slide_xml_sha256'],
+                  f'APR appendix modified original page {index}.')
+            relations = ET.fromstring(package.read(f'ppt/slides/_rels/slide{index}.xml.rels'))
+            target = next(rel.get('Target') for rel in relations if rel.get('Type', '').endswith('/notesSlide'))
+            note = package.read(posixpath.normpath(posixpath.join('ppt/slides', target)))
+            check(hashlib.sha256(note).hexdigest() == item['notes_xml_sha256'],
+                  f'APR appendix modified original notes {index}.')
+        slide = ET.fromstring(package.read('ppt/slides/slide21.xml'))
+        tables = slide.findall('.//a:tbl', ns)
+        check(len(tables) == 1 and slide.get('show') == '0', 'A10 must contain one hidden native table.')
+        actual = [[''.join(t.text or '' for t in cell.findall('.//a:t', ns))
+                   for cell in row.findall('a:tc', ns)] for row in tables[0].findall('a:tr', ns)]
+        check(actual == expected, 'A10 native table differs from the frozen six-cell metric counts.')
+        text = ' '.join(slide.itertext())
+        for term in ('APPENDIX A10', '40 epochs', 'no SWA', 'MSP scoring', 'sigma = 0.10',
+                     'CE + 0.25 RegMixup + 0.25 APR + 0.5 CRL', '+28.993', '-31.586',
+                     'fixed before this later check', 'do not establish an optimum', 'not CIFAR-10-C'):
+            check(term in text, f'A10 is missing a verified result or boundary: {term}')
+        relations = ET.fromstring(package.read('ppt/slides/_rels/slide21.xml.rels'))
+        target = next(rel.get('Target') for rel in relations if rel.get('Type', '').endswith('/notesSlide'))
+        note = ET.fromstring(package.read(posixpath.normpath(posixpath.join('ppt/slides', target))))
+        note_text = ' '.join(t.text or '' for t in note.findall('.//a:t', ns))
+        for term in ('later sensitivity check', 'earliest highest clean validation', '48.334',
+                     'significance across seeds', 'five-seed, 200-epoch'):
+            check(term in note_text, f'A10 speaker notes are missing: {term}')
+    check(len(verification['preserved_pages']) == 20 and verification['original_20_rendered_pages_equal'],
+          'A10 preservation receipt must cover all previous pages.')
+    return {'configurations': len(rows), 'table_values_recomputed_from_counts': True,
+            'original_pages_and_notes_preserved': 20, 'single_seed_short_run_limits_checked': True}
+
+
+def verify_main_remeasurement(manifest):
+    from scripts.append_main_metrics_presentation import load_results, table_rows
+
+    summary = load_results()
+    audit = read_json(EVIDENCE / 'main-remeasurement-audit.json')
+    expected = table_rows(summary)
+    verification_path = ROOT / 'docs/course/data/main-metrics-appendix-verification.json'
+    verification = read_json(verification_path)
+    check(sha256(verification_path) == manifest['main_metrics_appendix_verification']['sha256'],
+          'Main-metrics appendix verification binding differs.')
+    check(audit['independent_metric_rows'] == 750 and audit['independent_ece_bin_rows'] == 11250,
+          'Main-study independent audit must cover all metric rows and ECE bins.')
+    with (EVIDENCE / 'main-remeasurement-ece-bins.csv').open(encoding='utf-8', newline='') as handle:
+        bins = list(csv.DictReader(handle))
+    with (EVIDENCE / 'main-remeasurement-metrics.csv').open(encoding='utf-8', newline='') as handle:
+        rows = list(csv.DictReader(handle))
+    groups = defaultdict(list)
+    for b in bins:
+        groups[(int(b['seed']), b['domain'], b['method'])].append(b)
+    check(len(groups) == len(rows) == 750, 'Main-study ECE rows have missing or duplicate groups.')
+    for row in rows:
+        key = (int(row['seed']), row['domain'], row['method'])
+        sample = groups[key]
+        check(len(sample) == 15 and {int(b['bin']) for b in sample} == set(range(15)),
+              'ECE15 needs every bin, including empty bins.')
+        check(sum(int(b['count']) for b in sample) == 10000, 'ECE must use all 10,000 predictions.')
+        value = sum(abs(int(b['correct'])-float(b['confidence_sum'])) for b in sample)/10000
+        check_number(value, float(row['ece_15_bins']), 'Independent bin-count ECE')
+    ns = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
+    with zipfile.ZipFile(ROOT / 'docs/course/deliverables/presentation-final.pptx') as package:
+        slide = ET.fromstring(package.read('ppt/slides/slide22.xml'))
+        tables = slide.findall('.//a:tbl', ns)
+        check(slide.get('show') == '0' and len(tables) == 1, 'A11 must be a hidden native table.')
+        actual = [[''.join(t.text or '' for t in c.findall('.//a:t', ns))
+                   for c in r.findall('a:tc', ns)] for r in tables[0].findall('a:tr', ns)]
+        check(actual == expected, 'A11 ECE table differs from verified main-study replay.')
+        for term in ('APPENDIX A11', 'not probabilities', 'full-population', '750 metric rows',
+                     'not a new blind evaluation', 'not pooled-image ECEs'):
+            check(term in ' '.join(slide.itertext()), f'A11 is missing: {term}')
+    for name in ('presentation-final.pptx', 'presentation.pdf'):
+        entry = next(r for r in manifest['files'] if r['file'] == name)
+        check(entry['pages'] == 22 and entry['main_slides'] == 11 and entry['hidden_slides'] == list(range(12, 23)),
+              'Current presentation must retain 11 visible pages and include hidden A11.')
+    check(verification['original_21_pages_xml_notes_render_equal'], 'A11 preservation audit failed.')
+    return {'metric_rows': len(rows), 'ece_bin_rows': len(bins), 'frozen_checkpoints': 25,
+            'prediction_files_in_independent_audit': 625, 'bin_count_ece_recomputed': True,
+            'new_blind_evaluation': False, 'max_original_difference_by_metric': summary['max_abs_diff_by_metric']}
+
+
 def main():
     manifest = read_json(ROOT / 'docs/course/deliverables/manifest.json')
     files = manifest['files']
@@ -272,6 +373,8 @@ def main():
 
     round29 = verify_round29_appendix(manifest)
     overview = verify_cifar10c_overview(manifest)
+    apr_appendix = verify_apr_ablation_appendix(manifest)
+    main_remeasurement = verify_main_remeasurement(manifest)
     print(json.dumps({
         'status': 'passed',
         'deliverable_digests_checked': len(files),
@@ -285,6 +388,8 @@ def main():
         'saved_audit_bindings_checked': True,
         'round29_appendix': round29,
         'cifar10c_overview': overview,
+        'apr_ablation_appendix': apr_appendix,
+        'main_remeasurement': main_remeasurement,
         'model_evaluation_rerun': False,
         'timing_requests_reaggregated': False,
     }, indent=2))

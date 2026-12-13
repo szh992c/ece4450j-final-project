@@ -1,96 +1,73 @@
 # ECE4450J Final Project
 
-[English course submission README](docs/course/README.md)
+**Track B3 · 图像受扰时，单个模型能否用一次前向识别不可靠的预测？**
 
-[Round 29：Animal-10N／CIFAR-10N 标签噪声测评](docs/experiments/round29/README.md) 的 CIFAR 六组训练与官方测试已完成，[结果](docs/experiments/round29/cifar10n-results.md)经逐图独立复算；Animal 尚未完成，当前范围与数据阻塞见[状态记录](docs/experiments/round29/verification.md)。
+**Track B3 · 保持 SURE 的单次前向和评分方式，改变训练样本能否减少图像受扰时的错误？**
 
-> **Track B3 — 图像受扰下的错误识别与低延迟拒答（CIFAR-10 → CIFAR-10-C）**
->
-> 本项目从课程 B3 三成员 Deep Ensemble 基线出发，针对其 **3× 推理成本** 与“一致选错无法拦截（仅 `0.37%`）”的局限，引入单模型文献基线 **SURE**；定位出原版 SURE 在高频噪声准确率退化（`gaussian_noise-3` 仅 `36.63%`）及 `CosineClassifier` 丢弃特征范数两大瓶颈后，在严格 **100% 干净训练、Validation-only 标定、推理 1× 前向** 约束下提出 **SURE-APR + SIRC-Norm** 主改进，以 **`~1/3` 推理成本全面反超 3 成员集成**。
+**可以。在模型冻结后首次评测的 12 个 CIFAR-10-C 条件上，APR 将 SURE 的 risk@90 从 17.33% 降至 15.12%。** 两者都按最大类别概率（MSP）保留置信度最高的 90% 预测。在同一组条件下，全部预测的准确率从 78.39% 升至 80.51%，校准误差从 6.33% 降至 5.71%。
 
-## 核心主结果（5 种子对齐，seed `142, 242, 342, 442, 542`）
+## 主结果
 
-### 1. 历史开发与诊断基准（Clean + 12 历史 CIFAR-10-C 条件）与 GPU 推理效率
+原版 SURE 在三级高斯噪声下的准确率只有 36.630%。我们尝试让模型在图像频谱发生变化时仍能识别原类别。我们把 SURE 辅助批次的一半从 RegMixup 换成幅度与相位重组（APR），混合两张图的傅里叶幅度，保留源图相位和类别标签。另一半仍用 RegMixup 的混合标签。主实验只用干净 CIFAR-10 原图训练，保留原有分类损失和正确性排序损失，用最大类别概率（MSP）排序。三级高斯噪声准确率提高至 **50.128%**。
 
-| 方法 | 前向 | Clean Acc ↑ | 12 历史条件 Acc ↑ | 12 历史条件 AUROC ↑ | 12 历史条件 ECE15 ↓ | 12 历史条件 `risk@90` ↓ | `gaussian_noise-3` Acc ↑ | GPU `batch 1` 延迟 ↓ | `batch 128` 吞吐 ↑ |
-| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Round 16 `MSP` | 1× | 94.728% | 72.625% | 0.82174 | 18.767% | 23.589% | 38.422% | 2.737 ms | 7,142.7 img/s |
-| Round 16 `Deep Ensemble` | **3×** | 95.548% | 74.165% | 0.83328 | 12.518% | 22.023% | 39.336% | 7.058 ms | 2,256.0 img/s |
-| Round 16 原版 `SURE` | 1× | **95.800%** | 75.813% | 0.86205 | 8.128% | 20.169% | 36.630% | 2.935 ms | 6,989.0 img/s |
-| 原版 `SURE + SIRC-Norm` | 1× | **95.800%** | 75.813% | 0.86491 | 8.128% | 20.101% | 36.630% | — (`1×`) | — |
-| `sure_apr` (Clean-APR) | 1× | 95.634% | **79.344%** | 0.87671 | **6.725%** | 16.475% | **50.128%** | **2.825 ms** | 7,050.8 img/s |
-| **`sure_apr + SIRC-Norm`** | **1×** | 95.634% | **79.344%** | **0.87881** | **6.725%** | **16.460%** | **50.128%** | 2.912 ms | **7,091.4 img/s** |
+**方法来源与项目贡献**　[Li 等的 SURE（CVPR 2024）](https://openaccess.thecvf.com/content/CVPR2024/papers/Li_SURE_SUrvey_REcipes_for_building_reliable_and_robust_deep_networks_CVPR_2024_paper.pdf)、[Chen 等的 APR（ICCV 2021）](https://openaccess.thecvf.com/content/ICCV2021/papers/Chen_Amplitude-Phase_Recombination_Rethinking_Robustness_of_Convolutional_Neural_Networks_in_Frequency_ICCV_2021_paper.pdf)、[Xu 等的 FACT（CVPR 2021）](https://openaccess.thecvf.com/content/CVPR2021/papers/Xu_A_Fourier-Based_Framework_for_Domain_Generalization_CVPR_2021_paper.pdf)。项目[实验方案](docs/experiments/round27/plan.md)引用 APR 的幅度与相位重组思路。[本项目实现](src/round27_mechanisms.py)在逆变换前保留源图相位，对两幅图的幅度做随机线性插值，这一步与 FACT 的频域增强相近。下文用 APR 简称采用该增强的 SURE 变体。我们研究的是在 SURE 固定辅助批次和损失权重下，部分替换 RegMixup 对分类、校准和选择性风险的影响。
 
-- **历史基准配对检验**（2,000 次分层近重复组 Paired Bootstrap）：相对原版 SURE `risk@90` 降低 **`−3.7094 pp`**（95% CI `[−3.8377, −3.5920] pp`），相对 3 成员 Deep Ensemble 降低 **`−5.5628 pp`**（95% CI `[−5.7343, −5.3931] pp`）。
-- **推理效率**（同合同 CPU-to-CPU GPU 实测，196,575 条请求）：`sure_apr + SIRC-Norm` 单图 `batch 1` 延迟比 3 成员集成快 **`2.42×`（`−4.1460 ms`）**，`batch 128` 吞吐达集成的 **`3.14×`**，独立全量复算审计（195 行评测与 196,575 条计时）最大差 **`0.0`**。
+### 五个配对种子的主方法对照
 
-### 2. 严格一次性独立盲测（12 未曝光 CIFAR-10-C 条件，零重训 · 5 种子均值）
+历史组用于开发诊断，确认组的四种扰动在模型冻结后首次评测。两组各有 12 个条件，共用同一批 10,000 张测试原图。每个种子、每个条件分别计算指标，再等权平均。准确率和 ECE15 使用全部预测，risk@90 只统计每个条件下保留的 90% 预测。表中三项指标均以百分比表示。
 
-> 为满足 *"evaluate once on unseen corrupted test sets"* 合规要求，直接复用上述完全冻结的 25 份 5 种子权重与 Clean Validation 标定 `SIRC-Norm` 门控，在 4 类零历史曝光腐败（`shot_noise`、`defocus_blur`、`frost`、`elastic_transform` × severity `1, 3, 5`）上执行严格单次前向推理（600,000 次预测事件，无任何调参）：
+| 测试组 | 方法 | 前向次数 | 准确率 ↑ | ECE15 ↓ | risk@90 ↓ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 历史 | SURE | 1 | 75.813 | 8.128 | 20.169 |
+| 历史 | **APR + MSP** | **1** | **79.344** | **6.725** | **16.475** |
+| 确认 | SURE | 1 | 78.388 | 6.333 | 17.328 |
+| 确认 | **APR + MSP** | **1** | **80.511** | **5.713** | **15.119** |
 
-| 方法 | 前向 | 12 盲测 Acc ↑ | 12 盲测 AUROC ↑ | 12 盲测 ECE15 ↓ | 12 盲测 AURC ↓ | 12 盲测 `risk@90` ↓ | `MSP ≥ 0.95` 错误率 ↓ |
-| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Round 16 `MSP` | 1× | 74.736% | 0.83607 | 16.581% | 0.12258 | 21.307% | 11.176% (`46,998/420,513`) |
-| Round 16 `Deep Ensemble` | **3×** | 76.275% | 0.84757 | 10.398% | 0.11069 | 19.820% | 5.805% (`20,797/358,254`) |
-| Round 16 原版 `SURE` | 1× | 78.388% | 0.87898 | 6.333% | 0.08856 | 17.328% | 1.670% (`5,261/315,025`) |
-| 原版 `SURE + SIRC-Norm` | 1× | 78.388% | 0.88124 | 6.333% | 0.08752 | 17.279% | 1.670% (`5,261/315,025`) |
-| `sure_apr` (Clean-APR) | 1× | **80.511%** | 0.88766 | **5.713%** | 0.06913 | 15.119% | **1.550%** (`5,193/334,953`) |
-| **`sure_apr + SIRC-Norm`** | **1×** | **80.511%** | **0.88937** | **5.713%** | **0.06836** | **15.097%** | **1.550%** (`5,193/334,953`) |
+- **配对比较**按 APR 减 SURE 计算。历史组 risk@90 下降 3.69 个百分点，95% bootstrap 区间为 [−3.82, −3.57] 个百分点。确认组下降 2.21 个百分点，区间为 [−2.32, −2.09]。确认组 12 个条件中有 10 个风险下降，一级散焦模糊和五级霜冻下略升。
+- **相对 SURE**，APR 在两组扰动下都提高了准确率、降低了校准误差和选择性风险。干净集准确率从 95.800% 降至 95.634%，risk@90 从 1.013% 升至 1.040%。按条件设定覆盖率的结果不能直接说明固定部署阈值的表现。
+- **推理效率**在 RTX 5070 Ti Laptop GPU 上测量，从 CPU 输入到 CPU 收到预测和分数。SURE 和 APR 都只需一次前向，单图平均延迟分别为 2.935 和 2.825 ms。这是同一设备上的观测值。[计时摘要](docs/experiments/round27/evidence/phase2-timing-summary.json)
 
-- **盲测配对检验与独立审计**：`sure_apr + SIRC-Norm` 相对原版 SURE `risk@90` 降低 **`−2.2311 pp`**（95% CI `[−2.3451, −2.1083] pp`），相对 3 成员 Deep Ensemble 降低 **`−4.7230 pp`**（95% CI `[−4.8759, −4.5653] pp`）；`SIRC-Norm` 贡献 `+0.00170` Error AUROC（`[+0.00125, +0.00212]`）。独立零信任复算审计（360 行明细与 25 份权重哈希）最大差 **`0.0`**。
-- **详细文档**：[Round 27 协议](docs/experiments/round27/plan.md) · [Phase 0 零训练 SIRC](docs/experiments/round27/phase0-sirc-results.md) · [Phase 1 消融](docs/experiments/round27/phase1-results.md) · [Phase 2 历史基准与计时审计](docs/experiments/round27/phase2-results.md) · [Confirmatory 单次盲测验证](docs/experiments/round27/blind-evaluation-results.md) · [研究与交付状态](docs/project-status.md)
+### 消融：可选的轻量风险重排序（SIRC-Norm）
 
-![质量—推理效率帕累托前沿](docs/experiments/round27/latency-vs-risk-pareto.png)
-![未曝光盲测 CIFAR-10-C 各扰动对比](docs/experiments/round27/blind-corruption-comparison.png)
-![历史诊断基准 CIFAR-10-C 各扰动对比](docs/experiments/round27/corruption-comparison.png)
+SIRC-Norm 结合模型置信度和分类头前的特征范数重新排序。同一组 APR 权重下，预测类别、类别概率和 ECE 保持不变，单图平均延迟增加 0.087 ms。下表按 APR + SIRC-Norm 减 APR + MSP 计算，差值基于未舍入的均值。
 
-### 课程 B3 基线对照（seed `42, 43, 44`，早期 40,000 / 6,000 / 4,000 原图划分）
-
-| B3 基准方法 | 受扰准确率 ↑ | 错误检测 AUROC ↑ | ECE15 ↓ | risk@90 ↓ |
+| 测试组 | Δ错误检测 AUROC ↑ | ΔAURC ↓ | Δrisk@90（百分点） | Δrisk@90 的 95% 区间（百分点） |
 | --- | ---: | ---: | ---: | ---: |
-| seed 42，单模型 MSP | 72.3792% | 0.82395 | 18.6442% | 23.8611% |
-| 固定 seed 42 答案，三成员评分 | 72.3792% | 0.84774 | 11.9290% | 23.1435% |
-| 三成员集成分类与评分 | 73.4475% | 0.83328 | 13.0374% | 22.8222% |
+| 历史 | +0.00210 | −0.00099 | −0.015 | [−0.045, +0.009] |
+| 确认 | +0.00170 | −0.00077 | −0.022 | [−0.052, +0.002] |
 
-固定答案后，集成评分在 12 个历史条件上新拦住 583 个单模型 `MSP ≥ 0.95` 错误事件（仅新放行 7 个），但至少一名成员分歧时拦住 `14.12%`，三成员一致选错时仅拦住 `0.37%`。[固定答案对照](docs/experiments/b3-ensemble/fixed-answer.md) · [成员数扩展](docs/experiments/b3-ensemble/member-scaling.md) · [Round 25/26 探索](docs/experiments/README.md#历史探索与基线归档round-0126)
+两组 AUROC 的配对区间均高于零，AURC 也有小幅改善。但 risk@90 的两个区间均跨零，且干净集 risk@90 从 1.040% 升至 1.089%。因此主结果采用 APR + MSP，SIRC-Norm 用于分析风险排序的增量价值。
+
+### 补充实验与证据
+
+- [APR 比例和辅助权重](docs/experiments/round27/apr-ablation-results.md)的六组短程实验中，50% APR、辅助权重 0.5 的 Gaussian 验证 risk@90 最低（48.334%）。仅使用种子 142、每组 40 轮，不能据此确定五种子完整训练的最优配置。
+- [主实验校准复测](docs/experiments/round27/main-remeasurement-results.md)使用冻结权重核对 ECE 等指标。确认组已在首次评测后曝光，复测不能作为第二次独立盲测。
+- [CIFAR-10N 标签噪声扩展](docs/experiments/round29/cifar10n-results.md)单独重训，两个种子的准确率增益区间跨零。[Animal-10N 尚未完成](docs/experiments/round29/verification.md)，跨数据集效果仍待验证。
+
+[历史组原始摘要](docs/experiments/round27/evidence/phase2-summary.json) · [确认组原始摘要](docs/experiments/round27/evidence/phase2-blind-summary.json)
+
+- **详细文档**：[Round 27 协议](docs/experiments/round27/plan.md) · [Phase 0 零训练 SIRC](docs/experiments/round27/phase0-sirc-results.md) · [Phase 1 消融](docs/experiments/round27/phase1-results.md) · [Phase 2 历史基准与计时审计](docs/experiments/round27/phase2-results.md) · [Confirmatory 单次盲测验证](docs/experiments/round27/blind-evaluation-results.md) · [研究与交付状态](docs/project-status.md)
 
 ## 实验是怎么做的
 
 ### 数据与评价方式
 
-- **早期 B3 基线（seed `42, 43, 44`）**：使用 CIFAR-10 官方 50,000 张训练原图按 `40,000 / 6,000 / 4,000` 切分的分类器训练集、可靠性模型训练集和验证集，作为固定答案与三成员集成机制的课程起点对照。
-- **Round 16–27 五种子主线（seed `142, 242, 342, 442, 542`）**：在 [2026-11-21 近重复审计](docs/experiments/shared/data-leakage-audit-20261121.md) 之后，先按 64 位感知哈希（pHash，Hamming 距离 ≤ 4）聚出近重复连通组并剔除与官方测试集相邻的组，再整组切分为 **`38,992` 张 Clean Train** 与 **`3,901` 张 Clean Val**，确保相似图片不跨划分泄露；所有 5 种子基线（`r16_msp`、`r16_ensemble`、`r16_sure`）与 `sure_apr` 均在此同口径划分下重新对齐训练与选模，`SIRC-Norm` 门控仅在 3,901 张 Clean Val 上标定冻结。
-- **两套受扰测试集**：在 10,000 张 Clean 测试图之外，① `Gaussian Noise`、`Motion Blur`、`Fog`、`JPEG Compression`（强度 1, 3, 5，共 12 条件）作为**历史开发与诊断基准**；② `Shot Noise`、`Defocus Blur`、`Frost`、`Elastic Transform`（强度 1, 3, 5，共 12 条件）作为**零重训严格一次性独立盲测集**。先分别计算各条件的指标，再做等权宏平均。
+- **Round 16–27 五种子主线（seed `142, 242, 342, 442, 542`）**：在 [2026-11-21 近重复审计](docs/experiments/shared/data-leakage-audit-20261121.md) 之后，先按 64 位感知哈希（pHash，Hamming 距离 ≤ 4）聚出近重复连通组并剔除与官方测试集相邻的组，再整组切分为 **`38,992` 张 Clean Train** 与 **`3,901` 张 Clean Val**，确保相似图片不跨划分泄露；SURE（`r16_sure`）与 `sure_apr` 均在此同口径划分下重新对齐训练与选模，`SIRC-Norm` 门控仅在 3,901 张 Clean Val 上标定冻结。
+- **两套受扰测试集**：在 10,000 张 Clean 测试图之外，① `Gaussian Noise`、`Motion Blur`、`Fog`、`JPEG Compression`（强度 1, 3, 5，共 12 条件）作为**历史开发与诊断基准**；② `Shot Noise`、`Defocus Blur`、`Frost`、`Elastic Transform`（强度 1, 3, 5，共 12 条件）作为**模型冻结后首次评测的确认组**。先分别计算各条件的指标，再做等权宏平均。
 
 ### 核心指标与关键图表（按重要性排序）
 
 - **第一主指标 — `risk@90` ↓（90% 覆盖率下的选择性风险）**：直接衡量“只保留 90% 最有把握的预测时，已接受样本中仍有多大比例出错”，是 Track B3 拒答任务的首要决策指标；配对显著性以 2,000 次分层近重复组 Bootstrap 95% 置信区间判定。
 - **全局排序与校准指标 — `Error AUROC` ↑ / `AURC` ↓ / `ECE15` ↓**：不依赖单一覆盖率阈值，检验风险分数把错例排到拒答队列前端的能力（用于隔离 `SIRC-Norm` 等纯重排信号的净增益）以及概率校准质量。
 - **基础能力与安全边界 — `Accuracy` ↑ 与 `MSP ≥ 0.95` 高置信错误率 ↓**：区分模型究竟是把受扰样本改对了，还是仅靠拒答掩盖错误；同时监控 Clean 域指标避免以干净精度换取受扰收益。
-- **推理成本合同 — GPU `batch 1` 延迟 (ms) ↓ 与 `batch 128` 吞吐 (img/s) ↑**：验证单模型 `1×` 前向是否真正兑现相对 `3×` Deep Ensemble 的部署优势。
-- **三张核心图**：① **帕累托前沿图**（`latency-vs-risk-pareto.png`，一图同时展示质量与延迟/吞吐双优势）；② **未曝光盲测对比图**（`blind-corruption-comparison.png`，零调参一次性验证的泛化证据）；③ **历史诊断对比图**（`corruption-comparison.png`，揭示并修复 `gaussian_noise-3` 瓶颈）。各指标计算口径与示例见：[评价指标解释与计算口径](docs/guides/metrics.md)。
+- **推理成本**：报告同一设备、相同计时边界下的 GPU 单图延迟，并核对两种方法推理时的前向次数。
+- [指标定义与计算示例](docs/guides/metrics.md)。主对照为 `r16_sure` 和 `sure_apr_msp`，`sure_apr_sirc_norm` 仅用于消融。
 
 ### 早期实验：学习可靠性分数与模拟增强
 
 在最初的两项正式实验中，seed 42 的分类器保持冻结。可靠性模型用 6,000 张独立训练图上的 MSP、预测熵、前两类 logit 的差距和内部特征范数，拟合逻辑回归预测分类是否正确。我们把它与 MSP 和 Margin 等无需训练的分数比较。之后又比较只用干净图拟合的模型与加入模拟增强图拟合的模型；两组每张原图的总权重和正则设置相同。
 
 干净测试中，RM-Clean 的错误检测 AUROC 为 0.924725，高于 MSP 的 0.919435，但与 Margin 的 0.924648 很接近。加入模拟增强后，12 个受扰条件的 AUROC 相对 RM-Clean 平均变化 −0.000361，区间跨零；受扰 ECE 从 10.5539% 降到 8.5389%。这些结果说明，预测概率更接近实际正确率，不一定意味着错误能更准确地排到拒答队列前面。[早期正式实验](docs/experiments/main/results.md)
-
-### B3 主实验：单模型与三成员集成
-
-我们训练三个 CIFAR 适配的 ResNet-18，随机种子分别为 42、43、44，沿用相同数据划分。每个成员训练 200 轮，再用干净验证集选择 checkpoint。单模型基线取 seed 42 的最大 softmax 概率，也就是 MSP，作为信心；完整 Deep Ensemble 先平均三个成员对每个类别的概率，再选择平均概率最高的类别。
-
-原问题是：受扰图片出现时，多个独立模型一起判断是否能提高分类质量和识错能力？12 个历史条件的平均结果见上表。完整集成的 accuracy 从 72.3792% 提高到 73.4475%，risk@90 从 23.8611% 降到 22.8222%。干净测试 accuracy 从 94.97% 提高到 95.67%。集成同时可能改变分类答案和错误排序，因此还需要下面的固定答案对照，才能看清评分本身的作用。[主实验结果](docs/experiments/b3-ensemble/results.md)
-
-代价是每张图要经过三个主干。在 RTX 5070 Ti Laptop 的一次测量中，从已归一化 CPU 输入到 CPU 输出分数，batch 1 平均耗时由 2.7509 ms 增至 7.9575 ms；这组计时没有置信区间，也不包含图片解码。
-
-### 固定答案：其他模型能否发现主模型的错误？
-
-这组对照继续使用 seed 42 给出的类别，分类答案和错误标签逐图保持一致。区别在于评分：单模型使用自己对该类别的概率；三成员评分则平均三个模型对 seed 42 所选类别的概率。如果另外两个模型对这个答案不赞同，平均概率可能降低，该图更有可能被拒答。分析直接复用三个模型保存的逐图概率，没有新增训练。
-
-固定答案后，受扰 risk@90 从 23.8611% 降到 23.1435%，差值为 −0.7225 个百分点，95% 配对区间为 [−0.8241, −0.6203]。在 12 个条件中，seed 42 原有 10,702 个置信度至少为 0.95 的错误事件；相同 90% 接受预算下，集成评分新拦住 583 个，也新放行了 7 个。完整集成还能修改答案：它把 seed 42 的 4,091 个受扰错误改对，同时把 2,809 个原本正确的预测改错。
-
-我们还让 seed 42、43、44 轮流当主模型。两成员结果是分别搭配另外两个模型后，对指标取平均。三个主模型平均后，加入第二成员使受扰 risk@90 下降 0.6605 个百分点，第三成员再降低 0.2001 个百分点。对主模型高置信错误，至少一名成员给出不同类别时，三成员评分拦住 14.12%；三个成员都选错同一类别时，只拦住 0.37%。成员之间的分歧能提供识错线索，共同犯错仍然难发现。[成员数扩展](docs/experiments/b3-ensemble/member-scaling.md)
 
 ### SURE 改进：指标与开销
 
@@ -105,12 +82,12 @@ SURE 是文献基线。下面汇总针对它的几类改法。各轮使用的扰
 | [Round 22：双向同图排序 pair](docs/experiments/round22/results.md) | 历史 CIFAR-10-C 上，risk@90 从 27.4861% 降到 24.0926%，accuracy 提高 3.0292 pp，AUROC 提高 0.01576；MSP≥0.95 错误从 116 降到 60。 | 推理仍是一次前向；训练增加同图排序项，但该报告未单独给出训练耗时。单向排序 pair_asymmetric 相对 pair 平均差 1.595 pp，未通过门槛。 |
 | [Round 23：新增扰动上的 SURE 改法](docs/experiments/round23/results.md) | 受扰 CE 和 pair 的 risk@90 分别比 SURE 低 7.118 和 1.023 pp；pair_asymmetric 差 0.056 pp 且区间跨零。CE 与 pair 的干净 accuracy 分别下降 0.550 和 0.700 pp。 | 三个改法仍是一次主干前向；CE 需要受扰样本监督，pair 需要排序目标。CE 和 pair 的 MSP≥0.95 错误数从 1,985 分别降到 1428 和 1151。 |
 | [Round 24：固定 SURE 答案加外部评分](docs/experiments/round24/cost-results.md) | CE 评分把 risk@90 从 29.5463% 降到 27.9630%，AUROC 从 0.79657 升到 0.88032；固定 SURE 高置信错例中，CE 评分新拦 66 个（两候选合计新拦 71 个）、新放 0 个。 | 需要第二次主干前向：batch 1 平均增加 2.664 ms，约 1.837 倍；batch 128 吞吐从 6,523.8 降到 3,278.2 images/s。pair 评分收益较小，增加 2.492 ms。 |
-| [Round 27：Clean-APR + SIRC-Norm（主线 5 种子）+ LookSAM（2 种子消融）](docs/experiments/round27/phase2-results.md) | 严格干净训练下，`sure_apr + SIRC-Norm`（5 种子 200 轮）12 条件受扰 `risk@90` 从 `20.169%` 降至 **`16.460%`**（相对 3 成员集成 `−5.563 pp`），AUROC 升至 **`0.87881`**，`gaussian_noise-3` 准确率 **`+13.50 pp`**。 | 推理保持 **1× 前向**（GPU `batch 1` **`2.912 ms`** vs 集成 `7.058 ms`，`batch 128` 吞吐达集成 **3.14×**）；另含 `sure_apr_fast` 2 种子训练提速 **`37.80%`**（`1.79 h`）权衡消融。 |
+| [Round 27：APR](docs/experiments/round27/phase2-results.md) | APR + MSP 的历史组和确认组 risk@90 分别为 16.475% 和 15.119%。SIRC-Norm 略微改善排序，两组 risk@90 差值区间均跨零。 | APR 单图 2.825 ms，加 SIRC-Norm 后 2.912 ms。 |
 | [Round 28：正交三信号 + 温度缩放后处理消融（与 `SURE+` 对标，5 种子零重训）](docs/experiments/round28/results.md) | 历史/盲测诊断 `AURC` 进一步降至 **`0.08047 / 0.06807`**，高频噪声 `gaussian_noise-3` / `shot_noise-3` AUROC 升至 `0.801 / 0.844`；但 $T^*<1$ 推高受扰 `ECE15`，高覆盖 `risk@90` 仍由 `SIRC-Norm` 保持最优（`16.460% / 15.097%`）。 | 推理仍保持 **1× 前向**（GPU 仅增加 `< 0.1 ms` PCA 投影），零重训、不改 top-1 预测；独立复算审计 750 行最大差 `0.0`。 |
 
-#### 与最新预印本 `SURE+` (2026) 的区别及 Round 28 正交后处理消融
+#### Round 28 后处理消融
 
-- **与 `SURE+`（arXiv:2603.03903, 2026-03）的差异**：`SURE+` 在 `RegMixup` 基础上叠加外部纹理集 `RegPixMix`（每步 3 次前向、训练计算量 +50%）、移除 `Cosine` 头与 `CRL`、改用全步 `F-SAM + EMA + ReBN`，并评测了 `SIRC` / `ViM` 等双评分框架。我们在不引入任何外部图集且保持 2 次前向的 B3 纯净约束下，在 Round 28 对冻结 5 种子 `sure_apr` 补充了 Clean-Val 温度缩放 $T^* \approx 0.89$、L2 归一化 PCA 正交残差（$k=22\text{–}24/512$，`ViM`/`CANARY` 思路）与 `SIRC(-H)` 消融，证实了**固定 `Cosine(scale=8.0)` + `1 - MSP` + 径向 `SIRC-Norm`** 仍是受扰 `risk@90`、`AUROC` 与校准的最优组合（详见证据 [Round 28 结果](docs/experiments/round28/results.md)）。
+[Round 28](docs/experiments/round28/results.md) 在冻结的 APR 权重上比较温度缩放、PCA 正交残差与 SIRC 等评分方式。不同覆盖率下的排序表现和概率校准可能朝不同方向变化。该轮使用已曝光的扰动条件，只作后处理诊断。
 
 简单说，Round 22 的 pair 在原四类 CIFAR-10-C 上带来了最大且方向一致的风险下降；Round 23 的新扰动检查中，受扰 CE 的风险收益更大，但两种方法都牺牲干净准确率。Round 24 固定 SURE 答案后用 CE 评分，不需要改分类答案，识错指标明显改善，代价是约 1.8 倍 batch 1 延迟。Round 18 到 Round 21 的轻量特征头、选择损失和早退都没有通过预设门槛。
 

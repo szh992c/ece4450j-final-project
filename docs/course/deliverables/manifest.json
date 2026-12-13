@@ -51,10 +51,10 @@
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/main-metrics-20261213/render/presentation.pdf",
-      "sha256": "80aa8b327c8f510df32b819d64c2796d1e95fea8c93026dba6cb6e72e228cc15",
-      "bytes": 1066426,
-      "version": "round27-main-metrics-replay-20261213",
+      "source": "outputs/course-materials/apr-fft-20261213/release/presentation.pdf",
+      "sha256": "7bab13eacb86f08e2ad7908aaf251515a21c2f29493fb309af4e8861a80b2a80",
+      "bytes": 586496,
+      "version": "round27-apr-fft-20261213",
       "language": "en",
       "pages": 22,
       "main_slides": 11,
@@ -82,10 +82,10 @@
     },
     {
       "file": "presentation-final.pptx",
-      "source": "outputs/course-materials/main-metrics-20261213/roundtrip/exports/roundtrip_20261213_005930_native_charts_tables.pptx",
-      "sha256": "ebe7f6295510ca922f5003b7fe69fa593aba77fbbbde903bcc1e0aa66141052a",
-      "bytes": 1450571,
-      "version": "round27-main-metrics-replay-20261213",
+      "source": "outputs/course-materials/apr-fft-20261213/presentation-final.pptx",
+      "sha256": "3396a880f2506f5756ac677d2904881038f546994a8ccbfec58f17ceddab1e1b",
+      "bytes": 251889,
+      "version": "round27-apr-fft-20261213",
       "language": "en",
       "pages": 22,
       "main_slides": 11,
@@ -105,8 +105,8 @@
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-13T01:01:55+08:00",
-  "presentation_version": "round27-main-metrics-replay-20261213",
+  "updated_at": "2026-12-13T11:41:07+08:00",
+  "presentation_version": "round27-apr-fft-20261213",
   "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
@@ -114,15 +114,13 @@
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/main-metrics-20261213/render/render-receipt.json",
+    "path": "outputs/course-materials/apr-fft-20261213/release/render-receipt.json",
     "slides": 22,
-    "status": "passed",
-    "package_validation": "outputs/course-materials/main-metrics-20261213/roundtrip/validation/delivery.json",
-    "content_verification": "docs/course/data/main-metrics-appendix-verification.json"
+    "status": "passed"
   },
   "presentation_method_name": {
-    "zh": "B3 集成基线诊断与 Round 27 Clean-APR + SIRC-Norm",
-    "en": "Clean-APR and SIRC-Norm for Corruption-Robust Selective Prediction"
+    "zh": "SURE 的 APR 训练改进与选择性风险评估",
+    "en": "Improving SURE with amplitude-phase recombination (APR)"
   },
   "presentation_pre_rubric_archive": "outputs/course-materials/rubric-presentation-20261209/previous-deliverables",
   "presentation_pre_module_labels_archive": "outputs/course-materials/presentation-module-labels-20261209/previous-deliverables",

@@ -1,5 +1,6 @@
 """Verify current course file digests and saved Round 27 aggregates using Python 3.11."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -10,6 +11,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
+from pypdf import PdfReader
 from statistics import mean, stdev
 
 
@@ -46,7 +48,7 @@ def check_number(actual, expected, label):
           f'{label} differs from saved evidence: {actual} vs {expected}')
 
 
-def verify_round29_appendix(manifest):
+def verify_round29_statistics():
     evidence = ROOT / 'docs/experiments/round29/evidence'
     result = read_json(evidence / 'cifar10n-test-results.json')
     audit = read_json(evidence / 'cifar10n-independent-audit.json')
@@ -76,175 +78,387 @@ def verify_round29_appendix(manifest):
     half_width = audit['t_critical_df1'] * stdev(differences) / math.sqrt(2)
     for actual, saved in zip((center-half_width, center+half_width), result['paired']['paired_t_95_ci_pp']):
         check_number(actual, saved, 'Round 29 paired t interval')
-    script = (ROOT / 'docs/course/presentation.md').read_text(encoding='utf-8')
-    spoken = re.findall(r'^> (.+)$', script.split('## Final spoken script')[1].split('## Q&A preparation')[0], re.M)
-    check(len(spoken) == 11, 'Current presentation must retain 11 spoken paragraphs.')
-    drawing_ns = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
-    slide_count = next(item['pages'] for item in manifest['files'] if item['file'] == 'presentation-final.pptx')
-    with zipfile.ZipFile(ROOT / 'docs/course/deliverables/presentation-final.pptx') as package:
-        slides = [ET.fromstring(package.read(f'ppt/slides/slide{i}.xml')) for i in range(1, slide_count+1)]
-        check([i for i, slide in enumerate(slides, 1) if slide.get('show', '1') == '0'] == list(range(12, slide_count+1)),
-              'All appendix pages must be hidden, while all 11 main slides remain visible.')
-        text = ' '.join(slides[18].itertext())
-        for value in ('APPENDIX A8', '84.160', '82.140', '+2.02', '-0.013', '+4.053', 'Crosses zero'):
-            check(value in text, f'A8 is missing the verified result or limit: {value}')
-        check(len(slides[18].findall('.//a:tbl', drawing_ns)) == 1, 'A8 results must be an editable native table.')
-        for index, paragraph in enumerate(spoken, 1):
-            relations = ET.fromstring(package.read(f'ppt/slides/_rels/slide{index}.xml.rels'))
-            target = next(rel.get('Target') for rel in relations if rel.get('Type', '').endswith('/notesSlide'))
-            note = ET.fromstring(package.read(posixpath.normpath(posixpath.join('ppt/slides', target))))
-            note_text = ' '.join(t.text or '' for t in note.findall('.//a:t', drawing_ns))
-            check(paragraph in note_text, f'Slide {index} notes differ from the current spoken script.')
-    for name, count in (('final-report.pdf', 12), ('presentation.pdf', slide_count), ('presentation-final.pptx', slide_count)):
-        entry = next(item for item in manifest['files'] if item['file'] == name)
-        check(entry['pages'] == count, f'Current appendix page count differs for {name}.')
-    return {'models': 6, 'prediction_records_in_saved_audit': 60000,
-            'statistics_recomputed': True, 'native_table_and_notes_checked': True}
 
 
-def verify_cifar10c_overview(manifest):
-    evidence_path = ROOT / 'docs/course/data/cifar10c-overview-evidence.json'
-    evidence = read_json(evidence_path)
-    historical = {domain.rsplit('-', 1)[0] for domain in DOMAINS if domain != 'cifar-clean'}
-    blind = read_json(EVIDENCE / 'phase2-blind-summary.json')
-    check(set(evidence['historical']) == historical, 'Overview historical corruption set differs.')
-    check(set(evidence['confirmatory']) == set(blind['corruptions']), 'Overview confirmatory set differs.')
-    check(evidence['severities'] == [1, 3, 5] and evidence['conditions_per_group'] == 12,
-          'Overview must show the actual selected severities and condition count.')
-    check(evidence['labels_unchanged'] and evidence['samples_per_condition'] == 10000,
-          'Overview image-label relationship or denominator differs.')
-    for asset in evidence['assets']:
-        check(sha256(ROOT/asset['file']) == asset['sha256'] and asset['pixels_exact'],
-              f'Overview source image binding differs: {asset["file"]}')
-    with zipfile.ZipFile(ROOT/'docs/course/deliverables/presentation-final.pptx') as package:
-        ns = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
-              'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
-        for index, count in ((2, 5), (8, 4), (20, 12)):
-            slide = ET.fromstring(package.read(f'ppt/slides/slide{index}.xml'))
-            check(len(slide.findall('.//p:pic', ns)) == count, f'Slide {index} dataset images differ.')
-        a9 = ' '.join(ET.fromstring(package.read('ppt/slides/slide20.xml')).itertext())
-        for term in ('APPENDIX A9', 'Historical / development', 'Confirmatory / after freeze',
-                     'Gaussian noise', 'Motion blur', 'Fog', 'JPEG compression', 'Shot noise',
-                     'Defocus blur', 'Frost', 'Elastic transform', 'Gaussian 1', 'Gaussian 3', 'Gaussian 5'):
-            check(term in a9, f'A9 is missing a dataset condition or explanation: {term}')
-        slide2 = ' '.join(ET.fromstring(package.read('ppt/slides/slide2.xml')).itertext())
-        check('Labels stay unchanged' in slide2 and '12 conditions' in slide2,
-              'Main dataset page must explain unchanged labels and selected groups.')
-        for term in ('Research question:', 'Can one model identify unreliable predictions under corruption',
-                     'as well as a three-member ensemble, using one forward pass?',
-                     'TRAIN: clean CIFAR-10', 'TEST ONLY: CIFAR-10-C',
-                     'Clean Val selects checkpoints and calibrates scores'):
-            check(term in slide2, f'Slide 2 must state the RQ and training/test boundary: {term}')
-        check(slide2.index('Can one model') < slide2.index('TRAIN: clean CIFAR-10'),
-              'Slide 2 must introduce the research question before the dataset protocol.')
-    return {'source_images_checked': len(evidence['assets']), 'selected_conditions_checked': 24,
-            'main_and_appendix_images_checked': True}
+def verify_apr_mechanism():
+    payload = read_json(EVIDENCE / 'apr-mechanism-diagnostic.json')
+    check(payload['kind'] == 'round27-apr-mechanism-diagnostic-v1',
+          'Unexpected APR mechanism diagnostic schema.')
+    check(set(payload['seeds']) == SEEDS and payload['samples'] == 3901,
+          'APR mechanism diagnostic seed or sample scope differs.')
+    check(payload['checkpoint_sha256'] and len(payload['checkpoint_sha256']) == 10,
+          'APR mechanism diagnostic must bind ten frozen checkpoints.')
+    rows = payload['rows']
+    views = ('clean', 'amp_swap', 'amp_mix_0.5', 'phase_swap')
+    metrics = ('accuracy', 'risk_at_90', 'error_auroc', 'ece_15_bins',
+               'nll', 'mean_msp', 'agreement_with_clean')
+    check(len(rows) == len(SEEDS) * 2 * len(views),
+          'APR mechanism diagnostic row count differs.')
+    by_key = {(row['seed'], row['method'], row['view']): row for row in rows}
+    check(set(by_key) == {
+        (seed, method, view)
+        for seed in SEEDS for method in ('sure', 'sure_apr') for view in views
+    }, 'APR mechanism diagnostic has missing or duplicate rows.')
+    with (EVIDENCE / 'apr-mechanism-diagnostic.csv').open(newline='', encoding='utf-8') as handle:
+        csv_rows = list(csv.DictReader(handle))
+    check(len(csv_rows) == len(rows), 'APR mechanism CSV row count differs.')
+    for csv_row in csv_rows:
+        saved = by_key[(int(csv_row['seed']), csv_row['method'], csv_row['view'])]
+        for metric in metrics:
+            check_number(float(csv_row[metric]), float(saved[metric]),
+                         f'APR mechanism CSV {metric}')
+
+    summary = payload['summary']
+    seed_order = sorted(SEEDS)
+    for method in ('sure', 'sure_apr'):
+        for view in views:
+            sample = [by_key[(seed, method, view)] for seed in seed_order]
+            for metric in metrics:
+                check_number(mean(float(row[metric]) for row in sample),
+                             summary['by_method_view'][method][view][metric],
+                             f'APR mechanism {method}/{view}/{metric}')
+    for view in ('amp_swap', 'amp_mix_0.5', 'phase_swap'):
+        gaps = {
+            method: [
+                by_key[(seed, method, 'clean')]['accuracy'] -
+                by_key[(seed, method, view)]['accuracy']
+                for seed in seed_order
+            ]
+            for method in ('sure', 'sure_apr')
+        }
+        paired = [left - right for left, right in zip(gaps['sure_apr'], gaps['sure'])]
+        saved = summary['paired_gaps'][view]
+        check_number(mean(gaps['sure']), saved['sure_accuracy_gap_mean'],
+                     f'APR mechanism {view} SURE gap')
+        check_number(mean(gaps['sure_apr']), saved['sure_apr_accuracy_gap_mean'],
+                     f'APR mechanism {view} SURE+APR gap')
+        check_number(mean(paired), saved['paired_difference_mean'],
+                     f'APR mechanism {view} paired difference')
+        check(len(paired) == 5 and all(
+            math.isclose(a, b, rel_tol=0, abs_tol=1e-12)
+            for a, b in zip(paired, saved['paired_difference_apr_minus_sure'])),
+            f'APR mechanism {view} paired differences differ.')
+        consistent = sum(value > 0 for value in paired) if view == 'phase_swap' else sum(
+            value < 0 for value in paired)
+        check(consistent == saved['seeds_consistent_with_mechanism'],
+              f'APR mechanism {view} consistency count differs.')
+    report = (ROOT / 'docs/course/final-report.md').read_text(encoding='utf-8')
+    for value in ('40.88%', '63.16%', '87.87%', '91.80%', '21.73%', '14.29%'):
+        check(value in report, f'Report is missing APR mechanism diagnostic value {value}.')
+    return True
 
 
-def verify_apr_ablation_appendix(manifest):
-    from scripts.append_apr_ablation_presentation import load_results, table_rows
-
-    rows = load_results()
-    expected = table_rows(rows)
-    verification_path = ROOT / 'docs/course/data/apr-ablation-appendix-verification.json'
-    verification = read_json(verification_path)
-    binding = manifest['apr_ablation_appendix_verification']
-    check(sha256(verification_path) == binding['sha256'] and verification['status'] == 'passed',
-          'APR appendix verification binding differs.')
-    for name in ('presentation-final.pptx', 'presentation.pdf'):
-        entry = next(item for item in manifest['files'] if item['file'] == name)
-        check(entry['pages'] >= 21 and entry['main_slides'] == 11 and entry['hidden_slides'] == list(range(12, entry['pages']+1)),
-              'APR appendix must be page 21 with 11 visible slides and all appendices hidden.')
-    for path, digest in verification['evidence_sha256'].items():
-        check(sha256(ROOT / path) == digest, f'APR appendix evidence changed: {path}')
-    ns = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
-    with zipfile.ZipFile(ROOT / 'docs/course/deliverables/presentation-final.pptx') as package:
-        for item in verification['preserved_pages']:
-            index = item['page']
-            data = package.read(f'ppt/slides/slide{index}.xml')
-            check(hashlib.sha256(data).hexdigest() == item['slide_xml_sha256'],
-                  f'APR appendix modified original page {index}.')
-            relations = ET.fromstring(package.read(f'ppt/slides/_rels/slide{index}.xml.rels'))
-            target = next(rel.get('Target') for rel in relations if rel.get('Type', '').endswith('/notesSlide'))
-            note = package.read(posixpath.normpath(posixpath.join('ppt/slides', target)))
-            check(hashlib.sha256(note).hexdigest() == item['notes_xml_sha256'],
-                  f'APR appendix modified original notes {index}.')
-        slide = ET.fromstring(package.read('ppt/slides/slide21.xml'))
-        tables = slide.findall('.//a:tbl', ns)
-        check(len(tables) == 1 and slide.get('show') == '0', 'A10 must contain one hidden native table.')
-        actual = [[''.join(t.text or '' for t in cell.findall('.//a:t', ns))
-                   for cell in row.findall('a:tc', ns)] for row in tables[0].findall('a:tr', ns)]
-        check(actual == expected, 'A10 native table differs from the frozen six-cell metric counts.')
-        text = ' '.join(slide.itertext())
-        for term in ('APPENDIX A10', '40 epochs', 'no SWA', 'MSP scoring', 'sigma = 0.10',
-                     'CE + 0.25 RegMixup + 0.25 APR + 0.5 CRL', '+28.993', '-31.586',
-                     'fixed before this later check', 'do not establish an optimum', 'not CIFAR-10-C'):
-            check(term in text, f'A10 is missing a verified result or boundary: {term}')
-        relations = ET.fromstring(package.read('ppt/slides/_rels/slide21.xml.rels'))
-        target = next(rel.get('Target') for rel in relations if rel.get('Type', '').endswith('/notesSlide'))
-        note = ET.fromstring(package.read(posixpath.normpath(posixpath.join('ppt/slides', target))))
-        note_text = ' '.join(t.text or '' for t in note.findall('.//a:t', ns))
-        for term in ('later sensitivity check', 'earliest highest clean validation', '48.334',
-                     'significance across seeds', 'five-seed, 200-epoch'):
-            check(term in note_text, f'A10 speaker notes are missing: {term}')
-    check(len(verification['preserved_pages']) == 20 and verification['original_20_rendered_pages_equal'],
-          'A10 preservation receipt must cover all previous pages.')
-    return {'configurations': len(rows), 'table_values_recomputed_from_counts': True,
-            'original_pages_and_notes_preserved': 20, 'single_seed_short_run_limits_checked': True}
-
-
-def verify_main_remeasurement(manifest):
-    from scripts.append_main_metrics_presentation import load_results, table_rows
-
-    summary = load_results()
-    audit = read_json(EVIDENCE / 'main-remeasurement-audit.json')
-    expected = table_rows(summary)
-    verification_path = ROOT / 'docs/course/data/main-metrics-appendix-verification.json'
-    verification = read_json(verification_path)
-    check(sha256(verification_path) == manifest['main_metrics_appendix_verification']['sha256'],
-          'Main-metrics appendix verification binding differs.')
-    check(audit['independent_metric_rows'] == 750 and audit['independent_ece_bin_rows'] == 11250,
-          'Main-study independent audit must cover all metric rows and ECE bins.')
-    with (EVIDENCE / 'main-remeasurement-ece-bins.csv').open(encoding='utf-8', newline='') as handle:
-        bins = list(csv.DictReader(handle))
-    with (EVIDENCE / 'main-remeasurement-metrics.csv').open(encoding='utf-8', newline='') as handle:
+def verify_alpha_distribution():
+    audit = read_json(EVIDENCE / 'apr-alpha-distribution-audit.json')
+    check(audit['pass'] is True and audit['official_test_accessed'] is False,
+          'Alpha-distribution audit does not record a passed validation-only run.')
+    check(audit['total_epochs'] == 120 and audit['total_new_epochs'] == 80,
+          'Alpha-distribution epoch audit differs.')
+    publications = {
+        'metrics.csv': 'apr-alpha-distribution-metrics.csv',
+        'contrasts.csv': 'apr-alpha-distribution-contrasts.csv',
+        'validation-curves.png': 'apr-alpha-distribution-validation-curves.png',
+        'results.md': 'apr-alpha-distribution-run-results.md',
+    }
+    check(set(audit['files_sha256']) == set(publications),
+          'Alpha-distribution audit file set differs.')
+    for original, published in publications.items():
+        path = EVIDENCE / published
+        check(path.is_file(), f'Missing published alpha-distribution file: {path.name}')
+        check(sha256(path) == audit['files_sha256'][original],
+              f'Published alpha-distribution file differs from audit: {path.name}')
+    with (EVIDENCE / 'apr-alpha-distribution-metrics.csv').open(
+            newline='', encoding='utf-8') as handle:
         rows = list(csv.DictReader(handle))
-    groups = defaultdict(list)
-    for b in bins:
-        groups[(int(b['seed']), b['domain'], b['method'])].append(b)
-    check(len(groups) == len(rows) == 750, 'Main-study ECE rows have missing or duplicate groups.')
+    check(len(rows) == 3 and {row['distribution'] for row in rows} == {
+        'uniform', 'truncated_normal', 'beta_u_shaped',
+    }, 'Alpha-distribution metrics must contain three distributions.')
+    by_name = {row['distribution']: row for row in rows}
     for row in rows:
-        key = (int(row['seed']), row['domain'], row['method'])
-        sample = groups[key]
-        check(len(sample) == 15 and {int(b['bin']) for b in sample} == set(range(15)),
-              'ECE15 needs every bin, including empty bins.')
-        check(sum(int(b['count']) for b in sample) == 10000, 'ECE must use all 10,000 predictions.')
-        value = sum(abs(int(b['correct'])-float(b['confidence_sum'])) for b in sample)/10000
-        check_number(value, float(row['ece_15_bins']), 'Independent bin-count ECE')
-    ns = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
-    with zipfile.ZipFile(ROOT / 'docs/course/deliverables/presentation-final.pptx') as package:
-        slide = ET.fromstring(package.read('ppt/slides/slide22.xml'))
-        tables = slide.findall('.//a:tbl', ns)
-        check(slide.get('show') == '0' and len(tables) == 1, 'A11 must be a hidden native table.')
-        actual = [[''.join(t.text or '' for t in c.findall('.//a:t', ns))
-                   for c in r.findall('a:tc', ns)] for r in tables[0].findall('a:tr', ns)]
-        check(actual == expected, 'A11 ECE table differs from verified main-study replay.')
-        for term in ('APPENDIX A11', 'not probabilities', 'full-population', '750 metric rows',
-                     'not a new blind evaluation', 'not pooled-image ECEs'):
-            check(term in ' '.join(slide.itertext()), f'A11 is missing: {term}')
-    for name in ('presentation-final.pptx', 'presentation.pdf'):
-        entry = next(r for r in manifest['files'] if r['file'] == name)
-        check(entry['pages'] == 22 and entry['main_slides'] == 11 and entry['hidden_slides'] == list(range(12, 23)),
-              'Current presentation must retain 11 visible pages and include hidden A11.')
-    check(verification['original_21_pages_xml_notes_render_equal'], 'A11 preservation audit failed.')
-    return {'metric_rows': len(rows), 'ece_bin_rows': len(bins), 'frozen_checkpoints': 25,
-            'prediction_files_in_independent_audit': 625, 'bin_count_ece_recomputed': True,
-            'new_blind_evaluation': False, 'max_original_difference_by_metric': summary['max_abs_diff_by_metric']}
+        for view in ('clean', 'gaussian'):
+            check(int(row[f'{view}_samples']) == 3901,
+                  'Alpha-distribution validation denominator differs.')
+            check(int(row[f'{view}_accepted_at_90']) == 3511,
+                  'Alpha-distribution accepted count differs.')
+            check_number(
+                1.0 - int(row[f'{view}_total_errors']) / int(row[f'{view}_samples']),
+                float(row[f'{view}_accuracy']), f'{row["distribution"]}/{view}/accuracy')
+            check_number(
+                int(row[f'{view}_accepted_errors_at_90']) / int(row[f'{view}_accepted_at_90']),
+                float(row[f'{view}_risk_at_90']), f'{row["distribution"]}/{view}/risk@90')
+    with (EVIDENCE / 'apr-alpha-distribution-contrasts.csv').open(
+            newline='', encoding='utf-8') as handle:
+        contrasts = list(csv.DictReader(handle))
+    check({row['distribution'] for row in contrasts} == {'truncated_normal', 'beta_u_shaped'},
+          'Alpha-distribution contrasts must compare two new distributions with Uniform.')
+    for contrast in contrasts:
+        candidate = by_name[contrast['distribution']]
+        reference = by_name['uniform']
+        for view in ('clean', 'gaussian'):
+            for key in ('accuracy', 'risk_at_90', 'error_auroc', 'ece_15_bins', 'aurc'):
+                expected = float(candidate[f'{view}_{key}']) - float(reference[f'{view}_{key}'])
+                check_number(float(contrast[f'{view}_{key}_delta']), expected,
+                             f'Alpha contrast {contrast["distribution"]}/{view}/{key}')
+        expected_sensitive = (
+            float(contrast['clean_accuracy_delta']) *
+            float(contrast['last10_mean_accuracy_delta']) < 0)
+        check((contrast['clean_selection_sensitive'] == 'True') == expected_sensitive,
+              'Alpha contrast selection sensitivity differs.')
+
+    report = (ROOT / 'docs/course/final-report.md').read_text(encoding='utf-8')
+    labels = {
+        'uniform': 'Uniform(0, 1)',
+        'truncated_normal': 'Truncated normal',
+        'beta_u_shaped': 'Beta(0.5, 0.5)',
+    }
+    lines = report.splitlines()
+    for name, label in labels.items():
+        row = by_name[name]
+        errors = int(row['gaussian_accepted_errors_at_90'])
+        expected = (
+            f"| {label} | {float(row['alpha_variance_theory']):.4f} | "
+            f"{row['selected_epoch']} | {float(row['clean_accuracy']):.3%} | "
+            f"{errors:,} | {errors / 3511:.2%} |")
+        check(expected in lines, f'Report Table 14 differs for {name}.')
+    return True
+
+
+PPTX_NS = {
+    'a': 'http://schemas.openxmlformats.org/drawingml/2006/main',
+    'c': 'http://schemas.openxmlformats.org/drawingml/2006/chart',
+    'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
+}
+DECK_PATH = ROOT / 'docs/course/deliverables/presentation-final.pptx'
+DECK_PAGES = 19
+
+
+def xml_text(node):
+    return ' '.join(' '.join(node.itertext()).split())
+
+
+def native_table(package, page):
+    slide = ET.fromstring(package.read(f'ppt/slides/slide{page}.xml'))
+    tables = slide.findall('.//a:tbl', PPTX_NS)
+    check(len(tables) == 1, f'Slide {page} must contain exactly one native table.')
+    return [[' '.join(''.join(t.text or '' for t in cell.findall('.//a:t', PPTX_NS)).split())
+             for cell in row.findall('a:tc', PPTX_NS)]
+            for row in tables[0].findall('a:tr', PPTX_NS)]
+
+
+def native_chart(package, page):
+    relations = ET.fromstring(package.read(f'ppt/slides/_rels/slide{page}.xml.rels'))
+    targets = [rel.get('Target') for rel in relations if rel.get('Type', '').endswith('/chart')]
+    check(len(targets) == 1, f'Slide {page} must contain exactly one native chart.')
+    chart_path = posixpath.normpath(posixpath.join('ppt/slides', targets[0]))
+    chart = ET.fromstring(package.read(chart_path))
+    series = []
+    for element in chart.findall('.//c:ser', PPTX_NS):
+        name = next((v.text for v in element.findall('.//c:tx//c:v', PPTX_NS)), None)
+        categories = [v.text for v in element.findall('.//c:cat//c:v', PPTX_NS)]
+        values = [float(v.text) for v in element.findall('.//c:val//c:v', PPTX_NS)]
+        series.append((name, categories, values))
+    return series
+
+
+def formatted_metrics(saved):
+    return [f"{saved['accuracy']:.3%}", f"{saved['error_auroc']:.5f}",
+            f"{saved['ece_15_bins']:.3%}", f"{saved['aurc']:.5f}",
+            f"{saved['risk_at_90']:.3%}"]
+
+
+def verify_group2_deck(manifest, summary, blind_summary, timing):
+    pptx_entry = next(item for item in manifest['files'] if item['file'] == 'presentation-final.pptx')
+    pdf_entry = next(item for item in manifest['files'] if item['file'] == 'presentation.pdf')
+    check(pptx_entry['pages'] == pdf_entry['pages'] == DECK_PAGES,
+          'Group 2 deliverables must have 19 pages.')
+    check(pptx_entry['main_slides'] == 12 and pptx_entry['appendix_slides'] == 7
+          and pptx_entry['hidden_slides'] == [], 'Group 2 page structure differs from the supplied deck.')
+    check(len(PdfReader(ROOT / 'docs/course/deliverables/presentation.pdf').pages) == DECK_PAGES,
+          'Exported PDF page count differs from the PPTX.')
+    receipt = read_json(ROOT / manifest['presentation_verification']['path'])
+    check(receipt['status'] == 'passed' and receipt['pages'] == DECK_PAGES
+          and receipt['source_sha256'] == pptx_entry['sha256']
+          and receipt['pdf_sha256'] == pdf_entry['sha256'],
+          'Native PowerPoint render receipt does not bind the current deliverables.')
+
+    with zipfile.ZipFile(DECK_PATH) as package:
+        slides = [ET.fromstring(package.read(f'ppt/slides/slide{i}.xml')) for i in range(1, DECK_PAGES+1)]
+        check([slide.get('show', '1') for slide in slides] == ['1']*DECK_PAGES,
+              'No Group 2 deck page may be hidden.')
+        slide2 = xml_text(slides[1])
+        for term in ('Training on CIFAR-10', '38,992 clean training images',
+                     '3,901 clean validation images', '12 development and 12 new conditions',
+                     'Risk@90 is the error rate among the 9,000 most confident predictions'):
+            check(term in slide2, f'Slide 2 is missing the protocol: {term}')
+        slide19 = xml_text(slides[18])
+        check('APPENDIX A7' in slide19 and
+              'Remove groups touching old external sources or crossing classes' in slide19,
+              'A7 is missing the corrected exclusion rule.')
+
+        expected_a1 = [
+            ['Method', 'Accuracy', 'Error AUROC', 'ECE15', 'AURC', 'Risk@90'],
+            ['Standard ResNet-18', *formatted_metrics(blind_summary['summary_table']['blind_12_macro']['r16_msp'])],
+            ['Three-model ensemble', *formatted_metrics(blind_summary['summary_table']['blind_12_macro']['r16_ensemble'])],
+            ['SURE', *formatted_metrics(blind_summary['summary_table']['blind_12_macro']['r16_sure'])],
+            ['SURE + SIRC-Norm', *formatted_metrics(blind_summary['summary_table']['blind_12_macro']['r16_sure_sirc_norm'])],
+            ['SURE + APR (MSP)', *formatted_metrics(blind_summary['summary_table']['blind_12_macro']['sure_apr_msp'])],
+            ['SURE + APR + SIRC-Norm', *formatted_metrics(blind_summary['summary_table']['blind_12_macro']['sure_apr_sirc_norm'])],
+        ]
+        check(native_table(package, 13) == expected_a1, 'A1 differs from saved blind metrics.')
+
+        expected_a2 = [['Corruption', 'Level 1', 'Level 3', 'Level 5']]
+        for name, corruption in [('Shot noise', 'shot_noise'), ('Defocus blur', 'defocus_blur'),
+                                 ('Frost', 'frost'), ('Elastic transform', 'elastic_transform')]:
+            cells = [name]
+            for severity in (1, 3, 5):
+                key = f'{corruption}-{severity}'
+                values = blind_summary['per_corruption'][key]
+                cells.append(f"{values['r16_sure']['risk_at_90'] * 100:.2f} / "
+                             f"{values['sure_apr_msp']['risk_at_90'] * 100:.2f}")
+            expected_a2.append(cells)
+        check(native_table(package, 14) == expected_a2, 'A2 differs from per-corruption blind metrics.')
+
+        timing_rows = {
+            'Standard ResNet-18': 'r16_msp', 'Three-model ensemble': 'r16_ensemble',
+            'SURE': 'r16_sure', 'SURE + APR (MSP)': 'sure_apr_msp',
+            'SURE + APR + SIRC-Norm': 'sure_apr_sirc_norm',
+        }
+        expected_a3 = [['Method', 'Passes', 'Mean (ms)', 'P95 (ms)', 'Images/s', 'Peak (MiB)']]
+        for name, method in timing_rows.items():
+            saved = timing['method_means'][method]
+            passes = '3' if method == 'r16_ensemble' else '1'
+            expected_a3.append([name, passes, f"{saved['batch1_mean_ms']:.3f}",
+                                f"{saved['batch1_p95_ms']:.3f}",
+                                f"{saved['batch128_throughput_images_per_second']:,.1f}",
+                                f"{saved['peak_cuda_allocated_mib']:.1f}"])
+        check(native_table(package, 15) == expected_a3, 'A3 differs from saved timing metrics.')
+
+        def interval(values):
+            def number(value):
+                value *= 100
+                if abs(value) < 1:
+                    return f'{value:+.3f}'.replace('-', '−').replace('+', '+')
+                return f'{value:+.2f}'.replace('-', '−')
+            return '[' + ', '.join(number(value) for value in values) + ']'
+
+        development = summary['bootstrap_12_corrupted']
+        blind = blind_summary['paired_bootstrap_blind_12']
+        expected_a4 = [
+            ['Conditions', 'Candidate minus reference', 'Risk@90 (pp)', '95% interval (pp)'],
+            ['Development', 'SURE + APR (MSP) minus SURE', '−3.69',
+             interval(development['sure_apr_msp_minus_r16_sure']['risk90_ci95'])],
+            ['New', 'SURE + APR (MSP) minus SURE', '−2.21',
+             interval(blind['sure_apr_msp_minus_r16_sure']['risk90_ci95'])],
+            ['Development', 'SURE + APR + SIRC-Norm minus SURE + APR (MSP)', '−0.015',
+             interval(development['sure_apr_sirc_norm_minus_sure_apr_msp']['risk90_ci95'])],
+            ['New', 'SURE + APR + SIRC-Norm minus SURE + APR (MSP)', '−0.022',
+             interval(blind['sure_apr_sirc_norm_minus_sure_apr_msp']['risk90_ci95'])],
+        ]
+        check(native_table(package, 16) == expected_a4, 'A4 differs from paired bootstrap evidence.')
+
+        split = read_json(ROOT / 'outputs/experiments/round14/runs/sources-20261121/summary.json')
+        counts = split['split_counts']
+        expected_a7 = [
+            ['Training pool', 'Images', 'Role in the main experiment'],
+            ['Clean training', f"{counts['train']:,}", 'Train both models and generate auxiliary examples.'],
+            ['Clean validation', f"{counts['validation']:,}",
+             'Select the earliest checkpoint with the best accuracy.'],
+            ['Reserved partitions', f"{counts['fit'] + counts['holdout']:,}",
+             f"Set aside {counts['fit']:,} fit and {counts['holdout']:,} holdout images."],
+            ['Excluded images', f"{split['training_excluded']:,}",
+             'Remove groups touching old external sources or crossing classes.'],
+        ]
+        check(native_table(package, 19) == expected_a7, 'A7 differs from the saved split summary.')
+
+        historical_risk = {
+            'Clean': lambda method: summary['summary_table']['clean'][method]['risk_at_90'],
+            'Level 1': lambda method: summary['per_corruption']['gaussian_noise-1'][method]['risk_at_90'],
+            'Level 3': lambda method: summary['per_corruption']['gaussian_noise-3'][method]['risk_at_90'],
+            'Level 5': lambda method: summary['per_corruption']['gaussian_noise-5'][method]['risk_at_90'],
+        }
+        actual = native_chart(package, 3)
+        expected = [
+            ('Standard ResNet-18', ['Clean', 'Level 1', 'Level 3', 'Level 5'],
+             [historical_risk[cat]('r16_msp') for cat in ['Clean', 'Level 1', 'Level 3', 'Level 5']]),
+            ('SURE (ResNet-18)', ['Clean', 'Level 1', 'Level 3', 'Level 5'],
+             [historical_risk[cat]('r16_sure') for cat in ['Clean', 'Level 1', 'Level 3', 'Level 5']]),
+        ]
+        check(len(actual) == len(expected), 'Slide 3 chart series count differs.')
+        for (a_name, a_cats, a_values), (e_name, e_cats, e_values) in zip(actual, expected):
+            check(a_name == e_name and a_cats == e_cats
+                  and all(math.isclose(x, y, rel_tol=0, abs_tol=1e-12) for x, y in zip(a_values, e_values)),
+                  'Slide 3 chart values differ from saved historical metrics.')
+
+        expected_map = {
+            'Standard ResNet-18': 'r16_msp', 'SURE': 'r16_sure', 'SURE + APR': 'sure_apr_msp',
+        }
+        actual = native_chart(package, 8)
+        check(len(actual) == 3, 'Slide 8 chart series count differs.')
+        for name, categories, values in actual:
+            method = expected_map[name]
+            expected_values = [summary['summary_table']['corrupted_12_macro'][method]['risk_at_90'],
+                               blind_summary['summary_table']['blind_12_macro'][method]['risk_at_90']]
+            check(categories == ['Development', 'New conditions']
+                  and all(round(x, 5) == round(y, 5) for x, y in zip(values, expected_values)),
+                  'Slide 8 chart values differ from saved main metrics.')
+
+        with (EVIDENCE / 'apr-ablation-metrics.csv').open(newline='', encoding='utf-8') as handle:
+            pilot = {(float(row['aux_weight']), float(row['apr_fraction'])): float(row['gaussian_risk_at_90'])
+                     for row in csv.DictReader(handle)}
+        actual = native_chart(package, 10)
+        check(len(actual) == 2, 'Slide 10 chart series count differs.')
+        categories = ['0% APR', '50% APR', '100% APR']
+        expected_weights = (0.5, 1.0)
+        for (name, actual_categories, values), weight in zip(actual, expected_weights):
+            fractions = (0.0, 0.5, 1.0)
+            expected_values = [pilot[(weight, fraction)] for fraction in fractions]
+            check(name == f'Aux weight = {weight:.1f}' and actual_categories == categories
+                  and all(round(x, 5) == round(y, 5) for x, y in zip(values, expected_values)),
+                  'Slide 10 chart values differ from the APR pilot evidence.')
+
+    return {'pages': DECK_PAGES, 'native_tables_checked': [13, 14, 15, 16, 19],
+            'native_charts_checked': [3, 8, 10], 'blind_methods_checked': 6,
+            'split_counts_recomputed': True}
+
+
+def verify_report_tables(grouped, blind_grouped):
+    report = (ROOT / 'docs/course/final-report.md').read_text(encoding='utf-8')
+    methods = {'r16_msp': 'Standard ResNet-18', 'r16_ensemble': 'Ensemble (3 passes)',
+               'r16_sure': 'SURE', 'sure_apr_msp': 'SURE + APR'}
+    for number, group in [(6, 'clean'), (7, 'corrupted_12_macro'), (8, 'blind')]:
+        table = report.split(f'Table {number}. ', 1)[1].split('\n\n')[1]
+        for method, name in methods.items():
+            sample = blind_grouped[method] if group == 'blind' else grouped[group, method]
+            acc, auroc, ece, aurc, risk = (
+                mean(float(row[key]) for row in sample)
+                for key in ('accuracy', 'error_auroc', 'ece_15_bins', 'aurc', 'risk_at_90'))
+            expected = f'| {name} | {acc:.3%} | {auroc:.5f} | {ece:.3%} | {aurc:.5f} | {risk:.3%} |'
+            check(expected in table.splitlines(), f'Report table {number} differs for {name}.')
+
+    with (EVIDENCE / 'apr-ablation-metrics.csv').open(newline='', encoding='utf-8') as handle:
+        pilot = list(csv.DictReader(handle))
+    check(len(pilot) == 6 and {(float(r['apr_fraction']), float(r['aux_weight'])) for r in pilot}
+          == {(f, w) for f in (0, .5, 1) for w in (.5, 1)}, 'Incomplete APR ablation grid.')
+    for row in pilot:
+        errors = int(row['gaussian_accepted_errors_at_90'])
+        check(int(row['gaussian_accepted_at_90']) == 3511, 'Incorrect pilot coverage.')
+        check_number(errors / 3511, float(row['gaussian_risk_at_90']), 'Gaussian validation risk')
+        expected = (f"| {float(row['apr_fraction']):.0%} | {row['aux_weight']} | {row['selected_epoch']} | "
+                    f"{float(row['clean_accuracy']):.2%} | {errors:,} | {errors / 3511:.2%} |")
+        check(expected in report.splitlines(), f"Report table 13 differs for cell {row['cell']}.")
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report-only', action='store_true',
+                        help='Check report files, saved evidence and tables independently of the slides.')
+    args = parser.parse_args()
     manifest = read_json(ROOT / 'docs/course/deliverables/manifest.json')
     files = manifest['files']
+    if args.report_only:
+        required = {'final-report.pdf', 'individual-contributions.pdf', 'ai-use-statement.pdf'}
+        files = [entry for entry in files if entry['file'] in required]
+        check({entry['file'] for entry in files} == required, 'Missing report deliverable in manifest.')
     check(len({entry['file'] for entry in files}) == len(files),
           'Deliverable manifest contains duplicate filenames.')
     for entry in files:
@@ -344,6 +558,18 @@ def main():
             check_number(mean(float(r[metric]) for r in sample), saved_m[metric],
                          f'blind_12_macro/{method}/{metric}')
 
+    verify_report_tables(grouped, blind_grouped)
+    verify_apr_mechanism()
+    verify_alpha_distribution()
+    if args.report_only:
+        verify_round29_statistics()
+        print(json.dumps({'status': 'passed', 'scope': 'report-only', 'digests': len(files),
+                          'clean_and_development_rows': len(rows), 'new_rows': len(blind_rows),
+                          'tables_checked': [6, 7, 8, 13, 14], 'round29_statistics': True,
+                          'apr_mechanism_diagnostic': True, 'alpha_distribution_ablation': True,
+                          'model_evaluation_rerun': False}, indent=2))
+        return
+
     # Verify Round 28 post-hoc orthogonal ablation evidence & audit bindings
     r28_evidence = ROOT / 'docs/experiments/round28/evidence'
     r28_summary = read_json(r28_evidence / 'round28-summary.json')
@@ -371,10 +597,7 @@ def main():
             check_number(mean(float(r[metric]) for r in sample), saved_m[metric],
                          f'round28/{grp}/{method}/{metric}')
 
-    round29 = verify_round29_appendix(manifest)
-    overview = verify_cifar10c_overview(manifest)
-    apr_appendix = verify_apr_ablation_appendix(manifest)
-    main_remeasurement = verify_main_remeasurement(manifest)
+    deck = verify_group2_deck(manifest, summary, blind_summary, timing)
     print(json.dumps({
         'status': 'passed',
         'deliverable_digests_checked': len(files),
@@ -386,10 +609,7 @@ def main():
         'conditions': len(DOMAINS),
         'blind_conditions': len(blind_domains),
         'saved_audit_bindings_checked': True,
-        'round29_appendix': round29,
-        'cifar10c_overview': overview,
-        'apr_ablation_appendix': apr_appendix,
-        'main_remeasurement': main_remeasurement,
+        'group2_deck': deck,
         'model_evaluation_rerun': False,
         'timing_requests_reaggregated': False,
     }, indent=2))

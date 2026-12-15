@@ -1,5 +1,52 @@
 # 任务变更记录
 
+- GPT-5.2、思考强度 high、harness codex | 2026-12-15 19:43 +08:00 | smoke test：`ece4450j` 环境 `pip check`、repository metadata check、8 项 repository 单元测试与 `verify_course_submission --report-only` 全部通过；过程中发现 `pypdf` 缺失，已在 `requirements.txt` 补充并安装。完整训练/推理 smoke 未跑，因原始数据与 checkpoints 不在当前提交包内。
+- GPT-5.2、思考强度 high、harness codex | 2026-12-15 19:37 +08:00 | 按 `IntroML-FinalProject.pdf` 逐项核对 Final submission；修正 `docs/course/README.md` 中残留的旧 22 页/A8 deck 描述，改为当前 19 页 Group 2 deck 与全量证据绑定说明；`git diff --check` 通过。
+- GPT-5.2、思考强度 high、harness codex | 2026-12-15 19:33 +08:00 | 将课程交付 PPTX/PDF 替换为 19 页 Group 2 版并修正 A7 排除描述；更新 manifest、课程文档与 `verify_course_submission.py` 的原生表格/图表证据绑定；新增根目录 `REPRODUCE.md` 与 `scripts/build_source_submission.py`，生成 16.65 MB source-code ZIP（不含 CIFAR/CIFAR-10-C 原始数据与模型权重）；`verify_course_submission` 全量与 report-only、repository metadata check、ZIP CRC/哈希及 `git diff --check` 全部通过。
+- Antigravity | 2026-12-14 22:37 +08:00 | 去除根目录讲稿 `Defense-script.pdf` 全部口播正文（Slide 01/02/05/12）中的破折号 `—` 并改为更自然的短句/逗号表达，Slide 02 `CIFAR-10-C` 介绍改为口语化 `This dataset is made of corrupted versions of the 10,000 test images, and the labels stay the same.`；共 5 页、正文 `743` 词（纯口播约 `5.72` 分钟），第 1/2/4 页 PNG 渲染确认无异常。
+
+- Antigravity | 2026-12-14 22:23 +08:00 | 更新根目录讲稿 `Defense-script.pdf` 第 1 页 Slide 02：删除重复描述卡车外观的句子，改为在 `CIFAR-10-C` 后简明说明其为 10,000 张官方测试图的受扰版本且标签不变（并同步更新舞台提示）；共 5 页、正文 `727` 词（纯口播约 `5.59` 分钟），第 1 页 PNG 渲染确认无异常。
+
+- Antigravity | 2026-12-14 22:19 +08:00 | 更新根目录讲稿 `Defense-script.pdf` 第 1 页 Slide 01/02：Slide 01 采用简洁金句开场（`A reliable classifier should know when it might be wrong...`），Slide 02 首句显式点明 `Our research question is simple: ...`；共 5 页、正文 `736` 词（纯口播约 `5.66` 分钟），第 1 页 PNG 渲染确认无异常。
+
+- Antigravity | 2026-12-14 22:08 +08:00 | 优化根目录讲稿 `Defense-script.pdf` 第 2 页 Slide 06 交接句为 `Next, Ziheng will walk through how we tested this change and what results we got.`，更好衔接 Slide 07 测试集设计；共 5 页、正文 `729` 词（纯口播约 `5.61` 分钟），第 2 页 PNG 渲染确认无异常。
+
+- Antigravity | 2026-12-14 22:06 +08:00 | 优化根目录讲稿 `Defense-script.pdf` 第 2 页 Slide 05 末句表述，衔接前文 `30/70` 示例说明训练时混合权重在 `0` 到 `1` 间随机采样（`During training, that 30/70 ratio isn’t fixed—each image gets a random weight between zero and one.`）；共 5 页、正文 `719` 词（纯口播约 `5.53` 分钟），第 2 页 PNG 渲染确认无异常。
+
+- Antigravity | 2026-12-14 22:01 +08:00 | 调整根目录讲稿 `Defense-script.pdf` 第 1 页 Slide 01 结尾表述为 `Our goal is to reduce confident errors on corrupted images.`，避免与 Slide 02 重复 `noise or blur`；共 5 页、正文 `710` 词（纯口播约 `5.46` 分钟），第 1 页 PNG 渲染确认无异常。
+
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-14 18:53 +08:00 | 在根目录讲稿 `Defense-script.pdf` 第 2 页 Slide 04 补充 `RegMixup` 混合方式（`taking a weighted average of two images and their labels`）；共 5 页、正文 `708` 词（纯口播约 `5.45` 分钟），第 2 页 PNG 目视检查无重叠或截断。
+
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-14 18:46 +08:00 | 精简根目录讲稿 `Defense-script.pdf` 第 1 页 Slide 01 为单句开场（`0:00–0:10`，16 词），同步调整 Slide 02/03 起始时间（`0:10–1:00`、`1:00–1:42`）；共 5 页、正文 `703` 词（纯口播约 `5.4` 分钟），第 1 页 PNG 目视检查无重叠或截断。
+
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-14 18:36 +08:00 | 在根目录讲稿 `Defense-script.pdf` 第 5 页（Q&A 备答）扩充数据划分说明（`How did you split the data and avoid tuning on the new conditions?`），补全 `64-bit pHash distance ≤ 4`、`1,260` 剔除、`5,847` 预留（`2,926 fit + 2,921 holdout`）、`38,992 / 3,901` 共享划分与 `10,000` 测试原图复用 24 条件；共 5 页、正文 `717` 词，第 5 页 PNG 目视检查无重叠或截断。
+
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-14 18:32 +08:00 | 优化根目录讲稿 `Defense-script.pdf` 第 2 页 Slide 04→05 衔接：在 Slide 04 末尾先点出 `with APR` 呼应画面橙色提示条，在 Slide 05 首句补齐英文全称 `amplitude-phase recombination, or APR` 避免缩写突兀；共 5 页、正文 `717` 词，第 2 页 PNG 目视检查无重叠或截断。
+
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-14 17:29 +08:00 | 调整根目录讲稿 `Defense-script.pdf` 第 1 页 Slide 03 语序：改为先介绍 `SURE`（CVPR 2024 基线、置信度排序 + RegMixup）再说明其在高斯噪声下的局限，同时首句仍点明核心结论；共 5 页、正文 `712` 词，第 1 页 PNG 目视检查无重叠或截断。
+
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-14 17:25 +08:00 | 微调根目录讲稿 `Defense-script.pdf`（5 页，714 词，纯口播约 5.5 分钟、标定 ~6:50 收束）口语化表达：润色 Slide 01/05/08 句式与过渡（`degrades the input`→`get noisy or blurry`、`alters appearance`→`changes how an image looks`，并在 Slide 08 增加 `On the left` / `And on the right` / `So that’s` 指图停顿词，同时保持与 PPT 符号口径一致的 `excludes zero`）；重渲染第 1–3 页 PNG 目视检查无重叠或截断。
+
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-14 17:23 +08:00 | 优化根目录讲稿 `Defense-script.pdf`（5 页，720 词，纯口播约 5.5 分钟、标定 ~6:50 收束）使其更贴合 PPT 画面：缩短 Slide 01 为简明背景开场（`0:00–0:18`），去掉 Slide 01/02 的 `budget` 措辞改为自然的 `keeping 90% of predictions` 并贴合 Slide 02 划分与条件数字，同步修正 Slide 09 移除孤立的“frog”回扣并直接对应画面左右两辆卡车的排名与标签变化；重渲染第 1/3 页 PNG 目视检查无重叠或截断。
+
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-14 16:58 +08:00 | 在根目录讲稿 `Defense-script.pdf` 第 5 页（Q&A 备答）新增 `Why did you choose APR, and how does it help RegMixup?` 英文标准回答并微调第 5 页字号与行距；保持 5 页与正文 `731` 词不变，重新渲染第 5 页 PNG 目视检查无重叠或截断。
+
+- Antigravity (Gemini 4 Hydrogen Medium) | 2026-12-14 16:51 +08:00 | 更新根目录讲稿 `Defense-script.pdf`（5 页，731 词，纯口播约 5.6 分钟、标定 ~6:50 收束，未向 PPT 写回演讲者备注）：重写 Slide 01–11 首句使每页第一句话直接点明本页重点，并在第 5 页补充附录 A1–A7 的中文速查表（标明每个附录页对应的 Q&A 问题）；全部 5 页渲染 PNG 目视核查无乱码、重叠或截断。
+
+- Antigravity (Gemini 4 Hydrogen High) | 2026-12-14 15:39 +08:00 | 修复 `Selective Image Classification under Corruption _ Group2.pptx` Slide 10 图表 `Aux weight = 1.0` 系列残留的原单系列 `c:dPt`（`50% APR` 节点 `64.77%` 误呈橙色）问题：清空两个系列的 `c:dPt` 后仅保留 `Aux weight = 0.5` 在 `50% APR`（最矮柱 `48.33%`）为橙色 `#FF792C`，`Aux weight = 1.0` 全部三柱恢复灰蓝 `#688597`；确认 `ser[0] dPt = 1`、`ser[1] dPt = 0`、PowerPoint COM 溢出警告 `0`，`slide_10_fixed.png` 目视确认仅 `48.33%` 单柱为橙色。
+
+- Antigravity (Gemini 4 Hydrogen High) | 2026-12-14 15:31 +08:00 | 调整 `Selective Image Classification under Corruption _ Group2.pptx` Slide 10 柱状图配色：`Aux weight = 0.5` 改为深蓝 `#05162B`（仅将最低的 `50% APR` `48.33%` 单柱标橙 `#FF792C` 高亮），`Aux weight = 1.0` 改为灰蓝 `#688597`；PowerPoint COM 全 19 页溢出警告 `0`、非空演讲者备注 `0`，Slide 10 渲染图目视核查通过。
+
+- Antigravity (Gemini 4 Hydrogen High) | 2026-12-14 15:20 +08:00 | 恢复 `Selective Image Classification under Corruption _ Group2.pptx` 的 11 处页底细则脚注（Slide 2/5/7/8/10 与附录 A1/A2/A3/A4/A6/A7，Slide 6 保持去底注新版损失结构图）并清空全部 19 页 PPT 演讲者备注（同时移除讲稿脚本对 PPT 备注的写入逻辑）；校验全部 19 页非空备注为 `0`、PowerPoint COM 溢出警告为 `0`，Slide 2/5/8/10 目视核查通过。
+
+- Antigravity (Gemini 4 Hydrogen High) | 2026-12-14 15:15 +08:00 | 去除 `Selective Image Classification under Corruption _ Group2.pptx` 全部 11 处页底灰字注释（Slide 2/5/7/8/10 与附录 A1/A2/A3/A4/A6/A7 底部细则脚注），并微调 Slide 5/7/8/10 纵向留白与柱状图高度；PowerPoint COM 全 19 页溢出警告保持 `0`，7 张调整页目视检查通过。
+
+- Antigravity (Gemini 4 Hydrogen High) | 2026-12-14 15:11 +08:00 | 按方案 A 统一 Slide 4 与 Slide 6 色系语义，并在 Slide 10 补齐辅助权重 `1.0` 对照：将 Slide 4 `RegMixup` 分支由橙色改为 `SURE` 深蓝灰（`#1B3654`），下方加橙色小提示条 `↑ 50% replaced by APR next`；将 Slide 10 柱状图扩展为 `Aux weight = 0.5` vs `1.0` × `0%/50%/100% APR` 六组完整消融对比（高亮 `50% APR, 0.5` 最低 `48.33%`），并完成 PPT 备注与根目录 `Defense-script.pdf`（5 页、718 词）同步覆盖；PowerPoint COM 全 19 页溢出警告 `0`，Slide 4/10 与讲稿第 2/4 页核查通过。
+
+- Antigravity (Gemini 4 Hydrogen High) | 2026-12-14 15:03 +08:00 | 重绘答辩课件 Slide 6（`How APR changes the SURE loss`）为原生矢量损失结构对比图：以 `SURE` 与 `SURE + APR` 上下对齐分块直观展示 `1.0 × L_CE` + `0.5 × L_CRL` 不变及辅助项由 `0.5 × L_RegMixup`（128 样本）50/50 拆分为 `0.25 × L_RegMixup`（64 样本）+ `0.25 × L_APR`（64 样本、保留原标签），并删除页底两行注释文字；PowerPoint COM 全 19 页溢出警告保持 `0`，Slide 6 渲染目视检查通过。
+
+- Antigravity (Gemini 4 Hydrogen High) | 2026-12-14 14:58 +08:00 | 修订根目录答辩课件 `Selective Image Classification under Corruption _ Group2.pptx` 与讲稿 `Defense-script.pdf`：补齐 `Standard ResNet-18` 单前向基线对比（Slide 8 柱状图与 Slide 11 三列对比，不加入 3-model ensemble），为 Slide 3/8/10 全部三张柱状图补全标题，统一全文术语与指标大小写（`Standard ResNet-18`、`SURE`、`SURE + APR`、`Risk@90`、`Elastic transform`），修正表述严谨性并在 Slide 2→3 过渡及 Slide 3 补充 `SURE` 引出说明；开启自动换行并消除全部文本框溢出（PowerPoint COM 实测 19 页溢出警告 0）；同步更新 5 页讲稿与 PPT 备注并标注每页 `[NEXT SLIDE]` 翻页节点（主讲 714 词、预计约 6:50 收束于 7 分钟内），19 页幻灯片与 5 页讲稿 PDF 均已逐页渲染核查。
+
 - Antigravity (Gemini 4) | 2026-12-09 00:48 +08:00 | 强化英文演示文稿中 M2 (`SIRC-Norm`) 深度剖析并将 M3 负消融收拢至附录 A4：更新 `scripts/build_round27_english_presentation.py`（Slide 5/7/9 与 Appendix A1）及配套讲稿 `docs/course/presentation.md`，重导出 `docs/course/deliverables/presentation-final.pptx` 与 `presentation.pdf`（18 页）并同步 `manifest.json`；逐页目视与文本框边界检查（0 溢出）、`verify_course_submission`、`repository check --metadata-only` 与 `git diff --check` 全部通过。
 
 - Antigravity (Gemini 4 Hydrogen High) | 2026-12-08 22:44 +08:00 | 按“问题与协议→基线与 SURE 架构→RegMixup 高斯瓶颈→M1 Clean-APR + M2 SIRC-Norm 改进→主结果（历史+盲测）与 2×2 消融→真实图片案例→GPU 效率→局限与审计→Q&A 方法总览页”重构 `scripts/build_round27_english_presentation.py`（11 页主线 + 7 页隐藏 Q&A 附录）与完整英文讲稿（`docs/course/presentation.md` 及内嵌 Presenter Notes），新增高清矢量架构图 `docs/course/assets/r27-sure-architecture-en.png` 与样本谱混合对比图 `docs/course/assets/r27-regmixup-vs-apr-en.png`（`scripts/build_round27_course_assets.py`），重导出并逐页目视检查 `deliverables/presentation-final.pptx` 与 `deliverables/presentation.pdf`（18 页）且同步 `manifest.json` 与 `rehearsal-log.md`；`verify_course_submission`、`repository check --metadata-only` 与 `git diff --check` 全部通过。
@@ -265,3 +312,10 @@
 - GPT-6、思考强度未提供、harness codex | 2026-12-13 11:41 +08:00 | 统一 APR 命名，重绘第 5 页真实频谱及问答图表，CIFAR-10N 仅留附录，同步 PPT、PDF、讲稿、README 与清单；双路径复核重建，原生导出 22 页，检查预览、数值、隐藏页、命名、备注与链接。
 - GPT-6、思考强度未提供、harness codex | 2026-12-13 11:49 +08:00 | 按要求整理并提交 APR 演示材料至 GitHub（README.md、docs/course）；暂存版 PPT、PDF 文件摘要、22 页及隐藏设置核验通过。
 - GPT-6、思考强度未提供、harness codex | 2026-12-14 00:13 +08:00 | 新增英文版 README.en.md 并与中文 README 互链，删除重复研究问题行；两个版本本地链接核验通过，未运行测试。
+- GPT-6、思考强度未提供、harness codex | 2026-12-15 19:05 +08:00 | 按 Group 2 PPT 核查并重写英文报告，区分 Development/New，更新分工、AI 声明、引用、曲线与清单（docs/course、scripts）；12 页及报告专项核验通过，未重训，整包校验仍因仓库 PPT A8 格式失败。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-15 19:33 +08:00 | 将课程交付替换为 19 页 Group 2 PPT/PDF，更新核验器、交付清单和复现文档，新增源码提交打包脚本与 REPRODUCE.md（docs/course、scripts、requirements.txt）；整包检查、解压源码包检查及环境 smoke test 通过，未重训模型。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-15 19:54 +08:00 | 对照课程要求审查 submission 与 final report，修正训练排除规则与表格断词并重建 final-report.pdf，补齐 pypdf/reportlab 依赖、CIFAR-10N 准备命令、交付页数说明和当前 19 页演示排练清单（docs/course、scripts、REPRODUCE.md、requirements.txt）；源码包补入 Round 28 证据与渲染回执后重建，仓库内及解压 ZIP 的报告／整包检查均通过；成员姓名占位符与更新版团队确认仍需人工完成。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-15 21:28 +08:00 | 按答辩反馈新增五种子冻结模型 APR 机制诊断与 Uniform／Truncated Normal／Beta alpha 分布 40 轮消融，发现两种替代分布均未改善固定 Gaussian Validation risk@90（Uniform 最低），同步 13 页英文报告、Table 14、AI 声明、贡献记录、复现文档、检查脚本及交付清单（src、scripts、tests、docs/experiments/round27、docs/course、REPRODUCE.md）；18 项相关测试、仓库与解压源码包的报告／整包检查通过，重建 779 文件源码包，未访问官方测试集。

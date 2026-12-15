@@ -25,10 +25,10 @@ python -m scripts.download_cifar10c --full-archive
 
 Start with the [five-seed metrics CSV](../experiments/round27/evidence/phase2-metrics.csv), [evaluation summary](../experiments/round27/evidence/phase2-summary.json), [timing summary](../experiments/round27/evidence/phase2-timing-summary.json) and [audit receipt](../experiments/round27/evidence/phase2-audit.json). The CSV has per-seed and per-condition totals. The summaries hold equal-weight means and paired intervals. The B3 comparison is recorded in the [ensemble results](../experiments/b3-ensemble/results.md) and [fixed-answer analysis](../experiments/b3-ensemble/fixed-answer.md).
 
-This standard-library command verifies saved metric aggregates, high-confidence counts and the deliverable manifest. It can run with Python 3.11 before installing the model dependencies. It checks 455 historical metric rows (seven methods, five seeds, 13 conditions) and 360 confirmatory blind metric rows (six methods, five seeds, 12 unseen conditions). The saved full-model audits separately record 195 historical and 360 blind recomputed rows.
+The report-only command verifies saved metric aggregates, high-confidence counts, report Tables 6-8, 13 and 14, the five-seed APR mechanism diagnostic, the alpha-distribution contrasts, Appendix A statistics and the three report PDF hashes. It can run with Python 3.11 before installing the model dependencies. It checks 455 historical metric rows (seven methods, five seeds, 13 conditions), 360 confirmatory blind metric rows (six methods, five seeds, 12 unseen conditions), 40 mechanism-diagnostic rows and the three alpha-distribution runs. The saved full-model audits separately record 195 historical and 360 blind recomputed rows.
 
 ```powershell
-python -B -m scripts.verify_course_submission
+python -B -m scripts.verify_course_submission --report-only
 ```
 
 With the original B3 decision caches and verified audit directory available, replay the B3 comparison and fixed-answer analysis without training or GPU inference. Choose fresh output directories.
@@ -82,21 +82,37 @@ python -u -m scripts.eval_blind_round27
 python -u -m scripts.audit_blind_round27
 ```
 
+The mechanism diagnostic reloads five frozen SURE checkpoints and their paired SURE + APR checkpoints, then compares clean, amplitude-swap, half-amplitude-mix and phase-swap views on the 3,901 clean validation images. It does not train or access a test set:
+
+```powershell
+python -B -m scripts.analyze_apr_mechanism_round27
+```
+
+The alpha-distribution pilot reuses run B as Uniform and trains only Truncated Normal and Beta(0.5, 0.5) for 40 epochs each. It requires the restored Round 27 B run plus the same CUDA, data and initialization prerequisites as the six-cell ablation:
+
+```powershell
+python -B -m unittest tests.test_round27_alpha_ablation -v
+python -u -B -m scripts.rounds.round27.run_alpha_distribution_ablation --output outputs/experiments/round27/runs/apr-alpha-distribution-repro --stage all
+```
+
+The saved run is `outputs/experiments/round27/runs/apr-alpha-distribution-v1-20261215-final`; compact evidence is published under `docs/experiments/round27/evidence/apr-alpha-distribution-*` and interpreted in [the result note](../experiments/round27/apr-alpha-distribution-results.md).
+
 ## 4. Build the English submission PDFs and slides
 
-Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. The current report includes the separately retrained CIFAR-10N Worst extension in Appendix A (pages 11–12). The current deck has 22 slides: 11 main and eleven hidden appendix slides. A11 adds ECE results from the original frozen main-study replay. A10 adds the later matched six-configuration APR ratio/auxiliary-weight sensitivity check, with English notes and Q&A. Its builder reads frozen evidence and does not run models. The overview revision added official CIFAR-10-C images to slides 2/8/A9. The earlier RQ revision edits only slide 2 to state the RQ first and explicitly distinguish clean CIFAR-10 training, clean CIFAR-10 validation for selection/calibration, and CIFAR-10-C testing. The A10 revision preserves all previous 20 pages and their notes. A8 retains the separate CIFAR-10N comparison. The JavaScript builder can read the current 22-slide source, preserve slides 2/8/A8/A9/A10/A11 and rebuild the remaining main slides. Use fresh output paths for each build. Compare rendered figures, tables, text and notes with the sources before replacing indexed files.
+Report generation uses ReportLab and pypdf with the Windows fonts referenced by the build script. The current report includes the mechanism diagnostic, alpha-distribution pilot and the separately retrained CIFAR-10N Worst extension in Appendix A (pages 12-13). The current deck is the supplied 19-page Group 2 PPTX, with 12 main slides and visible appendices A1-A7. Export the 19-page PDF with `scripts/render_presentation_native.py`; this read-only workflow records each rendered page, the PDF hash, and the source-file hash. The historical deck-builder workflows below are retained for prior-version recovery and are not needed to reproduce the current Group 2 deck. Use fresh output paths for each build and compare rendered figures, tables, and text with the source before replacing indexed files.
 
 ```powershell
 python -B -m scripts.build_course_pdfs --output outputs/course-pdf-rebuild --sources final-report ai-use-statement individual-contributions baseline-checkpoint
-$runtimeRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Get-Command pdftoppm).Source))))
-& "$runtimeRoot/node/bin/node.exe" --check scripts/build_round27_english_presentation.mjs
-& "$runtimeRoot/node/bin/node.exe" scripts/build_round27_english_presentation.mjs --runtime-root $runtimeRoot --output outputs/course-ppt-rebuild/presentation-final.pptx
-python -B -m scripts.render_presentation_native --input outputs/course-ppt-rebuild/presentation-final.pptx --output outputs/course-ppt-render --slides 22
+python -B -m scripts.render_presentation_native --input docs/course/deliverables/presentation-final.pptx --output outputs/group2-ppt-render --slides 19
 ```
 
-The runtime-root command assumes the bundled Poppler layout `dependencies/native/poppler/Library/bin/pdftoppm.exe`. If using a separate Poppler installation, supply the actual bundled `dependencies` directory as `--runtime-root`. The historical Python builder remains available for older revisions; current speaker notes come from the Markdown script.
+Then copy `outputs/group2-ppt-render/presentation.pdf` to `docs/course/deliverables/presentation.pdf` and update `docs/course/deliverables/manifest.json` with the new byte count, SHA-256, page count, and render receipt. The render command opens PowerPoint read-only and does not modify the source PPTX.
 
-### Rebuild the CIFAR-10N appendix revision
+### Historical deck-builder workflows
+
+These workflows reproduce prior 18-22 page decks. They are useful for provenance recovery, not current-deck regeneration.
+
+#### Rebuild the CIFAR-10N appendix revision
 
 The following reproduces the appendix addition from the previous 18-slide source in Git commit `6f4141d`, using the installed `ppt-master` skill (Python with python-pptx and its SVG dependencies). The appendix builder reads the saved Round 29 result and independent audit, checks their statistics, updates the report source and current script, and writes the two edited pages, A8 and its notes in the imported workspace. It does not train or evaluate models. This workflow adds A8 once; use the previous source below, not the already extended 19-slide deck. The original local archive remains available under `outputs/course-materials/cifar10n-appendix-20261212/previous-deliverables/`, but is not required from a Git clone.
 
@@ -115,7 +131,7 @@ python -B -m scripts.build_course_pdfs --output outputs/course-appendix-pdf --so
 
 The saved [Round 29 result](../experiments/round29/evidence/cifar10n-test-results.json) and [independent audit](../experiments/round29/evidence/cifar10n-independent-audit.json) record six models, 60,000 official clean-test predictions and a paired t interval across seeds 142/242. The [experiment results](../experiments/round29/cifar10n-results.md) link per-class metrics, confusion matrices and training curves. Full checkpoint/prediction replay requires the runtime directory `outputs/experiments/round29/run-v5-speed`; its commands are in [the Round 29 runner README](../../scripts/rounds/round29/README.md). Animal remains pending. No new training, model selection or test evaluation is part of course-material rebuilding.
 
-### Rebuild the CIFAR-10-C overview and visual conditions
+#### Rebuild the CIFAR-10-C overview and visual conditions
 
 This revision uses the 19-slide source from Git commit `b551012`. The tracked 32×32 PNGs and [evidence](data/cifar10c-overview-evidence.json) allow material rebuilding without downloading data or running models. The [builder](../../scripts/add_cifar10c_presentation_overview.py) checks source PNG hashes, adds the two main-page revisions and A9, and updates slide 2's script. Omit `--use-saved-evidence` only when the official local arrays, source manifests and earlier case/decision records are present and pixel extraction is required. The historical and confirmatory sets are four types each, at severities 1/3/5; this is not evaluation on the whole corruption benchmark.
 
@@ -132,7 +148,7 @@ python -B -m scripts.render_presentation_native --input <exported-pptx> --output
 
 Slide 8's baseline predicted classes and one-decimal confidence values were rechecked from the saved Round 16 probabilities; small raw-probability differences from the earlier case artifact are retained in the evidence rather than claimed as exact agreement. APR predictions and rejection values retain that earlier course case source; this revision performs no model inference. Cases are descriptive and do not isolate M2's contribution or establish a causal augmentation mechanism.
 
-### Revise only the RQ and CIFAR training/test transition
+#### Revise only the RQ and CIFAR training/test transition
 
 Import a 20-slide source (Git commit `ed1c818`) into a fresh native round trip for the historical RQ-only workflow below. The same builder can update only slide 2 and its notes; this mode preserves the existing roster and avoids appending A9 again. It reuses the tracked official images and performs no model training or evaluation. The [current verification](data/rq-cifar-transition-verification.json) records the rendered comparison and unchanged source pages.
 
@@ -148,7 +164,7 @@ python -B -m scripts.render_presentation_native --input <exported-pptx> --output
 ```
 
 
-### Rebuild the APR ratio/auxiliary-weight appendix A10
+#### Rebuild the APR ratio/auxiliary-weight appendix A10
 
 Use the 20-slide source from Git commit `ed1c818`, not the current 21-slide deck. The [APR appendix builder](../../scripts/append_apr_ablation_presentation.py) verifies frozen metric/contrast hashes and independent artifact audits, recomputes accuracy and risk from counts, appends an editable six-row table and writes English notes. It preserves the existing 20 slide XML parts and notes. The matching [Q&A script](presentation.md) explains that B corresponds to the original recipe, while this later check uses one seed and 40 epochs without SWA or SIRC. The [verification receipt](data/apr-ablation-appendix-verification.json) binds evidence and records the original-page/render comparison. Rebuilding this appendix performs no training or model evaluation.
 
@@ -167,7 +183,7 @@ python -B -m scripts.render_presentation_native --input <exported-pptx> --output
 Verify the source and exported page XML/notes, render the exported deck with PowerPoint and compare all 20 prior pages before replacing deliverables and updating manifest hashes. A10 is hidden page 21, with 3,901 validation images and 3,511 accepted predictions per risk@90 calculation. It uses a shared fixed Gaussian validation view with sigma 0.10 in [0,1] pixels. It does not revisit the original official test results or select the original main-study recipe.
 
 
-### Reproduce the main-study ECE replay and A11
+#### Reproduce the main-study ECE replay and A11
 
 The [main remeasurement note](../experiments/round27/main-remeasurement-results.md) defines full-population ECE15, the five-seed/condition averaging and the distinction from selective risk. Model replay needs the original 25 checkpoints and source/CIFAR directories, while A11 rebuilding only needs the compact verified evidence. The [replay entry](../../scripts/remeasure_round27.py) saves each model/domain's logits and feature norm. The [independent audit](../../scripts/audit_main_remeasurement.py) rechecks 625 prediction files, 750 metric rows, 11,250 ECE bin rows and threshold-count differences. No model training, checkpoint reselection, gate fitting or new timing is part of this task. Original confirmatory conditions are already exposed, so this is not a new blind test.
 

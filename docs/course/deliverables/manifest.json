@@ -3,13 +3,13 @@
   "files": [
     {
       "file": "ai-use-statement.pdf",
-      "source": "outputs/course-materials/blind-update-20261207/forms-pdf/ai-use-statement.pdf",
-      "sha256": "2505bc1fc989893d463b45b32dec80e5c51b04fd2f65786e884e487944f5ea5e",
-      "bytes": 93938,
-      "version": "round27-en-confirmed-20261207",
+      "source": "outputs/course-materials/review-report-20261215-v5/ai-use-statement.pdf",
+      "sha256": "a9a4b7c38b34ea255b6781d4da22d52cda387f05775f0e34fed0620de3817bac",
+      "bytes": 94884,
+      "version": "review-report-20261215-v5",
       "pages": 2,
       "language": "en",
-      "status": "confirmed-20261207"
+      "status": "revised-20261215"
     },
     {
       "file": "baseline-checkpoint.pdf",
@@ -30,47 +30,36 @@
     },
     {
       "file": "final-report.pdf",
-      "source": "outputs/course-materials/cifar10n-appendix-20261212/pdf/final-report.pdf",
-      "sha256": "9b6f480f1f92766f8bd091a2e0a92b5ce56c6afbb8b1b22c4732d6382cbe4518",
-      "bytes": 1877991,
-      "version": "round29-cifar10n-appendix-20261212",
-      "pages": 12,
-      "mainline": "B3 Deep Ensemble baseline, SURE bottleneck diagnosis, Round 27 Clean-APR + SIRC-Norm, Confirmatory Blind Evaluation, and Round 28 Orthogonal Post-Hoc / SURE+ Comparison",
+      "source": "outputs/course-materials/review-report-20261215-v5/final-report.pdf",
+      "sha256": "682e99a93a25078f93bdbc6f874740d18b520cc4f222beba84d0c5f1d2e1ddf7",
+      "bytes": 523645,
+      "version": "review-report-20261215-v5",
+      "pages": 13,
+      "mainline": "SURE + APR with MSP on Development and New, paired five-seed evaluation, mechanism diagnostic, six-setting and alpha-distribution validation ablations",
       "language": "en",
-      "appendix": "Round 29 CIFAR-10N Worst, two-seed noisy-label retraining; pages 11-12"
+      "appendix": "Round 29 CIFAR-10N Worst, two-seed noisy-label retraining; pages 12-13"
     },
     {
       "file": "individual-contributions.pdf",
-      "source": "outputs/course-materials/blind-update-20261207/forms-pdf/individual-contributions.pdf",
-      "sha256": "2788a41b5352b699aa57414421b24dc1b53289a20ee2f2d6a40db31333cae6a2",
-      "bytes": 97812,
-      "version": "round27-en-confirmed-20261207",
-      "pages": 4,
-      "status": "confirmed-20261207",
+      "source": "outputs/course-materials/review-report-20261215-v5/individual-contributions.pdf",
+      "sha256": "daed242d60976b0186961c5112978056c970ccd95a0c1a2159e42f94d0b39b4e",
+      "bytes": 92464,
+      "version": "review-report-20261215-v5",
+      "pages": 1,
+      "status": "revised-20261215",
       "language": "en"
     },
     {
       "file": "presentation.pdf",
-      "source": "outputs/course-materials/apr-fft-20261213/release/presentation.pdf",
-      "sha256": "7bab13eacb86f08e2ad7908aaf251515a21c2f29493fb309af4e8861a80b2a80",
-      "bytes": 586496,
-      "version": "round27-apr-fft-20261213",
+      "source": "outputs/course-materials/group2-deck-render-20261215-v2/presentation.pdf",
+      "sha256": "daefda4696c1f97e98ea851e124d323b78c15ad323d3009874bea8a60f61e737",
+      "bytes": 1114178,
+      "version": "group2-deck-20261215",
       "language": "en",
-      "pages": 22,
-      "main_slides": 11,
-      "hidden_slides": [
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22
-      ]
+      "pages": 19,
+      "main_slides": 12,
+      "appendix_slides": 7,
+      "hidden_slides": []
     },
     {
       "file": "proposal.pdf",
@@ -82,31 +71,20 @@
     },
     {
       "file": "presentation-final.pptx",
-      "source": "outputs/course-materials/apr-fft-20261213/presentation-final.pptx",
-      "sha256": "3396a880f2506f5756ac677d2904881038f546994a8ccbfec58f17ceddab1e1b",
-      "bytes": 251889,
-      "version": "round27-apr-fft-20261213",
+      "source": "Selective Image Classification under Corruption _ Group2.pptx",
+      "sha256": "f1ba4b9059cb33d6a585d1eb44dba458e14d9cbbe4ab3f9517383c1ee4a58b1b",
+      "bytes": 5886540,
+      "version": "group2-deck-20261215",
       "language": "en",
-      "pages": 22,
-      "main_slides": 11,
-      "hidden_slides": [
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22
-      ]
+      "pages": 19,
+      "main_slides": 12,
+      "appendix_slides": 7,
+      "hidden_slides": []
     }
   ],
   "old_local_versions_preserved": "outputs/_archive/course-builds/20261118-evening/build/retained-before-english-team-20261118",
-  "updated_at": "2026-12-13T11:41:07+08:00",
-  "presentation_version": "round27-apr-fft-20261213",
+  "updated_at": "2026-12-15T21:21:15+08:00",
+  "presentation_version": "group2-deck-20261215",
   "other_pdf_versions_preserved": "Original Chinese report, AI statement and contribution record are in docs/course/zh. The Chinese EDA appendix is archived research material.",
   "presentation_previous_version_archive": {
     "path": "docs/presentations/current-method-20261120/deliverables/prior-version-archive.json",
@@ -114,8 +92,8 @@
     "sha256": "2e94d81235b1b0ef86a4ca49c688de59d7c11f216704df891094e47f4013ab78"
   },
   "presentation_verification": {
-    "path": "outputs/course-materials/apr-fft-20261213/release/render-receipt.json",
-    "slides": 22,
+    "path": "outputs/course-materials/group2-deck-render-20261215-v2/render-receipt.json",
+    "slides": 19,
     "status": "passed"
   },
   "presentation_method_name": {

@@ -42,6 +42,8 @@ SIRC-Norm 结合模型置信度和分类头前的特征范数重新排序。同�
 ### 补充实验与证据
 
 - [APR 比例和辅助权重](docs/experiments/round27/apr-ablation-results.md)的六组短程实验中，50% APR、辅助权重 0.5 的 Gaussian 验证 risk@90 最低（48.334%）。仅使用种子 142、每组 40 轮，不能据此确定五种子完整训练的最优配置。
+- [APR 机制诊断](docs/experiments/round27/evidence/apr-mechanism-diagnostic.json)在五个配对种子的冻结权重与 Clean Validation 上比较幅度交换、幅度混合和相位交换：幅度交换的准确率缺口从 SURE 的 55.16 个百分点缩小到 SURE + APR 的 32.84 个百分点（5/5 种子一致），相位交换下 SURE + APR 反而更差。这是支持幅度／相位机制的事后诊断，不是因果证明或新测试集。
+- [APR alpha 分布短程消融](docs/experiments/round27/apr-alpha-distribution-results.md)在种子 142、40 轮固定配方下比较 Uniform、截断正态和 Beta(0.5, 0.5)。Uniform 的 Gaussian Validation risk@90 最低（48.334%）；截断正态为 66.989%，Beta 为 55.995%。两种替代分布均未改善主要开发指标，结论仅限该短程设置。
 - [主实验校准复测](docs/experiments/round27/main-remeasurement-results.md)使用冻结权重核对 ECE 等指标。确认组已在首次评测后曝光，复测不能作为第二次独立盲测。
 - [CIFAR-10N 标签噪声扩展](docs/experiments/round29/cifar10n-results.md)单独重训，两个种子的准确率增益区间跨零。[Animal-10N 尚未完成](docs/experiments/round29/verification.md)，跨数据集效果仍待验证。
 

@@ -7,6 +7,7 @@ Round 29 标签噪声测评：[round29_data.py](round29_data.py) 提供官方数
 | 职责 | 模块 |
 | --- | --- |
 | Clean-APR 2D FFT 重组、SIRC 双评分标定与 FriendlyLookSAM | [round27_mechanisms.py](round27_mechanisms.py) |
+| APR 比例／辅助权重六组短程消融与 alpha 分布消融（配对随机流、恢复与审计） | [round27_ablation.py](round27_ablation.py) · [round27_alpha_ablation.py](round27_alpha_ablation.py) |
 | Round 27 训练、SWA 选模与断点恢复 | [round27_training.py](round27_training.py) |
 | SIRC 评估与类分层近重复组 Paired Bootstrap | [round27_sirc_eval.py](round27_sirc_eval.py) |
 | 统一 CPU-to-CPU GPU `batch 1 / 128` 计时契约 | [round27_timing.py](round27_timing.py) |

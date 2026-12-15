@@ -2,20 +2,20 @@
 
 **Selective Image Classification under Corruption**
 
-Duo Lin and Ziheng Shao · Updated December 12, 2026
+Duo Lin and Ziheng Shao · Updated December 15, 2026
 
-We compare single-model confidence with a three-member ResNet-18 ensemble and test a single-pass SURE variant with Clean-APR and SIRC-Norm on CIFAR-10, 12 historical CIFAR-10-C diagnostic conditions, and 12 unseen confirmatory blind CIFAR-10-C conditions.
+The report compares standard ResNet-18, a three-member ensemble, SURE and SURE + APR. Development and New each contain 12 CIFAR-10-C conditions. At fixed MSP scoring, SURE + APR reduced New Risk@90 from 17.328% to 15.119% versus SURE. Section 3 adds a five-seed frozen-checkpoint amplitude/phase diagnostic for the mechanism, Section 7 reports the separate six-setting validation ablation, and Section 8 reports the alpha-distribution pilot. In that single-seed pilot, Uniform had the lowest observed Gaussian validation Risk@90 (48.334%) versus Truncated Normal (66.989%) and Beta (55.995%). SIRC-Norm is a secondary scoring check.
 
-The report's Appendix A and the deck's hidden A8 add a separately retrained, two-seed CIFAR-10N Worst comparison. SURE-APR achieves 84.160% mean official clean-test accuracy versus 82.140% for SURE; the paired gain is +2.02 pp with a 95% t interval of [-0.013, +4.053] pp. The interval crosses zero, so this extension is exploratory. Animal-10N remains pending. See the [Round 29 results](../experiments/round29/cifar10n-results.md) and [independent audit](../experiments/round29/evidence/cifar10n-independent-audit.json).
+The report's Appendix A includes a separately retrained, two-seed CIFAR-10N Worst comparison. SURE-APR achieves 84.160% mean official clean-test accuracy versus 82.140% for SURE; the paired gain is +2.02 pp with a 95% t interval of [-0.013, +4.053] pp. The interval crosses zero, so this extension is exploratory. Animal-10N remains pending. See the [Round 29 results](../experiments/round29/cifar10n-results.md) and [independent audit](../experiments/round29/evidence/cifar10n-independent-audit.json).
 
 ## Final submission files
 
 | Course item | File or entry point |
 | --- | --- |
 | Final report | [Final report PDF](deliverables/final-report.pdf) |
-| Code and dependency file | [Source](../../src/) · [Scripts](../../scripts/) · [Requirements](../../requirements.txt) |
+| Code and dependency file | [Source-code ZIP](../../outputs/course-materials/source-code-20261215.zip) · [Source](../../src/) · [Scripts](../../scripts/) · [Requirements](../../requirements.txt) · [Reproduction guide](../../REPRODUCE.md) |
 | Environment, data access and run order | [Reproduction checklist](reproduction-checklist.md) |
-| Saved key results and audit | [Round 27 evaluation summary](../experiments/round27/evidence/phase2-summary.json) · [Per-seed metrics](../experiments/round27/evidence/phase2-metrics.csv) · [Timing summary](../experiments/round27/evidence/phase2-timing-summary.json) · [Audit](../experiments/round27/evidence/phase2-audit.json) · [Confirmatory blind summary](../experiments/round27/evidence/phase2-blind-summary.json) · [Blind metrics](../experiments/round27/evidence/phase2-blind-metrics.csv) · [Blind audit](../experiments/round27/evidence/phase2-blind-audit.json) |
+| Saved key results and audit | [Round 27 evaluation summary](../experiments/round27/evidence/phase2-summary.json) · [Per-seed metrics](../experiments/round27/evidence/phase2-metrics.csv) · [Timing summary](../experiments/round27/evidence/phase2-timing-summary.json) · [Audit](../experiments/round27/evidence/phase2-audit.json) · [Confirmatory blind summary](../experiments/round27/evidence/phase2-blind-summary.json) · [Blind metrics](../experiments/round27/evidence/phase2-blind-metrics.csv) · [Blind audit](../experiments/round27/evidence/phase2-blind-audit.json) · [Mechanism diagnostic](../experiments/round27/evidence/apr-mechanism-diagnostic.json) · [Alpha-distribution metrics](../experiments/round27/evidence/apr-alpha-distribution-metrics.csv) · [Alpha-distribution audit](../experiments/round27/evidence/apr-alpha-distribution-audit.json) |
 | AI use | [AI-use statement PDF](deliverables/ai-use-statement.pdf) · [Editable inventory and review record](ai-use-statement.md), pending team confirmation |
 | Individual contributions | [Contribution record PDF](deliverables/individual-contributions.pdf) · [Editable source](individual-contributions.md) |
 
@@ -25,24 +25,24 @@ Keep this README in docs/course so its relative links resolve. See the [file ind
 
 Use Python 3.11. Install the appropriate CPU or CUDA PyTorch build and the pinned dependencies in requirements.txt. Cached-result checks work without retraining. Full Round 27 training and the reported timing comparison require CUDA and the original run prerequisites.
 
-For a Python-standard-library check of the saved Round 27/28 aggregates, Round 29 appendix statistics, A10 APR evidence/table/notes, A11 ECE bin-count recomputation and current deliverable digests, run from the repository root.
+To verify the three report PDFs against their recorded hashes, check the saved metrics against report Tables 6-8, 13 and 14, independently recompute the mechanism diagnostic and alpha-distribution contrasts, and recompute Appendix A statistics, run the following command from the repository root. The full check without this option also validates the 19-page Group 2 deck's native tables and charts against saved evidence.
 
 ```powershell
-python -B -m scripts.verify_course_submission
+python -B -m scripts.verify_course_submission --report-only
 ```
 
 Obtain [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) and the [CIFAR-10-C benchmark](https://zenodo.org/records/2535967). Prepare the canonical dataset directories from the repository root. Review the saved B3 and Round 27 outputs first, then use the ordered replay or full-run commands in the [reproduction checklist](reproduction-checklist.md).
 
 ## Presentation and previous milestones
 
-The English [PowerPoint](deliverables/presentation-final.pptx) has 11 visible slides and eleven hidden Q&A slides. The [slide PDF](deliverables/presentation.pdf) includes all 22 pages; A8 is page 19, A9 is page 20, A10 is page 21 and A11 is page 22. A10 adds a later six-configuration, single-seed, 40-epoch APR sensitivity check. B matches the original training recipe and has the lowest Gaussian validation risk in that short run, without establishing a full-budget optimum or significance across seeds. The APR appendix preserved the previous 20 pages. A11 adds calibration results from replaying the original frozen main-study models and preserves all previous 21 pages and notes. This is a replay of already exposed conditions, not a new blind evaluation; [remeasurement results](../experiments/round27/main-remeasurement-results.md) report ECE definitions and numerical/count differences. Slide 2 states the RQ before introducing the protocol: clean CIFAR-10 for training, clean CIFAR-10 validation for checkpoint selection and scoring calibration, and CIFAR-10-C only for testing. Official views of the same labeled image motivate the historical/confirmatory condition sets. Slide 8 pairs clean images with two real classification/rejection cases. A9 shows all eight selected corruption types and severity examples; [image and case evidence](data/cifar10c-overview-evidence.json) records their sources. The report has 12 pages, with Appendix A on pages 11–12. The handbook schedules presentations for December 15 or 17, 2026, with seven minutes for the talk and three minutes for questions. It lists December 20, 2026 as the final report deadline. Canvas announcements govern the actual dates and logistics.
+The English [PowerPoint](deliverables/presentation-final.pptx) is the 19-page Group 2 deck supplied for the December 15 presentation. It has 12 main slides and seven visible appendix slides (A1-A7); the [slide PDF](deliverables/presentation.pdf) contains the same 19 pages. The deck's native tables and charts are cross-checked against Round 27 evidence by the full submission check. The report has 13 pages, with Appendix A on pages 12-13. The handbook schedules presentations for December 15 or 17, 2026, with seven minutes for the talk and three minutes for questions. It lists December 20, 2026 as the final report deadline. Canvas announcements govern the actual dates and logistics.
 
 The [one-page proposal](deliverables/proposal.pdf) and [baseline checkpoint](deliverables/baseline-checkpoint.pdf) cover the November 17 and December 1 milestones, respectively.
 
 ## Team confirmation
 
-Record each member's actual contribution and supporting artifact in the contribution table. Confirm the AI tool inventory and record the actual timed rehearsal in the [rehearsal log](rehearsal-log.md). Check Canvas for the assigned presentation slot, upload instructions and submission receipts.
+Review the updated contribution table and confirm the AI tool inventory and record the actual timed rehearsal in the [rehearsal log](rehearsal-log.md). Check Canvas for the assigned presentation slot, upload instructions and submission receipts.
 
 The report discloses the role of the 12 historical CIFAR-10-C conditions in choosing the Round 27 extension and its expansion to five seeds, and adds a zero-retraining single-shot confirmatory evaluation on 12 unseen CIFAR-10-C conditions (`shot_noise`, `defocus_blur`, `frost`, `elastic_transform`) using the already frozen checkpoints and clean-validation gates.
 
-The two ZIP files under outputs/course-materials are historical snapshots. Prepare the final hand-in from the files indexed here and include the runtime prerequisites listed in the reproduction checklist when providing full model replay. The editable contribution and AI records currently contain fields for member completion.
+The older `course-materials.zip` and `reproduction-package.zip` are historical snapshots. The current source-code package is built by `scripts/build_source_submission.py`; it includes code, documentation and compact evidence, but excludes datasets, model weights and per-image predictions. Include the runtime prerequisites listed in the reproduction checklist when providing full model replay. The December 7 confirmations predate the revised report and the December 15 analyses; confirmation of the current revision remains pending.

@@ -6,6 +6,9 @@
 - [课程补充：APR 比例与辅助权重六组 40 轮计划](apr-ratio-aux-weight-pilot.md) · [独立执行入口](../../../scripts/rounds/round27/README.md)
 - [APR 六格实验执行记录与验证范围](apr-ablation-execution.md)
 - [APR 六格 40 轮结果与独立审计](apr-ablation-results.md)（种子 142；B 的固定 Gaussian risk@90 最低，结论仅限短程开发视图）
+- [APR 机制诊断：幅度／相位视图](evidence/apr-mechanism-diagnostic.json) · [逐种子指标](evidence/apr-mechanism-diagnostic.csv)（五个配对种子，冻结模型，仅 Clean Validation）
+- [APR alpha 分布短程消融计划](apr-alpha-distribution-pilot.md)
+- [APR alpha 分布短程消融结果](apr-alpha-distribution-results.md)（种子 142；固定 Gaussian 开发视图中 Uniform 的 Risk@90 最低，替代分布未改善该指标）
 - [Phase 0 · 零训练 SIRC 双评分结果（5 种子）](phase0-sirc-results.md)
 - [Phase 1 · Clean-APR 与 FriendlyLookSAM 消融（2 种子）](phase1-results.md)
 - [Phase 2 · 五种子对齐（历史诊断基准）、同合同 GPU 计时与独立审计](phase2-results.md)
@@ -31,6 +34,9 @@ python -u -m scripts.run_phase2_round27
 # 单次未曝光盲测评估与独立复算审计（一次性验证）
 python -u -m scripts.eval_blind_round27
 python -u -m scripts.audit_blind_round27
+# 冻结模型机制诊断（仅 Clean Validation）与 alpha 分布短程消融
+python -B -m scripts.analyze_apr_mechanism_round27
+python -u -B -m scripts.rounds.round27.run_alpha_distribution_ablation --output outputs/experiments/round27/runs/apr-alpha-distribution-repro --stage all
 # 导出轻量证据并渲染对比图
 python -m scripts.plot_round27
 python -m scripts.plot_round27 --blind-eval outputs/experiments/round27/runs/phase2-blind-eval-20261207 --blind-audit outputs/experiments/round27/runs/phase2-blind-audit-20261207.json

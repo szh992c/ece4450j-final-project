@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "time": "2026-12-15T21:18:21.640097+08:00",
+  "distributions": [
+    "uniform",
+    "truncated_normal",
+    "beta_u_shaped"
+  ],
+  "paired_initialization_order_augmentation_partners": true,
+  "source_and_input_hashes_verified": true,
+  "independent_saved_logits_checked": true,
+  "total_epochs": 120,
+  "total_new_epochs": 80,
+  "total_sgd_steps": 36600,
+  "total_new_training_forwards": 97600,
+  "official_test_accessed": false,
+  "files_sha256": {
+    "contrasts.csv": "593105ffa531bc4a41c2a0089a589c16e30d2f2de32cd68532dc8e5a2e43daf7",
+    "metrics.csv": "7419cc1b78a6e60d0d80832ddc97ee4e4a82ab79bfc28e1d8d97dde41aaa9c26",
+    "results.md": "2716d6566dff05ffce82d581f188b43d0358818d9c649e6fde762bb4aff6ae2b",
+    "validation-curves.png": "7e94ca781e9bf2a8e69fe45064e5d8e9900dcc497c847f51fff03bf79b1dd69b"
+  }
+}

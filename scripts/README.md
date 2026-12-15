@@ -9,6 +9,7 @@
 | Phase 2 · 5 种子补训、评估、GPU 计时与审计串行入口 | [run_phase2_round27.py](run_phase2_round27.py) |
 | 单种子训练 / 5 种子评估 / 盲测单次评估 / GPU 计时 / 独立审计 / 出图 | [train_round27.py](train_round27.py) · [eval_round27.py](eval_round27.py) · [eval_blind_round27.py](eval_blind_round27.py) · [benchmark_round27.py](benchmark_round27.py) · [audit_round27.py](audit_round27.py) · [audit_blind_round27.py](audit_blind_round27.py) · [plot_round27.py](plot_round27.py) |
 | Round 28 · 零重训正交后处理与温度缩放评估 / 独立审计 | [eval_round28.py](eval_round28.py) · [audit_round28.py](audit_round28.py) |
+| Round 27 · 六格 APR 消融／alpha 分布消融／冻结模型机制诊断 | [run_apr_ablation.py](rounds/round27/run_apr_ablation.py) · [run_alpha_distribution_ablation.py](rounds/round27/run_alpha_distribution_ablation.py) · [analyze_apr_mechanism_round27.py](analyze_apr_mechanism_round27.py) |
 | 课程交付件配图、英文 PPTX 构建与原生导出核验 | [build_round27_course_assets.py](build_round27_course_assets.py) · [当前英文构建](build_round27_english_presentation.mjs) · [原生保存](save_presentation_native.py) · [render_presentation_native.py](render_presentation_native.py) |
 
 对应结果见 [Round 27 索引](../docs/experiments/round27/README.md)。
@@ -157,6 +158,7 @@ GitHub发布：[prepare_github_publication.py](prepare_github_publication.py)从
 | CIFAR-10.2 下载回退 | [fetch_cifar102.py](fetch_cifar102.py) | 仅在 finish 冻结后获取固定 Git blob |
 | 课程材料生成 | [数据](build_course_data.py)、[PDF](build_course_pdfs.py)、[PPTX](build_course_presentation.mjs) | [材料审计](audit_course_materials.py) |
 | 课程打包／解压回放 | [build_submission.py](build_submission.py)、[replay_submission.py](replay_submission.py) | [路径迁移](relocate_protocol.py) |
+| 当前源码交付包 | [build_source_submission.py](build_source_submission.py) | 根目录 [REPRODUCE.md](../REPRODUCE.md) |
 
 第三轮先 `development` 再 `external`；第四轮先 `nonlinear`，按已保存门控决定是否运行辅助训练，再 `finish`，最后 `external`。第四轮审计只接收完成的 finish／external 目录。
 

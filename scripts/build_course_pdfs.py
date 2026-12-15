@@ -82,8 +82,11 @@ def build_pdf(source, target, styles, english=False):
                 index += 1
             if any(len(row) != len(rows[0]) for row in rows):
                 raise ValueError('Markdown table column count differs.')
-            weights = [max(8, min(40, max(sum(2 if ord(c) > 127 else 1 for c in row[j]) for row in rows)))
-                       for j in range(len(rows[0]))]
+            weights = []
+            for j in range(len(rows[0])):
+                content_weight = max(sum(2 if ord(c) > 127 else 1 for c in row[j]) for row in rows)
+                longest_word = max((len(word) for row in rows for word in row[j].split()), default=0)
+                weights.append(max(8, min(40, max(content_weight, longest_word + 2))))
             column_widths = [width*w/sum(weights) for w in weights]
             rendered = []
             for row in rows:

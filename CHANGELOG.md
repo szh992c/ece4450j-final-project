@@ -319,3 +319,5 @@
 - GPT-6、思考强度未提供、harness codex | 2026-12-15 19:54 +08:00 | 对照课程要求审查 submission 与 final report，修正训练排除规则与表格断词并重建 final-report.pdf，补齐 pypdf/reportlab 依赖、CIFAR-10N 准备命令、交付页数说明和当前 19 页演示排练清单（docs/course、scripts、REPRODUCE.md、requirements.txt）；源码包补入 Round 28 证据与渲染回执后重建，仓库内及解压 ZIP 的报告／整包检查均通过；成员姓名占位符与更新版团队确认仍需人工完成。
 
 - GPT-6、思考强度未提供、harness codex | 2026-12-15 21:28 +08:00 | 按答辩反馈新增五种子冻结模型 APR 机制诊断与 Uniform／Truncated Normal／Beta alpha 分布 40 轮消融，发现两种替代分布均未改善固定 Gaussian Validation risk@90（Uniform 最低），同步 13 页英文报告、Table 14、AI 声明、贡献记录、复现文档、检查脚本及交付清单（src、scripts、tests、docs/experiments/round27、docs/course、REPRODUCE.md）；18 项相关测试、仓库与解压源码包的报告／整包检查通过，重建 779 文件源码包，未访问官方测试集。
+
+- GPT-6、思考强度未提供、harness codex | 2026-12-15 21:33 +08:00 | 整理可直接提交的定稿目录 `outputs/course-materials/ECE4450J_Group2_Final_Submission/` 与同名 ZIP：顶层放置报告、AI 声明、贡献记录、19 页演示文件、复现指南和清单，内含解压源码与紧凑证据并排除数据集与权重；解压 ZIP 后完整提交检查通过。
